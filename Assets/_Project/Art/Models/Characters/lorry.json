@@ -1,0 +1,173 @@
+{
+ "id": "lorry",
+ "height": 1.88,
+ "materials": {
+  "lorry_Face": {
+   "color": [
+    0.82,
+    0.64,
+    0.52
+   ],
+   "smoothness": 0.42,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/lorry_Face_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/lorry_Face_Normal.png"
+  },
+  "lorry_Lash": {
+   "color": [
+    0.05,
+    0.035,
+    0.03
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": null
+  },
+  "lorry_Skin": {
+   "color": [
+    0.82,
+    0.64,
+    0.52
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/lorry_Skin_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/lorry_Skin_Normal.png"
+  },
+  "lorry_Eye": {
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "smoothness": 0.88,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/lorry_Eye_Albedo.png",
+   "normal": null
+  },
+  "lorry_Hair": {
+   "color": [
+    0.25,
+    0.2199999988079071,
+    0.20000000298023224
+   ],
+   "smoothness": 0.55,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/lorry_hair_0_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/lorry_hair_0_Normal.png"
+  },
+  "lorry_Beard": {
+   "color": [
+    0.27000001072883606,
+    0.23000000417232513,
+    0.20000000298023224
+   ],
+   "smoothness": 0.55,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/lorry_hair_1_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/lorry_hair_1_Normal.png"
+  },
+  "lorry_Beanie": {
+   "color": [
+    0.17000000178813934,
+    0.17000000178813934,
+    0.18000000715255737
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/lorry_knit_2_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/lorry_knit_2_Normal.png"
+  },
+  "lorry_WorkJacket": {
+   "color": [
+    0.2,
+    0.24,
+    0.3
+   ],
+   "smoothness": 0.55,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/lorry_nylon_3_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/lorry_nylon_3_Normal.png"
+  },
+  "lorry_zip": {
+   "color": [
+    0.08,
+    0.08,
+    0.09
+   ],
+   "smoothness": 0.65,
+   "metallic": 0.6,
+   "albedo": null,
+   "normal": null
+  },
+  "lorry_WorkJacket_Seam": {
+   "color": [
+    0.144,
+    0.17279999999999998,
+    0.216
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/lorry_nylon_3_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/lorry_nylon_3_Normal.png"
+  },
+  "lorry_Jeans": {
+   "color": [
+    0.16,
+    0.2,
+    0.3
+   ],
+   "smoothness": 0.15,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/lorry_denim_4_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/lorry_denim_4_Normal.png"
+  },
+  "lorry_Jeans_Seam": {
+   "color": [
+    0.1152,
+    0.144,
+    0.216
+   ],
+   "smoothness": 0.1,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/lorry_denim_4_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/lorry_denim_4_Normal.png"
+  },
+  "lorry_Shoes": {
+   "color": [
+    0.15,
+    0.1,
+    0.07
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/lorry_leather_5_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/lorry_leather_5_Normal.png"
+  },
+  "lorry_Soles": {
+   "color": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/lorry_rubber_6_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/lorry_rubber_6_Normal.png"
+  }
+ },
+ "objects": [
+  "lorry_Body",
+  "lorry_Head",
+  "lorry_Lids",
+  "lorry_Eyes",
+  "lorry_Hair",
+  "lorry_Beard",
+  "lorry_Beanie",
+  "lorry_WorkJacket",
+  "lorry_Jeans",
+  "lorry_Shoes"
+ ],
+ "triangles": 92386
+}

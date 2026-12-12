@@ -1,0 +1,59 @@
+{
+ "id": "WallShelf",
+ "materials": {
+  "WallShelf_Metal": {
+   "color": [
+    0.62,
+    0.62,
+    0.6
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.1,
+   "albedo": null,
+   "normal": "Assets/_Project/Art/Models/Props/Textures/Prop_Grain_Normal.png",
+   "emission": null
+  },
+  "WallShelf_BackPanel": {
+   "color": [
+    0.5,
+    0.5,
+    0.48
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": "Assets/_Project/Art/Models/Props/Textures/Prop_Grain_Normal.png",
+   "emission": null
+  },
+  "WallShelf_Kick": {
+   "color": [
+    0.03,
+    0.03,
+    0.032
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": "Assets/_Project/Art/Models/Props/Textures/Prop_Grain_Normal.png",
+   "emission": null
+  },
+  "WallShelf_Slot": {
+   "color": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": null,
+   "emission": null
+  }
+ },
+ "triangles": 4084,
+ "size": [
+  3.29,
+  0.44,
+  2.26
+ ]
+}

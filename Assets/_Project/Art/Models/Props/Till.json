@@ -1,0 +1,79 @@
+{
+ "id": "Till",
+ "materials": {
+  "Till_Dark": {
+   "color": [
+    0.02,
+    0.021,
+    0.023
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": "Assets/_Project/Art/Models/Props/Textures/Prop_Grain_Normal.png",
+   "emission": null
+  },
+  "Till_Black": {
+   "color": [
+    0.005,
+    0.005,
+    0.006
+   ],
+   "smoothness": 0.65,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": null,
+   "emission": null
+  },
+  "Till_Steel": {
+   "color": [
+    0.6,
+    0.6,
+    0.58
+   ],
+   "smoothness": 0.65,
+   "metallic": 1.0,
+   "albedo": null,
+   "normal": "Assets/_Project/Art/Models/Props/Textures/Prop_Brushed_Normal.png",
+   "emission": null
+  },
+  "Till_Screen": {
+   "color": [
+    0.004,
+    0.012,
+    0.008
+   ],
+   "smoothness": 0.92,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": null,
+   "emission": [
+    0.01,
+    0.05,
+    0.025
+   ]
+  },
+  "Till_Pole": {
+   "color": [
+    0.004,
+    0.01,
+    0.014
+   ],
+   "smoothness": 0.92,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": null,
+   "emission": [
+    0.01,
+    0.04,
+    0.05
+   ]
+  }
+ },
+ "triangles": 1340,
+ "size": [
+  0.66,
+  0.614,
+  0.51
+ ]
+}

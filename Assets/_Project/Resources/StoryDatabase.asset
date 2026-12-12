@@ -1,0 +1,917 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee1bc3911e2fa5d47b4673259328a8a9, type: 3}
+  m_Name: StoryDatabase
+  m_EditorClassIdentifier: 
+  contacts:
+  - id: marco
+    name: Marco Achermann
+    subtitle: Store manager
+    color: {r: 0.1, g: 0.42, b: 0.28, a: 1}
+  - id: sandra
+    name: Sandra (day shift)
+    subtitle: "Rigiblick \xB7 early shift"
+    color: {r: 0.62, g: 0.35, b: 0.5, a: 1}
+  - id: mami
+    name: Mami
+    subtitle: Mobile
+    color: {r: 0.75, g: 0.45, b: 0.3, a: 1}
+  - id: dome
+    name: Dome
+    subtitle: Mobile
+    color: {r: 0.3, g: 0.45, b: 0.7, a: 1}
+  - id: verwaltung
+    name: Seeblick Property Mgmt
+    subtitle: SMS
+    color: {r: 0.4, g: 0.42, b: 0.45, a: 1}
+  - id: unknown
+    name: Unknown number
+    subtitle: No caller ID
+    color: {r: 0.2, g: 0.2, b: 0.22, a: 1}
+  messages:
+  - id: h_mami1
+    contact: mami
+    text: Sweetheart, are you coming for lunch on Sunday? Papi is making a roast.
+    fromMe: 0
+    history: 1
+    historyStamp: Sun
+    day: 0
+    minDay: 1
+    maxDay: 999
+    dayMinute: -1
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: h_mami2
+    contact: mami
+    text: We'll see. Have to work.
+    fromMe: 1
+    history: 1
+    historyStamp: Sun
+    day: 0
+    minDay: 1
+    maxDay: 999
+    dayMinute: -1
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: h_mami3
+    contact: mami
+    text: You always have to work.
+    fromMe: 0
+    history: 1
+    historyStamp: Sun
+    day: 0
+    minDay: 1
+    maxDay: 999
+    dayMinute: -1
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: h_dome1
+    contact: dome
+    text: Saturday at the Sternen? Everyone's coming. Even Luki.
+    fromMe: 0
+    history: 1
+    historyStamp: Fri
+    day: 0
+    minDay: 1
+    maxDay: 999
+    dayMinute: -1
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: h_dome2
+    contact: dome
+    text: Night shift.
+    fromMe: 1
+    history: 1
+    historyStamp: Fri
+    day: 0
+    minDay: 1
+    maxDay: 999
+    dayMinute: -1
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: h_dome3
+    contact: dome
+    text: As always.
+    fromMe: 0
+    history: 1
+    historyStamp: Fri
+    day: 0
+    minDay: 1
+    maxDay: 999
+    dayMinute: -1
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: h_marco1
+    contact: marco
+    text: The December schedule is online. Please check it and confirm.
+    fromMe: 0
+    history: 1
+    historyStamp: Thu
+    day: 0
+    minDay: 1
+    maxDay: 999
+    dayMinute: -1
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: h_marco2
+    contact: marco
+    text: Ok.
+    fromMe: 1
+    history: 1
+    historyStamp: Thu
+    day: 0
+    minDay: 1
+    maxDay: 999
+    dayMinute: -1
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: h_sandra1
+    contact: sandra
+    text: Have you seen my grey cardigan?
+    fromMe: 0
+    history: 1
+    historyStamp: Wed
+    day: 0
+    minDay: 1
+    maxDay: 999
+    dayMinute: -1
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: h_sandra2
+    contact: sandra
+    text: It's on the chair in the office.
+    fromMe: 1
+    history: 1
+    historyStamp: Wed
+    day: 0
+    minDay: 1
+    maxDay: 999
+    dayMinute: -1
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: h_sandra3
+    contact: sandra
+    text: Merci!! You're the best.
+    fromMe: 0
+    history: 1
+    historyStamp: Wed
+    day: 0
+    minDay: 1
+    maxDay: 999
+    dayMinute: -1
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: h_verw1
+    contact: verwaltung
+    text: 'Seeblick Immobilien AG: Reminder - the November rent (CHF 1''180.-) is
+      outstanding. Please pay by 10.12.'
+    fromMe: 0
+    history: 1
+    historyStamp: Tue
+    day: 0
+    minDay: 1
+    maxDay: 999
+    dayMinute: -1
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: marco_late
+    contact: marco
+    text: Are you on your way? Your shift starts at 22:00.
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 0
+    minDay: 1
+    maxDay: 999
+    dayMinute: 585
+    untilMinute: 660
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: night{d}_clockin
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: marco_late2
+    contact: marco
+    text: Nobody is at the till. Where are you??
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 0
+    minDay: 1
+    maxDay: 999
+    dayMinute: 620
+    untilMinute: 720
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: night{d}_clockin
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: n1_marco
+    contact: marco
+    text: Don't forget, you start at 22:00 tonight. Sandra has to leave on time.
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 1
+    minDay: 1
+    maxDay: 999
+    dayMinute: 362
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: n1_mami
+    contact: mami
+    text: "Did you sleep well? Give me a call sometime, g\xE4ll. Papi keeps asking
+      about you."
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 1
+    minDay: 1
+    maxDay: 999
+    dayMinute: 395
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies:
+    - I will. Tomorrow.
+    - Tired. Working tonight.
+    delay: 0
+    horror: 0
+  - id: n1_mami_r
+    contact: mami
+    text: Look after yourself. And eat something proper, not just the stuff from
+      the petrol station.
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 1
+    minDay: 1
+    maxDay: 999
+    dayMinute: -1
+    untilMinute: 99999
+    requireFlag: reply_n1_mami
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 9
+    horror: 0
+  - id: n1_dome
+    contact: dome
+    text: What are you even still doing at that petrol station?
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 1
+    minDay: 1
+    maxDay: 999
+    dayMinute: 432
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies:
+    - Earning money.
+    - Don't know.
+    delay: 0
+    horror: 0
+  - id: n1_dome_r
+    contact: dome
+    text: Just say if you want something else. My uncle is looking for people at
+      the warehouse. Day shift. With sunlight and everything.
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 1
+    minDay: 1
+    maxDay: 999
+    dayMinute: -1
+    untilMinute: 99999
+    requireFlag: reply_n1_dome
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 12
+    horror: 0
+  - id: n1_sandra
+    contact: sandra
+    text: "Home now. Good luck on your first proper night! Call me if anything. And
+      g\xE4ll: the back door stays shut. No matter what."
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 1
+    minDay: 1
+    maxDay: 999
+    dayMinute: 603
+    untilMinute: 99999
+    requireFlag: night1_clockin
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 4
+    horror: 0
+  - id: n1_dome2
+    contact: dome
+    text: You awake? Oh right. Of course you're awake.
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 1
+    minDay: 1
+    maxDay: 999
+    dayMinute: 760
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: n1_marco_end
+    contact: marco
+    text: Thanks for tonight. Got the till report. Same time tomorrow.
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 1
+    minDay: 1
+    maxDay: 999
+    dayMinute: 1084
+    untilMinute: 99999
+    requireFlag: night1_clockout
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: n2_marco
+    contact: marco
+    text: Can you come in a bit earlier today? There's a problem with the delivery.
+      21:30 would be great.
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 2
+    minDay: 1
+    maxDay: 999
+    dayMinute: 364
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies:
+    - Ok, I'll come early.
+    - Can't, sorry.
+    delay: 0
+    horror: 0
+  - id: n2_marco_yes
+    contact: marco
+    text: Thank you! The delivery note will be on the table.
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 2
+    minDay: 1
+    maxDay: 999
+    dayMinute: -1
+    untilMinute: 99999
+    requireFlag: reply_n2_marco_0
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 8
+    horror: 0
+  - id: n2_marco_no
+    contact: marco
+    text: Shame. 22:00 as usual then.
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 2
+    minDay: 1
+    maxDay: 999
+    dayMinute: -1
+    untilMinute: 99999
+    requireFlag: reply_n2_marco_1
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 8
+    horror: 0
+  - id: n2_mami
+    contact: mami
+    text: "Did you see the news? The police renewed the appeal for that girl from
+      Merlischachen. Lea Imhof. Seven years ago today. She was 19. Be careful at
+      night, g\xE4ll."
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 2
+    minDay: 1
+    maxDay: 999
+    dayMinute: 385
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: n2_dome
+    contact: dome
+    text: Seen the flyer at the village shop? The girl who went missing in 2019.
+      She lived in your building, didn't she? Her parents are still there. Imhof.
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 2
+    minDay: 1
+    maxDay: 999
+    dayMinute: 452
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies:
+    - Don't know her.
+    - No idea. Never see anyone.
+    delay: 0
+    horror: 0
+  - id: n2_dome_r
+    contact: dome
+    text: Weird. She said she knows you. From the petrol station.
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 2
+    minDay: 1
+    maxDay: 999
+    dayMinute: -1
+    untilMinute: 99999
+    requireFlag: reply_n2_dome
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 14
+    horror: 0
+  - id: n2_unknown_till
+    contact: unknown
+    text: You forgot the 03:05 sale again.
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 2
+    minDay: 1
+    maxDay: 999
+    dayMinute: 905
+    untilMinute: 99999
+    requireFlag: night2_clockin
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 1
+  - id: n2_sandra
+    contact: sandra
+    text: "Morning! Did you take the delivery from B\xE4ckerei Ulrich? The delivery
+      note is missing. Never mind, just tell me."
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 2
+    minDay: 1
+    maxDay: 999
+    dayMinute: 1092
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: n3_marco
+    contact: marco
+    text: 'Cigarette stocktake tonight, the list is in the office. And please: no
+      strangers in the office. No teenagers either.'
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 3
+    minDay: 1
+    maxDay: 999
+    dayMinute: 363
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: n3_mami
+    contact: mami
+    text: You never call.
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 3
+    minDay: 1
+    maxDay: 999
+    dayMinute: 400
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: reply_n1_mami
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: n3_dome
+    contact: dome
+    text: You ok? You sound strange in your messages.
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 3
+    minDay: 1
+    maxDay: 999
+    dayMinute: 450
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies:
+    - What messages?
+    - All good.
+    delay: 0
+    horror: 0
+  - id: n3_dome_r
+    contact: dome
+    text: The one from yesterday at three. "She's still standing outside the door."
+      Is that a joke? Not funny at all.
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 3
+    minDay: 1
+    maxDay: 999
+    dayMinute: -1
+    untilMinute: 99999
+    requireFlag: reply_n3_dome
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 15
+    horror: 0
+  - id: n3_unknown_cam
+    contact: unknown
+    text: Camera 2 was facing the back door when I left. Who turned it?
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 3
+    minDay: 1
+    maxDay: 999
+    dayMinute: 840
+    untilMinute: 99999
+    requireFlag: night3_clockin
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 1
+  - id: n3_verw
+    contact: verwaltung
+    text: 'Seeblick Immobilien AG: The property manager will visit on Fri 11.12.
+      at 15:00 (water damage, 2nd floor). Please make sure we can get in.'
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 3
+    minDay: 1
+    maxDay: 999
+    dayMinute: 1100
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: n4_marco
+    contact: marco
+    text: Sandra called in sick tonight. No handover, the note is in the office.
+      Thanks for understanding.
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 4
+    minDay: 1
+    maxDay: 999
+    dayMinute: 362
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: n4_verw
+    contact: verwaltung
+    text: 'Seeblick Immobilien AG: Final reminder, rent Nov./Dec. (CHF 2''360.-).
+      Deadline: 15.12.'
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 4
+    minDay: 1
+    maxDay: 999
+    dayMinute: 378
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: n4_mami
+    contact: mami
+    text: "Did you get my parcel? I sent you Mail\xE4nderli. The ones you loved so
+      much as a child."
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 4
+    minDay: 1
+    maxDay: 999
+    dayMinute: 420
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies:
+    - Merci Mami.
+    - Not yet. I'll look tomorrow.
+    delay: 0
+    horror: 0
+  - id: n4_mami_r
+    contact: mami
+    text: We miss you. Come home for Christmas.
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 4
+    minDay: 1
+    maxDay: 999
+    dayMinute: -1
+    untilMinute: 99999
+    requireFlag: reply_n4_mami
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 10
+    horror: 0
+  - id: n4_unknown_door
+    contact: unknown
+    text: Don't open the back door tomorrow. Sandra didn't either.
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 4
+    minDay: 1
+    maxDay: 999
+    dayMinute: 870
+    untilMinute: 99999
+    requireFlag: night4_clockin
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 1
+  - id: late_marco
+    contact: marco
+    text: Same time today. Thanks.
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 0
+    minDay: 5
+    maxDay: 999
+    dayMinute: 365
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 0
+  - id: late_unknown
+    contact: unknown
+    text: You're not alone in the shop.
+    fromMe: 0
+    history: 0
+    historyStamp: 
+    day: 0
+    minDay: 5
+    maxDay: 999
+    dayMinute: 915
+    untilMinute: 99999
+    requireFlag: 
+    requireFlag2: 
+    forbidFlag: 
+    scene: 
+    replies: []
+    delay: 0
+    horror: 1
+  schedule:
+  - day: 1
+    mine: "Night 22:00 \u2013 06:00"
+    others: "Early Sandra \xB7 Late Marco"
+    note: 
+  - day: 2
+    mine: "Night 22:00 \u2013 06:00"
+    others: "Early Sandra \xB7 Late Marco"
+    note: "Bakery delivery 05:30 \xB7 Drinks 21:30"
+  - day: 3
+    mine: "Night 22:00 \u2013 06:00"
+    others: "Early Sandra \xB7 Late Marco"
+    note: Cigarette stocktake
+  - day: 4
+    mine: "Night 22:00 \u2013 06:00"
+    others: "Early Marco (Sandra sick) \xB7 Late temp"
+    note: 
+  - day: 5
+    mine: "Night 22:00 \u2013 06:00"
+    others: "Early Marco (Sandra sick) \xB7 Late temp"
+    note: 
+  - day: 6
+    mine: "Night 22:00 \u2013 06:00"
+    others: "Early Marco (Sandra sick) \xB7 Late temp"
+    note: 'Changed (M.): was a day off'
+  - day: 7
+    mine: Day off
+    others: "Early Marco (Sandra sick) \xB7 Late temp"
+    note: 
+  - day: 8
+    mine: "Night 22:00 \u2013 06:00"
+    others: "Early Marco (Sandra sick) \xB7 Late temp"
+    note: 
+  - day: 9
+    mine: "Night 22:00 \u2013 06:00"
+    others: "Early Sandra \xB7 Late Marco"
+    note: 
+  - day: 10
+    mine: "Night 22:00 \u2013 06:00"
+    others: "Early Sandra \xB7 Late Marco"
+    note: 
+  - day: 11
+    mine: "Night 22:00 \u2013 06:00"
+    others: "Early Sandra \xB7 Late Marco"
+    note: 
+  - day: 12
+    mine: "Night 22:00 \u2013 06:00"
+    others: "Early Sandra \xB7 Late Marco"
+    note: 
+  - day: 13
+    mine: "Night 22:00 \u2013 06:00"
+    others: "Early Sandra \xB7 Late Marco"
+    note: 'Changed (M.): was a day off'
+  - day: 14
+    mine: Day off
+    others: "Early Sandra \xB7 Late Marco"
+    note: 
+  changes:
+  - day: 1
+    keys: []
+  - day: 2
+    keys: []
+  - day: 3
+    keys:
+    - photo_at_station
+  - day: 4
+    keys:
+    - mug_at_station
+    - photo_at_station
+  - day: 5
+    keys:
+    - mug_at_station
+  randomChangePool:
+  - photo_at_station
+  - mug_at_station

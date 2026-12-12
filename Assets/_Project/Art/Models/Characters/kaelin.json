@@ -1,0 +1,185 @@
+{
+ "id": "kaelin",
+ "height": 1.58,
+ "materials": {
+  "kaelin_Face": {
+   "color": [
+    0.88,
+    0.76,
+    0.7
+   ],
+   "smoothness": 0.42,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/kaelin_Face_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/kaelin_Face_Normal.png"
+  },
+  "kaelin_Lash": {
+   "color": [
+    0.05,
+    0.035,
+    0.03
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": null
+  },
+  "kaelin_Skin": {
+   "color": [
+    0.88,
+    0.76,
+    0.7
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/kaelin_Skin_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/kaelin_Skin_Normal.png"
+  },
+  "kaelin_Eye": {
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "smoothness": 0.88,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/kaelin_Eye_Albedo.png",
+   "normal": null
+  },
+  "kaelin_Hair": {
+   "color": [
+    0.8199999928474426,
+    0.800000011920929,
+    0.7799999713897705
+   ],
+   "smoothness": 0.55,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/kaelin_hair_0_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/kaelin_hair_0_Normal.png"
+  },
+  "kaelin_Beanie": {
+   "color": [
+    0.44999998807907104,
+    0.15000000596046448,
+    0.18000000715255737
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/kaelin_knit_1_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/kaelin_knit_1_Normal.png"
+  },
+  "kaelin_GlassesFrame": {
+   "color": [
+    0.04,
+    0.04,
+    0.045
+   ],
+   "smoothness": 0.7,
+   "metallic": 0.3,
+   "albedo": null,
+   "normal": null
+  },
+  "kaelin_Coat": {
+   "color": [
+    0.62,
+    0.55,
+    0.43
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/kaelin_wool_2_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/kaelin_wool_2_Normal.png"
+  },
+  "kaelin_button": {
+   "color": [
+    0.07,
+    0.06,
+    0.05
+   ],
+   "smoothness": 0.6,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": null
+  },
+  "kaelin_Coat_Seam": {
+   "color": [
+    0.44639999999999996,
+    0.396,
+    0.3096
+   ],
+   "smoothness": 0,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/kaelin_wool_2_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/kaelin_wool_2_Normal.png"
+  },
+  "kaelin_CoatSkirt": {
+   "color": [
+    0.62,
+    0.55,
+    0.43
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/kaelin_wool_2_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/kaelin_wool_2_Normal.png"
+  },
+  "kaelin_Trousers": {
+   "color": [
+    0.3,
+    0.28,
+    0.26
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/kaelin_wool_3_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/kaelin_wool_3_Normal.png"
+  },
+  "kaelin_Trousers_Seam": {
+   "color": [
+    0.216,
+    0.2016,
+    0.1872
+   ],
+   "smoothness": 0,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/kaelin_wool_3_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/kaelin_wool_3_Normal.png"
+  },
+  "kaelin_Shoes": {
+   "color": [
+    0.22,
+    0.14,
+    0.09
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/kaelin_leather_4_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/kaelin_leather_4_Normal.png"
+  },
+  "kaelin_Soles": {
+   "color": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/kaelin_rubber_5_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/kaelin_rubber_5_Normal.png"
+  }
+ },
+ "objects": [
+  "kaelin_Body",
+  "kaelin_Head",
+  "kaelin_Lids",
+  "kaelin_Eyes",
+  "kaelin_Hair",
+  "kaelin_Beanie",
+  "kaelin_Glasses",
+  "kaelin_Coat",
+  "kaelin_CoatSkirt",
+  "kaelin_Trousers",
+  "kaelin_Shoes"
+ ],
+ "triangles": 96730
+}

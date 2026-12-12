@@ -1,0 +1,26 @@
+{
+ "id": "Products",
+ "materials": {
+  "Products_Label": {
+   "color": [
+    0.7,
+    0.7,
+    0.7
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": null,
+   "emission": null
+  }
+ },
+ "readable": true,
+ "shapes": {
+  "Bottle": 644,
+  "Can": 472,
+  "Cup": 388,
+  "Bag": 640,
+  "Jug": 676,
+  "Cap": 118
+ }
+}

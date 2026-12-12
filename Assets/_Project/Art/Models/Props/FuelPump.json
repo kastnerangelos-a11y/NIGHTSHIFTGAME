@@ -1,0 +1,155 @@
+{
+ "id": "FuelPump",
+ "materials": {
+  "FuelPump_Body": {
+   "color": [
+    0.78,
+    0.79,
+    0.78
+   ],
+   "smoothness": 0.58,
+   "metallic": 0.15,
+   "albedo": null,
+   "normal": "Assets/_Project/Art/Models/Props/Textures/Prop_Grain_Normal.png",
+   "emission": null
+  },
+  "FuelPump_Dark": {
+   "color": [
+    0.022,
+    0.023,
+    0.025
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": "Assets/_Project/Art/Models/Props/Textures/Prop_Grain_Normal.png",
+   "emission": null
+  },
+  "FuelPump_Black": {
+   "color": [
+    0.006,
+    0.006,
+    0.007
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": null,
+   "emission": null
+  },
+  "FuelPump_Brand": {
+   "color": [
+    0.012,
+    0.13,
+    0.05
+   ],
+   "smoothness": 0.6,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": "Assets/_Project/Art/Models/Props/Textures/Prop_Grain_Normal.png",
+   "emission": [
+    0.002,
+    0.04,
+    0.015
+   ]
+  },
+  "FuelPump_Steel": {
+   "color": [
+    0.6,
+    0.6,
+    0.58
+   ],
+   "smoothness": 0.65,
+   "metallic": 1.0,
+   "albedo": null,
+   "normal": "Assets/_Project/Art/Models/Props/Textures/Prop_Brushed_Normal.png",
+   "emission": null
+  },
+  "FuelPump_Hose": {
+   "color": [
+    0.012,
+    0.012,
+    0.013
+   ],
+   "smoothness": 0.25,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": null,
+   "emission": null
+  },
+  "FuelPump_Screen": {
+   "color": [
+    0.01,
+    0.025,
+    0.012
+   ],
+   "smoothness": 0.9,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": null,
+   "emission": [
+    0.04,
+    0.3,
+    0.08
+   ]
+  },
+  "FuelPump_Terminal": {
+   "color": [
+    0.012,
+    0.03,
+    0.045
+   ],
+   "smoothness": 0.9,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": null,
+   "emission": [
+    0.02,
+    0.06,
+    0.1
+   ]
+  },
+  "FuelPump_Grade95": {
+   "color": [
+    0.01,
+    0.3,
+    0.06
+   ],
+   "smoothness": 0.6,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": null,
+   "emission": null
+  },
+  "FuelPump_Grade98": {
+   "color": [
+    0.015,
+    0.07,
+    0.48
+   ],
+   "smoothness": 0.6,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": null,
+   "emission": null
+  },
+  "FuelPump_GradeD": {
+   "color": [
+    0.012,
+    0.012,
+    0.012
+   ],
+   "smoothness": 0.6,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": null,
+   "emission": null
+  }
+ },
+ "triangles": 17080,
+ "size": [
+  1.184,
+  1.18,
+  1.64
+ ]
+}

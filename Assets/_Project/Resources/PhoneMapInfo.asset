@@ -1,0 +1,274 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 883c3cdf9bc57a24bb37ab027ab4bdc0, type: 3}
+  m_Name: PhoneMapInfo
+  m_EditorClassIdentifier: 
+  map: {fileID: 2800000, guid: a19014f7db8989b41bb8731ce464c8b5, type: 3}
+  mapWrong: {fileID: 2800000, guid: 2ed449776f7895445a20cea54cbcc714, type: 3}
+  world:
+    serializedVersion: 2
+    x: -817.18146
+    y: -913.86633
+    width: 1802.9224
+    height: 1802.9224
+  home: {x: 638.39233, y: 142.9491}
+  station: {x: 31.02927, y: -525.1668}
+  homeToStationMetres: 1020.77765
+  route:
+  - {x: 638.39233, y: 142.9491}
+  - {x: 641.6718, y: 150.53941}
+  - {x: 614.52606, y: 139.61513}
+  - {x: 611.60675, y: 130.78014}
+  - {x: 615.35254, y: 128.93535}
+  - {x: 618.8406, y: 126.56824}
+  - {x: 622.2376, y: 123.68992}
+  - {x: 624.6261, y: 121.20056}
+  - {x: 626.7113, y: 118.50005}
+  - {x: 629.6458, y: 114.23258}
+  - {x: 631.35187, y: 110.97642}
+  - {x: 632.7395, y: 107.82027}
+  - {x: 634.4001, y: 102.95268}
+  - {x: 637.1071, y: 89.616844}
+  - {x: 639.5108, y: 83.037834}
+  - {x: 641.6946, y: 78.53699}
+  - {x: 644.85657, y: 73.48048}
+  - {x: 646.86597, y: 69.84646}
+  - {x: 636.90234, y: 62.289486}
+  - {x: 616.4899, y: 45.397423}
+  - {x: 606.13965, y: 35.18439}
+  - {x: 598.6708, y: 28.260868}
+  - {x: 582.6184, y: 13.580331}
+  - {x: 573.633, y: 3.945186}
+  - {x: 563.82104, y: -8.679409}
+  - {x: 559.0289, y: -14.925028}
+  - {x: 549.91455, y: -27.50517}
+  - {x: 545.8882, y: -34.06196}
+  - {x: 539.2458, y: -46.653214}
+  - {x: 530.5182, y: -62.52286}
+  - {x: 525.38477, y: -70.19097}
+  - {x: 519.349, y: -78.081345}
+  - {x: 511.54645, y: -86.06062}
+  - {x: 502.0151, y: -95.684654}
+  - {x: 484.76465, y: -113.16572}
+  - {x: 475.2181, y: -122.8342}
+  - {x: 472.48077, y: -125.63473}
+  - {x: 462.67645, y: -135.51436}
+  - {x: 435.2122, y: -163.18623}
+  - {x: 433.41513, y: -164.8421}
+  - {x: 426.32538, y: -171.71005}
+  - {x: 393.1969, y: -204.66069}
+  - {x: 373.01953, y: -224.72002}
+  - {x: 363.45786, y: -234.58853}
+  - {x: 343.35632, y: -254.65898}
+  - {x: 273.89948, y: -324.99442}
+  - {x: 211.10779, y: -387.46173}
+  - {x: 206.20183, y: -392.496}
+  - {x: 176.95566, y: -422.54608}
+  - {x: 165.77129, y: -434.02603}
+  - {x: 157.94603, y: -442.06088}
+  - {x: 145.829, y: -454.50766}
+  - {x: 135.52422, y: -464.8985}
+  - {x: 122.95981, y: -477.31195}
+  - {x: 114.399025, y: -485.0134}
+  - {x: 104.11699, y: -493.41498}
+  - {x: 90.3697, y: -503.3724}
+  - {x: 74.49927, y: -514.58563}
+  - {x: 53.10869, y: -529.3328}
+  - {x: 27.176119, y: -547.30286}
+  - {x: 31.02927, y: -525.1668}
+  labels:
+  - text: Buseri
+    pos: {x: -540.6966, y: 502.66116}
+    angle: -82.84401
+    size: 11
+    street: 1
+    fake: 0
+  - text: Buseri
+    pos: {x: -324.15845, y: 442.6662}
+    angle: -27.406263
+    size: 11
+    street: 1
+    fake: 0
+  - text: "B\xE4rgiswil"
+    pos: {x: -321.5207, y: 232.8341}
+    angle: 52.554443
+    size: 11
+    street: 1
+    fake: 0
+  - text: "B\xE4rgiswil"
+    pos: {x: -416.85846, y: 65.89017}
+    angle: 62.21102
+    size: 11
+    street: 1
+    fake: 0
+  - text: Egg
+    pos: {x: -28.040539, y: 448.651}
+    angle: 32.532715
+    size: 11
+    street: 1
+    fake: 0
+  - text: Egg
+    pos: {x: 330.86447, y: 706.6693}
+    angle: -9.207876
+    size: 11
+    street: 1
+    fake: 0
+  - text: Chappelmattweg
+    pos: {x: 566.83203, y: -72.817726}
+    angle: -47.494522
+    size: 11
+    street: 1
+    fake: 0
+  - text: Rebmattweg
+    pos: {x: 295.6945, y: -227.2452}
+    angle: 48.823746
+    size: 11
+    street: 1
+    fake: 0
+  - text: Stutzerstrasse
+    pos: {x: 355.51428, y: -58.799942}
+    angle: 50.298187
+    size: 11
+    street: 1
+    fake: 0
+  - text: Steinbruchtobelweg
+    pos: {x: 389.13766, y: 342.00873}
+    angle: 70.351875
+    size: 11
+    street: 1
+    fake: 0
+  - text: Steinbruchtobelweg
+    pos: {x: 518.2495, y: 590.22205}
+    angle: 82.42446
+    size: 11
+    street: 1
+    fake: 0
+  - text: Gerenweg
+    pos: {x: 713.0878, y: 298.67}
+    angle: 54.500816
+    size: 11
+    street: 1
+    fake: 0
+  - text: Sennpetri
+    pos: {x: -98.63538, y: 95.34755}
+    angle: -73.521965
+    size: 11
+    street: 1
+    fake: 0
+  - text: Sennpetri
+    pos: {x: 37.81779, y: 108.69133}
+    angle: 23.50534
+    size: 11
+    street: 1
+    fake: 0
+  - text: Sennpetri
+    pos: {x: 199.35472, y: 173.0103}
+    angle: 20.531227
+    size: 11
+    street: 1
+    fake: 0
+  - text: "G\xFCtschweg"
+    pos: {x: 136.88908, y: 29.156275}
+    angle: 47.413437
+    size: 11
+    street: 1
+    fake: 0
+  - text: "G\xFCtschweg"
+    pos: {x: 397.1408, y: 60.022396}
+    angle: 46.784027
+    size: 11
+    street: 1
+    fake: 0
+  - text: Dangelsberg
+    pos: {x: 849.45465, y: 672.5431}
+    angle: 21.823517
+    size: 11
+    street: 1
+    fake: 0
+  - text: "Sch\xF6negg"
+    pos: {x: 746.17316, y: 515.50244}
+    angle: 32.406387
+    size: 11
+    street: 1
+    fake: 0
+  - text: Bachweg
+    pos: {x: 567.1423, y: 69.52418}
+    angle: -34.312477
+    size: 11
+    street: 1
+    fake: 0
+  - text: Kleinmatt
+    pos: {x: 688.4794, y: 164.68651}
+    angle: 74.74291
+    size: 11
+    street: 1
+    fake: 0
+  - text: Rebmatt
+    pos: {x: -42.15559, y: -220.99895}
+    angle: 8.37296
+    size: 11
+    street: 1
+    fake: 0
+  - text: Rebmatt
+    pos: {x: 149.3174, y: -189.56721}
+    angle: 49.81805
+    size: 11
+    street: 1
+    fake: 0
+  - text: "R\xE4beweg"
+    pos: {x: 121.503944, y: -447.8953}
+    angle: 36.554646
+    size: 11
+    street: 1
+    fake: 0
+  - text: Burgstad
+    pos: {x: 955.69366, y: -136.32693}
+    angle: 81.12467
+    size: 11
+    street: 1
+    fake: 0
+  - text: Althausweg
+    pos: {x: -495.8561, y: -720.3687}
+    angle: -85.0966
+    size: 11
+    street: 1
+    fake: 0
+  - text: Bergiswilweg
+    pos: {x: -308.08762, y: -789.7623}
+    angle: 69.71053
+    size: 11
+    street: 1
+    fake: 0
+  - text: Allmig
+    pos: {x: 723.0672, y: 840.41254}
+    angle: 43.15845
+    size: 11
+    street: 1
+    fake: 0
+  - text: Luzernerstrasse
+    pos: {x: 916.86035, y: 259.6488}
+    angle: 32.379593
+    size: 11
+    street: 1
+    fake: 0
+  - text: "Vierwaldst\xE4ttersee"
+    pos: {x: 527.17004, y: -581.6058}
+    angle: 0
+    size: 14
+    street: 0
+    fake: 0
+  - text: Imhofweg
+    pos: {x: 428.62357, y: -13.468166}
+    angle: -44.722763
+    size: 11
+    street: 1
+    fake: 1

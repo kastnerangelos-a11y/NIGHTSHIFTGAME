@@ -1,0 +1,149 @@
+{
+ "id": "jasmin",
+ "height": 1.66,
+ "materials": {
+  "jasmin_Face": {
+   "color": [
+    0.86,
+    0.72,
+    0.62
+   ],
+   "smoothness": 0.42,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/jasmin_Face_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/jasmin_Face_Normal.png"
+  },
+  "jasmin_Lash": {
+   "color": [
+    0.05,
+    0.035,
+    0.03
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": null
+  },
+  "jasmin_Skin": {
+   "color": [
+    0.86,
+    0.72,
+    0.62
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/jasmin_Skin_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/jasmin_Skin_Normal.png"
+  },
+  "jasmin_Eye": {
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "smoothness": 0.88,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/jasmin_Eye_Albedo.png",
+   "normal": null
+  },
+  "jasmin_Hair": {
+   "color": [
+    0.10000000149011612,
+    0.05999999865889549,
+    0.03999999910593033
+   ],
+   "smoothness": 0.55,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/jasmin_hair_0_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/jasmin_hair_0_Normal.png"
+  },
+  "jasmin_Puffer": {
+   "color": [
+    0.08,
+    0.08,
+    0.09
+   ],
+   "smoothness": 0.55,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/jasmin_nylon_1_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/jasmin_nylon_1_Normal.png"
+  },
+  "jasmin_zip": {
+   "color": [
+    0.08,
+    0.08,
+    0.09
+   ],
+   "smoothness": 0.65,
+   "metallic": 0.6,
+   "albedo": null,
+   "normal": null
+  },
+  "jasmin_Puffer_Seam": {
+   "color": [
+    0.0576,
+    0.0576,
+    0.0648
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/jasmin_nylon_1_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/jasmin_nylon_1_Normal.png"
+  },
+  "jasmin_Leggings": {
+   "color": [
+    0.07,
+    0.07,
+    0.08
+   ],
+   "smoothness": 0.2,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/jasmin_cotton_2_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/jasmin_cotton_2_Normal.png"
+  },
+  "jasmin_Leggings_Seam": {
+   "color": [
+    0.0504,
+    0.0504,
+    0.0576
+   ],
+   "smoothness": 0.15,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/jasmin_cotton_2_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/jasmin_cotton_2_Normal.png"
+  },
+  "jasmin_Shoes": {
+   "color": [
+    0.86,
+    0.86,
+    0.84
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/jasmin_leather_3_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/jasmin_leather_3_Normal.png"
+  },
+  "jasmin_Soles": {
+   "color": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/jasmin_rubber_4_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/jasmin_rubber_4_Normal.png"
+  }
+ },
+ "objects": [
+  "jasmin_Body",
+  "jasmin_Head",
+  "jasmin_Lids",
+  "jasmin_Eyes",
+  "jasmin_Hair",
+  "jasmin_Puffer",
+  "jasmin_Leggings",
+  "jasmin_Shoes"
+ ],
+ "triangles": 70900
+}

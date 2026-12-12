@@ -1,0 +1,161 @@
+{
+ "id": "goran",
+ "height": 1.84,
+ "materials": {
+  "goran_Face": {
+   "color": [
+    0.8,
+    0.63,
+    0.5
+   ],
+   "smoothness": 0.42,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/goran_Face_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/goran_Face_Normal.png"
+  },
+  "goran_Lash": {
+   "color": [
+    0.05,
+    0.035,
+    0.03
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": null
+  },
+  "goran_Skin": {
+   "color": [
+    0.8,
+    0.63,
+    0.5
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/goran_Skin_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/goran_Skin_Normal.png"
+  },
+  "goran_Eye": {
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "smoothness": 0.88,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/goran_Eye_Albedo.png",
+   "normal": null
+  },
+  "goran_Hair": {
+   "color": [
+    0.07999999821186066,
+    0.05999999865889549,
+    0.05000000074505806
+   ],
+   "smoothness": 0.55,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/goran_hair_0_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/goran_hair_0_Normal.png"
+  },
+  "goran_Cap": {
+   "color": [
+    0.05999999865889549,
+    0.05999999865889549,
+    0.07000000029802322
+   ],
+   "smoothness": 0.2,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/goran_cotton_1_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/goran_cotton_1_Normal.png"
+  },
+  "goran_WorkJacket": {
+   "color": [
+    0.42,
+    0.43,
+    0.44
+   ],
+   "smoothness": 0.55,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/goran_nylon_2_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/goran_nylon_2_Normal.png"
+  },
+  "goran_zip": {
+   "color": [
+    0.08,
+    0.08,
+    0.09
+   ],
+   "smoothness": 0.65,
+   "metallic": 0.6,
+   "albedo": null,
+   "normal": null
+  },
+  "goran_WorkJacket_Seam": {
+   "color": [
+    0.3024,
+    0.3096,
+    0.31679999999999997
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/goran_nylon_2_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/goran_nylon_2_Normal.png"
+  },
+  "goran_CargoTrousers": {
+   "color": [
+    0.16,
+    0.17,
+    0.2
+   ],
+   "smoothness": 0.2,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/goran_cotton_3_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/goran_cotton_3_Normal.png"
+  },
+  "goran_CargoTrousers_Seam": {
+   "color": [
+    0.1152,
+    0.12240000000000001,
+    0.144
+   ],
+   "smoothness": 0.15,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/goran_cotton_3_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/goran_cotton_3_Normal.png"
+  },
+  "goran_Shoes": {
+   "color": [
+    0.12,
+    0.1,
+    0.08
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/goran_leather_4_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/goran_leather_4_Normal.png"
+  },
+  "goran_Soles": {
+   "color": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/goran_rubber_5_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/goran_rubber_5_Normal.png"
+  }
+ },
+ "objects": [
+  "goran_Body",
+  "goran_Head",
+  "goran_Lids",
+  "goran_Eyes",
+  "goran_Hair",
+  "goran_Cap",
+  "goran_WorkJacket",
+  "goran_CargoTrousers",
+  "goran_Shoes"
+ ],
+ "triangles": 81138
+}

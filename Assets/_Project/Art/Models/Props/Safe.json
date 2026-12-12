@@ -1,0 +1,115 @@
+{
+ "id": "Safe",
+ "materials": {
+  "Safe_Paint": {
+   "color": [
+    0.05,
+    0.058,
+    0.055
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.35,
+   "albedo": null,
+   "normal": "Assets/_Project/Art/Models/Props/Textures/Prop_Grain_Normal.png",
+   "emission": null
+  },
+  "Safe_Door": {
+   "color": [
+    0.07,
+    0.08,
+    0.076
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.4,
+   "albedo": null,
+   "normal": "Assets/_Project/Art/Models/Props/Textures/Prop_Grain_Normal.png",
+   "emission": null
+  },
+  "Safe_Black": {
+   "color": [
+    0.008,
+    0.008,
+    0.009
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": null,
+   "emission": null
+  },
+  "Safe_Steel": {
+   "color": [
+    0.55,
+    0.55,
+    0.53
+   ],
+   "smoothness": 0.7,
+   "metallic": 1.0,
+   "albedo": null,
+   "normal": "Assets/_Project/Art/Models/Props/Textures/Prop_Brushed_Normal.png",
+   "emission": null
+  },
+  "Safe_Keys": {
+   "color": [
+    0.18,
+    0.18,
+    0.18
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": null,
+   "emission": null
+  },
+  "Safe_Display": {
+   "color": [
+    0.01,
+    0.05,
+    0.02
+   ],
+   "smoothness": 0.8,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": null,
+   "emission": [
+    0.02,
+    0.22,
+    0.06
+   ]
+  },
+  "Safe_Led": {
+   "color": [
+    0.3,
+    0.01,
+    0.01
+   ],
+   "smoothness": 0.7,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": null,
+   "emission": [
+    0.5,
+    0.02,
+    0.02
+   ]
+  },
+  "Safe_Brass": {
+   "color": [
+    0.55,
+    0.4,
+    0.14
+   ],
+   "smoothness": 0.65,
+   "metallic": 1.0,
+   "albedo": null,
+   "normal": "Assets/_Project/Art/Models/Props/Textures/Prop_Brushed_Normal.png",
+   "emission": null
+  }
+ },
+ "triangles": 2954,
+ "size": [
+  0.5,
+  0.53,
+  0.6
+ ]
+}

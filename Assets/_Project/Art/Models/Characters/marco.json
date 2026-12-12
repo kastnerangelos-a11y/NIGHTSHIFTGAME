@@ -1,0 +1,171 @@
+{
+ "id": "marco",
+ "height": 1.8,
+ "materials": {
+  "marco_Face": {
+   "color": [
+    0.85,
+    0.67,
+    0.56
+   ],
+   "smoothness": 0.42,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/marco_Face_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/marco_Face_Normal.png"
+  },
+  "marco_Lash": {
+   "color": [
+    0.05,
+    0.035,
+    0.03
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": null
+  },
+  "marco_Skin": {
+   "color": [
+    0.85,
+    0.67,
+    0.56
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/marco_Skin_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/marco_Skin_Normal.png"
+  },
+  "marco_Eye": {
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "smoothness": 0.88,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/marco_Eye_Albedo.png",
+   "normal": null
+  },
+  "marco_Hair": {
+   "color": [
+    0.20999999344348907,
+    0.17000000178813934,
+    0.14000000059604645
+   ],
+   "smoothness": 0.55,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/marco_hair_0_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/marco_hair_0_Normal.png"
+  },
+  "marco_Shirt": {
+   "color": [
+    0.62,
+    0.7,
+    0.8
+   ],
+   "smoothness": 0.2,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/marco_cotton_1_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/marco_cotton_1_Normal.png"
+  },
+  "marco_button": {
+   "color": [
+    0.07,
+    0.06,
+    0.05
+   ],
+   "smoothness": 0.6,
+   "metallic": 0.0,
+   "albedo": null,
+   "normal": null
+  },
+  "marco_Shirt_Seam": {
+   "color": [
+    0.44639999999999996,
+    0.504,
+    0.576
+   ],
+   "smoothness": 0.15,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/marco_cotton_1_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/marco_cotton_1_Normal.png"
+  },
+  "marco_NameTag": {
+   "color": [
+    0.92,
+    0.92,
+    0.9
+   ],
+   "smoothness": 0.6,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/NameTag.png",
+   "normal": null
+  },
+  "marco_Trousers": {
+   "color": [
+    0.16,
+    0.16,
+    0.18
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/marco_wool_2_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/marco_wool_2_Normal.png"
+  },
+  "marco_belt": {
+   "color": [
+    0.08,
+    0.06,
+    0.05
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/marco_leather_3_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/marco_leather_3_Normal.png"
+  },
+  "marco_Trousers_Seam": {
+   "color": [
+    0.1152,
+    0.1152,
+    0.1296
+   ],
+   "smoothness": 0,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/marco_wool_2_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/marco_wool_2_Normal.png"
+  },
+  "marco_Shoes": {
+   "color": [
+    0.06,
+    0.05,
+    0.05
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/marco_leather_4_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/marco_leather_4_Normal.png"
+  },
+  "marco_Soles": {
+   "color": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/marco_rubber_5_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/marco_rubber_5_Normal.png"
+  }
+ },
+ "objects": [
+  "marco_Body",
+  "marco_Head",
+  "marco_Lids",
+  "marco_Eyes",
+  "marco_Hair",
+  "marco_Shirt",
+  "marco_Trousers",
+  "marco_Shoes"
+ ],
+ "triangles": 70986
+}

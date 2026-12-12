@@ -1,0 +1,66 @@
+{
+ "Idle": {
+  "frames": 120,
+  "loop": true
+ },
+ "Walk": {
+  "frames": 30,
+  "loop": true
+ },
+ "WalkSlow": {
+  "frames": 36,
+  "loop": true
+ },
+ "WalkFast": {
+  "frames": 25,
+  "loop": true
+ },
+ "TurnStep": {
+  "frames": 30,
+  "loop": true
+ },
+ "CarryWalk": {
+  "frames": 30,
+  "loop": true
+ },
+ "Talk": {
+  "frames": 90,
+  "loop": true
+ },
+ "Phone": {
+  "frames": 120,
+  "loop": true
+ },
+ "Wait": {
+  "frames": 150,
+  "loop": true
+ },
+ "Browse": {
+  "frames": 120,
+  "loop": true
+ },
+ "PickUp": {
+  "frames": 60,
+  "loop": false
+ },
+ "PlaceItems": {
+  "frames": 60,
+  "loop": false
+ },
+ "Pay": {
+  "frames": 90,
+  "loop": false
+ },
+ "LookAround": {
+  "frames": 90,
+  "loop": false
+ },
+ "OpenDoor": {
+  "frames": 36,
+  "loop": false
+ },
+ "Sit": {
+  "frames": 90,
+  "loop": true
+ }
+}
