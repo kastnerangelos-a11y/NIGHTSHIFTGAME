@@ -1,0 +1,261 @@
+{
+ "id": "kaelin",
+ "num": 4,
+ "name": "Frau Kälin",
+ "role": "Elderly regular",
+ "group": "customer",
+ "age": 72,
+ "height": 1.58,
+ "personality": "Warm, talkative, knows everybody in the village; buys the paper every night because she cannot sleep.",
+ "movement": {
+  "walk_speed": 0.95,
+  "posture": "slightly stooped",
+  "stride": 0.9,
+  "sway": 0.35,
+  "idle": "shifts weight, clasps handbag"
+ },
+ "voice": "soft, slow Luzern dialect",
+ "triangles": 43124,
+ "triangles_lod": [
+  19404,
+  7760
+ ],
+ "meshes": [
+  "kaelin_Body",
+  "kaelin_Outfit",
+  "kaelin_Hair",
+  "kaelin_Body_LOD1",
+  "kaelin_Outfit_LOD1",
+  "kaelin_Hair_LOD1",
+  "kaelin_Body_LOD2",
+  "kaelin_Outfit_LOD2",
+  "kaelin_Hair_LOD2"
+ ],
+ "materials": [
+  "kaelin_Boots",
+  "kaelin_Brows",
+  "kaelin_Coat",
+  "kaelin_Eyes",
+  "kaelin_Glasses",
+  "kaelin_Hair",
+  "kaelin_Lashes",
+  "kaelin_Skin",
+  "kaelin_Teeth",
+  "kaelin_Trousers"
+ ],
+ "textures": [
+  "Assets/_Project/Art/Models/Characters/Textures/kaelin_Boots_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/kaelin_Brows_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/kaelin_Coat_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/kaelin_Coat_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/kaelin_Eyes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/kaelin_Glasses_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/kaelin_Hair_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/kaelin_Lashes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/kaelin_Skin_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/kaelin_Teeth_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/kaelin_Trousers_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mh_BootsAnkle-norm_Normal.png"
+ ],
+ "shape_keys": [
+  "Blink",
+  "MouthOpen",
+  "Smile",
+  "Friendly",
+  "Tired",
+  "Confused",
+  "Nervous",
+  "Surprised",
+  "Concerned",
+  "Annoyed",
+  "Stare",
+  "Grin",
+  "V_AA",
+  "V_E",
+  "V_O",
+  "V_U",
+  "V_MBP",
+  "V_FV"
+ ],
+ "bones": 55,
+ "blend": "BlenderSource/Characters/Customers/kaelin.blend",
+ "fbx": "Assets/_Project/Art/Models/Characters/kaelin.fbx",
+ "prefab": "Assets/_Project/Resources/Characters/kaelin.prefab",
+ "sources": {
+  "body": "MakeHuman base mesh (CC0) via MPFB 2.0.18, skin 'old_caucasian_female'",
+  "hair": "short04",
+  "clothes": [
+   "toigo_wool_pants",
+   "toigo_ankle_boots_female",
+   "kwnet_at_optical_glasses"
+  ],
+  "tailored": [
+   "Coat"
+  ]
+ },
+ "skin_vertices_removed": 10217,
+ "validation": [
+  {
+   "check": "humanoid bones present",
+   "ok": true,
+   "detail": "55 bones"
+  },
+  {
+   "check": "body mesh exists",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "facial shape keys present",
+   "ok": true,
+   "detail": "18 keys"
+  },
+  {
+   "check": "every expression moves the face",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "height matches the registry",
+   "ok": true,
+   "detail": "1.580 m (target 1.58)"
+  },
+  {
+   "check": "stands on the ground",
+   "ok": true,
+   "detail": "lowest point 0.000 m"
+  },
+  {
+   "check": "Body: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 13279"
+  },
+  {
+   "check": "Body: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Body: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Body: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 8414"
+  },
+  {
+   "check": "Outfit: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Outfit: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 865"
+  },
+  {
+   "check": "Hair: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Hair: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "triangle budget (LOD0)",
+   "ok": true,
+   "detail": "43124 triangles (budget 90000)"
+  },
+  {
+   "check": "texture exists: kaelin_Skin_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: kaelin_Eyes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: kaelin_Brows_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: kaelin_Lashes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: kaelin_Teeth_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: kaelin_Hair_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: kaelin_Trousers_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: kaelin_Boots_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_BootsAnkle-norm_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: kaelin_Glasses_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: kaelin_Coat_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: kaelin_Coat_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "every material is in the manifest",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "valid": true,
+ "build_seconds": 63.9
+}

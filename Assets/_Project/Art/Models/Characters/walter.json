@@ -1,173 +1,160 @@
 {
  "id": "walter",
+ "num": 16,
+ "name": "The man in the green raincoat",
+ "role": "Horror: the man in the green raincoat",
+ "group": "horror",
  "height": 1.86,
  "materials": {
-  "walter_Face": {
-   "color": [
-    0.78,
-    0.7,
-    0.66
-   ],
-   "smoothness": 0.42,
-   "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/walter_Face_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/walter_Face_Normal.png"
-  },
-  "walter_Lash": {
-   "color": [
-    0.05,
-    0.035,
-    0.03
-   ],
-   "smoothness": 0.3,
-   "metallic": 0.0,
-   "albedo": null,
-   "normal": null
-  },
   "walter_Skin": {
    "color": [
-    0.78,
-    0.7,
-    0.66
+    1.0,
+    1.0,
+    1.0
    ],
-   "smoothness": 0.4,
+   "smoothness": 0.38,
    "metallic": 0.0,
    "albedo": "Assets/_Project/Art/Models/Characters/Textures/walter_Skin_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/walter_Skin_Normal.png"
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
   },
-  "walter_Eye": {
+  "walter_Eyes": {
    "color": [
-    1,
-    1,
-    1
+    1.0,
+    1.0,
+    1.0
    ],
    "smoothness": 0.88,
    "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/walter_Eye_Albedo.png",
-   "normal": null
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/walter_Eyes_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
   },
-  "walter_Hair": {
+  "walter_Brows": {
    "color": [
-    0.7799999713897705,
-    0.7799999713897705,
-    0.7599999904632568
+    1.0,
+    1.0,
+    1.0
    ],
-   "smoothness": 0.55,
+   "smoothness": 0.3,
    "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/walter_hair_0_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/walter_hair_0_Normal.png"
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/walter_Brows_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
   },
-  "walter_Raincoat": {
+  "walter_Lashes": {
    "color": [
-    0.17,
-    0.25,
-    0.14
+    1.0,
+    1.0,
+    1.0
    ],
-   "smoothness": 0.62,
+   "smoothness": 0.3,
    "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/walter_waxed_1_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/walter_waxed_1_Normal.png"
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/walter_Lashes_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
   },
-  "walter_button": {
+  "walter_Teeth": {
    "color": [
-    0.07,
-    0.06,
-    0.05
+    1.0,
+    1.0,
+    1.0
    ],
-   "smoothness": 0.6,
+   "smoothness": 0.65,
    "metallic": 0.0,
-   "albedo": null,
-   "normal": null
-  },
-  "walter_Raincoat_Seam": {
-   "color": [
-    0.12240000000000001,
-    0.18,
-    0.1008
-   ],
-   "smoothness": 0.57,
-   "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/walter_waxed_1_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/walter_waxed_1_Normal.png"
-  },
-  "walter_CoatSkirt": {
-   "color": [
-    0.17,
-    0.25,
-    0.14
-   ],
-   "smoothness": 0.62,
-   "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/walter_waxed_1_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/walter_waxed_1_Normal.png"
-  },
-  "walter_HoodUp": {
-   "color": [
-    0.17,
-    0.25,
-    0.14
-   ],
-   "smoothness": 0.62,
-   "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/walter_waxed_1_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/walter_waxed_1_Normal.png"
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/walter_Teeth_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
   },
   "walter_Trousers": {
    "color": [
-    0.24,
-    0.24,
-    0.25
+    1.0,
+    1.0,
+    1.0
    ],
-   "smoothness": 0.05,
+   "smoothness": 0.2,
    "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/walter_wool_2_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/walter_wool_2_Normal.png"
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/walter_Trousers_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
   },
-  "walter_Trousers_Seam": {
+  "walter_Boots": {
    "color": [
-    0.17279999999999998,
-    0.17279999999999998,
-    0.18
+    1.0,
+    1.0,
+    1.0
    ],
-   "smoothness": 0,
+   "smoothness": 0.65,
    "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/walter_wool_2_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/walter_wool_2_Normal.png"
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/walter_Boots_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/mh_BootsAnkle-norm_Normal.png",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
   },
-  "walter_Shoes": {
+  "walter_Hood": {
    "color": [
-    0.08,
-    0.09,
-    0.08
+    1.0,
+    1.0,
+    1.0
    ],
-   "smoothness": 0.3,
+   "smoothness": 0.6,
    "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/walter_rubber_3_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/walter_rubber_3_Normal.png"
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/walter_Hood_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/mh_robe__gl_Normal.png",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
   },
-  "walter_Soles": {
+  "walter_Raincoat": {
    "color": [
-    0.06,
-    0.06,
-    0.06
+    1.0,
+    1.0,
+    1.0
    ],
-   "smoothness": 0.3,
+   "smoothness": 0.55,
    "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/walter_rubber_4_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/walter_rubber_4_Normal.png"
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/walter_Raincoat_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/walter_Raincoat_Normal.png",
+   "mode": "opaque",
+   "twoSided": true,
+   "cutoff": 0.4
   }
  },
  "objects": [
   "walter_Body",
-  "walter_Head",
-  "walter_Lids",
-  "walter_Eyes",
-  "walter_Hair",
-  "walter_HoodUp",
-  "walter_Raincoat",
-  "walter_CoatSkirt",
-  "walter_Trousers",
-  "walter_Shoes"
+  "walter_Outfit",
+  "walter_Body_LOD1",
+  "walter_Outfit_LOD1",
+  "walter_Body_LOD2",
+  "walter_Outfit_LOD2"
  ],
- "triangles": 97796
+ "rest_face": {
+  "Stare": 0.35
+ },
+ "never_blink": true,
+ "movement": {
+  "walk_speed": 0.8,
+  "posture": "upright, rigid",
+  "stride": 0.85,
+  "sway": 0.05,
+  "idle": "motionless, no weight shift, no blinking"
+ },
+ "triangles": 44732,
+ "triangles_lod": [
+  20128,
+  8050
+ ]
 }
