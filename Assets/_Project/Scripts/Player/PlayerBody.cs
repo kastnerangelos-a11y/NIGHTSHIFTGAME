@@ -28,6 +28,7 @@ namespace NightShift.Player
         Transform head;
         Renderer[] visibleRenderers;
         bool sitting;
+        float lookBack;
 
         public bool Built => visible != null;
         public Animator BodyAnimator => anim;
@@ -96,6 +97,11 @@ namespace NightShift.Player
             bool show = !fpc.IsCrouching;
             if (visibleRenderers != null && visibleRenderers.Length > 0 && visibleRenderers[0] && visibleRenderers[0].enabled != show)
                 foreach (var r in visibleRenderers) if (r) r.enabled = show;
+            // bending the neck to look down brings the eyes forward of the chest: the body moves back under the
+            // camera, so the view shows legs and feet instead of the inside of the collar
+            float down = Mathf.Clamp01(-cam.transform.forward.y);
+            lookBack = Mathf.Lerp(lookBack, 0.11f * down, 1f - Mathf.Exp(-10f * Time.deltaTime));
+            visible.transform.localPosition = new Vector3(0, 0, -(Back + lookBack));
             bool carrying = interactor != null && interactor.Held != null;
             if (ik)
             {
