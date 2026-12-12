@@ -1,0 +1,239 @@
+{
+ "id": "lea",
+ "num": 17,
+ "name": "Lea Imhof",
+ "role": "Horror: the former employee (the girl from 2019)",
+ "group": "horror",
+ "age": 19,
+ "height": 1.64,
+ "personality": "Worked the night shift in 2019 and never came home. Seen barefoot, wet, in the old station fleece - at the fridge, on the CCTV, by the lake.",
+ "movement": {
+  "walk_speed": 0.7,
+  "posture": "arms hanging, head tilted",
+  "stride": 0.8,
+  "sway": 0.1,
+  "idle": "perfectly still; turns only the head"
+ },
+ "voice": "none",
+ "triangles": 38922,
+ "triangles_lod": [
+  17512,
+  7004
+ ],
+ "meshes": [
+  "lea_Body",
+  "lea_Outfit",
+  "lea_Hair",
+  "lea_Body_LOD1",
+  "lea_Outfit_LOD1",
+  "lea_Hair_LOD1",
+  "lea_Body_LOD2",
+  "lea_Outfit_LOD2",
+  "lea_Hair_LOD2"
+ ],
+ "materials": [
+  "lea_Brows",
+  "lea_Eyes",
+  "lea_Hair",
+  "lea_Lashes",
+  "lea_Skin",
+  "lea_StationFleece",
+  "lea_Teeth",
+  "lea_Trousers"
+ ],
+ "textures": [
+  "Assets/_Project/Art/Models/Characters/Textures/lea_Brows_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/lea_Eyes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/lea_Hair_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/lea_Lashes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/lea_Skin_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/lea_StationFleece_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/lea_StationFleece_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/lea_Teeth_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/lea_Trousers_Albedo.png"
+ ],
+ "shape_keys": [
+  "Blink",
+  "MouthOpen",
+  "Smile",
+  "Friendly",
+  "Tired",
+  "Confused",
+  "Nervous",
+  "Surprised",
+  "Concerned",
+  "Annoyed",
+  "Stare",
+  "Grin",
+  "V_AA",
+  "V_E",
+  "V_O",
+  "V_U",
+  "V_MBP",
+  "V_FV"
+ ],
+ "bones": 55,
+ "blend": "BlenderSource/Characters/Horror/lea.blend",
+ "fbx": "Assets/_Project/Art/Models/Characters/lea.fbx",
+ "prefab": "Assets/_Project/Resources/Characters/lea.prefab",
+ "sources": {
+  "body": "MakeHuman base mesh (CC0) via MPFB 2.0.18, skin 'young_caucasian_female'",
+  "hair": "long01",
+  "clothes": [
+   "toigo_wool_pants"
+  ],
+  "tailored": [
+   "StationFleece"
+  ]
+ },
+ "skin_vertices_removed": 8069,
+ "validation": [
+  {
+   "check": "humanoid bones present",
+   "ok": true,
+   "detail": "55 bones"
+  },
+  {
+   "check": "body mesh exists",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "facial shape keys present",
+   "ok": true,
+   "detail": "18 keys"
+  },
+  {
+   "check": "every expression moves the face",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "height matches the registry",
+   "ok": true,
+   "detail": "1.640 m (target 1.64)"
+  },
+  {
+   "check": "stands on the ground",
+   "ok": true,
+   "detail": "lowest point 0.000 m"
+  },
+  {
+   "check": "Body: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 15427"
+  },
+  {
+   "check": "Body: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Body: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Body: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 2554"
+  },
+  {
+   "check": "Outfit: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Outfit: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 3239"
+  },
+  {
+   "check": "Hair: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Hair: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "triangle budget (LOD0)",
+   "ok": true,
+   "detail": "38922 triangles (budget 90000)"
+  },
+  {
+   "check": "texture exists: lea_Skin_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: lea_Eyes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: lea_Brows_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: lea_Lashes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: lea_Teeth_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: lea_Hair_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: lea_Trousers_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: lea_StationFleece_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: lea_StationFleece_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "every material is in the manifest",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "valid": true,
+ "build_seconds": 26.6
+}

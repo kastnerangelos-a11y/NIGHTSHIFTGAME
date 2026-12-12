@@ -1,0 +1,149 @@
+{
+ "id": "urs",
+ "num": 1,
+ "name": "Urs Bachmann",
+ "role": "Exhausted businessman",
+ "group": "customer",
+ "height": 1.8,
+ "materials": {
+  "urs_Skin": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.38,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/urs_Skin_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "urs_Eyes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.88,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/urs_Eyes_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "urs_Brows": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/urs_Brows_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "urs_Lashes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/urs_Lashes_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "urs_Teeth": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.65,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/urs_Teeth_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "urs_Hair": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/urs_Hair_Albedo.png",
+   "normal": "",
+   "mode": "cutout",
+   "twoSided": true,
+   "cutoff": 0.4
+  },
+  "urs_Suit": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.25,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mh_male_elegantsuit01_diffuse_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "urs_Shoes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.6,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mh_shoes04_diffuse_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/mh_shoes04_Normal.png",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  }
+ },
+ "objects": [
+  "urs_Body",
+  "urs_Outfit",
+  "urs_Hair",
+  "urs_Body_LOD1",
+  "urs_Outfit_LOD1",
+  "urs_Hair_LOD1",
+  "urs_Body_LOD2",
+  "urs_Outfit_LOD2",
+  "urs_Hair_LOD2"
+ ],
+ "rest_face": {
+  "Tired": 0.5
+ },
+ "never_blink": false,
+ "movement": {
+  "walk_speed": 1.35,
+  "posture": "shoulders forward, head down",
+  "stride": 1.0,
+  "sway": 0.3,
+  "idle": "checks phone, rubs eyes"
+ },
+ "triangles": 45286,
+ "triangles_lod": [
+  20377,
+  8149
+ ]
+}

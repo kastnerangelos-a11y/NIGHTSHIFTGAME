@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using NightShift.Apartment;
 using NightShift.Audio;
@@ -122,10 +122,10 @@ namespace NightShift.Horror
             {
                 case 1: return new[] { new Beat("door_chime", 240, Where.ShopAlone), new Beat("cctv_date", 400, Where.Office) };
                 case 2: return new[] { new Beat("knocking", 240, Where.ShopAlone), new Beat("cctv_date", 300, Where.Office), new Beat("radio", 360, Where.NearShop) };
-                case 3: return new[] { new Beat("footsteps", 150, Where.ShopAlone), new Beat("pump_message", 300, Where.NearShop), new Beat("cctv_date", 330, Where.Office) };
+                case 3: return new[] { new Beat("footsteps", 150, Where.ShopAlone), new Beat("reflection", 215, Where.ShopAlone), new Beat("pump_message", 300, Where.NearShop), new Beat("cctv_date", 330, Where.Office) };
                 case 4: return new[] { new Beat("watcher", 90, Where.NearShop), new Beat("cctv_date", 250, Where.Office), new Beat("blackout", 300, Where.ShopAlone) };
                 case 5: return new[] { new Beat("cctv_date", 240, Where.Office) };   // 03:14 itself is the EndingDirector's
-                default: return new[] { new Beat("footsteps", 120, Where.ShopAlone), new Beat("cctv_figure", 240, Where.ShopAlone) };
+                default: return new[] { new Beat("footsteps", 120, Where.ShopAlone), new Beat("reflection", 180, Where.ShopAlone), new Beat("cctv_figure", 240, Where.ShopAlone) };
             }
         }
 
@@ -189,6 +189,7 @@ namespace NightShift.Horror
                 case "footsteps": return Footsteps();
                 case "cctv_figure": return CctvFigure(forced);
                 case "watcher": return Watcher();
+                case "reflection": return Reflection();
                 case "blackout": return Blackout();
                 case "knocking": return Knocking(forced);
                 case "pump_message": return PumpMessage();
@@ -369,6 +370,55 @@ namespace NightShift.Horror
             a.seenSeconds = 3.5f; a.vanishDistance = 12f; a.lifetime = 150f; a.scare = 0.25f; a.stingOnVanish = false;
             while (a != null) yield return null;
             yield return new WaitForSeconds(4f);
+        }
+
+        /// <summary>
+        /// The reflection: outside the shop front, where the glass should show the player, somebody with the player's
+        /// body and fleece copies every step half a second late - and smiles. It stops copying when looked at for a
+        /// while, and is gone when the player comes close to the glass. Scripted movement only (ReflectionMimic).
+        /// </summary>
+        private IEnumerator Reflection()
+        {
+            var rig = ShopHorrorRig.Instance;
+            var player = FindFirstObjectByType<FirstPersonController>();
+            if (rig == null || player == null) yield break;
+            var a = SpawnReflection(rig, player.transform, NpcMat());
+            if (a == null) yield break;
+            var mim = a.GetComponent<ReflectionMimic>();
+            var cam = Camera.main;
+            float t = 0f, seen = 0f;
+            Vector3 glass = rig.W(new Vector3(0, 0, ReflectionGlassZ));
+            Vector3 n = rig.Rot(0f) * Vector3.forward;
+            while (a != null && t < 40f)
+            {
+                t += Time.deltaTime;
+                float toGlass = Mathf.Abs(Vector3.Dot(player.transform.position - glass, n));
+                bool visible = cam != null && Apparition.IsVisibleTo(cam, a.transform.position + Vector3.up * 1.4f, 0.1f);
+                if (visible) seen += Time.deltaTime;
+                if (seen > 2.5f) mim.frozen = true;                 // it has noticed that you noticed
+                if (toGlass < 2.2f || seen > 6f) { a.Vanish(seen > 0.5f); break; }
+                yield return null;
+            }
+            if (a != null) a.Vanish(false);
+            yield return new WaitForSeconds(3f);
+        }
+
+        public const float ReflectionGlassZ = -7.0f;     // the shop front, in station space
+
+        /// <summary>Creates the reflection figure for the player (also used by the developer tests).</summary>
+        public static Apparition SpawnReflection(ShopHorrorRig rig, Transform player, Material mat)
+        {
+            var look = new CustomerProfile { name = "Reflection", model = "reflection", height = 1.76f };
+            Vector3 glass = rig.W(new Vector3(0, 0, ReflectionGlassZ));
+            Vector3 n = rig.Rot(0f) * Vector3.forward;
+            var a = Apparition.Spawn(look, player.position, player.rotation, mat, Apparition.Mode.Manual);
+            a.facePlayer = false; a.lifetime = 60f; a.stingOnVanish = true; a.scare = 0.35f;
+            var mim = a.gameObject.AddComponent<ReflectionMimic>();
+            mim.player = player; mim.planePoint = glass; mim.planeNormal = n;
+            var p = mim.Mirror(player.position);
+            if (Physics.Raycast(p + Vector3.up * 1.5f, Vector3.down, out var hit, 6f, ~((1 << Customer.NpcLayer) | (1 << Apparition.CctvLayer)), QueryTriggerInteraction.Ignore)) p.y = hit.point.y;
+            a.transform.SetPositionAndRotation(p, Quaternion.Euler(0, mim.MirrorYaw(player.eulerAngles.y), 0));
+            return a;
         }
 
         private IEnumerator Blackout()

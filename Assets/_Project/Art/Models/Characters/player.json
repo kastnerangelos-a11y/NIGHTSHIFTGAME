@@ -1,0 +1,163 @@
+{
+ "id": "player",
+ "num": 20,
+ "name": "The protagonist",
+ "role": "Player character (first person)",
+ "group": "player",
+ "height": 1.76,
+ "materials": {
+  "player_Skin": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.38,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/player_Skin_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "player_Eyes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.88,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/player_Eyes_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "player_Brows": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/player_Brows_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "player_Lashes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/player_Lashes_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "player_Teeth": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.65,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/player_Teeth_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "player_Hair": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/player_Hair_Albedo.png",
+   "normal": "",
+   "mode": "cutout",
+   "twoSided": true,
+   "cutoff": 0.4
+  },
+  "player_TeeJeans": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.2,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mh_male_casualsuit06_diffuse_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/mh_male_casualsuit06_Normal.png",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "player_Sneakers": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mh_shoes02_diffuse_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "player_StationFleece": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/player_StationFleece_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/player_StationFleece_Normal.png",
+   "mode": "opaque",
+   "twoSided": true,
+   "cutoff": 0.4
+  }
+ },
+ "objects": [
+  "player_Body",
+  "player_Outfit",
+  "player_Hair",
+  "player_Body_LOD1",
+  "player_Outfit_LOD1",
+  "player_Hair_LOD1",
+  "player_Body_LOD2",
+  "player_Outfit_LOD2",
+  "player_Hair_LOD2"
+ ],
+ "rest_face": {
+  "Tired": 0.2
+ },
+ "never_blink": false,
+ "movement": {
+  "walk_speed": 1.4,
+  "posture": "first person",
+  "stride": 1.0,
+  "sway": 0.4,
+  "idle": "-"
+ },
+ "triangles": 35550,
+ "triangles_lod": [
+  15995,
+  6396
+ ]
+}

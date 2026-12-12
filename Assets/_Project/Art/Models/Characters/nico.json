@@ -1,0 +1,177 @@
+{
+ "id": "nico",
+ "num": 3,
+ "name": "Nico",
+ "role": "University student",
+ "group": "customer",
+ "height": 1.83,
+ "materials": {
+  "nico_Skin": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.38,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/nico_Skin_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "nico_Eyes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.88,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/nico_Eyes_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "nico_Brows": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/nico_Brows_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "nico_Lashes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/nico_Lashes_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "nico_Teeth": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.65,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/nico_Teeth_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "nico_Hair": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/nico_Hair_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/mh_short_messy_objnorm_Normal.png",
+   "mode": "cutout",
+   "twoSided": true,
+   "cutoff": 0.4
+  },
+  "nico_TeeJeans": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.2,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mh_male_casualsuit06_diffuse_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/mh_male_casualsuit06_Normal.png",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "nico_Sneakers": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mh_shoes05_diffuse_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "nico_Glasses": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.7,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/nico_Glasses_Albedo.png",
+   "normal": "",
+   "mode": "cutout",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "nico_Hoodie": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/nico_Hoodie_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/nico_Hoodie_Normal.png",
+   "mode": "opaque",
+   "twoSided": true,
+   "cutoff": 0.4
+  }
+ },
+ "objects": [
+  "nico_Body",
+  "nico_Outfit",
+  "nico_Hair",
+  "nico_Body_LOD1",
+  "nico_Outfit_LOD1",
+  "nico_Hair_LOD1",
+  "nico_Body_LOD2",
+  "nico_Outfit_LOD2",
+  "nico_Hair_LOD2"
+ ],
+ "rest_face": {
+  "Friendly": 0.2
+ },
+ "never_blink": false,
+ "movement": {
+  "walk_speed": 1.5,
+  "posture": "loose, bouncy",
+  "stride": 1.1,
+  "sway": 0.6,
+  "idle": "rocks on heels, looks around"
+ },
+ "triangles": 37650,
+ "triangles_lod": [
+  16940,
+  6774
+ ]
+}

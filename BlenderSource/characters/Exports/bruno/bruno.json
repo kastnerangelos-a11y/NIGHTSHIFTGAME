@@ -1,0 +1,253 @@
+{
+ "id": "bruno",
+ "num": 2,
+ "name": "Bruno (lorry driver)",
+ "role": "Truck driver",
+ "group": "customer",
+ "age": 50,
+ "height": 1.78,
+ "personality": "Long-haul driver on the Gotthard route. Loud, good-humoured, talks about the road and the weather, eats standing up.",
+ "movement": {
+  "walk_speed": 1.15,
+  "posture": "broad, rolling",
+  "stride": 0.95,
+  "sway": 0.8,
+  "idle": "hands on hips, stretches back"
+ },
+ "voice": "deep Bernese dialect",
+ "triangles": 36238,
+ "triangles_lod": [
+  16303,
+  6519
+ ],
+ "meshes": [
+  "bruno_Body",
+  "bruno_Outfit",
+  "bruno_Hair",
+  "bruno_Body_LOD1",
+  "bruno_Outfit_LOD1",
+  "bruno_Hair_LOD1",
+  "bruno_Body_LOD2",
+  "bruno_Outfit_LOD2",
+  "bruno_Hair_LOD2"
+ ],
+ "materials": [
+  "bruno_Boots",
+  "bruno_Brows",
+  "bruno_Eyes",
+  "bruno_Hair",
+  "bruno_Lashes",
+  "bruno_Skin",
+  "bruno_Teeth",
+  "bruno_Trousers",
+  "bruno_WorkJacket"
+ ],
+ "textures": [
+  "Assets/_Project/Art/Models/Characters/Textures/bruno_Brows_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/bruno_Eyes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/bruno_Hair_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/bruno_Lashes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/bruno_Skin_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/bruno_Teeth_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/bruno_Trousers_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/bruno_WorkJacket_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/bruno_WorkJacket_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mh_cargo_pants_norm_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mh_shoes03_diffuse_Albedo.png"
+ ],
+ "shape_keys": [
+  "Blink",
+  "MouthOpen",
+  "Smile",
+  "Friendly",
+  "Tired",
+  "Confused",
+  "Nervous",
+  "Surprised",
+  "Concerned",
+  "Annoyed",
+  "Stare",
+  "Grin",
+  "V_AA",
+  "V_E",
+  "V_O",
+  "V_U",
+  "V_MBP",
+  "V_FV"
+ ],
+ "bones": 55,
+ "blend": "BlenderSource/Characters/Customers/bruno.blend",
+ "fbx": "Assets/_Project/Art/Models/Characters/bruno.fbx",
+ "prefab": "Assets/_Project/Resources/Characters/bruno.prefab",
+ "sources": {
+  "body": "MakeHuman base mesh (CC0) via MPFB 2.0.18, skin 'middleage_caucasian_male'",
+  "hair": "short02",
+  "clothes": [
+   "cortu_cargo_pants",
+   "shoes03"
+  ],
+  "tailored": [
+   "WorkJacket"
+  ]
+ },
+ "skin_vertices_removed": 10325,
+ "validation": [
+  {
+   "check": "humanoid bones present",
+   "ok": true,
+   "detail": "55 bones"
+  },
+  {
+   "check": "body mesh exists",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "facial shape keys present",
+   "ok": true,
+   "detail": "18 keys"
+  },
+  {
+   "check": "every expression moves the face",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "height matches the registry",
+   "ok": true,
+   "detail": "1.780 m (target 1.78)"
+  },
+  {
+   "check": "stands on the ground",
+   "ok": true,
+   "detail": "lowest point 0.000 m"
+  },
+  {
+   "check": "Body: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 13171"
+  },
+  {
+   "check": "Body: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Body: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Body: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 4011"
+  },
+  {
+   "check": "Outfit: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Outfit: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 1755"
+  },
+  {
+   "check": "Hair: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Hair: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "triangle budget (LOD0)",
+   "ok": true,
+   "detail": "36238 triangles (budget 90000)"
+  },
+  {
+   "check": "texture exists: bruno_Skin_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: bruno_Eyes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: bruno_Brows_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: bruno_Lashes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: bruno_Teeth_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: bruno_Hair_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: bruno_Trousers_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_cargo_pants_norm_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_shoes03_diffuse_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: bruno_WorkJacket_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: bruno_WorkJacket_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "every material is in the manifest",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "valid": true,
+ "build_seconds": 92.2
+}

@@ -1,0 +1,253 @@
+{
+ "id": "jasmin",
+ "num": 12,
+ "name": "Jasmin",
+ "role": "Recurring late-night customer",
+ "group": "customer",
+ "age": 25,
+ "height": 1.66,
+ "personality": "Bar work in Luzern, drives home at three. Fills up, pays cash, stays for a cigarette and five minutes of talk. Sharp, tired, funny.",
+ "movement": {
+  "walk_speed": 1.3,
+  "posture": "relaxed, hips loose",
+  "stride": 1.0,
+  "sway": 0.6,
+  "idle": "weight on one leg, plays with keys"
+ },
+ "voice": "dry Luzern dialect",
+ "triangles": 39822,
+ "triangles_lod": [
+  17919,
+  7167
+ ],
+ "meshes": [
+  "jasmin_Body",
+  "jasmin_Outfit",
+  "jasmin_Hair",
+  "jasmin_Body_LOD1",
+  "jasmin_Outfit_LOD1",
+  "jasmin_Hair_LOD1",
+  "jasmin_Body_LOD2",
+  "jasmin_Outfit_LOD2",
+  "jasmin_Hair_LOD2"
+ ],
+ "materials": [
+  "jasmin_Boots",
+  "jasmin_Brows",
+  "jasmin_Eyes",
+  "jasmin_Hair",
+  "jasmin_Jeans",
+  "jasmin_Lashes",
+  "jasmin_LeatherJacket",
+  "jasmin_Skin",
+  "jasmin_Teeth"
+ ],
+ "textures": [
+  "Assets/_Project/Art/Models/Characters/Textures/jasmin_Boots_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/jasmin_Brows_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/jasmin_Eyes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/jasmin_Hair_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/jasmin_Jeans_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/jasmin_Lashes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/jasmin_LeatherJacket_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/jasmin_LeatherJacket_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/jasmin_Skin_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/jasmin_Teeth_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mh_BootsAnkle-norm_Normal.png"
+ ],
+ "shape_keys": [
+  "Blink",
+  "MouthOpen",
+  "Smile",
+  "Friendly",
+  "Tired",
+  "Confused",
+  "Nervous",
+  "Surprised",
+  "Concerned",
+  "Annoyed",
+  "Stare",
+  "Grin",
+  "V_AA",
+  "V_E",
+  "V_O",
+  "V_U",
+  "V_MBP",
+  "V_FV"
+ ],
+ "bones": 55,
+ "blend": "BlenderSource/Characters/Customers/jasmin.blend",
+ "fbx": "Assets/_Project/Art/Models/Characters/jasmin.fbx",
+ "prefab": "Assets/_Project/Resources/Characters/jasmin.prefab",
+ "sources": {
+  "body": "MakeHuman base mesh (CC0) via MPFB 2.0.18, skin 'young_caucasian_female2'",
+  "hair": "ponytail01",
+  "clothes": [
+   "toigo_wool_pants",
+   "toigo_ankle_boots_female"
+  ],
+  "tailored": [
+   "LeatherJacket"
+  ]
+ },
+ "skin_vertices_removed": 10246,
+ "validation": [
+  {
+   "check": "humanoid bones present",
+   "ok": true,
+   "detail": "55 bones"
+  },
+  {
+   "check": "body mesh exists",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "facial shape keys present",
+   "ok": true,
+   "detail": "18 keys"
+  },
+  {
+   "check": "every expression moves the face",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "height matches the registry",
+   "ok": true,
+   "detail": "1.660 m (target 1.66)"
+  },
+  {
+   "check": "stands on the ground",
+   "ok": true,
+   "detail": "lowest point 0.000 m"
+  },
+  {
+   "check": "Body: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 13250"
+  },
+  {
+   "check": "Body: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Body: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Body: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 4599"
+  },
+  {
+   "check": "Outfit: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Outfit: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 3718"
+  },
+  {
+   "check": "Hair: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Hair: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "triangle budget (LOD0)",
+   "ok": true,
+   "detail": "39822 triangles (budget 90000)"
+  },
+  {
+   "check": "texture exists: jasmin_Skin_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: jasmin_Eyes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: jasmin_Brows_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: jasmin_Lashes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: jasmin_Teeth_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: jasmin_Hair_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: jasmin_Jeans_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: jasmin_Boots_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_BootsAnkle-norm_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: jasmin_LeatherJacket_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: jasmin_LeatherJacket_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "every material is in the manifest",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "valid": true,
+ "build_seconds": 23.3
+}

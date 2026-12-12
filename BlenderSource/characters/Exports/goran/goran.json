@@ -1,0 +1,238 @@
+{
+ "id": "goran",
+ "num": 11,
+ "name": "Goran",
+ "role": "Mechanic",
+ "group": "customer",
+ "age": 40,
+ "height": 1.84,
+ "personality": "Runs the garage in Küssnacht, on call for breakdowns. Few words, exact change, notices everything about your car.",
+ "movement": {
+  "walk_speed": 1.25,
+  "posture": "solid, slightly bow-legged",
+  "stride": 1.0,
+  "sway": 0.5,
+  "idle": "wipes hands, stands square"
+ },
+ "voice": "Swiss German with a Balkan accent",
+ "triangles": 36784,
+ "triangles_lod": [
+  16552,
+  6619
+ ],
+ "meshes": [
+  "goran_Body",
+  "goran_Outfit",
+  "goran_Hair",
+  "goran_Body_LOD1",
+  "goran_Outfit_LOD1",
+  "goran_Hair_LOD1",
+  "goran_Body_LOD2",
+  "goran_Outfit_LOD2",
+  "goran_Hair_LOD2"
+ ],
+ "materials": [
+  "goran_Boots",
+  "goran_Brows",
+  "goran_Eyes",
+  "goran_Hair",
+  "goran_Lashes",
+  "goran_Overalls",
+  "goran_Skin",
+  "goran_Teeth"
+ ],
+ "textures": [
+  "Assets/_Project/Art/Models/Characters/Textures/goran_Brows_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/goran_Eyes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/goran_Hair_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/goran_Lashes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/goran_Overalls_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/goran_Skin_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/goran_Teeth_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mh_male_worksuit01_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mh_shoes03_diffuse_Albedo.png"
+ ],
+ "shape_keys": [
+  "Blink",
+  "MouthOpen",
+  "Smile",
+  "Friendly",
+  "Tired",
+  "Confused",
+  "Nervous",
+  "Surprised",
+  "Concerned",
+  "Annoyed",
+  "Stare",
+  "Grin",
+  "V_AA",
+  "V_E",
+  "V_O",
+  "V_U",
+  "V_MBP",
+  "V_FV"
+ ],
+ "bones": 55,
+ "blend": "BlenderSource/Characters/Customers/goran.blend",
+ "fbx": "Assets/_Project/Art/Models/Characters/goran.fbx",
+ "prefab": "Assets/_Project/Resources/Characters/goran.prefab",
+ "sources": {
+  "body": "MakeHuman base mesh (CC0) via MPFB 2.0.18, skin 'middleage_caucasian_male'",
+  "hair": "short04",
+  "clothes": [
+   "male_worksuit01",
+   "shoes03"
+  ],
+  "tailored": []
+ },
+ "skin_vertices_removed": 10730,
+ "validation": [
+  {
+   "check": "humanoid bones present",
+   "ok": true,
+   "detail": "55 bones"
+  },
+  {
+   "check": "body mesh exists",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "facial shape keys present",
+   "ok": true,
+   "detail": "18 keys"
+  },
+  {
+   "check": "every expression moves the face",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "height matches the registry",
+   "ok": true,
+   "detail": "1.840 m (target 1.84)"
+  },
+  {
+   "check": "stands on the ground",
+   "ok": true,
+   "detail": "lowest point 0.000 m"
+  },
+  {
+   "check": "Body: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 12766"
+  },
+  {
+   "check": "Body: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Body: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Body: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 5985"
+  },
+  {
+   "check": "Outfit: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Outfit: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 865"
+  },
+  {
+   "check": "Hair: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Hair: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "triangle budget (LOD0)",
+   "ok": true,
+   "detail": "36784 triangles (budget 90000)"
+  },
+  {
+   "check": "texture exists: goran_Skin_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: goran_Eyes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: goran_Brows_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: goran_Lashes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: goran_Teeth_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: goran_Hair_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: goran_Overalls_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_male_worksuit01_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_shoes03_diffuse_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "every material is in the manifest",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "valid": true,
+ "build_seconds": 29.4
+}

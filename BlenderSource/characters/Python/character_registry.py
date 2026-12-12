@@ -50,7 +50,7 @@ add(num=4, id="kaelin", name="Frau Kälin", role="Elderly regular", group="custo
             dict(asset="toigo_ankle_boots_female", part="Boots", dye=(0.20, 0.13, 0.09), rough=0.5)],
     tailored=[dict(part="Coat", color=(0.60, 0.52, 0.40), front="buttons", buttons=5, button_color=(0.28, 0.2, 0.14), offset=0.024, smooth=18,
                    skirt_to=-0.07, skirt_flare=0.03, collar=0.03, rough=0.9, weave_cells=220, weave_depth=0.35, fold_depth=0.4,
-                   pockets=[(0.14, 0.86, 0.14, 0.15, True)])],
+                   pockets=[(0.14, -0.04, 0.14, 0.15, True)])],
     accessories=[dict(asset="kwnet_at_optical_glasses", part="Glasses", rough=0.3, dye=(0.35, 0.25, 0.2))],
     personality="Warm, talkative, knows everybody in the village; buys the paper every night because she cannot sleep.",
     movement=dict(walk_speed=0.95, posture="slightly stooped", stride=0.9, sway=0.35, idle="shifts weight, clasps handbag"),
@@ -73,10 +73,13 @@ add(num=16, id="walter", name="The man in the green raincoat", role="Horror: the
             dict(asset="toigo_ankle_boots_male", part="Boots", dye=(0.07, 0.08, 0.07), rough=0.35)],
     tailored=[dict(part="Raincoat", color=(0.13, 0.22, 0.12), front="buttons", buttons=6, button_color=(0.05, 0.07, 0.05),
                    offset=0.024, skirt_to=-0.03, skirt_flare=0.06, collar=0.045, rough=0.45, weave_depth=0.05, fold_depth=0.8,
-                   wet=0.8, dirt=0.5, normal_strength=6.0, pockets=[(0.15, 0.92, 0.16, 0.17, True)])],
+                   wet=0.8, dirt=0.5, normal_strength=6.0, pockets=[(0.15, -0.05, 0.16, 0.17, True)])],
     accessories=[dict(asset="donitz_monk_robe_hood", part="Hood", dye=(0.13, 0.22, 0.12), rough=0.4)],
     personality="Never speaks more than a word. Pays in old coins. Stands too still. Is seen where nobody can be.",
     movement=dict(walk_speed=0.8, posture="upright, rigid", stride=0.85, sway=0.05, idle="motionless, no weight shift, no blinking"),
     voice="almost none")
+
+# the rest of the cast
+import cast_customers, cast_story   # noqa: E402  (they call add())
 
 ORDER = sorted(CHARACTERS, key=lambda k: CHARACTERS[k]["num"])

@@ -325,6 +325,25 @@ def hidden_body_verts(base, rig, region):
     return out
 
 
+def trim_under(ob, base, rig, region, margin=0.035):
+    """Removes the part of a pack garment (shirt, trousers top) that lies under a tailored garment, so loose shirt
+    sleeves cannot poke through a jacket. A margin stays at hem, collar and cuffs so nothing looks cut off."""
+    import bmesh
+    r = dict(region)
+    r["cut_z"] = region["cut_z"] + margin
+    r["collar_z"] = region["collar_z"] - margin * 1.6
+    r["sleeve"] = region["sleeve"] - 0.10 if region["sleeve"] > 0 else 0
+    kill = set(hidden_body_verts(ob, rig, r))
+    if not kill:
+        return 0
+    bm = bmesh.new(); bm.from_mesh(ob.data)
+    bm.verts.ensure_lookup_table()
+    # world space == object space here (pack clothes are created at the origin, unscaled)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index in kill], context="VERTS")
+    bm.to_mesh(ob.data); bm.free()
+    return len(kill)
+
+
 # ------------------------------------------------------------------------------------------------ fabric painting
 
 def paint_fabric(g, info, size=1024):
@@ -389,9 +408,10 @@ def paint_fabric(g, info, size=1024):
             b = np.clip((0.011 - d) / 0.002, 0, 1) * trunk
             albedo = albedo * (1 - b[..., None]) + np.array(g.get("button_color", (0.1, 0.1, 0.1)), np.float32) * b[..., None]
             height += 0.8 * b
-    # pockets: (side offset in metres from the front line, centre height, width, height, flap?)
-    for (dx, zc, pw, ph, flap) in g.get("pockets", []):
-        for sgn in (-1, 1):
+    # pockets: (side offset in metres from the front line, centre height relative to the hips, width, height, flap?)
+    for (dx, zrel, pw, ph, flap) in g.get("pockets", []):
+        zc = info["hips_z"] + zrel                           # pocket heights are relative to the hip joint
+        for sgn in ((-1, 1) if dx > 0.02 else (1,)):
             uc = 0.5 + sgn * dx / info["circumference"]
             body = rect(uc, zc - ph / 2, zc + ph / 2, pw)
             inner = rect(uc, zc - ph / 2 + 0.004, zc + ph / 2 - 0.004, pw - 0.008)
@@ -404,8 +424,8 @@ def paint_fabric(g, info, size=1024):
                 dark += 0.3 * fo
                 height += 0.3 * fl
     # reflective bands (hi-vis): around the trunk and around the sleeves
-    for (z0, z1) in g.get("bands", []):
-        b = band_z(z0, z1)
+    for (r0, r1) in g.get("bands", []):
+        b = band_z(info["hips_z"] + r0, info["hips_z"] + r1)
         refl = np.array((0.78, 0.79, 0.76), np.float32) * (0.9 + 0.1 * (np.sin(U * W * 0.9) * np.sin(V * H * 0.9) > 0))[..., None]
         albedo = albedo * (1 - b[..., None]) + refl * b[..., None]
         height += 0.2 * b

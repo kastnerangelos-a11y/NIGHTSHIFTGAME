@@ -1,0 +1,253 @@
+{
+ "id": "marco",
+ "num": 14,
+ "name": "Marco Achermann",
+ "role": "Story: store manager",
+ "group": "employee",
+ "age": 41,
+ "height": 1.8,
+ "personality": "Runs the station on too little sleep and too little staff. Knows more about the missing girl than he says; protects the business first.",
+ "movement": {
+  "walk_speed": 1.3,
+  "posture": "tense shoulders",
+  "stride": 1.0,
+  "sway": 0.35,
+  "idle": "checks watch, rubs neck"
+ },
+ "voice": "clipped Schwyz dialect",
+ "triangles": 37270,
+ "triangles_lod": [
+  16769,
+  6705
+ ],
+ "meshes": [
+  "marco_Body",
+  "marco_Outfit",
+  "marco_Hair",
+  "marco_Body_LOD1",
+  "marco_Outfit_LOD1",
+  "marco_Hair_LOD1",
+  "marco_Body_LOD2",
+  "marco_Outfit_LOD2",
+  "marco_Hair_LOD2"
+ ],
+ "materials": [
+  "marco_Brows",
+  "marco_Eyes",
+  "marco_Hair",
+  "marco_Lashes",
+  "marco_Shirt",
+  "marco_Shoes",
+  "marco_Skin",
+  "marco_Teeth",
+  "marco_Trousers"
+ ],
+ "textures": [
+  "Assets/_Project/Art/Models/Characters/Textures/marco_Brows_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/marco_Eyes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/marco_Hair_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/marco_Lashes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/marco_Shirt_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/marco_Shirt_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/marco_Skin_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/marco_Teeth_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/marco_Trousers_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mh_shoes04_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mh_shoes04_diffuse_Albedo.png"
+ ],
+ "shape_keys": [
+  "Blink",
+  "MouthOpen",
+  "Smile",
+  "Friendly",
+  "Tired",
+  "Confused",
+  "Nervous",
+  "Surprised",
+  "Concerned",
+  "Annoyed",
+  "Stare",
+  "Grin",
+  "V_AA",
+  "V_E",
+  "V_O",
+  "V_U",
+  "V_MBP",
+  "V_FV"
+ ],
+ "bones": 55,
+ "blend": "BlenderSource/Characters/Employees/marco.blend",
+ "fbx": "Assets/_Project/Art/Models/Characters/marco.fbx",
+ "prefab": "Assets/_Project/Resources/Characters/marco.prefab",
+ "sources": {
+  "body": "MakeHuman base mesh (CC0) via MPFB 2.0.18, skin 'middleage_caucasian_male'",
+  "hair": "short01",
+  "clothes": [
+   "toigo_wool_pants",
+   "shoes04"
+  ],
+  "tailored": [
+   "Shirt"
+  ]
+ },
+ "skin_vertices_removed": 10353,
+ "validation": [
+  {
+   "check": "humanoid bones present",
+   "ok": true,
+   "detail": "55 bones"
+  },
+  {
+   "check": "body mesh exists",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "facial shape keys present",
+   "ok": true,
+   "detail": "18 keys"
+  },
+  {
+   "check": "every expression moves the face",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "height matches the registry",
+   "ok": true,
+   "detail": "1.800 m (target 1.80)"
+  },
+  {
+   "check": "stands on the ground",
+   "ok": true,
+   "detail": "lowest point 0.000 m"
+  },
+  {
+   "check": "Body: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 13143"
+  },
+  {
+   "check": "Body: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Body: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Body: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 4313"
+  },
+  {
+   "check": "Outfit: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Outfit: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 2984"
+  },
+  {
+   "check": "Hair: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Hair: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "triangle budget (LOD0)",
+   "ok": true,
+   "detail": "37270 triangles (budget 90000)"
+  },
+  {
+   "check": "texture exists: marco_Skin_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: marco_Eyes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: marco_Brows_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: marco_Lashes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: marco_Teeth_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: marco_Hair_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: marco_Trousers_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_shoes04_diffuse_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_shoes04_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: marco_Shirt_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: marco_Shirt_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "every material is in the manifest",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "valid": true,
+ "build_seconds": 28.0
+}

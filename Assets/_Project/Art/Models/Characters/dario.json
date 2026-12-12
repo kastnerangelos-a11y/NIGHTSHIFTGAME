@@ -1,0 +1,177 @@
+{
+ "id": "dario",
+ "num": 10,
+ "name": "Dario (courier)",
+ "role": "Delivery driver",
+ "group": "customer",
+ "height": 1.76,
+ "materials": {
+  "dario_Skin": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.38,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/dario_Skin_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "dario_Eyes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.88,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/dario_Eyes_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "dario_Brows": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/dario_Brows_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "dario_Lashes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/dario_Lashes_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "dario_Teeth": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.65,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/dario_Teeth_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "dario_Hair": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/dario_Hair_Albedo.png",
+   "normal": "",
+   "mode": "cutout",
+   "twoSided": true,
+   "cutoff": 0.4
+  },
+  "dario_Polo": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.2,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/dario_Polo_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "dario_Trousers": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.2,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/dario_Trousers_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/mh_cargo_pants_norm_Normal.png",
+   "mode": "cutout",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "dario_Sneakers": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mh_shoes02_diffuse_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "dario_Bodywarmer": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/dario_Bodywarmer_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/dario_Bodywarmer_Normal.png",
+   "mode": "opaque",
+   "twoSided": true,
+   "cutoff": 0.4
+  }
+ },
+ "objects": [
+  "dario_Body",
+  "dario_Outfit",
+  "dario_Hair",
+  "dario_Body_LOD1",
+  "dario_Outfit_LOD1",
+  "dario_Hair_LOD1",
+  "dario_Body_LOD2",
+  "dario_Outfit_LOD2",
+  "dario_Hair_LOD2"
+ ],
+ "rest_face": {
+  "Friendly": 0.25
+ },
+ "never_blink": false,
+ "movement": {
+  "walk_speed": 1.6,
+  "posture": "quick, forward",
+  "stride": 1.1,
+  "sway": 0.4,
+  "idle": "taps foot, checks scanner"
+ },
+ "triangles": 35670,
+ "triangles_lod": [
+  16050,
+  6419
+ ]
+}

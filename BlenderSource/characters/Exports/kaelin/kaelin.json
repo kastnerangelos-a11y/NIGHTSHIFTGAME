@@ -15,10 +15,10 @@
   "idle": "shifts weight, clasps handbag"
  },
  "voice": "soft, slow Luzern dialect",
- "triangles": 43124,
+ "triangles": 42324,
  "triangles_lod": [
-  19404,
-  7760
+  19044,
+  7615
  ],
  "meshes": [
   "kaelin_Body",
@@ -148,7 +148,7 @@
   {
    "check": "Outfit: skin weights (max 4, none missing)",
    "ok": true,
-   "detail": "max 4 influences, 0 unweighted of 8414"
+   "detail": "max 4 influences, 0 unweighted of 8018"
   },
   {
    "check": "Outfit: only bone vertex groups",
@@ -188,7 +188,7 @@
   {
    "check": "triangle budget (LOD0)",
    "ok": true,
-   "detail": "43124 triangles (budget 90000)"
+   "detail": "42324 triangles (budget 90000)"
   },
   {
    "check": "texture exists: kaelin_Skin_Albedo.png",
@@ -257,5 +257,5 @@
   }
  ],
  "valid": true,
- "build_seconds": 63.9
+ "build_seconds": 99.8
 }

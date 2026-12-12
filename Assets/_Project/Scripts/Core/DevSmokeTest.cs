@@ -143,12 +143,60 @@ namespace NightShift.Core
             foreach (var na in FindObjectsByType<NightShift.Characters.NpcAnimator>(FindObjectsSortMode.None)) if (na.GetComponent<Animator>().avatar != null) rigged++;
             Debug.Log($"[SmokeTest]      rigged Blender characters in the scene: {rigged}");
             int prefabs = 0;
-            foreach (var id in new[] { "sandra", "marco", "walter", "lea", "kaelin", "reto", "ulrich", "goran", "jasmin", "lorry", "office", "commuter" })
+            foreach (var id in new[] { "urs", "bruno", "nico", "kaelin", "selin", "reto", "mirjam", "ulrich", "hana", "dario", "goran", "jasmin", "sandra", "marco", "zgraggen", "walter", "lea", "greycoat", "reflection", "player" })
             {
                 var p = Resources.Load<GameObject>("Characters/" + id);
                 if (p != null && p.GetComponentInChildren<Animator>() is Animator a && a.avatar != null && a.avatar.isHuman) prefabs++;
             }
-            Check(prefabs == 12, $"Blender character prefabs load as humanoids ({prefabs}/12)");
+            Check(prefabs == 20, $"Blender character prefabs load as humanoids ({prefabs}/20)");
+
+            // the protagonist's own body: visible when looking down, hands act, no head in front of the camera
+            var pb = player.GetComponent<NightShift.Player.PlayerBody>();
+            Check(pb != null && pb.Built, "the player has a first-person body");
+            if (pb != null && pb.Built)
+            {
+                var fpcB = player.Controller;
+                Vector3 feet = fpcB.transform.position, fwd = fpcB.transform.forward;
+                fpcB.FaceTowards(feet + fwd * 0.45f);
+                yield return new WaitForSecondsRealtime(0.4f);
+                var camB = player.Cam;
+                var footBone = pb.BodyAnimator.GetBoneTransform(HumanBodyBones.LeftFoot);
+                var vp = camB.WorldToViewportPoint(footBone.position);
+                Check(vp.z > 0 && vp.x > 0 && vp.x < 1 && vp.y > 0 && vp.y < 1, $"looking down shows the player's own feet (viewport {vp.x:0.00}, {vp.y:0.00})");
+                var headBone = pb.BodyAnimator.GetBoneTransform(HumanBodyBones.Head);
+                Check(headBone.lossyScale.x < 0.01f, "the first-person body has no head in front of the camera");
+                ScreenCapture.CaptureScreenshot(Shot("smoke_playerbody_down.png"));
+                yield return new WaitForSecondsRealtime(0.2f);
+                Vector3 target = camB.transform.position + fwd * 0.55f + Vector3.down * 0.25f;
+                fpcB.FaceTowards(target);
+                pb.ReachFor(target);
+                float best = 0f, tR = 0f; bool shot = false;
+                while (tR < 0.9f)
+                {
+                    tR += Time.unscaledDeltaTime; best = Mathf.Max(best, pb.ReachWeight);
+                    if (!shot && tR > 0.35f) { shot = true; ScreenCapture.CaptureScreenshot(Shot("smoke_playerbody_reach.png")); }
+                    yield return null;
+                }
+                Check(best > 0.6f, $"the right hand reaches for what is used (IK weight {best:0.00})");
+                fpcB.FaceTowards(feet + fwd * 3f + Vector3.up * 1.6f);
+
+                // the reflection: scripted mirror movement, never NavMesh navigation
+                var rigR = ShopHorrorRig.Instance;
+                var refl = rigR != null ? HorrorDirector.SpawnReflection(rigR, fpcB.transform, sp.NpcMaterial) : null;
+                Check(refl != null, "the reflection can be summoned");
+                if (refl != null)
+                {
+                    var mim = refl.GetComponent<ReflectionMimic>();
+                    mim.delay = 0.1f;
+                    yield return new WaitForSecondsRealtime(0.5f);
+                    float err = Vector3.ProjectOnPlane(refl.transform.position - mim.Mirror(fpcB.transform.position), Vector3.up).magnitude;
+                    Check(err < 0.15f, $"the reflection stands at the player's mirror position across the shop front ({err:0.00} m)");
+                    Check(refl.GetComponentInChildren<UnityEngine.AI.NavMeshAgent>() == null && refl.GetComponentInChildren<NpcMover>() == null,
+                          "the reflection does not use NPC navigation");
+                    Check(refl.Body != null && refl.Body.anim != null, "the reflection uses the rigged 'reflection' character");
+                    refl.Vanish(false);
+                }
+            }
             Debug.Log($"[SmokeTest] tasks: restock={shift.Get("restock").progress}/4 serve={shift.Get("serve").progress}/{shift.Get("serve").target}");
         }
 

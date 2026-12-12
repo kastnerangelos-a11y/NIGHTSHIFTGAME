@@ -23,6 +23,7 @@ namespace NightShift.EditorTools
         public const string Dir = "Assets/_Project/Art/Models/Characters";
         const string AnimFbx = Dir + "/Anims/NS_Anims.fbx";
         const string AnimMeta = Dir + "/Anims/NS_Anims.json";
+        const string AnimRig = Dir + "/Anims/NS_AnimRig.fbx";
         const string MatDir = Dir + "/Materials";
         const string ControllerPath = Dir + "/NS_Npc.controller";
         public const string PrefabDir = "Assets/_Project/Resources/Characters";
@@ -38,7 +39,9 @@ namespace NightShift.EditorTools
                 .Where(p => File.Exists(Path.ChangeExtension(p, ".json"))).ToList();
             foreach (var fbx in fbxs) ImportModel(fbx);
             // the clip library borrows a character's avatar so both sides share exactly the same T-pose definition
-            string refFbx = fbxs.FirstOrDefault(p => p.EndsWith("/office.fbx")) ?? fbxs.FirstOrDefault();
+            // (Anims/NS_AnimRig.fbx is the skeleton the clips were authored on; the cast itself may use other proportions)
+            string refFbx = File.Exists(AnimRig) ? AnimRig : fbxs.FirstOrDefault(p => p.EndsWith("/office.fbx")) ?? fbxs.FirstOrDefault();
+            if (refFbx == AnimRig) MakeHumanoid(AnimRig, false).SaveAndReimport();
             var refAvatar = refFbx != null ? AssetDatabase.LoadAllAssetsAtPath(refFbx).OfType<Avatar>().FirstOrDefault() : null;
             ImportAnimations(refAvatar);
             var ctrl = BuildController();
@@ -68,10 +71,53 @@ namespace NightShift.EditorTools
 
         // ------------------------------------------------------------------ humanoid setup
 
-        static HumanDescription Describe(GameObject model, GameObject poseRef = null)
+        /// <summary>Local rotations that put an A-pose skeleton (MakeHuman bind pose) into Unity's T-pose: arms and fingers
+        /// straight out to the sides, thumbs diagonally forward, legs straight down.</summary>
+        static Dictionary<string, Quaternion> TPose(GameObject model)
+        {
+            var inst = Object.Instantiate(model);
+            inst.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+            var all = inst.GetComponentsInChildren<Transform>(true).GroupBy(t => t.name).ToDictionary(g => g.Key, g => g.First());
+            Transform T(string n) => all.TryGetValue(n, out var t) ? t : null;
+            var res = new Dictionary<string, Quaternion>();
+            var la = T("LeftUpperArm"); var ra = T("RightUpperArm");
+            if (la && ra)
+            {
+                Vector3 right = (ra.position - la.position); right.y = 0; right.Normalize();
+                Vector3 fwd = Vector3.Cross(right, Vector3.up).normalized;
+                void Aim(string bone, string child, Vector3 dir)
+                {
+                    var b = T(bone); var c = T(child);
+                    if (!b || !c) return;
+                    var cur = (c.position - b.position).normalized;
+                    b.rotation = Quaternion.FromToRotation(cur, dir.normalized) * b.rotation;
+                }
+                foreach (var (S, side) in new[] { ("Left", -right), ("Right", right) })
+                {
+                    Aim(S + "UpperArm", S + "LowerArm", side);
+                    Aim(S + "LowerArm", S + "Hand", side);
+                    Aim(S + "Hand", S + "MiddleProximal", side);
+                    foreach (var f in new[] { "Index", "Middle", "Ring", "Little" })
+                    {
+                        Aim(S + f + "Proximal", S + f + "Intermediate", side);
+                        Aim(S + f + "Intermediate", S + f + "Distal", side);
+                    }
+                    Aim(S + "ThumbProximal", S + "ThumbIntermediate", side + fwd);
+                    Aim(S + "ThumbIntermediate", S + "ThumbDistal", side + fwd);
+                    Aim(S + "UpperLeg", S + "LowerLeg", Vector3.down);
+                    Aim(S + "LowerLeg", S + "Foot", Vector3.down);
+                }
+                foreach (var t in inst.GetComponentsInChildren<Transform>(true))
+                    if (t != inst.transform) res[t.name] = t.localRotation;
+            }
+            Object.DestroyImmediate(inst);
+            return res;
+        }
+
+        static HumanDescription Describe(GameObject model, GameObject poseRef = null, bool enforceTPose = false)
         {
             // optional: take the bind-pose rotations from another model with the same skeleton (positions stay this model's)
-            var refRot = new Dictionary<string, Quaternion>();
+            var refRot = enforceTPose ? TPose(model) : new Dictionary<string, Quaternion>();
             if (poseRef)
                 foreach (var t in poseRef.GetComponentsInChildren<Transform>(true))
                     if (t != poseRef.transform) refRot[t.name] = t.localRotation;
@@ -99,7 +145,7 @@ namespace NightShift.EditorTools
             };
         }
 
-        static ModelImporter MakeHumanoid(string path, bool importAnim, GameObject poseRef = null)
+        static ModelImporter MakeHumanoid(string path, bool importAnim, GameObject poseRef = null, bool enforceTPose = false)
         {
             var imp = (ModelImporter)AssetImporter.GetAtPath(path);
             imp.globalScale = 1f;
@@ -117,7 +163,7 @@ namespace NightShift.EditorTools
             var go = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             imp.animationType = ModelImporterAnimationType.Human;
             imp.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
-            imp.humanDescription = Describe(go, poseRef);
+            imp.humanDescription = Describe(go, poseRef, enforceTPose);
             if (importAnim)
             {
                 // diagnostics: does the clip library's default pose match the characters' T-pose?
@@ -233,16 +279,19 @@ namespace NightShift.EditorTools
 
         // ------------------------------------------------------------------ characters
 
-        static Dictionary<string, object> Materials(string fbx)
-        {
-            var man = MiniJson.Parse(File.ReadAllText(Path.ChangeExtension(fbx, ".json"))) as Dictionary<string, object>;
-            return man["materials"] as Dictionary<string, object>;
-        }
+        static Dictionary<string, object> Manifest(string fbx) =>
+            MiniJson.Parse(File.ReadAllText(Path.ChangeExtension(fbx, ".json"))) as Dictionary<string, object>;
+
+        static Dictionary<string, object> Materials(string fbx) => Manifest(fbx)["materials"] as Dictionary<string, object>;
+
+        /// <summary>Characters from the MakeHuman-based pipeline (BlenderSource/Characters/Python) carry a resting face
+        /// in their manifest; their bind pose is an A-pose.</summary>
+        static bool IsNewPipeline(Dictionary<string, object> man) => man.ContainsKey("rest_face");
 
         static void ImportModel(string fbx)
         {
             var mats = Materials(fbx);
-            var imp = MakeHumanoid(fbx, false);
+            var imp = MakeHumanoid(fbx, false, null, IsNewPipeline(Manifest(fbx)));
             imp.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
             imp.materialLocation = ModelImporterMaterialLocation.InPrefab;
             foreach (var kv in mats)
@@ -296,6 +345,34 @@ namespace NightShift.EditorTools
             {
                 if (smr.name.EndsWith("_Lids")) face.lids = smr;
                 else if (smr.name.EndsWith("_Head")) face.head = smr;
+                else if (smr.name.EndsWith("_Body") && smr.sharedMesh && smr.sharedMesh.GetBlendShapeIndex("Blink") >= 0) { face.lids = smr; face.head = smr; }
+            }
+            var man = Manifest(fbx);
+            if (man.TryGetValue("never_blink", out var nbv) && nbv is bool nb) face.neverBlink = nb;
+            if (man.TryGetValue("rest_face", out var rf) && rf is Dictionary<string, object> rest)
+            {
+                face.restNames = rest.Keys.ToArray();
+                face.restWeights = rest.Values.Select(F).ToArray();
+            }
+            var styles = File.Exists(Dir + "/movement_styles.json") ? MiniJson.Parse(File.ReadAllText(Dir + "/movement_styles.json")) as Dictionary<string, object> : null;
+            if (styles != null && styles.TryGetValue(id, out var sv) && sv is Dictionary<string, object> sd)
+            {
+                var st = inst.AddComponent<NpcStyle>();
+                st.lean = F(sd["lean"]); st.head = F(sd["head"]); st.tilt = F(sd["tilt"]); st.arms = F(sd["arms"]); st.pace = F(sd["pace"]);
+            }
+            // level of detail: <mesh>_LOD1 / _LOD2 are decimated copies without shape keys
+            var rends = inst.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            var l1 = rends.Where(r => r.name.EndsWith("_LOD1")).Cast<Renderer>().ToArray();
+            var l2 = rends.Where(r => r.name.EndsWith("_LOD2")).Cast<Renderer>().ToArray();
+            if (l1.Length > 0)
+            {
+                var l0 = rends.Where(r => !r.name.EndsWith("_LOD1") && !r.name.EndsWith("_LOD2")).Cast<Renderer>().ToArray();
+                var lg = inst.AddComponent<LODGroup>();
+                var lods = new List<LOD> { new LOD(0.42f, l0), new LOD(l2.Length > 0 ? 0.16f : 0.004f, l1) };
+                if (l2.Length > 0) lods.Add(new LOD(0.004f, l2));
+                lg.SetLODs(lods.ToArray());
+                lg.fadeMode = LODFadeMode.None;
+                lg.RecalculateBounds();
             }
             var b = new Bounds(root.transform.position, Vector3.zero);
             foreach (var r in inst.GetComponentsInChildren<Renderer>(true)) b.Encapsulate(r.bounds);
@@ -314,7 +391,35 @@ namespace NightShift.EditorTools
             string path = $"{MatDir}/{name}.mat";
             var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (mat == null) { mat = new Material(Shader.Find("Standard")); AssetDatabase.CreateAsset(mat, path); }
-            mat.shader = Shader.Find("Standard");
+            string mode = d.TryGetValue("mode", out var mo) ? mo as string : "opaque";
+            bool twoSided = d.TryGetValue("twoSided", out var ts) && ts is bool tb && tb;
+            bool cut = mode == "cutout" || twoSided;
+            mat.shader = cut ? Shader.Find("NightShift/CharacterTwoSided") : Shader.Find("Standard");
+            if (cut)
+            {
+                mat.SetFloat("_Cutoff", mode == "cutout" ? (d.TryGetValue("cutoff", out var co) ? F(co) : 0.4f) : 0.01f);
+                mat.renderQueue = (int)UnityEngine.Rendering.RenderQueue.AlphaTest;
+            }
+            else if (mode == "fade")
+            {
+                mat.SetFloat("_Mode", 2f);
+                mat.SetOverrideTag("RenderType", "Transparent");
+                mat.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+                mat.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+                mat.SetInt("_ZWrite", 0);
+                mat.DisableKeyword("_ALPHATEST_ON"); mat.EnableKeyword("_ALPHABLEND_ON"); mat.DisableKeyword("_ALPHAPREMULTIPLY_ON");
+                mat.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+            }
+            else
+            {
+                mat.SetFloat("_Mode", 0f);
+                mat.SetOverrideTag("RenderType", "");
+                mat.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.One);
+                mat.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.Zero);
+                mat.SetInt("_ZWrite", 1);
+                mat.DisableKeyword("_ALPHABLEND_ON");
+                mat.renderQueue = -1;
+            }
             var col = d["color"] as List<object>;
             var c = new Color(F(col[0]), F(col[1]), F(col[2]), 1f);
             string albedo = d.TryGetValue("albedo", out var a) ? a as string : null;
@@ -333,7 +438,7 @@ namespace NightShift.EditorTools
             return mat;
         }
 
-        static float F(object o) => o is double dd ? (float)dd : o is long l ? l : 0f;
+        static float F(object o) => o is double dd ? (float)dd : o is long l ? l : o is int i2 ? i2 : 0f;
 
         // ------------------------------------------------------------------ tiny JSON reader (objects, arrays, numbers, strings, bools, null)
 

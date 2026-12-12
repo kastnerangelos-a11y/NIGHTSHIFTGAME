@@ -1,0 +1,163 @@
+{
+ "id": "zgraggen",
+ "num": 15,
+ "name": "Beat Zgraggen",
+ "role": "Story: station manager (regional, the owner's man)",
+ "group": "employee",
+ "height": 1.78,
+ "materials": {
+  "zgraggen_Skin": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.38,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/zgraggen_Skin_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "zgraggen_Eyes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.88,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/zgraggen_Eyes_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "zgraggen_Brows": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/zgraggen_Brows_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "zgraggen_Lashes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/zgraggen_Lashes_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "zgraggen_Teeth": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.65,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/zgraggen_Teeth_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "zgraggen_Hair": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/zgraggen_Hair_Albedo.png",
+   "normal": "",
+   "mode": "cutout",
+   "twoSided": true,
+   "cutoff": 0.4
+  },
+  "zgraggen_Suit": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mh_NewSuit3_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/mh_NewSuit3-norm_Normal.png",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "zgraggen_Shoes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.65,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mh_shoes01_diffuse_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/mh_shoes01_Normal.png",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "zgraggen_Glasses": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.7,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mh_Glasses2_Albedo.png",
+   "normal": "",
+   "mode": "cutout",
+   "twoSided": false,
+   "cutoff": 0.4
+  }
+ },
+ "objects": [
+  "zgraggen_Body",
+  "zgraggen_Outfit",
+  "zgraggen_Hair",
+  "zgraggen_Body_LOD1",
+  "zgraggen_Outfit_LOD1",
+  "zgraggen_Hair_LOD1",
+  "zgraggen_Body_LOD2",
+  "zgraggen_Outfit_LOD2",
+  "zgraggen_Hair_LOD2"
+ ],
+ "rest_face": {
+  "Annoyed": 0.2
+ },
+ "never_blink": false,
+ "movement": {
+  "walk_speed": 1.25,
+  "posture": "stiff, chin up",
+  "stride": 1.0,
+  "sway": 0.15,
+  "idle": "hands behind back, inspects"
+ },
+ "triangles": 44774,
+ "triangles_lod": [
+  20144,
+  8057
+ ]
+}

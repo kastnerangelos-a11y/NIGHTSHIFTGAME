@@ -1,0 +1,253 @@
+{
+ "id": "reflection",
+ "num": 19,
+ "name": "The reflection",
+ "role": "Horror: the reflection (the protagonist, wrong)",
+ "group": "horror",
+ "age": 24,
+ "height": 1.76,
+ "personality": "Wears your face in the shop window and the bathroom mirror. Smiles when you do not. Moves a moment late - or not at all.",
+ "movement": {
+  "walk_speed": 0.0,
+  "posture": "mirrors the player, delayed",
+  "stride": 0.0,
+  "sway": 0.0,
+  "idle": "scripted only; never uses the navigation mesh"
+ },
+ "voice": "none",
+ "triangles": 35550,
+ "triangles_lod": [
+  15995,
+  6396
+ ],
+ "meshes": [
+  "reflection_Body",
+  "reflection_Outfit",
+  "reflection_Hair",
+  "reflection_Body_LOD1",
+  "reflection_Outfit_LOD1",
+  "reflection_Hair_LOD1",
+  "reflection_Body_LOD2",
+  "reflection_Outfit_LOD2",
+  "reflection_Hair_LOD2"
+ ],
+ "materials": [
+  "reflection_Brows",
+  "reflection_Eyes",
+  "reflection_Hair",
+  "reflection_Lashes",
+  "reflection_Skin",
+  "reflection_Sneakers",
+  "reflection_StationFleece",
+  "reflection_TeeJeans",
+  "reflection_Teeth"
+ ],
+ "textures": [
+  "Assets/_Project/Art/Models/Characters/Textures/mh_male_casualsuit06_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mh_male_casualsuit06_diffuse_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mh_shoes02_diffuse_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/reflection_Brows_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/reflection_Eyes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/reflection_Hair_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/reflection_Lashes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/reflection_Skin_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/reflection_StationFleece_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/reflection_StationFleece_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/reflection_Teeth_Albedo.png"
+ ],
+ "shape_keys": [
+  "Blink",
+  "MouthOpen",
+  "Smile",
+  "Friendly",
+  "Tired",
+  "Confused",
+  "Nervous",
+  "Surprised",
+  "Concerned",
+  "Annoyed",
+  "Stare",
+  "Grin",
+  "V_AA",
+  "V_E",
+  "V_O",
+  "V_U",
+  "V_MBP",
+  "V_FV"
+ ],
+ "bones": 55,
+ "blend": "BlenderSource/Characters/Horror/reflection.blend",
+ "fbx": "Assets/_Project/Art/Models/Characters/reflection.fbx",
+ "prefab": "Assets/_Project/Resources/Characters/reflection.prefab",
+ "sources": {
+  "body": "MakeHuman base mesh (CC0) via MPFB 2.0.18, skin 'young_caucasian_male'",
+  "hair": "short02",
+  "clothes": [
+   "male_casualsuit06",
+   "shoes02"
+  ],
+  "tailored": [
+   "StationFleece"
+  ]
+ },
+ "skin_vertices_removed": 11356,
+ "validation": [
+  {
+   "check": "humanoid bones present",
+   "ok": true,
+   "detail": "55 bones"
+  },
+  {
+   "check": "body mesh exists",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "facial shape keys present",
+   "ok": true,
+   "detail": "18 keys"
+  },
+  {
+   "check": "every expression moves the face",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "height matches the registry",
+   "ok": true,
+   "detail": "1.760 m (target 1.76)"
+  },
+  {
+   "check": "stands on the ground",
+   "ok": true,
+   "detail": "lowest point 0.000 m"
+  },
+  {
+   "check": "Body: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 12140"
+  },
+  {
+   "check": "Body: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Body: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Body: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 4743"
+  },
+  {
+   "check": "Outfit: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Outfit: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 1755"
+  },
+  {
+   "check": "Hair: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Hair: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "triangle budget (LOD0)",
+   "ok": true,
+   "detail": "35550 triangles (budget 90000)"
+  },
+  {
+   "check": "texture exists: reflection_Skin_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: reflection_Eyes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: reflection_Brows_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: reflection_Lashes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: reflection_Teeth_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: reflection_Hair_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_male_casualsuit06_diffuse_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_male_casualsuit06_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_shoes02_diffuse_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: reflection_StationFleece_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: reflection_StationFleece_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "every material is in the manifest",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "valid": true,
+ "build_seconds": 28.2
+}

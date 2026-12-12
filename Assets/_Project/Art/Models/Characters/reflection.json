@@ -1,0 +1,164 @@
+{
+ "id": "reflection",
+ "num": 19,
+ "name": "The reflection",
+ "role": "Horror: the reflection (the protagonist, wrong)",
+ "group": "horror",
+ "height": 1.76,
+ "materials": {
+  "reflection_Skin": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.38,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/reflection_Skin_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "reflection_Eyes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.88,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/reflection_Eyes_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "reflection_Brows": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/reflection_Brows_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "reflection_Lashes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/reflection_Lashes_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "reflection_Teeth": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.65,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/reflection_Teeth_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "reflection_Hair": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/reflection_Hair_Albedo.png",
+   "normal": "",
+   "mode": "cutout",
+   "twoSided": true,
+   "cutoff": 0.4
+  },
+  "reflection_TeeJeans": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.2,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mh_male_casualsuit06_diffuse_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/mh_male_casualsuit06_Normal.png",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "reflection_Sneakers": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mh_shoes02_diffuse_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "reflection_StationFleece": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/reflection_StationFleece_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/reflection_StationFleece_Normal.png",
+   "mode": "opaque",
+   "twoSided": true,
+   "cutoff": 0.4
+  }
+ },
+ "objects": [
+  "reflection_Body",
+  "reflection_Outfit",
+  "reflection_Hair",
+  "reflection_Body_LOD1",
+  "reflection_Outfit_LOD1",
+  "reflection_Hair_LOD1",
+  "reflection_Body_LOD2",
+  "reflection_Outfit_LOD2",
+  "reflection_Hair_LOD2"
+ ],
+ "rest_face": {
+  "Grin": 0.55,
+  "Stare": 0.7
+ },
+ "never_blink": true,
+ "movement": {
+  "walk_speed": 0.0,
+  "posture": "mirrors the player, delayed",
+  "stride": 0.0,
+  "sway": 0.0,
+  "idle": "scripted only; never uses the navigation mesh"
+ },
+ "triangles": 35550,
+ "triangles_lod": [
+  15995,
+  6396
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "id": "selin",
+ "num": 5,
+ "name": "Selin (nurse)",
+ "role": "Night-shift nurse",
+ "group": "customer",
+ "age": 35,
+ "height": 1.68,
+ "personality": "Works nights at the Kantonsspital in Schwyz; fills up on the way home at dawn. Tired, dry humour, kind without fuss.",
+ "movement": {
+  "walk_speed": 1.3,
+  "posture": "upright, economical",
+  "stride": 1.0,
+  "sway": 0.3,
+  "idle": "rolls shoulders, yawns"
+ },
+ "voice": "calm Luzern dialect",
+ "triangles": 39178,
+ "triangles_lod": [
+  17627,
+  7049
+ ],
+ "meshes": [
+  "selin_Body",
+  "selin_Outfit",
+  "selin_Hair",
+  "selin_Body_LOD1",
+  "selin_Outfit_LOD1",
+  "selin_Hair_LOD1",
+  "selin_Body_LOD2",
+  "selin_Outfit_LOD2",
+  "selin_Hair_LOD2"
+ ],
+ "materials": [
+  "selin_Brows",
+  "selin_Eyes",
+  "selin_Hair",
+  "selin_Lashes",
+  "selin_ScrubTop",
+  "selin_ScrubTrousers",
+  "selin_Skin",
+  "selin_Sneakers",
+  "selin_Teeth"
+ ],
+ "textures": [
+  "Assets/_Project/Art/Models/Characters/Textures/mh_shoes05_diffuse_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/selin_Brows_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/selin_Eyes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/selin_Hair_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/selin_Lashes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/selin_ScrubTop_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/selin_ScrubTop_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/selin_ScrubTrousers_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/selin_Skin_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/selin_Teeth_Albedo.png"
+ ],
+ "shape_keys": [
+  "Blink",
+  "MouthOpen",
+  "Smile",
+  "Friendly",
+  "Tired",
+  "Confused",
+  "Nervous",
+  "Surprised",
+  "Concerned",
+  "Annoyed",
+  "Stare",
+  "Grin",
+  "V_AA",
+  "V_E",
+  "V_O",
+  "V_U",
+  "V_MBP",
+  "V_FV"
+ ],
+ "bones": 55,
+ "blend": "BlenderSource/Characters/Customers/selin.blend",
+ "fbx": "Assets/_Project/Art/Models/Characters/selin.fbx",
+ "prefab": "Assets/_Project/Resources/Characters/selin.prefab",
+ "sources": {
+  "body": "MakeHuman base mesh (CC0) via MPFB 2.0.18, skin 'callharvey3d_midtoned_female'",
+  "hair": "ponytail01",
+  "clothes": [
+   "toigo_wool_pants",
+   "shoes05"
+  ],
+  "tailored": [
+   "ScrubTop"
+  ]
+ },
+ "skin_vertices_removed": 9770,
+ "validation": [
+  {
+   "check": "humanoid bones present",
+   "ok": true,
+   "detail": "55 bones"
+  },
+  {
+   "check": "body mesh exists",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "facial shape keys present",
+   "ok": true,
+   "detail": "18 keys"
+  },
+  {
+   "check": "every expression moves the face",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "height matches the registry",
+   "ok": true,
+   "detail": "1.680 m (target 1.68)"
+  },
+  {
+   "check": "stands on the ground",
+   "ok": true,
+   "detail": "lowest point 0.000 m"
+  },
+  {
+   "check": "Body: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 13726"
+  },
+  {
+   "check": "Body: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Body: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Body: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 3843"
+  },
+  {
+   "check": "Outfit: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Outfit: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 3718"
+  },
+  {
+   "check": "Hair: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Hair: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "triangle budget (LOD0)",
+   "ok": true,
+   "detail": "39178 triangles (budget 90000)"
+  },
+  {
+   "check": "texture exists: selin_Skin_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: selin_Eyes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: selin_Brows_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: selin_Lashes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: selin_Teeth_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: selin_Hair_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: selin_ScrubTrousers_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_shoes05_diffuse_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: selin_ScrubTop_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: selin_ScrubTop_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "every material is in the manifest",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "valid": true,
+ "build_seconds": 86.1
+}

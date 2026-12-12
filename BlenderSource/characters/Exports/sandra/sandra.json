@@ -1,0 +1,253 @@
+{
+ "id": "sandra",
+ "num": 13,
+ "name": "Sandra",
+ "role": "Story: day-shift colleague",
+ "group": "employee",
+ "age": 44,
+ "height": 1.66,
+ "personality": "Has worked the early shift for fourteen years; trained Lea, trains you. Motherly, practical, changes the subject when 2019 comes up.",
+ "movement": {
+  "walk_speed": 1.2,
+  "posture": "busy, upright",
+  "stride": 0.95,
+  "sway": 0.4,
+  "idle": "straightens things, hands on hips"
+ },
+ "voice": "warm Schwyz dialect",
+ "triangles": 38018,
+ "triangles_lod": [
+  17106,
+  6839
+ ],
+ "meshes": [
+  "sandra_Body",
+  "sandra_Outfit",
+  "sandra_Hair",
+  "sandra_Body_LOD1",
+  "sandra_Outfit_LOD1",
+  "sandra_Hair_LOD1",
+  "sandra_Body_LOD2",
+  "sandra_Outfit_LOD2",
+  "sandra_Hair_LOD2"
+ ],
+ "materials": [
+  "sandra_Brows",
+  "sandra_Eyes",
+  "sandra_Hair",
+  "sandra_Lashes",
+  "sandra_Shoes",
+  "sandra_Skin",
+  "sandra_StationFleece",
+  "sandra_Teeth",
+  "sandra_Trousers"
+ ],
+ "textures": [
+  "Assets/_Project/Art/Models/Characters/Textures/mh_shoes04_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mh_shoes04_diffuse_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/sandra_Brows_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/sandra_Eyes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/sandra_Hair_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/sandra_Lashes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/sandra_Skin_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/sandra_StationFleece_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/sandra_StationFleece_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/sandra_Teeth_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/sandra_Trousers_Albedo.png"
+ ],
+ "shape_keys": [
+  "Blink",
+  "MouthOpen",
+  "Smile",
+  "Friendly",
+  "Tired",
+  "Confused",
+  "Nervous",
+  "Surprised",
+  "Concerned",
+  "Annoyed",
+  "Stare",
+  "Grin",
+  "V_AA",
+  "V_E",
+  "V_O",
+  "V_U",
+  "V_MBP",
+  "V_FV"
+ ],
+ "bones": 55,
+ "blend": "BlenderSource/Characters/Employees/sandra.blend",
+ "fbx": "Assets/_Project/Art/Models/Characters/sandra.fbx",
+ "prefab": "Assets/_Project/Resources/Characters/sandra.prefab",
+ "sources": {
+  "body": "MakeHuman base mesh (CC0) via MPFB 2.0.18, skin 'middleage_caucasian_female'",
+  "hair": "rehmanpolanski_hair_bun_brown",
+  "clothes": [
+   "toigo_wool_pants",
+   "shoes04"
+  ],
+  "tailored": [
+   "StationFleece"
+  ]
+ },
+ "skin_vertices_removed": 10309,
+ "validation": [
+  {
+   "check": "humanoid bones present",
+   "ok": true,
+   "detail": "55 bones"
+  },
+  {
+   "check": "body mesh exists",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "facial shape keys present",
+   "ok": true,
+   "detail": "18 keys"
+  },
+  {
+   "check": "every expression moves the face",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "height matches the registry",
+   "ok": true,
+   "detail": "1.660 m (target 1.66)"
+  },
+  {
+   "check": "stands on the ground",
+   "ok": true,
+   "detail": "lowest point 0.000 m"
+  },
+  {
+   "check": "Body: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 13187"
+  },
+  {
+   "check": "Body: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Body: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Body: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 4263"
+  },
+  {
+   "check": "Outfit: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Outfit: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 2524"
+  },
+  {
+   "check": "Hair: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Hair: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "triangle budget (LOD0)",
+   "ok": true,
+   "detail": "38018 triangles (budget 90000)"
+  },
+  {
+   "check": "texture exists: sandra_Skin_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: sandra_Eyes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: sandra_Brows_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: sandra_Lashes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: sandra_Teeth_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: sandra_Hair_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: sandra_Trousers_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_shoes04_diffuse_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_shoes04_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: sandra_StationFleece_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: sandra_StationFleece_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "every material is in the manifest",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "valid": true,
+ "build_seconds": 23.5
+}

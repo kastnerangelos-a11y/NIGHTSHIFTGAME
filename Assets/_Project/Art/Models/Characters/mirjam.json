@@ -1,0 +1,163 @@
+{
+ "id": "mirjam",
+ "num": 7,
+ "name": "Mirjam",
+ "role": "Quiet woman",
+ "group": "customer",
+ "height": 1.65,
+ "materials": {
+  "mirjam_Skin": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.38,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mirjam_Skin_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "mirjam_Eyes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.88,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mirjam_Eyes_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "mirjam_Brows": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mirjam_Brows_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "mirjam_Lashes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mirjam_Lashes_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "mirjam_Teeth": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.65,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mirjam_Teeth_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "mirjam_Hair": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mirjam_Hair_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/mh_BakedHairNORMAL_Normal.png",
+   "mode": "cutout",
+   "twoSided": true,
+   "cutoff": 0.4
+  },
+  "mirjam_Trousers": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.2,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mirjam_Trousers_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "mirjam_Boots": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.55,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mirjam_Boots_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/mh_BootsAnkle-norm_Normal.png",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "mirjam_Coat": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.1,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mirjam_Coat_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/mirjam_Coat_Normal.png",
+   "mode": "opaque",
+   "twoSided": true,
+   "cutoff": 0.4
+  }
+ },
+ "objects": [
+  "mirjam_Body",
+  "mirjam_Outfit",
+  "mirjam_Hair",
+  "mirjam_Body_LOD1",
+  "mirjam_Outfit_LOD1",
+  "mirjam_Hair_LOD1",
+  "mirjam_Body_LOD2",
+  "mirjam_Outfit_LOD2",
+  "mirjam_Hair_LOD2"
+ ],
+ "rest_face": {
+  "Concerned": 0.3
+ },
+ "never_blink": false,
+ "movement": {
+  "walk_speed": 1.1,
+  "posture": "narrow, arms close",
+  "stride": 0.9,
+  "sway": 0.2,
+  "idle": "holds own elbow, looks at the floor"
+ },
+ "triangles": 40006,
+ "triangles_lod": [
+  18001,
+  7199
+ ]
+}

@@ -84,15 +84,15 @@ PrefabInstance:
       propertyPath: m_SkinnedMotionVectors
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -6379955041115060307, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
+    - target: {fileID: -7638910122218426122, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
       propertyPath: m_SkinnedMotionVectors
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -5448176333469921454, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
+    - target: {fileID: -4485452415753611064, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
       propertyPath: m_SkinnedMotionVectors
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -2582109707814898589, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
+    - target: {fileID: -2721423564864666158, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
       propertyPath: m_SkinnedMotionVectors
       value: 0
       objectReference: {fileID: 0}
@@ -100,9 +100,37 @@ PrefabInstance:
       propertyPath: m_SkinnedMotionVectors
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -321238843857824680, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
+      propertyPath: m_SkinnedMotionVectors
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
       propertyPath: m_Name
       value: lea
+      objectReference: {fileID: 0}
+    - target: {fileID: 1687843648723342937, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.06866785
+      objectReference: {fileID: 0}
+    - target: {fileID: 1687843648723342937, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.048089076
+      objectReference: {fileID: 0}
+    - target: {fileID: 2065987097251692602, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.06866785
+      objectReference: {fileID: 0}
+    - target: {fileID: 2065987097251692602, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.048089076
+      objectReference: {fileID: 0}
+    - target: {fileID: 3078274735198523549, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
+      propertyPath: m_SkinnedMotionVectors
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3989486877622434566, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
+      propertyPath: m_SkinnedMotionVectors
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
       propertyPath: m_Controller
@@ -112,11 +140,7 @@ PrefabInstance:
       propertyPath: m_ApplyRootMotion
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6327963618757476548, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
-      propertyPath: m_SkinnedMotionVectors
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6754213139480298290, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
+    - target: {fileID: 6814440393202606406, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
       propertyPath: m_SkinnedMotionVectors
       value: 0
       objectReference: {fileID: 0}
@@ -130,15 +154,46 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8214837914077447965}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6157390536578188597}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 165329721934717495}
   m_SourcePrefab: {fileID: 100100000, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
---- !u!137 &4543205389972196960 stripped
+--- !u!137 &1777953340835507803 stripped
 SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -2582109707814898589, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
+  m_CorrespondingSourceObject: {fileID: -321238843857824680, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
   m_PrefabInstance: {fileID: 7144457084530342403}
   m_PrefabAsset: {fileID: 0}
---- !u!137 &6287594214610040145 stripped
+--- !u!137 &2514782205165871819 stripped
 SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -5448176333469921454, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
+  m_CorrespondingSourceObject: {fileID: -4485452415753611064, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
+  m_PrefabInstance: {fileID: 7144457084530342403}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &4115650634091954129 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -2721423564864666158, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
+  m_PrefabInstance: {fileID: 7144457084530342403}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &4403983335343488091 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -2434157806780725672, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
+  m_PrefabInstance: {fileID: 7144457084530342403}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &4447292208560610117 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6814440393202606406, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
+  m_PrefabInstance: {fileID: 7144457084530342403}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &5304694258046167710 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3078274735198523549, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
+  m_PrefabInstance: {fileID: 7144457084530342403}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &6087658264687821061 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3989486877622434566, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
   m_PrefabInstance: {fileID: 7144457084530342403}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &7254327722682965480 stripped
@@ -182,6 +237,70 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27fe986c7d161564599b7b8b928b9bbd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  lids: {fileID: 6287594214610040145}
-  head: {fileID: 4543205389972196960}
-  neverBlink: 0
+  lids: {fileID: 4403983335343488091}
+  head: {fileID: 4403983335343488091}
+  neverBlink: 1
+  restNames:
+  - Tired
+  restWeights:
+  - 0.35
+--- !u!114 &6157390536578188597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8063514866192287570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef92551646ce2b04593bee6f90d452e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lean: 3
+  head: 13
+  tilt: 9
+  arms: 0.05
+  pace: 0.55
+--- !u!205 &165329721934717495
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8063514866192287570}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.0005030632, y: 0.7602378, z: 0.05507812}
+  m_Size: 1.7911897
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.42
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 4403983335343488091}
+    - renderer: {fileID: 8172503030426177892}
+    - renderer: {fileID: 5304694258046167710}
+  - screenRelativeHeight: 0.16
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 4447292208560610117}
+    - renderer: {fileID: 1777953340835507803}
+    - renderer: {fileID: 6087658264687821061}
+  - screenRelativeHeight: 0.004
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 2514782205165871819}
+    - renderer: {fileID: 8564463764697303797}
+    - renderer: {fileID: 4115650634091954129}
+  m_Enabled: 1
+--- !u!137 &8172503030426177892 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7904760824283059353, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
+  m_PrefabInstance: {fileID: 7144457084530342403}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &8564463764697303797 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7638910122218426122, guid: cabacf9de6a1b284cb9e3f71b2d9ea9b, type: 3}
+  m_PrefabInstance: {fileID: 7144457084530342403}
+  m_PrefabAsset: {fileID: 0}

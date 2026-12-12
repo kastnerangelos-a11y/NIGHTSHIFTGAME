@@ -1,0 +1,259 @@
+{
+ "id": "ulrich",
+ "num": 8,
+ "name": "Herr Ulrich",
+ "role": "Local resident",
+ "group": "customer",
+ "age": 55,
+ "height": 1.76,
+ "personality": "Lives two streets up, knows the village gossip and the price of everything. Likes a beer, likes to complain, means well.",
+ "movement": {
+  "walk_speed": 1.1,
+  "posture": "belly first, unhurried",
+  "stride": 0.92,
+  "sway": 0.6,
+  "idle": "hands in pockets, leans on counter"
+ },
+ "voice": "broad Schwyz dialect",
+ "triangles": 35602,
+ "triangles_lod": [
+  16018,
+  6405
+ ],
+ "meshes": [
+  "ulrich_Body",
+  "ulrich_Outfit",
+  "ulrich_Hair",
+  "ulrich_Body_LOD1",
+  "ulrich_Outfit_LOD1",
+  "ulrich_Hair_LOD1",
+  "ulrich_Body_LOD2",
+  "ulrich_Outfit_LOD2",
+  "ulrich_Hair_LOD2"
+ ],
+ "materials": [
+  "ulrich_Brows",
+  "ulrich_Eyes",
+  "ulrich_Hair",
+  "ulrich_Lashes",
+  "ulrich_ShirtJeans",
+  "ulrich_Shoes",
+  "ulrich_Skin",
+  "ulrich_Softshell",
+  "ulrich_Teeth"
+ ],
+ "textures": [
+  "Assets/_Project/Art/Models/Characters/Textures/mh_male_casualsuit03_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mh_male_casualsuit03_diffuse_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mh_shoes01_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mh_shoes01_diffuse_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/ulrich_Brows_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/ulrich_Eyes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/ulrich_Hair_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/ulrich_Lashes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/ulrich_Skin_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/ulrich_Softshell_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/ulrich_Softshell_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/ulrich_Teeth_Albedo.png"
+ ],
+ "shape_keys": [
+  "Blink",
+  "MouthOpen",
+  "Smile",
+  "Friendly",
+  "Tired",
+  "Confused",
+  "Nervous",
+  "Surprised",
+  "Concerned",
+  "Annoyed",
+  "Stare",
+  "Grin",
+  "V_AA",
+  "V_E",
+  "V_O",
+  "V_U",
+  "V_MBP",
+  "V_FV"
+ ],
+ "bones": 55,
+ "blend": "BlenderSource/Characters/Customers/ulrich.blend",
+ "fbx": "Assets/_Project/Art/Models/Characters/ulrich.fbx",
+ "prefab": "Assets/_Project/Resources/Characters/ulrich.prefab",
+ "sources": {
+  "body": "MakeHuman base mesh (CC0) via MPFB 2.0.18, skin 'middleage_caucasian_male'",
+  "hair": "short02",
+  "clothes": [
+   "male_casualsuit03",
+   "shoes01"
+  ],
+  "tailored": [
+   "Softshell"
+  ]
+ },
+ "skin_vertices_removed": 11356,
+ "validation": [
+  {
+   "check": "humanoid bones present",
+   "ok": true,
+   "detail": "55 bones"
+  },
+  {
+   "check": "body mesh exists",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "facial shape keys present",
+   "ok": true,
+   "detail": "18 keys"
+  },
+  {
+   "check": "every expression moves the face",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "height matches the registry",
+   "ok": true,
+   "detail": "1.760 m (target 1.76)"
+  },
+  {
+   "check": "stands on the ground",
+   "ok": true,
+   "detail": "lowest point 0.000 m"
+  },
+  {
+   "check": "Body: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 12140"
+  },
+  {
+   "check": "Body: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Body: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Body: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 4761"
+  },
+  {
+   "check": "Outfit: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Outfit: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 1755"
+  },
+  {
+   "check": "Hair: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Hair: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "triangle budget (LOD0)",
+   "ok": true,
+   "detail": "35602 triangles (budget 90000)"
+  },
+  {
+   "check": "texture exists: ulrich_Skin_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: ulrich_Eyes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: ulrich_Brows_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: ulrich_Lashes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: ulrich_Teeth_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: ulrich_Hair_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_male_casualsuit03_diffuse_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_male_casualsuit03_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_shoes01_diffuse_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_shoes01_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: ulrich_Softshell_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: ulrich_Softshell_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "every material is in the manifest",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "valid": true,
+ "build_seconds": 74.9
+}

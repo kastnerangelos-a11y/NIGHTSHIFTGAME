@@ -1,0 +1,163 @@
+{
+ "id": "bruno",
+ "num": 2,
+ "name": "Bruno (lorry driver)",
+ "role": "Truck driver",
+ "group": "customer",
+ "height": 1.78,
+ "materials": {
+  "bruno_Skin": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.38,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/bruno_Skin_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "bruno_Eyes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.88,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/bruno_Eyes_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "bruno_Brows": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/bruno_Brows_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "bruno_Lashes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/bruno_Lashes_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "bruno_Teeth": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.65,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/bruno_Teeth_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "bruno_Hair": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/bruno_Hair_Albedo.png",
+   "normal": "",
+   "mode": "cutout",
+   "twoSided": true,
+   "cutoff": 0.4
+  },
+  "bruno_Trousers": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.2,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/bruno_Trousers_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/mh_cargo_pants_norm_Normal.png",
+   "mode": "cutout",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "bruno_Boots": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mh_shoes03_diffuse_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "bruno_WorkJacket": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.2,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/bruno_WorkJacket_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/bruno_WorkJacket_Normal.png",
+   "mode": "opaque",
+   "twoSided": true,
+   "cutoff": 0.4
+  }
+ },
+ "objects": [
+  "bruno_Body",
+  "bruno_Outfit",
+  "bruno_Hair",
+  "bruno_Body_LOD1",
+  "bruno_Outfit_LOD1",
+  "bruno_Hair_LOD1",
+  "bruno_Body_LOD2",
+  "bruno_Outfit_LOD2",
+  "bruno_Hair_LOD2"
+ ],
+ "rest_face": {
+  "Friendly": 0.15
+ },
+ "never_blink": false,
+ "movement": {
+  "walk_speed": 1.15,
+  "posture": "broad, rolling",
+  "stride": 0.95,
+  "sway": 0.8,
+  "idle": "hands on hips, stretches back"
+ },
+ "triangles": 36238,
+ "triangles_lod": [
+  16303,
+  6519
+ ]
+}

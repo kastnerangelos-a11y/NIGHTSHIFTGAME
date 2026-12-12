@@ -1,0 +1,238 @@
+{
+ "id": "urs",
+ "num": 1,
+ "name": "Urs Bachmann",
+ "role": "Exhausted businessman",
+ "group": "customer",
+ "age": 45,
+ "height": 1.8,
+ "personality": "Sales rep on the way home from Zürich, three hours late. Polite on autopilot, phone in hand, wants coffee and silence.",
+ "movement": {
+  "walk_speed": 1.35,
+  "posture": "shoulders forward, head down",
+  "stride": 1.0,
+  "sway": 0.3,
+  "idle": "checks phone, rubs eyes"
+ },
+ "voice": "flat, quick Zürich dialect",
+ "triangles": 45286,
+ "triangles_lod": [
+  20377,
+  8149
+ ],
+ "meshes": [
+  "urs_Body",
+  "urs_Outfit",
+  "urs_Hair",
+  "urs_Body_LOD1",
+  "urs_Outfit_LOD1",
+  "urs_Hair_LOD1",
+  "urs_Body_LOD2",
+  "urs_Outfit_LOD2",
+  "urs_Hair_LOD2"
+ ],
+ "materials": [
+  "urs_Brows",
+  "urs_Eyes",
+  "urs_Hair",
+  "urs_Lashes",
+  "urs_Shoes",
+  "urs_Skin",
+  "urs_Suit",
+  "urs_Teeth"
+ ],
+ "textures": [
+  "Assets/_Project/Art/Models/Characters/Textures/mh_male_elegantsuit01_diffuse_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mh_shoes04_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mh_shoes04_diffuse_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/urs_Brows_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/urs_Eyes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/urs_Hair_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/urs_Lashes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/urs_Skin_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/urs_Teeth_Albedo.png"
+ ],
+ "shape_keys": [
+  "Blink",
+  "MouthOpen",
+  "Smile",
+  "Friendly",
+  "Tired",
+  "Confused",
+  "Nervous",
+  "Surprised",
+  "Concerned",
+  "Annoyed",
+  "Stare",
+  "Grin",
+  "V_AA",
+  "V_E",
+  "V_O",
+  "V_U",
+  "V_MBP",
+  "V_FV"
+ ],
+ "bones": 55,
+ "blend": "BlenderSource/Characters/Customers/urs.blend",
+ "fbx": "Assets/_Project/Art/Models/Characters/urs.fbx",
+ "prefab": "Assets/_Project/Resources/Characters/urs.prefab",
+ "sources": {
+  "body": "MakeHuman base mesh (CC0) via MPFB 2.0.18, skin 'middleage_caucasian_male'",
+  "hair": "short01",
+  "clothes": [
+   "male_elegantsuit01",
+   "shoes04"
+  ],
+  "tailored": []
+ },
+ "skin_vertices_removed": 11334,
+ "validation": [
+  {
+   "check": "humanoid bones present",
+   "ok": true,
+   "detail": "55 bones"
+  },
+  {
+   "check": "body mesh exists",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "facial shape keys present",
+   "ok": true,
+   "detail": "18 keys"
+  },
+  {
+   "check": "every expression moves the face",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "height matches the registry",
+   "ok": true,
+   "detail": "1.800 m (target 1.80)"
+  },
+  {
+   "check": "stands on the ground",
+   "ok": true,
+   "detail": "lowest point 0.000 m"
+  },
+  {
+   "check": "Body: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 12162"
+  },
+  {
+   "check": "Body: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Body: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Body: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 9335"
+  },
+  {
+   "check": "Outfit: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Outfit: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 2984"
+  },
+  {
+   "check": "Hair: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Hair: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "triangle budget (LOD0)",
+   "ok": true,
+   "detail": "45286 triangles (budget 90000)"
+  },
+  {
+   "check": "texture exists: urs_Skin_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: urs_Eyes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: urs_Brows_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: urs_Lashes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: urs_Teeth_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: urs_Hair_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_male_elegantsuit01_diffuse_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_shoes04_diffuse_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_shoes04_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "every material is in the manifest",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "valid": true,
+ "build_seconds": 89.3
+}

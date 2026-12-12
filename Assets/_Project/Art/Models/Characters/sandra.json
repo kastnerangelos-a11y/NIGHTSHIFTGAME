@@ -1,182 +1,163 @@
 {
  "id": "sandra",
+ "num": 13,
+ "name": "Sandra",
+ "role": "Story: day-shift colleague",
+ "group": "employee",
  "height": 1.66,
  "materials": {
-  "sandra_Face": {
-   "color": [
-    0.87,
-    0.72,
-    0.64
-   ],
-   "smoothness": 0.42,
-   "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/sandra_Face_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/sandra_Face_Normal.png"
-  },
-  "sandra_Lash": {
-   "color": [
-    0.05,
-    0.035,
-    0.03
-   ],
-   "smoothness": 0.3,
-   "metallic": 0.0,
-   "albedo": null,
-   "normal": null
-  },
   "sandra_Skin": {
    "color": [
-    0.87,
-    0.72,
-    0.64
+    1.0,
+    1.0,
+    1.0
    ],
-   "smoothness": 0.4,
+   "smoothness": 0.38,
    "metallic": 0.0,
    "albedo": "Assets/_Project/Art/Models/Characters/Textures/sandra_Skin_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/sandra_Skin_Normal.png"
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
   },
-  "sandra_Eye": {
+  "sandra_Eyes": {
    "color": [
-    1,
-    1,
-    1
+    1.0,
+    1.0,
+    1.0
    ],
    "smoothness": 0.88,
    "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/sandra_Eye_Albedo.png",
-   "normal": null
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/sandra_Eyes_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
   },
-  "sandra_Hair": {
+  "sandra_Brows": {
    "color": [
-    0.3400000035762787,
-    0.1899999976158142,
-    0.11999999731779099
-   ],
-   "smoothness": 0.55,
-   "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/sandra_hair_0_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/sandra_hair_0_Normal.png"
-  },
-  "sandra_Fleece": {
-   "color": [
-    0.07,
-    0.27,
-    0.17
-   ],
-   "smoothness": 0.05,
-   "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/sandra_fleece_1_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/sandra_fleece_1_Normal.png"
-  },
-  "sandra_zip": {
-   "color": [
-    0.08,
-    0.08,
-    0.09
-   ],
-   "smoothness": 0.65,
-   "metallic": 0.6,
-   "albedo": null,
-   "normal": null
-  },
-  "sandra_Fleece_Seam": {
-   "color": [
-    0.0504,
-    0.19440000000000002,
-    0.12240000000000001
-   ],
-   "smoothness": 0,
-   "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/sandra_fleece_1_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/sandra_fleece_1_Normal.png"
-  },
-  "sandra_Logo": {
-   "color": [
-    0.9,
-    0.9,
-    0.9
-   ],
-   "smoothness": 0.4,
-   "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/Rigiblick_Logo.png",
-   "normal": null
-  },
-  "sandra_NameTag": {
-   "color": [
-    0.92,
-    0.92,
-    0.9
-   ],
-   "smoothness": 0.6,
-   "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/NameTag.png",
-   "normal": null
-  },
-  "sandra_Trousers": {
-   "color": [
-    0.09,
-    0.09,
-    0.11
-   ],
-   "smoothness": 0.2,
-   "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/sandra_cotton_2_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/sandra_cotton_2_Normal.png"
-  },
-  "sandra_belt": {
-   "color": [
-    0.08,
-    0.06,
-    0.05
-   ],
-   "smoothness": 0.5,
-   "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/sandra_leather_3_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/sandra_leather_3_Normal.png"
-  },
-  "sandra_Trousers_Seam": {
-   "color": [
-    0.0648,
-    0.0648,
-    0.07919999999999999
-   ],
-   "smoothness": 0.15,
-   "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/sandra_cotton_2_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/sandra_cotton_2_Normal.png"
-  },
-  "sandra_Shoes": {
-   "color": [
-    0.05,
-    0.05,
-    0.05
-   ],
-   "smoothness": 0.5,
-   "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/sandra_leather_4_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/sandra_leather_4_Normal.png"
-  },
-  "sandra_Soles": {
-   "color": [
-    0.06,
-    0.06,
-    0.06
+    1.0,
+    1.0,
+    1.0
    ],
    "smoothness": 0.3,
    "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/sandra_rubber_5_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/sandra_rubber_5_Normal.png"
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/sandra_Brows_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "sandra_Lashes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/sandra_Lashes_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "sandra_Teeth": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.65,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/sandra_Teeth_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "sandra_Hair": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/sandra_Hair_Albedo.png",
+   "normal": "",
+   "mode": "cutout",
+   "twoSided": true,
+   "cutoff": 0.4
+  },
+  "sandra_Trousers": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.2,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/sandra_Trousers_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "sandra_Shoes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.55,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mh_shoes04_diffuse_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/mh_shoes04_Normal.png",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "sandra_StationFleece": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/sandra_StationFleece_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/sandra_StationFleece_Normal.png",
+   "mode": "opaque",
+   "twoSided": true,
+   "cutoff": 0.4
   }
  },
  "objects": [
   "sandra_Body",
-  "sandra_Head",
-  "sandra_Lids",
-  "sandra_Eyes",
+  "sandra_Outfit",
   "sandra_Hair",
-  "sandra_Fleece",
-  "sandra_Trousers",
-  "sandra_Shoes"
+  "sandra_Body_LOD1",
+  "sandra_Outfit_LOD1",
+  "sandra_Hair_LOD1",
+  "sandra_Body_LOD2",
+  "sandra_Outfit_LOD2",
+  "sandra_Hair_LOD2"
  ],
- "triangles": 72852
+ "rest_face": {
+  "Friendly": 0.3
+ },
+ "never_blink": false,
+ "movement": {
+  "walk_speed": 1.2,
+  "posture": "busy, upright",
+  "stride": 0.95,
+  "sway": 0.4,
+  "idle": "straightens things, hands on hips"
+ },
+ "triangles": 38018,
+ "triangles_lod": [
+  17106,
+  6839
+ ]
 }

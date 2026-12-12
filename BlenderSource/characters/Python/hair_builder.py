@@ -30,8 +30,8 @@ def skin_painter(base, spec):
         return None
     co = coords(base)
     le, re = landmark(base, "joint-l-eye"), landmark(base, "joint-r-eye")
-    mouth = landmark(base, "joint-mouth")
-    jaw = landmark(base, "joint-jaw")
+    mouth = landmark(base, "lips")                             # centre of the lips (joint-mouth is the jaw pivot inside the head)
+    jaw = landmark(base, "joint-jaw")                          # tip of the chin
     head = landmark(base, "joint-head")
     eye_mid = (le + re) / 2
     face_h = float(eye_mid[2] - mouth[2])                      # eye line to mouth: the unit for everything below
@@ -49,30 +49,30 @@ def skin_painter(base, spec):
     masks = {}
     if s.get("stubble", 0) > 0:
         # jaw, chin, upper lip: below the nose base, in front of the ears, above the Adam's apple
-        z_top = mouth[2] + face_h * 0.42
-        z_bot = mouth[2] - face_h * 1.35
-        zz = np.clip((z_top - co[:, 2]) / (face_h * 0.25), 0, 1) * np.clip((co[:, 2] - z_bot) / (face_h * 0.3), 0, 1)
-        fr = np.clip((jaw[1] + 0.035 - co[:, 1]) / 0.03, 0, 1)
-        lips = blob(mouth + np.array([0, -0.02, 0.0]), face_h * 0.42, 0.05, face_h * 0.2)
+        z_top = mouth[2] + face_h * 0.24
+        z_bot = jaw[2] - 0.035
+        zz = np.clip((z_top - co[:, 2]) / (face_h * 0.12), 0, 1) * np.clip((co[:, 2] - z_bot) / 0.025, 0, 1)
+        fr = np.clip((head[1] + 0.005 - co[:, 1]) / 0.03, 0, 1)        # in front of the ears
+        lips = blob(mouth + np.array([0, -0.005, 0.0]), face_h * 0.40, 0.04, face_h * 0.17)
         masks["stubble"] = zz * fr * (1 - np.clip(lips * 1.6, 0, 1)) * is_body * (np.abs(co[:, 0]) < face_h * 1.25)
     if s.get("tired", 0) > 0:
         m = np.zeros(len(co), np.float32)
         for e in (le, re):
-            m = np.maximum(m, blob(e + np.array([0, -0.012, -face_h * 0.22]), face_h * 0.36, 0.035, face_h * 0.2))
+            m = np.maximum(m, blob(e + np.array([0, -0.012, -face_h * 0.2]), face_h * 0.33, 0.035, face_h * 0.17))
         masks["tired"] = m * front
     if s.get("flush", 0) > 0:
         m = np.zeros(len(co), np.float32)
         for sx in (-1, 1):
-            m = np.maximum(m, blob(eye_mid + np.array([sx * face_h * 0.62, -0.03, -face_h * 0.62]), face_h * 0.42, 0.06, face_h * 0.36))
-        m = np.maximum(m, 0.7 * blob(eye_mid + np.array([0, -0.07, -face_h * 0.45]), face_h * 0.2, 0.04, face_h * 0.25))
+            m = np.maximum(m, blob(eye_mid + np.array([sx * face_h * 0.55, -0.03, -face_h * 0.5]), face_h * 0.4, 0.06, face_h * 0.33))
+        m = np.maximum(m, 0.7 * blob(eye_mid + np.array([0, -0.04, -face_h * 0.55]), face_h * 0.16, 0.04, face_h * 0.22))
         masks["flush"] = m * front
     if s.get("lips", None) is not None:
-        masks["lips"] = blob(mouth + np.array([0, -0.022, 0.0]), face_h * 0.36, 0.03, face_h * 0.15) * front
+        masks["lips"] = blob(mouth + np.array([0, -0.004, 0.0]), face_h * 0.40, 0.03, face_h * 0.17) * front
     if s.get("hollow", 0) > 0:
         m = np.zeros(len(co), np.float32)
         for sx in (-1, 1):
-            m = np.maximum(m, blob(mouth + np.array([sx * face_h * 0.72, -0.01, face_h * 0.25]), face_h * 0.3, 0.05, face_h * 0.45))
-            m = np.maximum(m, 0.8 * blob(np.array([sx * face_h * 0.95, eye_mid[1] + 0.03, eye_mid[2] + face_h * 0.15]), face_h * 0.25, 0.05, face_h * 0.4))
+            m = np.maximum(m, blob(mouth + np.array([sx * face_h * 0.6, 0.01, face_h * 0.3]), face_h * 0.3, 0.05, face_h * 0.4))
+            m = np.maximum(m, 0.8 * blob(np.array([sx * face_h * 0.95, eye_mid[1] + 0.03, eye_mid[2] + face_h * 0.3]), face_h * 0.25, 0.05, face_h * 0.35))
         masks["hollow"] = m * front
     tex = {k: mb.vertex_mask_to_uv(base, v, 512, blur=4) for k, v in masks.items()}
     rng = np.random.default_rng(spec.get("seed", 1))

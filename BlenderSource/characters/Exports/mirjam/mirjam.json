@@ -1,0 +1,259 @@
+{
+ "id": "mirjam",
+ "num": 7,
+ "name": "Mirjam",
+ "role": "Quiet woman",
+ "group": "customer",
+ "age": 30,
+ "height": 1.65,
+ "personality": "Speaks little, avoids eye contact, always buys the same tea. Not a ghost and not a clue - simply shy and alone at night.",
+ "movement": {
+  "walk_speed": 1.1,
+  "posture": "narrow, arms close",
+  "stride": 0.9,
+  "sway": 0.2,
+  "idle": "holds own elbow, looks at the floor"
+ },
+ "voice": "very quiet",
+ "triangles": 40006,
+ "triangles_lod": [
+  18001,
+  7199
+ ],
+ "meshes": [
+  "mirjam_Body",
+  "mirjam_Outfit",
+  "mirjam_Hair",
+  "mirjam_Body_LOD1",
+  "mirjam_Outfit_LOD1",
+  "mirjam_Hair_LOD1",
+  "mirjam_Body_LOD2",
+  "mirjam_Outfit_LOD2",
+  "mirjam_Hair_LOD2"
+ ],
+ "materials": [
+  "mirjam_Boots",
+  "mirjam_Brows",
+  "mirjam_Coat",
+  "mirjam_Eyes",
+  "mirjam_Hair",
+  "mirjam_Lashes",
+  "mirjam_Skin",
+  "mirjam_Teeth",
+  "mirjam_Trousers"
+ ],
+ "textures": [
+  "Assets/_Project/Art/Models/Characters/Textures/mh_BakedHairNORMAL_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mh_BootsAnkle-norm_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mirjam_Boots_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mirjam_Brows_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mirjam_Coat_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mirjam_Coat_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mirjam_Eyes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mirjam_Hair_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mirjam_Lashes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mirjam_Skin_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mirjam_Teeth_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mirjam_Trousers_Albedo.png"
+ ],
+ "shape_keys": [
+  "Blink",
+  "MouthOpen",
+  "Smile",
+  "Friendly",
+  "Tired",
+  "Confused",
+  "Nervous",
+  "Surprised",
+  "Concerned",
+  "Annoyed",
+  "Stare",
+  "Grin",
+  "V_AA",
+  "V_E",
+  "V_O",
+  "V_U",
+  "V_MBP",
+  "V_FV"
+ ],
+ "bones": 55,
+ "blend": "BlenderSource/Characters/Customers/mirjam.blend",
+ "fbx": "Assets/_Project/Art/Models/Characters/mirjam.fbx",
+ "prefab": "Assets/_Project/Resources/Characters/mirjam.prefab",
+ "sources": {
+  "body": "MakeHuman base mesh (CC0) via MPFB 2.0.18, skin 'young_caucasian_female'",
+  "hair": "toigo_blunt_bob_with_bangs",
+  "clothes": [
+   "toigo_wool_pants",
+   "toigo_ankle_boots_female"
+  ],
+  "tailored": [
+   "Coat"
+  ]
+ },
+ "skin_vertices_removed": 10254,
+ "validation": [
+  {
+   "check": "humanoid bones present",
+   "ok": true,
+   "detail": "55 bones"
+  },
+  {
+   "check": "body mesh exists",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "facial shape keys present",
+   "ok": true,
+   "detail": "18 keys"
+  },
+  {
+   "check": "every expression moves the face",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "height matches the registry",
+   "ok": true,
+   "detail": "1.650 m (target 1.65)"
+  },
+  {
+   "check": "stands on the ground",
+   "ok": true,
+   "detail": "lowest point 0.000 m"
+  },
+  {
+   "check": "Body: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 13242"
+  },
+  {
+   "check": "Body: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Body: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Body: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 4887"
+  },
+  {
+   "check": "Outfit: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Outfit: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 2665"
+  },
+  {
+   "check": "Hair: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Hair: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "triangle budget (LOD0)",
+   "ok": true,
+   "detail": "40006 triangles (budget 90000)"
+  },
+  {
+   "check": "texture exists: mirjam_Skin_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mirjam_Eyes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mirjam_Brows_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mirjam_Lashes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mirjam_Teeth_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mirjam_Hair_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_BakedHairNORMAL_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mirjam_Trousers_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mirjam_Boots_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_BootsAnkle-norm_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mirjam_Coat_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mirjam_Coat_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "every material is in the manifest",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "valid": true,
+ "build_seconds": 87.5
+}

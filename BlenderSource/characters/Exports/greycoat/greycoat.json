@@ -1,0 +1,237 @@
+{
+ "id": "greycoat",
+ "num": 18,
+ "name": "The man in the grey coat",
+ "role": "Horror: the silent visitor",
+ "group": "horror",
+ "age": 60,
+ "height": 1.92,
+ "personality": "Orders a coffee and does not drink it. Never the same night twice, never on the camera. Too tall for the door.",
+ "movement": {
+  "walk_speed": 0.75,
+  "posture": "too upright, glides",
+  "stride": 0.8,
+  "sway": 0.0,
+  "idle": "does not move at all"
+ },
+ "voice": "one word at most",
+ "triangles": 35278,
+ "triangles_lod": [
+  15874,
+  6349
+ ],
+ "meshes": [
+  "greycoat_Body",
+  "greycoat_Outfit",
+  "greycoat_Body_LOD1",
+  "greycoat_Outfit_LOD1",
+  "greycoat_Body_LOD2",
+  "greycoat_Outfit_LOD2"
+ ],
+ "materials": [
+  "greycoat_Brows",
+  "greycoat_Eyes",
+  "greycoat_GreyCoat",
+  "greycoat_Hat",
+  "greycoat_Lashes",
+  "greycoat_Shoes",
+  "greycoat_Skin",
+  "greycoat_Teeth",
+  "greycoat_Trousers"
+ ],
+ "textures": [
+  "Assets/_Project/Art/Models/Characters/Textures/greycoat_Brows_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/greycoat_Eyes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/greycoat_GreyCoat_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/greycoat_GreyCoat_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/greycoat_Hat_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/greycoat_Lashes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/greycoat_Skin_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/greycoat_Teeth_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/greycoat_Trousers_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mh_fedora_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mh_shoes04_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mh_shoes04_diffuse_Albedo.png"
+ ],
+ "shape_keys": [
+  "Blink",
+  "MouthOpen",
+  "Smile",
+  "Friendly",
+  "Tired",
+  "Confused",
+  "Nervous",
+  "Surprised",
+  "Concerned",
+  "Annoyed",
+  "Stare",
+  "Grin",
+  "V_AA",
+  "V_E",
+  "V_O",
+  "V_U",
+  "V_MBP",
+  "V_FV"
+ ],
+ "bones": 55,
+ "blend": "BlenderSource/Characters/Horror/greycoat.blend",
+ "fbx": "Assets/_Project/Art/Models/Characters/greycoat.fbx",
+ "prefab": "Assets/_Project/Resources/Characters/greycoat.prefab",
+ "sources": {
+  "body": "MakeHuman base mesh (CC0) via MPFB 2.0.18, skin 'old_caucasian_male'",
+  "hair": null,
+  "clothes": [
+   "toigo_wool_pants",
+   "shoes04",
+   "fedora01"
+  ],
+  "tailored": [
+   "GreyCoat"
+  ]
+ },
+ "skin_vertices_removed": 10373,
+ "validation": [
+  {
+   "check": "humanoid bones present",
+   "ok": true,
+   "detail": "55 bones"
+  },
+  {
+   "check": "body mesh exists",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "facial shape keys present",
+   "ok": true,
+   "detail": "18 keys"
+  },
+  {
+   "check": "every expression moves the face",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "height matches the registry",
+   "ok": true,
+   "detail": "1.920 m (target 1.92)"
+  },
+  {
+   "check": "stands on the ground",
+   "ok": true,
+   "detail": "lowest point 0.000 m"
+  },
+  {
+   "check": "Body: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 13123"
+  },
+  {
+   "check": "Body: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Body: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Body: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 5183"
+  },
+  {
+   "check": "Outfit: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Outfit: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "triangle budget (LOD0)",
+   "ok": true,
+   "detail": "35278 triangles (budget 90000)"
+  },
+  {
+   "check": "texture exists: greycoat_Skin_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: greycoat_Eyes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: greycoat_Brows_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: greycoat_Lashes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: greycoat_Teeth_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: greycoat_Trousers_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_shoes04_diffuse_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_shoes04_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: greycoat_Hat_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_fedora_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: greycoat_GreyCoat_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: greycoat_GreyCoat_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "every material is in the manifest",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "valid": true,
+ "build_seconds": 27.6
+}

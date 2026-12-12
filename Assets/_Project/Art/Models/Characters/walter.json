@@ -152,9 +152,9 @@
   "sway": 0.05,
   "idle": "motionless, no weight shift, no blinking"
  },
- "triangles": 44732,
+ "triangles": 43916,
  "triangles_lod": [
-  20128,
-  8050
+  19761,
+  7903
  ]
 }

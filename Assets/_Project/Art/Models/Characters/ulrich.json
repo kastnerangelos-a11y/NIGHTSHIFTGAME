@@ -1,161 +1,163 @@
 {
  "id": "ulrich",
+ "num": 8,
+ "name": "Herr Ulrich",
+ "role": "Local resident",
+ "group": "customer",
  "height": 1.76,
  "materials": {
-  "ulrich_Face": {
-   "color": [
-    0.8,
-    0.68,
-    0.6
-   ],
-   "smoothness": 0.42,
-   "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/ulrich_Face_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/ulrich_Face_Normal.png"
-  },
-  "ulrich_Lash": {
-   "color": [
-    0.05,
-    0.035,
-    0.03
-   ],
-   "smoothness": 0.3,
-   "metallic": 0.0,
-   "albedo": null,
-   "normal": null
-  },
   "ulrich_Skin": {
    "color": [
-    0.8,
-    0.68,
-    0.6
+    1.0,
+    1.0,
+    1.0
    ],
-   "smoothness": 0.4,
+   "smoothness": 0.38,
    "metallic": 0.0,
    "albedo": "Assets/_Project/Art/Models/Characters/Textures/ulrich_Skin_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/ulrich_Skin_Normal.png"
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
   },
-  "ulrich_Eye": {
+  "ulrich_Eyes": {
    "color": [
-    1,
-    1,
-    1
+    1.0,
+    1.0,
+    1.0
    ],
    "smoothness": 0.88,
    "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/ulrich_Eye_Albedo.png",
-   "normal": null
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/ulrich_Eyes_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
   },
-  "ulrich_Hair": {
+  "ulrich_Brows": {
    "color": [
-    0.36000001430511475,
-    0.33000001311302185,
-    0.30000001192092896
-   ],
-   "smoothness": 0.55,
-   "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/ulrich_hair_0_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/ulrich_hair_0_Normal.png"
-  },
-  "ulrich_Cap": {
-   "color": [
-    0.20000000298023224,
-    0.20999999344348907,
-    0.23000000417232513
-   ],
-   "smoothness": 0.2,
-   "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/ulrich_cotton_1_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/ulrich_cotton_1_Normal.png"
-  },
-  "ulrich_Softshell": {
-   "color": [
-    0.14,
-    0.3,
-    0.26
-   ],
-   "smoothness": 0.55,
-   "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/ulrich_nylon_2_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/ulrich_nylon_2_Normal.png"
-  },
-  "ulrich_zip": {
-   "color": [
-    0.08,
-    0.08,
-    0.09
-   ],
-   "smoothness": 0.65,
-   "metallic": 0.6,
-   "albedo": null,
-   "normal": null
-  },
-  "ulrich_Softshell_Seam": {
-   "color": [
-    0.1008,
-    0.216,
-    0.1872
-   ],
-   "smoothness": 0.5,
-   "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/ulrich_nylon_2_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/ulrich_nylon_2_Normal.png"
-  },
-  "ulrich_Jeans": {
-   "color": [
-    0.18,
-    0.24,
-    0.38
-   ],
-   "smoothness": 0.15,
-   "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/ulrich_denim_3_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/ulrich_denim_3_Normal.png"
-  },
-  "ulrich_Jeans_Seam": {
-   "color": [
-    0.1296,
-    0.17279999999999998,
-    0.2736
-   ],
-   "smoothness": 0.1,
-   "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/ulrich_denim_3_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/ulrich_denim_3_Normal.png"
-  },
-  "ulrich_Shoes": {
-   "color": [
-    0.3,
-    0.3,
-    0.32
-   ],
-   "smoothness": 0.5,
-   "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/ulrich_leather_4_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/ulrich_leather_4_Normal.png"
-  },
-  "ulrich_Soles": {
-   "color": [
-    0.06,
-    0.06,
-    0.06
+    1.0,
+    1.0,
+    1.0
    ],
    "smoothness": 0.3,
    "metallic": 0.0,
-   "albedo": "Assets/_Project/Art/Models/Characters/Textures/ulrich_rubber_5_Albedo.png",
-   "normal": "Assets/_Project/Art/Models/Characters/Textures/ulrich_rubber_5_Normal.png"
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/ulrich_Brows_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "ulrich_Lashes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/ulrich_Lashes_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "ulrich_Teeth": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.65,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/ulrich_Teeth_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "ulrich_Hair": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/ulrich_Hair_Albedo.png",
+   "normal": "",
+   "mode": "cutout",
+   "twoSided": true,
+   "cutoff": 0.4
+  },
+  "ulrich_ShirtJeans": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.2,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mh_male_casualsuit03_diffuse_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/mh_male_casualsuit03_Normal.png",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "ulrich_Shoes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mh_shoes01_diffuse_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/mh_shoes01_Normal.png",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "ulrich_Softshell": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.25,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/ulrich_Softshell_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/ulrich_Softshell_Normal.png",
+   "mode": "opaque",
+   "twoSided": true,
+   "cutoff": 0.4
   }
  },
  "objects": [
   "ulrich_Body",
-  "ulrich_Head",
-  "ulrich_Lids",
-  "ulrich_Eyes",
+  "ulrich_Outfit",
   "ulrich_Hair",
-  "ulrich_Cap",
-  "ulrich_Softshell",
-  "ulrich_Jeans",
-  "ulrich_Shoes"
+  "ulrich_Body_LOD1",
+  "ulrich_Outfit_LOD1",
+  "ulrich_Hair_LOD1",
+  "ulrich_Body_LOD2",
+  "ulrich_Outfit_LOD2",
+  "ulrich_Hair_LOD2"
  ],
- "triangles": 80110
+ "rest_face": {
+  "Friendly": 0.15
+ },
+ "never_blink": false,
+ "movement": {
+  "walk_speed": 1.1,
+  "posture": "belly first, unhurried",
+  "stride": 0.92,
+  "sway": 0.6,
+  "idle": "hands in pockets, leans on counter"
+ },
+ "triangles": 35602,
+ "triangles_lod": [
+  16018,
+  6405
+ ]
 }

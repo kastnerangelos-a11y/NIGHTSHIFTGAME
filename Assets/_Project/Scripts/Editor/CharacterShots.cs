@@ -13,7 +13,7 @@ namespace NightShift.EditorTools
     /// </summary>
     public static class CharacterShots
     {
-        static readonly string[] Order = { "sandra", "marco", "walter", "lea", "kaelin", "reto", "ulrich", "goran", "jasmin", "lorry", "office", "commuter" };
+        static readonly string[] Order = { "urs", "bruno", "nico", "kaelin", "selin", "reto", "mirjam", "ulrich", "hana", "dario", "goran", "jasmin", "sandra", "marco", "zgraggen", "walter", "lea", "greycoat", "reflection", "player" };
 
         [MenuItem("NightShift/Characters/Capture Verification Shots")]
         public static void Capture()
@@ -101,8 +101,8 @@ namespace NightShift.EditorTools
             Strip("kaelin", "Pay", 160f);
             Strip("jasmin", "Phone", 160f);
             Strip("walter", "Wait", 160f);
-            Strip("office", "PickUp", 120f);
-            Strip("commuter", "Sit", 120f);
+            Strip("urs", "PickUp", 120f);
+            Strip("nico", "Sit", 120f);
             Debug.Log("[Characters] verification shots written to " + dir);
         }
     }

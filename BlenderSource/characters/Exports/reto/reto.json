@@ -1,0 +1,253 @@
+{
+ "id": "reto",
+ "num": 6,
+ "name": "Reto",
+ "role": "Construction worker",
+ "group": "customer",
+ "age": 38,
+ "height": 1.8,
+ "personality": "Road crew on the A4 night works. Direct, tired, lives on energy drinks; decent under the gruffness.",
+ "movement": {
+  "walk_speed": 1.3,
+  "posture": "heavy, square",
+  "stride": 1.0,
+  "sway": 0.55,
+  "idle": "arms crossed, shifts feet"
+ },
+ "voice": "rough Schwyz dialect",
+ "triangles": 33932,
+ "triangles_lod": [
+  15268,
+  6106
+ ],
+ "meshes": [
+  "reto_Body",
+  "reto_Outfit",
+  "reto_Hair",
+  "reto_Body_LOD1",
+  "reto_Outfit_LOD1",
+  "reto_Hair_LOD1",
+  "reto_Body_LOD2",
+  "reto_Outfit_LOD2",
+  "reto_Hair_LOD2"
+ ],
+ "materials": [
+  "reto_Boots",
+  "reto_Brows",
+  "reto_Eyes",
+  "reto_Hair",
+  "reto_HiVisJacket",
+  "reto_Lashes",
+  "reto_Skin",
+  "reto_Teeth",
+  "reto_WorkTrousers"
+ ],
+ "textures": [
+  "Assets/_Project/Art/Models/Characters/Textures/mh_cargo_pants_norm_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/mh_shoes03_diffuse_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/reto_Brows_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/reto_Eyes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/reto_Hair_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/reto_HiVisJacket_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/reto_HiVisJacket_Normal.png",
+  "Assets/_Project/Art/Models/Characters/Textures/reto_Lashes_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/reto_Skin_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/reto_Teeth_Albedo.png",
+  "Assets/_Project/Art/Models/Characters/Textures/reto_WorkTrousers_Albedo.png"
+ ],
+ "shape_keys": [
+  "Blink",
+  "MouthOpen",
+  "Smile",
+  "Friendly",
+  "Tired",
+  "Confused",
+  "Nervous",
+  "Surprised",
+  "Concerned",
+  "Annoyed",
+  "Stare",
+  "Grin",
+  "V_AA",
+  "V_E",
+  "V_O",
+  "V_U",
+  "V_MBP",
+  "V_FV"
+ ],
+ "bones": 55,
+ "blend": "BlenderSource/Characters/Customers/reto.blend",
+ "fbx": "Assets/_Project/Art/Models/Characters/reto.fbx",
+ "prefab": "Assets/_Project/Resources/Characters/reto.prefab",
+ "sources": {
+  "body": "MakeHuman base mesh (CC0) via MPFB 2.0.18, skin 'middleage_caucasian_male'",
+  "hair": "short04",
+  "clothes": [
+   "cortu_cargo_pants",
+   "shoes03"
+  ],
+  "tailored": [
+   "HiVisJacket"
+  ]
+ },
+ "skin_vertices_removed": 10340,
+ "validation": [
+  {
+   "check": "humanoid bones present",
+   "ok": true,
+   "detail": "55 bones"
+  },
+  {
+   "check": "body mesh exists",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "facial shape keys present",
+   "ok": true,
+   "detail": "18 keys"
+  },
+  {
+   "check": "every expression moves the face",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "height matches the registry",
+   "ok": true,
+   "detail": "1.800 m (target 1.80)"
+  },
+  {
+   "check": "stands on the ground",
+   "ok": true,
+   "detail": "lowest point 0.000 m"
+  },
+  {
+   "check": "Body: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 13156"
+  },
+  {
+   "check": "Body: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Body: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Body: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 4021"
+  },
+  {
+   "check": "Outfit: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Outfit: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Outfit: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: skin weights (max 4, none missing)",
+   "ok": true,
+   "detail": "max 4 influences, 0 unweighted of 865"
+  },
+  {
+   "check": "Hair: only bone vertex groups",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Hair: has UVs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Hair: has materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "triangle budget (LOD0)",
+   "ok": true,
+   "detail": "33932 triangles (budget 90000)"
+  },
+  {
+   "check": "texture exists: reto_Skin_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: reto_Eyes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: reto_Brows_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: reto_Lashes_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: reto_Teeth_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: reto_Hair_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: reto_WorkTrousers_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_cargo_pants_norm_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: mh_shoes03_diffuse_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: reto_HiVisJacket_Albedo.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "texture exists: reto_HiVisJacket_Normal.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "every material is in the manifest",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "valid": true,
+ "build_seconds": 77.2
+}

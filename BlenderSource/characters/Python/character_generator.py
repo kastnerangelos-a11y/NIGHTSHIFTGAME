@@ -83,11 +83,16 @@ def build(cid, render=True):
     clothes = []
     for item in spec.get("outfit", []) + spec.get("accessories", []):
         clothes.append(clothing_builder.add_pack_item(base, cid, item, manifest))
+    under = clothes[:len(spec.get("outfit", []))]
     hidden = []
     for g in spec.get("tailored", []):
         ob, region = clothing_builder.tailor(base, rig, cid, dict(g, seed=spec["seed"]), manifest)
         clothes.append(ob)
         hidden += clothing_builder.hidden_body_verts(base, rig, region)
+        for u in under:
+            n = clothing_builder.trim_under(u, base, rig, region)
+            if n:
+                print(f"[character] {cid}: {u.name}: {n} vertices under {g['part']} removed")
 
     # facial shape keys (after everything that reads the base mesh's rest shape)
     keys = face_builder.build_expressions(base)

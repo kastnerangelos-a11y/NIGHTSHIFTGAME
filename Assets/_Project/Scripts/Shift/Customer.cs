@@ -190,7 +190,7 @@ namespace NightShift.Shift
                         && !SaveSystem.SaveManager.HasFlag("talked_" + p.conversation);
             if (!talk)
             {
-                Say(p.greeting);
+                Say(p.greeting, 4f, "Friendly");
                 if (!string.IsNullOrEmpty(p.request)) { yield return new WaitForSeconds(2.2f); Say(p.request, 5f); }
             }
 
@@ -210,7 +210,7 @@ namespace NightShift.Shift
                     }
                 }
                 waited += Time.deltaTime;
-                if (!nagged && waited > p.patience * 0.45f && !DialogueUI.Active) { nagged = true; Say(p.nag); }
+                if (!nagged && waited > p.patience * 0.45f && !DialogueUI.Active) { nagged = true; Say(p.nag, 4f, "Annoyed"); }
                 if (!p.strange && body.anim && waited > shift && !DialogueUI.Active)
                 {
                     shift = waited + Random.Range(9f, 17f);
@@ -225,14 +225,14 @@ namespace NightShift.Shift
             if (Served && body.anim) { body.anim.Play("Pay", 0.2f); yield return new WaitForSeconds(2.4f); }
             if (!Served)
             {
-                Say(p.angry);
+                Say(p.angry, 4f, "Annoyed");
                 reg?.CustomerLeft(this);
                 ShiftManager.Instance?.CustomerWalkedOut();
             }
             else
             {
                 yield return new WaitForSeconds(0.8f);
-                if (string.IsNullOrEmpty(p.conversation)) Say(p.farewell);
+                if (string.IsNullOrEmpty(p.conversation)) Say(p.farewell, 4f, "Smile");
             }
             yield return Depart(nav, origin);
         }
@@ -290,12 +290,14 @@ namespace NightShift.Shift
                 Destroy(gameObject);
             }
         }
-        private void Say(string line, float seconds = 4f)
+        private void Say(string line, float seconds = 4f, string mood = null)
         {
             if (string.IsNullOrEmpty(line)) return;
             if (player != null && Vector3.Distance(player.position, transform.position) > 14f) return;
             HUD.Subtitle(Profile.name, line, seconds);
             body?.face?.Speak(Mathf.Min(seconds, 0.6f + line.Length * 0.055f));
+            // the face goes with the line; the strange ones keep their own face
+            if (mood != null && !Profile.strange) body?.face?.Express(mood, 0.8f, seconds);
         }
 
         private void Update()

@@ -169,9 +169,9 @@
   "sway": 0.35,
   "idle": "shifts weight, clasps handbag"
  },
- "triangles": 43124,
+ "triangles": 42324,
  "triangles_lod": [
-  19404,
-  7760
+  19044,
+  7615
  ]
 }

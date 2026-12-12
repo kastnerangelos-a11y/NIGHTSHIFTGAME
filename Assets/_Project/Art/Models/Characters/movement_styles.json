@@ -1,0 +1,142 @@
+{
+ "urs": {
+  "lean": 6,
+  "head": 8,
+  "tilt": 0,
+  "arms": 0.8,
+  "pace": 1.05
+ },
+ "bruno": {
+  "lean": -4,
+  "head": 0,
+  "tilt": 0,
+  "arms": 1.0,
+  "pace": 0.9
+ },
+ "nico": {
+  "lean": 2,
+  "head": -3,
+  "tilt": 0,
+  "arms": 1.15,
+  "pace": 1.15
+ },
+ "kaelin": {
+  "lean": 11,
+  "head": 3,
+  "tilt": 0,
+  "arms": 0.6,
+  "pace": 0.75
+ },
+ "selin": {
+  "lean": 1,
+  "head": 2,
+  "tilt": 0,
+  "arms": 0.9,
+  "pace": 1.0
+ },
+ "reto": {
+  "lean": 3,
+  "head": 2,
+  "tilt": 0,
+  "arms": 1.0,
+  "pace": 1.0
+ },
+ "mirjam": {
+  "lean": 4,
+  "head": 11,
+  "tilt": 0,
+  "arms": 0.45,
+  "pace": 0.88
+ },
+ "ulrich": {
+  "lean": -5,
+  "head": 0,
+  "tilt": 0,
+  "arms": 0.85,
+  "pace": 0.85
+ },
+ "hana": {
+  "lean": 0,
+  "head": -4,
+  "tilt": 3,
+  "arms": 1.0,
+  "pace": 0.98
+ },
+ "dario": {
+  "lean": 5,
+  "head": 0,
+  "tilt": 0,
+  "arms": 1.1,
+  "pace": 1.2
+ },
+ "goran": {
+  "lean": 2,
+  "head": 3,
+  "tilt": 0,
+  "arms": 0.95,
+  "pace": 0.97
+ },
+ "jasmin": {
+  "lean": -2,
+  "head": 0,
+  "tilt": 2,
+  "arms": 1.0,
+  "pace": 1.0
+ },
+ "sandra": {
+  "lean": 1,
+  "head": 0,
+  "tilt": 0,
+  "arms": 1.0,
+  "pace": 0.95
+ },
+ "marco": {
+  "lean": 4,
+  "head": 5,
+  "tilt": 0,
+  "arms": 0.8,
+  "pace": 1.02
+ },
+ "zgraggen": {
+  "lean": -3,
+  "head": -6,
+  "tilt": 0,
+  "arms": 0.5,
+  "pace": 0.98
+ },
+ "walter": {
+  "lean": 0,
+  "head": 7,
+  "tilt": 0,
+  "arms": 0.15,
+  "pace": 0.62
+ },
+ "lea": {
+  "lean": 3,
+  "head": 13,
+  "tilt": 9,
+  "arms": 0.05,
+  "pace": 0.55
+ },
+ "greycoat": {
+  "lean": -2,
+  "head": 0,
+  "tilt": 0,
+  "arms": 0.0,
+  "pace": 0.6
+ },
+ "reflection": {
+  "lean": 0,
+  "head": 0,
+  "tilt": -6,
+  "arms": 1.0,
+  "pace": 1.0
+ },
+ "player": {
+  "lean": 0,
+  "head": 0,
+  "tilt": 0,
+  "arms": 1.0,
+  "pace": 1.0
+ }
+}

@@ -15,10 +15,10 @@
   "idle": "motionless, no weight shift, no blinking"
  },
  "voice": "almost none",
- "triangles": 44732,
+ "triangles": 43916,
  "triangles_lod": [
-  20128,
-  8050
+  19761,
+  7903
  ],
  "meshes": [
   "walter_Body",
@@ -144,7 +144,7 @@
   {
    "check": "Outfit: skin weights (max 4, none missing)",
    "ok": true,
-   "detail": "max 4 influences, 0 unweighted of 9826"
+   "detail": "max 4 influences, 0 unweighted of 9420"
   },
   {
    "check": "Outfit: only bone vertex groups",
@@ -164,7 +164,7 @@
   {
    "check": "triangle budget (LOD0)",
    "ok": true,
-   "detail": "44732 triangles (budget 90000)"
+   "detail": "43916 triangles (budget 90000)"
   },
   {
    "check": "texture exists: walter_Skin_Albedo.png",
@@ -233,5 +233,5 @@
   }
  ],
  "valid": true,
- "build_seconds": 60.8
+ "build_seconds": 25.5
 }

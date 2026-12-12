@@ -103,6 +103,7 @@ namespace NightShift.Player
             camBaseY = standHeight - 0.12f;
 
             mouseSensitivity = PlayerPrefs.GetFloat("settings.mouseSensitivity", mouseSensitivity);
+            if (GetComponent<PlayerBody>() == null) gameObject.AddComponent<PlayerBody>();   // the visible first-person body
         }
 
         private void Start() => SetInputEnabled(true);

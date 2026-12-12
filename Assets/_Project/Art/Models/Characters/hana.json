@@ -1,0 +1,163 @@
+{
+ "id": "hana",
+ "num": 9,
+ "name": "Hana (tourist)",
+ "role": "Tourist",
+ "group": "customer",
+ "height": 1.62,
+ "materials": {
+  "hana_Skin": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.38,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/hana_Skin_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "hana_Eyes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.88,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/hana_Eyes_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "hana_Brows": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/hana_Brows_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "hana_Lashes": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/hana_Lashes_Albedo.png",
+   "normal": "",
+   "mode": "fade",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "hana_Teeth": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.65,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/hana_Teeth_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "hana_Hair": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/hana_Hair_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/mh_BakedHairNORMAL_Normal.png",
+   "mode": "cutout",
+   "twoSided": true,
+   "cutoff": 0.4
+  },
+  "hana_Trousers": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.2,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/hana_Trousers_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/mh_cargo_pants_norm_Normal.png",
+   "mode": "cutout",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "hana_Sneakers": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/mh_shoes06_diffuse_Albedo.png",
+   "normal": "",
+   "mode": "opaque",
+   "twoSided": false,
+   "cutoff": 0.4
+  },
+  "hana_RainJacket": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "albedo": "Assets/_Project/Art/Models/Characters/Textures/hana_RainJacket_Albedo.png",
+   "normal": "Assets/_Project/Art/Models/Characters/Textures/hana_RainJacket_Normal.png",
+   "mode": "opaque",
+   "twoSided": true,
+   "cutoff": 0.4
+  }
+ },
+ "objects": [
+  "hana_Body",
+  "hana_Outfit",
+  "hana_Hair",
+  "hana_Body_LOD1",
+  "hana_Outfit_LOD1",
+  "hana_Hair_LOD1",
+  "hana_Body_LOD2",
+  "hana_Outfit_LOD2",
+  "hana_Hair_LOD2"
+ ],
+ "rest_face": {
+  "Friendly": 0.45
+ },
+ "never_blink": false,
+ "movement": {
+  "walk_speed": 1.25,
+  "posture": "light, curious",
+  "stride": 0.95,
+  "sway": 0.45,
+  "idle": "looks at shelves, turns on the spot"
+ },
+ "triangles": 34618,
+ "triangles_lod": [
+  15575,
+  6229
+ ]
+}

@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using NightShift.Core;
 using UnityEngine;
 
@@ -131,12 +131,24 @@ namespace NightShift.Shift
         };
 
         /// <summary>Nights 2–5: the regulars at their times plus a few strangers. Night 5 goes quiet after 03:00.</summary>
+        /// <summary>The area manager looks in once, unannounced, on the third night. An ordinary, unfriendly visit.</summary>
+        private static CustomerProfile Zgraggen(int minute) => new CustomerProfile
+        {
+            name = "Herr Zgraggen", model = "zgraggen", shiftMinute = minute, byCar = true, carColor = new Color(0.05f, 0.05f, 0.06f), pump = 2,
+            fuelLitres = 31.8f, basket = new[] { "coffee" }, paysCash = false,
+            greeting = "Grüezi. Zgraggen, Gebietsleitig. Ich lueg nur churz ine.",
+            request = "En Kafi. Und d Regal sind hoffentli ufgfüllt, wenn ich s nöchscht Mol chume.",
+            farewell = "Guet. Wiitermache.", nag = "Ich ha nöd de ganz Abig Zyt.", angry = "Das gaht i Rapport.",
+            height = 1.78f, walkSpeed = 1.25f, patience = 70f, browseStops = 2,
+        };
+
         private static List<CustomerProfile> StoryNight(int day)
         {
             var list = new List<CustomerProfile> { Kaelin(10, day), Reto(100, day), Ulrich(150, day) };
             if (day == 2 || day == 3) list.Add(Walter(day == 2 ? 120 : 130, day));
             if (day == 2 || day == 4) list.Add(Goran(435, day));
             if (day == 5) list.Add(Jasmin(180, day));
+            if (day == 3) list.Add(Zgraggen(55));
             foreach (var p in RandomNight(day))
             {
                 if (list.Count >= 8) break;

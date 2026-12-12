@@ -15,29 +15,32 @@ namespace NightShift.Shift
         public NightShift.Characters.NpcFace face;
         public bool Rigged => anim != null;
 
-        static readonly string[] GenericPool = { "office", "commuter" };
+        // anonymous customers of the random pool: ordinary people of the cast (BlenderSource/Characters/Python)
+        static readonly string[] GenericPool = { "urs", "mirjam", "hana", "nico", "dario", "selin" };
 
-        /// <summary>Which Blender character plays this profile.</summary>
+        /// <summary>Which Blender character plays this profile (ids from character_registry.py).</summary>
         public static string ModelFor(CustomerProfile p)
         {
             if (!string.IsNullOrEmpty(p.model)) return p.model;
             string n = (p.name ?? "").ToLowerInvariant();
             if (n.Contains("sandra")) return "sandra";
             if (n.Contains("marco")) return "marco";
+            if (n.Contains("zgraggen")) return "zgraggen";
             if (n.Contains("raincoat") || n.Contains("walter")) return "walter";
+            if (n.Contains("grey coat")) return "greycoat";
             if (n.Contains("kälin") || n.Contains("kaelin")) return "kaelin";
             if (n.Contains("reto")) return "reto";
-            if (n.Contains("ulrich")) return "ulrich";
+            if (n.Contains("ulrich") || n.Contains("bühler")) return "ulrich";
             if (n.Contains("goran")) return "goran";
             if (n.Contains("jasmin")) return "jasmin";
-            if (n.Contains("lorry")) return "lorry";
+            if (n.Contains("lorry") || n.Contains("baker")) return "bruno";
             if (p.longHair && p.barefoot) return "lea";
-            if (n.Contains("grey coat") || n.Contains("tradesman")) return "office";
-            if (n.Contains("nurse") || n.Contains("jogger")) return "commuter";
+            if (n.Contains("tradesman")) return "dario";
+            if (n.Contains("nurse")) return "selin";
+            if (n.Contains("jogger")) return "nico";
             int h = 0; foreach (char ch in n) h = h * 31 + ch;
             return GenericPool[Mathf.Abs(h) % GenericPool.Length];
         }
-
         static readonly System.Collections.Generic.Dictionary<string, GameObject> cache = new System.Collections.Generic.Dictionary<string, GameObject>();
 
         static GameObject Prefab(string id)
@@ -68,7 +71,8 @@ namespace NightShift.Shift
                 var hd = anim.GetBoneTransform(HumanBodyBones.Head);
                 if (hd) modelH = Mathf.Max(1.2f, hd.position.y - go.transform.position.y + 0.12f);
             }
-            float s = Mathf.Clamp(p.height / modelH, 0.92f, 1.08f);
+            // characters of the MakeHuman pipeline are modelled at their true height (they carry a LODGroup)
+            float s = go.GetComponentInChildren<LODGroup>() ? 1f : Mathf.Clamp(p.height / modelH, 0.92f, 1.08f);
             go.transform.localScale = Vector3.one * s;
             foreach (var t in go.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = layer;
             b.root = go.transform;
@@ -86,7 +90,7 @@ namespace NightShift.Shift
                 {
                     var mats = r.sharedMaterials;
                     for (int i = 0; i < mats.Length; i++)
-                        if (mats[i] && mats[i].name.EndsWith("_Eye"))
+                        if (mats[i] && (mats[i].name.EndsWith("_Eye") || mats[i].name.EndsWith("_Eyes")))
                         {
                             var mpb = new MaterialPropertyBlock();
                             r.GetPropertyBlock(mpb, i);
