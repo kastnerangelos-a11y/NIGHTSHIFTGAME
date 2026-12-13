@@ -1,0 +1,45 @@
+{
+ "id": "prod_spirit_herb",
+ "name": "Alpengeist herbal spirit, 70 cl",
+ "category": "beverages",
+ "dims": [
+  0.0820000022649765,
+  0.0820000022649765,
+  0.27000001072883606
+ ],
+ "lo": [
+  -0.04100000113248825,
+  -0.04100000113248825,
+  0.0
+ ],
+ "hi": [
+  0.04100000113248825,
+  0.04100000113248825,
+  0.27000001072883606
+ ],
+ "tris": 600,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Drinks0"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.13500000536441803
+   ],
+   "size": [
+    0.0820000022649765,
+    0.0820000022649765,
+    0.27000001072883606
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "pick up / scan / restock",
+ "collider": "box"
+}

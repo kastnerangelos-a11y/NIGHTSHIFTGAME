@@ -1,0 +1,51 @@
+{
+ "id": "gondola_shelf",
+ "name": "Double-sided gondola shelf bay 1.25 m (empty, for restocking)",
+ "category": "shelves",
+ "dims": [
+  1.2504338026046753,
+  0.8886000514030457,
+  1.7599999904632568
+ ],
+ "lo": [
+  -0.6252169013023376,
+  -0.44429999589920044,
+  0.0
+ ],
+ "hi": [
+  0.6252169013023376,
+  0.4443000555038452,
+  1.7599999904632568
+ ],
+ "tris": 5456,
+ "lod1": 1964,
+ "materials": [
+  "Atlas_Signs0",
+  "PaintGreen",
+  "PaintGrey",
+  "PaintWhite",
+  "PlasticBlack",
+  "PlasticLight",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    2.9802322387695312e-08,
+    0.8799999952316284
+   ],
+   "size": [
+    1.2504338026046753,
+    0.8886000514030457,
+    1.7599999904632568
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "restock target: five levels per side",
+ "collider": "box"
+}

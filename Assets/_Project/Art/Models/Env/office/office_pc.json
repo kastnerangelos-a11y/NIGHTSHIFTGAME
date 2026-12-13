@@ -1,0 +1,60 @@
+{
+ "id": "office_pc",
+ "name": "Office computer: 24 inch monitor, tower, keyboard, mouse",
+ "category": "office",
+ "dims": [
+  0.7945000231266022,
+  0.5459056794643402,
+  0.47848319180775434
+ ],
+ "lo": [
+  -0.3725000023841858,
+  -0.257999986410141,
+  -0.0013400829629972577
+ ],
+ "hi": [
+  0.4220000207424164,
+  0.2879056930541992,
+  0.4771431088447571
+ ],
+ "tris": 11624,
+ "lod1": 4184,
+ "materials": [
+  "Atlas_Screens0",
+  "Atlas_Signs0",
+  "Chrome",
+  "LedAmber",
+  "LedBlue",
+  "LedGreen",
+  "PaintBlack",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticGlossBlack",
+  "PlasticGrey",
+  "Rubber",
+  "RubberGrey",
+  "ScreenOff",
+  "SteelBrushed",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.024750009179115295,
+    0.014952853322029114,
+    0.2379015129408799
+   ],
+   "size": [
+    0.7945000231266022,
+    0.5459056794643402,
+    0.47848319180775434
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "use the computer (screen is the interaction target)",
+ "collider": "box"
+}

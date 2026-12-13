@@ -1,0 +1,89 @@
+{
+ "id": "pos_register",
+ "name": "POS cash register: touch terminal, cash drawer, customer display",
+ "category": "checkout",
+ "dims": [
+  0.4764999747276306,
+  0.4299999922513962,
+  0.48197251558303833
+ ],
+ "lo": [
+  -0.20899999141693115,
+  -0.2199999988079071,
+  0.0
+ ],
+ "hi": [
+  0.26749998331069946,
+  0.20999999344348907,
+  0.48197251558303833
+ ],
+ "tris": 8828,
+ "lod1": 3176,
+ "materials": [
+  "Atlas_Screens0",
+  "Atlas_Signs0",
+  "Brass",
+  "Chrome",
+  "LedGreen",
+  "PaintAnthracite",
+  "Paper",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticGlossBlack",
+  "PlasticGrey",
+  "Rubber",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.031249992549419403,
+    0.0,
+    0.24098625779151917
+   ],
+   "size": [
+    0.4724999815225601,
+    0.41999998688697815,
+    0.48197251558303833
+   ]
+  },
+  {
+   "part": "drawer",
+   "center": [
+    -0.00849999487400055,
+    -0.012499995529651642,
+    0.0579999964684248
+   ],
+   "size": [
+    0.4009999930858612,
+    0.4150000065565109,
+    0.08399999514222145
+   ]
+  }
+ ],
+ "parts": {
+  "drawer": {
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    -0.3,
+    0
+   ]
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "cash drawer slides open (part drawer, 0.30 m); screen shows the sale",
+ "collider": "box"
+}

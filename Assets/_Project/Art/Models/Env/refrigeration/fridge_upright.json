@@ -1,0 +1,84 @@
+{
+ "id": "fridge_upright",
+ "name": "Upright glass-door drinks refrigerator (empty, for restocking)",
+ "category": "refrigeration",
+ "dims": [
+  0.7000000476837158,
+  0.7540000081062317,
+  2.0
+ ],
+ "lo": [
+  -0.3500000238418579,
+  -0.4039999842643738,
+  0.0
+ ],
+ "hi": [
+  0.3500000238418579,
+  0.3500000238418579,
+  2.0
+ ],
+ "tris": 6928,
+ "lod1": 2492,
+ "materials": [
+  "Atlas_Screens0",
+  "Atlas_Signs0",
+  "Chrome",
+  "GlassFridge",
+  "LightCool",
+  "PaintAnthracite",
+  "PaintWhite",
+  "PlasticBlack",
+  "PlasticGlossBlack",
+  "PlasticWhite",
+  "Rubber",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.003642469644546509,
+    1.0
+   ],
+   "size": [
+    0.7000000476837158,
+    0.7072849869728088,
+    2.0
+   ]
+  },
+  {
+   "part": "door",
+   "center": [
+    1.4901161193847656e-08,
+    -0.34949998557567596,
+    0.9850000292062759
+   ],
+   "size": [
+    0.6999999582767487,
+    0.10899999737739563,
+    1.6400000751018524
+   ]
+  }
+ ],
+ "parts": {
+  "door": {
+   "pivot": [
+    0.33799999999999997,
+    -0.325,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": 105,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "glass door opens on the right hinge (part door, 105 deg)",
+ "collider": "box"
+}

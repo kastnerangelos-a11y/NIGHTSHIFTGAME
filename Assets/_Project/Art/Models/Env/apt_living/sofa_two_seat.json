@@ -1,0 +1,88 @@
+{
+ "id": "sofa_two_seat",
+ "name": "Two-seat fabric sofa with loose cushions and a throw",
+ "category": "apt_living",
+ "dims": [
+  1.7259988188743591,
+  0.8853579163551331,
+  0.8128523230552673
+ ],
+ "lo": [
+  -0.8500000238418579,
+  -0.4300000071525574,
+  0.0
+ ],
+ "hi": [
+  0.8759987950325012,
+  0.4553579092025757,
+  0.8128523230552673
+ ],
+ "tris": 7120,
+ "lod1": 2562,
+ "materials": [
+  "FabricDark",
+  "FabricGrey",
+  "FabricMustard",
+  "FabricRed",
+  "WoodWalnut"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    0.01,
+    0.2
+   ],
+   "size": [
+    1.7,
+    0.86,
+    0.4
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0.33,
+    0.58
+   ],
+   "size": [
+    1.7,
+    0.24,
+    0.44
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    -0.755,
+    0,
+    0.42
+   ],
+   "size": [
+    0.19,
+    0.86,
+    0.44
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0.755,
+    0,
+    0.42
+   ],
+   "size": [
+    0.19,
+    0.86,
+    0.44
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "compound"
+}

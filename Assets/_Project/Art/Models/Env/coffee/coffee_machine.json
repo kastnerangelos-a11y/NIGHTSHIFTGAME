@@ -1,0 +1,58 @@
+{
+ "id": "coffee_machine",
+ "name": "Bean-to-cup self-service coffee machine",
+ "category": "coffee",
+ "dims": [
+  0.4125904142856598,
+  0.5150000154972076,
+  0.7310000061988831
+ ],
+ "lo": [
+  -0.2062952071428299,
+  -0.26500001549720764,
+  0.0
+ ],
+ "hi": [
+  0.2062952071428299,
+  0.25,
+  0.7310000061988831
+ ],
+ "tris": 9660,
+ "lod1": 3476,
+ "materials": [
+  "Atlas_Screens0",
+  "Atlas_Signs0",
+  "Chrome",
+  "ClearSmoke",
+  "CoffeeBeans",
+  "LedAmber",
+  "LedBlue",
+  "PaintAnthracite",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticGlossBlack",
+  "PlasticRed",
+  "Rubber",
+  "SteelBrushed"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.007500007748603821,
+    0.36550000309944153
+   ],
+   "size": [
+    0.4125904142856598,
+    0.5150000154972076,
+    0.7310000061988831
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "touch screen / buttons start a brew; cup stands on the drip tray",
+ "collider": "box"
+}
