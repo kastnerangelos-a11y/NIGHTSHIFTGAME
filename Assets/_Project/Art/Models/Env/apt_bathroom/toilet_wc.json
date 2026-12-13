@@ -1,0 +1,148 @@
+{
+ "id": "toilet_wc",
+ "name": "Close-coupled WC with cistern, seat and lid",
+ "category": "apt_bathroom",
+ "dims": [
+  0.3964126706123352,
+  0.7085500061511993,
+  0.8059999942779541
+ ],
+ "lo": [
+  -0.19499999284744263,
+  -0.361050009727478,
+  0.0
+ ],
+ "hi": [
+  0.20141267776489258,
+  0.3474999964237213,
+  0.8059999942779541
+ ],
+ "tris": 2900,
+ "lod1": 1450,
+ "materials": [
+  "AptWetScale",
+  "Ceramic",
+  "Chrome",
+  "PlasticWhite",
+  "Water"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    -0.08,
+    0.21
+   ],
+   "size": [
+    0.38,
+    0.56,
+    0.42
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0.26,
+    0.6
+   ],
+   "size": [
+    0.39,
+    0.18,
+    0.4
+   ]
+  },
+  {
+   "part": "flush",
+   "center": [
+    0.0,
+    0.25999999046325684,
+    0.8009999990463257
+   ],
+   "size": [
+    0.05121000483632088,
+    0.05199998617172241,
+    0.01
+   ]
+  },
+  {
+   "part": "seat",
+   "center": [
+    0.0,
+    -0.09999999403953552,
+    0.4089999943971634
+   ],
+   "size": [
+    0.37063997983932495,
+    0.5198000073432922,
+    0.01600000262260437
+   ]
+  },
+  {
+   "part": "lid",
+   "center": [
+    0.0,
+    -0.10000000894069672,
+    0.4300000071525574
+   ],
+   "size": [
+    0.3722800016403198,
+    0.5221000015735626,
+    0.02399998903274536
+   ]
+  }
+ ],
+ "parts": {
+  "flush": {
+   "pivot": [
+    0,
+    0.26,
+    0.8
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    0,
+    -0.006
+   ]
+  },
+  "seat": {
+   "pivot": [
+    0,
+    0.135,
+    0.41
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "angle": -95,
+   "slide": null
+  },
+  "lid": {
+   "pivot": [
+    0,
+    0.135,
+    0.42
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "angle": -100,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "seat (part seat, -95 deg about X at the rear hinge) and lid (part lid, -100 deg); flush button on the cistern (part flush, slides 6 mm down)",
+ "collider": "compound"
+}

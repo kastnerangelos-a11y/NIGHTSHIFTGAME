@@ -1,0 +1,49 @@
+{
+ "id": "hair_dryer",
+ "name": "Hair dryer with cable and plug, lying on its side",
+ "category": "apt_bathroom",
+ "dims": [
+  0.3875950425863266,
+  0.31520750373601913,
+  0.08137711323797703
+ ],
+ "lo": [
+  -0.1404999941587448,
+  -0.19420750439167023,
+  0.0010000001639127731
+ ],
+ "hi": [
+  0.2470950484275818,
+  0.12099999934434891,
+  0.0823771134018898
+ ],
+ "tris": 1792,
+ "lod1": 0,
+ "materials": [
+  "AptWetDryerRed",
+  "Brass",
+  "PlasticBlack",
+  "PlasticLight",
+  "Rubber"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.05329752713441849,
+    -0.03660375252366066,
+    0.04168855678290129
+   ],
+   "size": [
+    0.3875950425863266,
+    0.31520750373601913,
+    0.08137711323797703
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

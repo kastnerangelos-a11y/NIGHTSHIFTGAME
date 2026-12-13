@@ -4476,5 +4476,788 @@
    1.0
   ],
   "emissionMap": false
+ },
+ "AptWetSoapScum": {
+  "color": [
+   0.7,
+   0.78,
+   0.7
+  ],
+  "smoothness": 0.5,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.8,
+  "normalStrength": 0.3,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_paint_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_paint_Normal.png"
+ },
+ "AptWetMirror": {
+  "color": [
+   0.8,
+   0.84,
+   0.84
+  ],
+  "smoothness": 0.965,
+  "metallic": 1.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.8,
+  "normalStrength": 0.3,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false
+ },
+ "AptWetMouthwash": {
+  "color": [
+   0.1,
+   0.55,
+   0.5
+  ],
+  "smoothness": 0.9,
+  "metallic": 0.0,
+  "mode": "transparent",
+  "alpha": 0.7,
+  "tile": 0.5,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false
+ },
+ "AptWetBathWater": {
+  "color": [
+   0.2,
+   0.24,
+   0.23
+  ],
+  "smoothness": 0.96,
+  "metallic": 0.0,
+  "mode": "transparent",
+  "alpha": 0.88,
+  "tile": 0.5,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false
+ },
+ "AptWetCurtain": {
+  "color": [
+   0.78,
+   0.84,
+   0.83
+  ],
+  "smoothness": 0.65,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.2,
+  "normalStrength": 0.35,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Normal.png"
+ },
+ "AptWetCurtainMildew": {
+  "color": [
+   0.52,
+   0.55,
+   0.44
+  ],
+  "smoothness": 0.5,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.2,
+  "normalStrength": 0.35,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Normal.png"
+ },
+ "AptWetBathMat": {
+  "color": [
+   0.62,
+   0.56,
+   0.46
+  ],
+  "smoothness": 0.03,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.08,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_terry_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_terry_Normal.png"
+ },
+ "AptWetBathMatDamp": {
+  "color": [
+   0.42,
+   0.38,
+   0.31
+  ],
+  "smoothness": 0.08,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.08,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_terry_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_terry_Normal.png"
+ },
+ "AptWetRobe": {
+  "color": [
+   0.3,
+   0.38,
+   0.47
+  ],
+  "smoothness": 0.03,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.08,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_terry_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_terry_Normal.png"
+ },
+ "AptWetPowderCake": {
+  "color": [
+   0.8,
+   0.84,
+   0.9
+  ],
+  "smoothness": 0.1,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.8,
+  "normalStrength": 0.3,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_paint_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_paint_Normal.png"
+ },
+ "AptWetSoftenerPink": {
+  "color": [
+   0.85,
+   0.45,
+   0.6
+  ],
+  "smoothness": 0.7,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.2,
+  "normalStrength": 0.35,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Normal.png"
+ },
+ "AptWetSoapLilac": {
+  "color": [
+   0.55,
+   0.42,
+   0.7
+  ],
+  "smoothness": 0.9,
+  "metallic": 0.0,
+  "mode": "transparent",
+  "alpha": 0.75,
+  "tile": 0.5,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false
+ },
+ "AptWetSoapGreen": {
+  "color": [
+   0.55,
+   0.68,
+   0.52
+  ],
+  "smoothness": 0.65,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.8,
+  "normalStrength": 0.3,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_paint_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_paint_Normal.png"
+ },
+ "AptWetShampooGreen": {
+  "color": [
+   0.25,
+   0.5,
+   0.28
+  ],
+  "smoothness": 0.7,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.2,
+  "normalStrength": 0.35,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Normal.png"
+ },
+ "AptWetGelBlue": {
+  "color": [
+   0.2,
+   0.45,
+   0.75
+  ],
+  "smoothness": 0.75,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.2,
+  "normalStrength": 0.35,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Normal.png"
+ },
+ "AptWetCondCream": {
+  "color": [
+   0.9,
+   0.82,
+   0.62
+  ],
+  "smoothness": 0.7,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.2,
+  "normalStrength": 0.35,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Normal.png"
+ },
+ "AptWetCapBrown": {
+  "color": [
+   0.45,
+   0.25,
+   0.1
+  ],
+  "smoothness": 0.5,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.2,
+  "normalStrength": 0.35,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Normal.png"
+ },
+ "AptWetWrap": {
+  "color": [
+   0.8,
+   0.88,
+   0.95
+  ],
+  "smoothness": 0.9,
+  "metallic": 0.0,
+  "mode": "transparent",
+  "alpha": 0.25,
+  "tile": 0.5,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false
+ },
+ "AptWetClothYellow": {
+  "color": [
+   0.86,
+   0.74,
+   0.18
+  ],
+  "smoothness": 0.08,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.12,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_fabric_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_fabric_Normal.png"
+ },
+ "AptWetGelBottle": {
+  "color": [
+   0.1,
+   0.3,
+   0.6
+  ],
+  "smoothness": 0.7,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.2,
+  "normalStrength": 0.35,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Normal.png"
+ },
+ "AptWetHairGel": {
+  "color": [
+   0.2,
+   0.5,
+   0.8
+  ],
+  "smoothness": 0.9,
+  "metallic": 0.0,
+  "mode": "transparent",
+  "alpha": 0.6,
+  "tile": 0.5,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false
+ },
+ "AptWetDryerRed": {
+  "color": [
+   0.55,
+   0.1,
+   0.1
+  ],
+  "smoothness": 0.7,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.2,
+  "normalStrength": 0.35,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Normal.png"
+ },
+ "AptRoomsRibDark": {
+  "color": [
+   0.2,
+   0.2,
+   0.22
+  ],
+  "smoothness": 0.08,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.12,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_fabric_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_fabric_Normal.png"
+ },
+ "AptRoomsLaceTan": {
+  "color": [
+   0.55,
+   0.45,
+   0.28
+  ],
+  "smoothness": 0.08,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.12,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_fabric_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_fabric_Normal.png"
+ },
+ "AptRoomsChairBlack": {
+  "color": [
+   0.1,
+   0.1,
+   0.115
+  ],
+  "smoothness": 0.08,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.12,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_fabric_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_fabric_Normal.png"
+ },
+ "AptRoomsPadGrey": {
+  "color": [
+   0.16,
+   0.17,
+   0.19
+  ],
+  "smoothness": 0.55,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.2,
+  "normalStrength": 0.35,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Normal.png"
+ },
+ "AptRoomsLanYellow": {
+  "color": [
+   0.85,
+   0.72,
+   0.1
+  ],
+  "smoothness": 0.5,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.2,
+  "normalStrength": 0.35,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Normal.png"
+ },
+ "AptRoomsBlackBrown": {
+  "color": [
+   0.1,
+   0.085,
+   0.075
+  ],
+  "smoothness": 0.5,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.8,
+  "normalStrength": 0.3,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_paint_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_paint_Normal.png"
+ },
+ "AptRoomsLeafDry": {
+  "color": [
+   0.46,
+   0.36,
+   0.13
+  ],
+  "smoothness": 0.58,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.8,
+  "normalStrength": 0.3,
+  "twoSided": true,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_paint_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_paint_Normal.png"
+ },
+ "AptRoomsStem": {
+  "color": [
+   0.16,
+   0.28,
+   0.1
+  ],
+  "smoothness": 0.5,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.2,
+  "normalStrength": 0.35,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Normal.png"
+ },
+ "AptRoomsStemDry": {
+  "color": [
+   0.36,
+   0.28,
+   0.14
+  ],
+  "smoothness": 0.5,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.2,
+  "normalStrength": 0.35,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_plastic_Normal.png"
+ },
+ "AptRoomsArmchair": {
+  "color": [
+   0.33,
+   0.29,
+   0.24
+  ],
+  "smoothness": 0.08,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.12,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_fabric_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_fabric_Normal.png"
+ },
+ "AptRoomsArmchairWorn": {
+  "color": [
+   0.43,
+   0.39,
+   0.33
+  ],
+  "smoothness": 0.08,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.12,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_fabric_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_fabric_Normal.png"
+ },
+ "AptRoomsBlanketWool": {
+  "color": [
+   0.45,
+   0.3,
+   0.28
+  ],
+  "smoothness": 0.08,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.12,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_fabric_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_fabric_Normal.png"
+ },
+ "AptRoomsCushionMustard": {
+  "color": [
+   0.62,
+   0.45,
+   0.14
+  ],
+  "smoothness": 0.08,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.12,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_fabric_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_fabric_Normal.png"
+ },
+ "AptRoomsGrease": {
+  "color": [
+   0.62,
+   0.5,
+   0.3
+  ],
+  "smoothness": 0.7,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.8,
+  "normalStrength": 0.3,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_paint_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_paint_Normal.png"
+ },
+ "AptRoomsCrust": {
+  "color": [
+   0.66,
+   0.46,
+   0.22
+  ],
+  "smoothness": 0.2,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.8,
+  "normalStrength": 0.3,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_paint_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_paint_Normal.png"
+ },
+ "AptRoomsAsh": {
+  "color": [
+   0.42,
+   0.41,
+   0.4
+  ],
+  "smoothness": 0.05,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.8,
+  "normalStrength": 0.3,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_paint_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_paint_Normal.png"
+ },
+ "AptRoomsFilter": {
+  "color": [
+   0.78,
+   0.55,
+   0.28
+  ],
+  "smoothness": 0.2,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.8,
+  "normalStrength": 0.3,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_paint_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_paint_Normal.png"
+ },
+ "AptRoomsLighter": {
+  "color": [
+   0.15,
+   0.45,
+   0.85
+  ],
+  "smoothness": 0.9,
+  "metallic": 0.0,
+  "mode": "transparent",
+  "alpha": 0.8,
+  "tile": 0.5,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false
+ },
+ "AptRoomsCoffee": {
+  "color": [
+   0.07,
+   0.04,
+   0.02
+  ],
+  "smoothness": 0.92,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.5,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false
+ },
+ "AptRoomsMugYellow": {
+  "color": [
+   0.88,
+   0.7,
+   0.12
+  ],
+  "smoothness": 0.85,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.5,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false
+ },
+ "AptRoomsKetchup": {
+  "color": [
+   0.5,
+   0.05,
+   0.03
+  ],
+  "smoothness": 0.8,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.5,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false
+ },
+ "AptRoomsSwitchRed": {
+  "color": [
+   0.9,
+   0.1,
+   0.08
+  ],
+  "smoothness": 0.9,
+  "metallic": 0.0,
+  "mode": "transparent",
+  "alpha": 0.9,
+  "tile": 0.5,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "emission": [
+   1.0,
+   0.1,
+   0.06
+  ],
+  "emissionMap": false
+ },
+ "AptRoomsBoxFill": {
+  "color": [
+   0.2,
+   0.2,
+   0.21
+  ],
+  "smoothness": 0.08,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.12,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_fabric_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_fabric_Normal.png"
+ },
+ "AptRoomsRibbonRed": {
+  "color": [
+   0.7,
+   0.1,
+   0.1
+  ],
+  "smoothness": 0.08,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.12,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_fabric_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_fabric_Normal.png"
+ },
+ "AptWetWorktop": {
+  "color": [
+   0.7,
+   0.66,
+   0.57
+  ],
+  "smoothness": 0.68,
+  "metallic": 0.0,
+  "mode": "opaque",
+  "alpha": 1.0,
+  "tile": 0.8,
+  "normalStrength": 1.0,
+  "twoSided": false,
+  "smoothnessFromAlbedoAlpha": false,
+  "albedo": "Assets/_Project/Art/Models/Env/Textures/Env_stone_Albedo.png",
+  "normal": "Assets/_Project/Art/Models/Env/Textures/Env_stone_Normal.png"
  }
 }

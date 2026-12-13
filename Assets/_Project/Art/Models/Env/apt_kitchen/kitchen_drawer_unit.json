@@ -24,6 +24,7 @@
   "AptWetBagWhite",
   "AptWetFrontWhite",
   "AptWetTeaTowel",
+  "AptWetWorktop",
   "Cardboard",
   "FabricRed",
   "LaminateWhite",
@@ -34,7 +35,6 @@
   "PlasticDark",
   "PlasticGrey",
   "SteelBrushed",
-  "WorktopStone",
   "ZincShelf"
  ],
  "colliders": [

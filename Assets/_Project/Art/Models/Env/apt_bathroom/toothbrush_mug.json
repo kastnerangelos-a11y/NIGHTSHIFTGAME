@@ -1,0 +1,49 @@
+{
+ "id": "toothbrush_mug",
+ "name": "Tooth mug with two brushes and a squeezed toothpaste tube",
+ "category": "apt_bathroom",
+ "dims": [
+  0.16283778101205826,
+  0.13909023255109787,
+  0.19608468562364578
+ ],
+ "lo": [
+  -0.07143788784742355,
+  -0.07609011232852936,
+  -0.0006961598992347717
+ ],
+ "hi": [
+  0.0913998931646347,
+  0.06300012022256851,
+  0.195388525724411
+ ],
+ "tris": 1598,
+ "lod1": 0,
+ "materials": [
+  "Atlas_AptWet0",
+  "GlassFrosted",
+  "PlasticBlue",
+  "PlasticGreen",
+  "PlasticWhite"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.009981002658605576,
+    -0.006544996052980423,
+    0.09734618291258812
+   ],
+   "size": [
+    0.16283778101205826,
+    0.13909023255109787,
+    0.19608468562364578
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

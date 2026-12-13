@@ -1,0 +1,54 @@
+{
+ "id": "guitar_on_stand",
+ "name": "Acoustic guitar on a folding stand (strings a bit rusty)",
+ "category": "apt_living",
+ "dims": [
+  0.3791450262069702,
+  0.46355777978897095,
+  1.1258001327514648
+ ],
+ "lo": [
+  -0.1895725131034851,
+  -0.1515577733516693,
+  0.0
+ ],
+ "hi": [
+  0.1895725131034851,
+  0.31200000643730164,
+  1.1258001327514648
+ ],
+ "tris": 5038,
+ "lod1": 1812,
+ "materials": [
+  "Atlas_AptRooms0",
+  "Chrome",
+  "PaintBlack",
+  "PlasticBlack",
+  "PlasticLight",
+  "PlasticWhite",
+  "Rubber",
+  "SteelBrushed",
+  "WoodPine",
+  "WoodWalnut"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.08022111654281616,
+    0.5629000663757324
+   ],
+   "size": [
+    0.3791450262069702,
+    0.46355777978897095,
+    1.1258001327514648
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

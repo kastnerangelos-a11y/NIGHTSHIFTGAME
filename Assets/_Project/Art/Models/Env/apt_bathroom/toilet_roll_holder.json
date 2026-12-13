@@ -1,0 +1,34 @@
+{
+ "id": "toilet_roll_holder",
+ "name": "Chrome toilet roll holder with a roll, sheets hanging",
+ "category": "apt_bathroom",
+ "dims": [
+  0.14999999478459358,
+  0.12552091479301453,
+  0.22500000894069672
+ ],
+ "lo": [
+  -0.05999999865889549,
+  -0.12552091479301453,
+  0.0
+ ],
+ "hi": [
+  0.08999999612569809,
+  0.0,
+  0.22500000894069672
+ ],
+ "tris": 828,
+ "lod1": 0,
+ "materials": [
+  "Cardboard",
+  "Chrome",
+  "Paper",
+  "PlasticLight"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

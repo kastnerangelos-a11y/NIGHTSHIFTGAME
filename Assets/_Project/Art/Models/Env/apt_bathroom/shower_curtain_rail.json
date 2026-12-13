@@ -1,0 +1,34 @@
+{
+ "id": "shower_curtain_rail",
+ "name": "Shower curtain on a chrome rail, half drawn, mildew at the hem",
+ "category": "apt_bathroom",
+ "dims": [
+  1.75,
+  0.13007843866944313,
+  1.4683361053466797
+ ],
+ "lo": [
+  -0.875,
+  -0.082089364528656,
+  -1.4683361053466797
+ ],
+ "hi": [
+  0.875,
+  0.047989074140787125,
+  0.0
+ ],
+ "tris": 7044,
+ "lod1": 2534,
+ "materials": [
+  "AptWetCurtain",
+  "AptWetCurtainMildew",
+  "Chrome",
+  "PlasticWhite"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": true,
+ "interact": "",
+ "collider": "none"
+}

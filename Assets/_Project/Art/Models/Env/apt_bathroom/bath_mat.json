@@ -1,0 +1,32 @@
+{
+ "id": "bath_mat",
+ "name": "Terry bath mat, rumpled, one corner turned up",
+ "category": "apt_bathroom",
+ "dims": [
+  0.7008606791496277,
+  0.4517033100128174,
+  0.04001588560640812
+ ],
+ "lo": [
+  -0.35062435269355774,
+  -0.22595390677452087,
+  -0.002998529002070427
+ ],
+ "hi": [
+  0.35023632645606995,
+  0.2257494032382965,
+  0.03701735660433769
+ ],
+ "tris": 1352,
+ "lod1": 0,
+ "materials": [
+  "AptWetBathMat",
+  "AptWetBathMatDamp"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

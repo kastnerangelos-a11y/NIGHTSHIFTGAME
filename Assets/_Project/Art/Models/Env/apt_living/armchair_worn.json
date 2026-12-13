@@ -1,0 +1,88 @@
+{
+ "id": "armchair_worn",
+ "name": "Old upholstered armchair with a sagging seat, worn arms and a blanket over the back",
+ "category": "apt_living",
+ "dims": [
+  0.8500000238418579,
+  0.8928532004356384,
+  0.9089359641075134
+ ],
+ "lo": [
+  -0.42500001192092896,
+  -0.4000000059604645,
+  0.0
+ ],
+ "hi": [
+  0.42500001192092896,
+  0.49285319447517395,
+  0.9089359641075134
+ ],
+ "tris": 7748,
+ "lod1": 2788,
+ "materials": [
+  "AptRoomsArmchair",
+  "AptRoomsArmchairWorn",
+  "AptRoomsBlanketWool",
+  "FabricDark",
+  "WoodWalnut"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.22
+   ],
+   "size": [
+    0.84,
+    0.8,
+    0.44
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0.34,
+    0.66
+   ],
+   "size": [
+    0.6,
+    0.22,
+    0.48
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    -0.335,
+    0,
+    0.52
+   ],
+   "size": [
+    0.18,
+    0.8,
+    0.2
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0.335,
+    0,
+    0.52
+   ],
+   "size": [
+    0.18,
+    0.8,
+    0.2
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "compound"
+}

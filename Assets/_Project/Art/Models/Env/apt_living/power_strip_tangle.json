@@ -1,0 +1,36 @@
+{
+ "id": "power_strip_tangle",
+ "name": "Five-way power strip with plugs, a charger brick and a tangle of cables",
+ "category": "apt_living",
+ "dims": [
+  0.6027275025844574,
+  0.4051307439804077,
+  0.08000272954814136
+ ],
+ "lo": [
+  -0.31130483746528625,
+  -0.1627403050661087,
+  -0.00028160656802356243
+ ],
+ "hi": [
+  0.29142266511917114,
+  0.242390438914299,
+  0.0797211229801178
+ ],
+ "tris": 2786,
+ "lod1": 1392,
+ "materials": [
+  "AptRoomsSwitchRed",
+  "LedGreen",
+  "PlasticBlack",
+  "PlasticLight",
+  "PlasticWhite",
+  "Rubber"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "the rocker switch glows red",
+ "collider": "none"
+}

@@ -57,13 +57,16 @@ def xf(at=(0, 0, 0), rot=(0, 0, 0)):
     return Matrix.Translation(at) @ Euler([math.radians(a) for a in rot]).to_matrix().to_4x4()
 
 
-def _emit(name, bm, mat, at, rot, part_name, lock=False):
+def _emit(name, bm, mat, at, rot, part_name, lock=False, recalc=True):
     lay = bm.faces.layers.int.get("uvlock") or bm.faces.layers.int.new("uvlock")
     if lock:
         for f in bm.faces:
             f[lay] = 1
     bm.transform(xf(at, rot))
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    # Recalculating normals only makes sense for connected surfaces. For loose single faces (labels, screens,
+    # stickers) Blender's guess depends on position and flips them at random, so their built winding is kept.
+    if recalc and any(not e.is_boundary for e in bm.edges):
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me)
     bm.free()
@@ -191,8 +194,11 @@ def lathe(profile, at=(0, 0, 0), mat=None, seg=28, rot=(0, 0, 0), part="main", n
 
 
 def torus(R, r, at=(0, 0, 0), mat=None, seg=24, rseg=8, rot=(0, 0, 0), part="main", name="torus", arc=360.0):
+    closed = abs(arc - 360) < 1e-3
     pts = [(R * math.cos(math.radians(a)), R * math.sin(math.radians(a)), 0) for a in np.linspace(0, arc, seg + 1)]
-    return tube(pts, r, at, mat, seg=rseg, rot=rot, part=part, name=name, closed=abs(arc - 360) < 1e-3, smooth=0)
+    if closed:
+        pts = pts[:-1]          # the ring closes itself; a point at 360 deg would duplicate the first ring
+    return tube(pts, r, at, mat, seg=rseg, rot=rot, part=part, name=name, closed=closed, smooth=0)
 
 
 # ------------------------------------------------------------------------------------------------ outlines
@@ -388,7 +394,7 @@ def quad(w, h, at=(0, 0, 0), mat=None, uvrect=(0, 0, 1, 1), rot=(0, 0, 0), part=
         f2 = bm.faces.new(list(reversed(vs)))
         for l, c in zip(f2.loops, ((u0, v1), (u1, v1), (u1, v0), (u0, v0))):
             l[uv].uv = c
-    return _emit(name, bm, mat, at, rot, part, lock=True)
+    return _emit(name, bm, mat, at, rot, part, lock=True, recalc=False)   # built winding faces -Y; keep it
 
 
 def grille(w, h, n, at=(0, 0, 0), mat=None, depth=0.006, slat=None, rot=(0, 0, 0), part="main", name="grille", tilt=25,
@@ -444,7 +450,9 @@ def mapped_box(size, at, mat, rects, bevel=0.002, rot=(0, 0, 0), part="main", na
 # ------------------------------------------------------------------------------------------------ editing
 
 def cut(target, cutter, keep=False):
-    """Boolean difference: cutter is removed from target."""
+    """Boolean difference: cutter is removed from target. The cut faces get the target's first material."""
+    if target.data.materials and not cutter.data.materials:
+        cutter.data.materials.append(target.data.materials[0])
     m = target.modifiers.new("cut", 'BOOLEAN')
     m.operation = 'DIFFERENCE'
     m.object = cutter

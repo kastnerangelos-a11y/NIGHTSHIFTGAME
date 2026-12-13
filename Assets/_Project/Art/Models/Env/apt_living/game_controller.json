@@ -1,0 +1,40 @@
+{
+ "id": "game_controller",
+ "name": "Wired game controller",
+ "category": "apt_living",
+ "dims": [
+  0.2095150649547577,
+  0.21417158097028732,
+  0.063184954226017
+ ],
+ "lo": [
+  -0.10475753247737885,
+  -0.07131854444742203,
+  0.0
+ ],
+ "hi": [
+  0.10475753247737885,
+  0.1428530365228653,
+  0.063184954226017
+ ],
+ "tris": 2552,
+ "lod1": 1276,
+ "materials": [
+  "AptRoomsPadGrey",
+  "LedBlue",
+  "PlasticBlack",
+  "PlasticBlue",
+  "PlasticDark",
+  "PlasticGreen",
+  "PlasticRed",
+  "PlasticYellow",
+  "Rubber",
+  "RubberGrey"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

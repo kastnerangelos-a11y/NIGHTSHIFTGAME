@@ -1,0 +1,33 @@
+{
+ "id": "mug_coffee",
+ "name": "Yellow Rigiblick mug with cold coffee",
+ "category": "apt_living",
+ "dims": [
+  0.11633703857660294,
+  0.07999999821186066,
+  0.0949999988079071
+ ],
+ "lo": [
+  -0.03999999910593033,
+  -0.03999999910593033,
+  0.0
+ ],
+ "hi": [
+  0.07633703947067261,
+  0.03999999910593033,
+  0.0949999988079071
+ ],
+ "tris": 798,
+ "lod1": 0,
+ "materials": [
+  "AptRoomsCoffee",
+  "AptRoomsMugYellow",
+  "Atlas_AptRooms0"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

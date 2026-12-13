@@ -1,0 +1,148 @@
+{
+ "id": "washing_machine",
+ "name": "Front-loading washing machine with detergent box and softener on top",
+ "category": "apt_bathroom",
+ "dims": [
+  0.6000000238418579,
+  0.6150000095367432,
+  1.1100000143051147
+ ],
+ "lo": [
+  -0.30000001192092896,
+  -0.3149999976158142,
+  0.0
+ ],
+ "hi": [
+  0.30000001192092896,
+  0.30000001192092896,
+  1.1100000143051147
+ ],
+ "tris": 6126,
+ "lod1": 2202,
+ "materials": [
+  "AptWetApplianceWhite",
+  "AptWetPowderCake",
+  "AptWetSoftenerPink",
+  "Atlas_AptWet0",
+  "FabricBlue",
+  "FabricDark",
+  "FabricWhite",
+  "GlassClear",
+  "LaminateWhite",
+  "LedGreen",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticGrey",
+  "PlasticLight",
+  "PlasticWhite",
+  "RubberGrey",
+  "SteelBrushed",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.5550000071525574
+   ],
+   "size": [
+    0.6000000238418579,
+    0.6000000238418579,
+    1.1100000143051147
+   ]
+  },
+  {
+   "part": "dial",
+   "center": [
+    0.07500000298023224,
+    -0.3020000010728836,
+    0.7599999904632568
+   ],
+   "size": [
+    0.05317962169647217,
+    0.025999993085861206,
+    0.054000020027160645
+   ]
+  },
+  {
+   "part": "drawer",
+   "center": [
+    -0.19499999657273293,
+    -0.18399998545646667,
+    0.7599999904632568
+   ],
+   "size": [
+    0.17000000923871994,
+    0.23600000143051147,
+    0.09500002861022949
+   ]
+  },
+  {
+   "part": "door",
+   "center": [
+    -0.0064999982714653015,
+    -0.2549999952316284,
+    0.41999997198581696
+   ],
+   "size": [
+    0.4570000022649765,
+    0.11000001430511475,
+    0.4439999759197235
+   ]
+  }
+ ],
+ "parts": {
+  "dial": {
+   "pivot": [
+    0.075,
+    -0.29,
+    0.76
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": 320,
+   "slide": null
+  },
+  "drawer": {
+   "pivot": [
+    -0.19,
+    -0.29,
+    0.76
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    -0.18,
+    0
+   ]
+  },
+  "door": {
+   "pivot": [
+    -0.215,
+    -0.268,
+    0.42
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -110,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "porthole door (part door, -110 deg, hinge on the left), detergent drawer (part drawer, slides 0.18 m), programme dial (part dial, about Y)",
+ "collider": "box"
+}

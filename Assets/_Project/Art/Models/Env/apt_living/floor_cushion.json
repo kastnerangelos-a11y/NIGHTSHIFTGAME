@@ -1,0 +1,46 @@
+{
+ "id": "floor_cushion",
+ "name": "Square floor cushion with a button, piping and a carrying loop",
+ "category": "apt_living",
+ "dims": [
+  0.6595650613307953,
+  0.651717483997345,
+  0.18222688138484955
+ ],
+ "lo": [
+  -0.3258587419986725,
+  -0.3258587419986725,
+  0.0
+ ],
+ "hi": [
+  0.3337063193321228,
+  0.3258587419986725,
+  0.18222688138484955
+ ],
+ "tris": 1806,
+ "lod1": 902,
+ "materials": [
+  "AptRoomsCushionMustard",
+  "FabricDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.003923788666725159,
+    0.0,
+    0.09111344069242477
+   ],
+   "size": [
+    0.6595650613307953,
+    0.651717483997345,
+    0.18222688138484955
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

@@ -1,0 +1,49 @@
+{
+ "id": "pot_plant_neglected",
+ "name": "Neglected pot plant: drooping yellow leaves, dry stems, fallen leaves",
+ "category": "apt_living",
+ "dims": [
+  0.45712754130363464,
+  0.37902989983558655,
+  0.33191472897306085
+ ],
+ "lo": [
+  -0.20122629404067993,
+  -0.17959639430046082,
+  -0.00195810804143548
+ ],
+ "hi": [
+  0.2559012472629547,
+  0.19943350553512573,
+  0.32995662093162537
+ ],
+ "tris": 3348,
+ "lod1": 1674,
+ "materials": [
+  "AptRoomsLeafDry",
+  "AptRoomsStemDry",
+  "Leaf",
+  "PlasticWhite",
+  "Soil"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.1
+   ],
+   "size": [
+    0.23,
+    0.23,
+    0.2
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "compound"
+}

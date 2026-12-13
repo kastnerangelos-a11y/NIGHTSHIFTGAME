@@ -1,0 +1,47 @@
+{
+ "id": "toilet_brush",
+ "name": "Toilet brush in its holder",
+ "category": "apt_bathroom",
+ "dims": [
+  0.11877857148647308,
+  0.11999999731779099,
+  0.3999999761581421
+ ],
+ "lo": [
+  -0.05938928574323654,
+  -0.05999999865889549,
+  0.0
+ ],
+ "hi": [
+  0.05938928574323654,
+  0.05999999865889549,
+  0.3999999761581421
+ ],
+ "tris": 680,
+ "lod1": 0,
+ "materials": [
+  "AptWetBristle",
+  "PlasticLight",
+  "PlasticWhite"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.19999998807907104
+   ],
+   "size": [
+    0.11877857148647308,
+    0.11999999731779099,
+    0.3999999761581421
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

@@ -1,0 +1,48 @@
+{
+ "id": "towel_radiator",
+ "name": "Ladder towel radiator with thermostat valve, hand towel over a rung",
+ "category": "apt_bathroom",
+ "dims": [
+  0.5054985284805298,
+  0.11500000325031579,
+  1.2200000286102295
+ ],
+ "lo": [
+  -0.25099998712539673,
+  -0.11500000208616257,
+  0.0
+ ],
+ "hi": [
+  0.25449854135513306,
+  1.1641532182693481e-09,
+  1.2200000286102295
+ ],
+ "tris": 3624,
+ "lod1": 1812,
+ "materials": [
+  "Chrome",
+  "PaintWhite",
+  "PlasticWhite",
+  "Towel"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.001749277114868164,
+    -0.057500000461004674,
+    0.6100000143051147
+   ],
+   "size": [
+    0.5054985284805298,
+    0.11500000325031579,
+    1.2200000286102295
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

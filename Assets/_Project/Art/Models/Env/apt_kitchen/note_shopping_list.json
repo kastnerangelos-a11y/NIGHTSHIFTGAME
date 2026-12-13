@@ -1,0 +1,34 @@
+{
+ "id": "note_shopping_list",
+ "name": "Handwritten shopping list under a magnet, with an old receipt",
+ "category": "apt_kitchen",
+ "dims": [
+  0.1038476750254631,
+  0.009700000140583143,
+  0.16384024173021317
+ ],
+ "lo": [
+  -0.052161090075969696,
+  -0.009800000116229057,
+  -0.001840241253376007
+ ],
+ "hi": [
+  0.05168658494949341,
+  -9.999997564591467e-05,
+  0.16200000047683716
+ ],
+ "tris": 206,
+ "lod1": 0,
+ "materials": [
+  "Atlas_AptWet0",
+  "Paper",
+  "PlasticGrey",
+  "PlasticRed"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

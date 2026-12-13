@@ -1,0 +1,48 @@
+{
+ "id": "pot_plant_healthy",
+ "name": "Large-leaved pot plant in a terracotta pot (the one thing that gets looked after)",
+ "category": "apt_living",
+ "dims": [
+  1.21607506275177,
+  1.1177436113357544,
+  0.8944207429885864
+ ],
+ "lo": [
+  -0.6251420974731445,
+  -0.5315032005310059,
+  0.0
+ ],
+ "hi": [
+  0.5909329652786255,
+  0.5862404108047485,
+  0.8944207429885864
+ ],
+ "tris": 4406,
+ "lod1": 2202,
+ "materials": [
+  "AptRoomsStem",
+  "Leaf",
+  "Soil",
+  "Terracotta"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.15
+   ],
+   "size": [
+    0.34,
+    0.34,
+    0.3
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "compound"
+}

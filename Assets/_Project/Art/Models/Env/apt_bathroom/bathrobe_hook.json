@@ -1,0 +1,33 @@
+{
+ "id": "bathrobe_hook",
+ "name": "Bathrobe hanging on a wall hook",
+ "category": "apt_bathroom",
+ "dims": [
+  0.5666332840919495,
+  0.20063951797783375,
+  1.1580002477858216
+ ],
+ "lo": [
+  -0.28331664204597473,
+  -0.2006395161151886,
+  -0.0007994344923645258
+ ],
+ "hi": [
+  0.28331664204597473,
+  1.862645149230957e-09,
+  1.157200813293457
+ ],
+ "tris": 5728,
+ "lod1": 2062,
+ "materials": [
+  "AptWetRobe",
+  "Chrome",
+  "FabricWhite"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

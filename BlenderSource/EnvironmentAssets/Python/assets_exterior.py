@@ -995,17 +995,19 @@ def planter_box():
     T.box((W + 0.02, 0.012, 0.05), (0, -D / 2 - 0.004, H - 0.06), M("PaintGreen"), bevel=0.003, name="band")
     T.soft((W - 0.08, D - 0.08, 0.10), (0, 0, H - 0.07), M("Soil"), puff=0.5, wrinkle=0.012, seed=3, res=14, pinch=0.3, name="soil")
     leaf = M("Leaf")
-    dark = M.paint("ExteriorLeafDark", (0.07, 0.20, 0.07), rough=0.6)
+    dark = M.paint("ExteriorLeafCore", (0.015, 0.05, 0.015), rough=0.9)
+    mid = M.paint("ExteriorLeafMid", (0.05, 0.16, 0.05), rough=0.6, two_sided=True)
     rng = np.random.default_rng(12)
     blobs = [(-0.22, 0.0, 0.66, 0.25), (0.02, 0.01, 0.72, 0.27), (0.25, -0.01, 0.65, 0.24), (-0.08, 0.02, 0.56, 0.24), (0.14, 0.0, 0.55, 0.23)]
     for k, (x, y, z, r) in enumerate(blobs):
         prof = [(0, -r)] + [(r * math.cos(math.radians(a)) * (1 + 0.08 * math.sin(a * 0.31 + k)), r * math.sin(math.radians(a))) for a in range(-72, 73, 18)] + [(0, r)]
-        T.lathe(prof, (x, y, z), dark, seg=12, scale=(1, 0.72, 0.9), rot=(rng.uniform(-10, 10), rng.uniform(-10, 10), rng.uniform(0, 90)), name="foliage")
-        for i in range(34):
+        T.lathe(prof, (x, y, z), dark, seg=12, scale=(0.9, 0.65, 0.8), rot=(rng.uniform(-10, 10), rng.uniform(-10, 10), rng.uniform(0, 90)), name="foliage")
+        for i in range(120):
             a, b = rng.uniform(0, 2 * math.pi), rng.uniform(-0.5, 1.45)
             d = (math.cos(a) * math.cos(b), math.sin(a) * math.cos(b) * 0.72, math.sin(b) * 0.9)
-            p = (x + d[0] * r * 1.02, y + d[1] * r * 1.02, z + d[2] * r * 1.02)
-            T.quad(0.07, 0.045, p, leaf, (0, 0, 1, 1), rot=(rng.uniform(-70, 70), rng.uniform(-40, 40), math.degrees(a) + 90 + rng.uniform(-40, 40)), name="leaf")
+            f = r * rng.uniform(0.86, 1.03)
+            p = (x + d[0] * f, y + d[1] * f, z + d[2] * f)
+            T.quad(0.06, 0.04, p, leaf if i % 3 else mid, (0, 0, 1, 1), rot=(rng.uniform(-70, 70), rng.uniform(-40, 40), math.degrees(a) + 90 + rng.uniform(-40, 40)), name="leaf")
     T.cyl(0.018, 0.14, (0.0, 0.0, 0.43), M("WoodWalnut"), seg=7, bevel=0.002, name="stem")
     for k in range(4):
         T.cyl(0.004, 0.024, (rng.uniform(-0.42, 0.42), -0.13 + rng.uniform(-0.03, 0.03), 0.417), M("Paper"), seg=6, axis='x', bevel=0.0005, rot=(0, rng.uniform(-10, 10), rng.uniform(0, 180)), name="butt")

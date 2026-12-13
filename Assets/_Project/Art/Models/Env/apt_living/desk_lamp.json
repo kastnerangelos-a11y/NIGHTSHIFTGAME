@@ -1,0 +1,50 @@
+{
+ "id": "desk_lamp",
+ "name": "Spring-arm desk lamp, black, slightly dusty",
+ "category": "apt_living",
+ "dims": [
+  0.15800000727176666,
+  0.38595278561115265,
+  0.38100382685661316
+ ],
+ "lo": [
+  -0.07900000363588333,
+  -0.19851970672607422,
+  0.0
+ ],
+ "hi": [
+  0.07900000363588333,
+  0.18743307888507843,
+  0.38100382685661316
+ ],
+ "tris": 1290,
+ "lod1": 0,
+ "materials": [
+  "Chrome",
+  "LightWarm",
+  "PaintBlack",
+  "PlasticRed",
+  "Rubber",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.005543313920497894,
+    0.19050191342830658
+   ],
+   "size": [
+    0.15800000727176666,
+    0.38595278561115265,
+    0.38100382685661316
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "light source at the mouth of the shade",
+ "collider": "box"
+}

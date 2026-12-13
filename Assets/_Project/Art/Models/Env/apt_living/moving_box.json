@@ -1,0 +1,52 @@
+{
+ "id": "moving_box",
+ "name": "Cardboard moving box, never unpacked, labelled by hand, flaps open",
+ "category": "apt_living",
+ "dims": [
+  0.7402383685112,
+  0.36275890469551086,
+  0.4831699695205316
+ ],
+ "lo": [
+  -0.34176498651504517,
+  -0.18119999766349792,
+  -0.00020000000949949026
+ ],
+ "hi": [
+  0.3984733819961548,
+  0.18155890703201294,
+  0.4829699695110321
+ ],
+ "tris": 2348,
+ "lod1": 1174,
+ "materials": [
+  "AptRoomsBoxFill",
+  "AptRoomsTeeGrey",
+  "Atlas_AptRooms0",
+  "Cardboard",
+  "PaintBlack",
+  "Paper",
+  "Rubber",
+  "TapeBrown"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.02835419774055481,
+    0.00017945468425750732,
+    0.2413849847507663
+   ],
+   "size": [
+    0.7402383685112,
+    0.36275890469551086,
+    0.4831699695205316
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

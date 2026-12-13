@@ -24,12 +24,12 @@
   "AptWetBagWhite",
   "AptWetBowlOrange",
   "AptWetFrontWhite",
+  "AptWetWorktop",
   "PlasticBlack",
   "PlasticDark",
   "SteelBrushed",
   "SteelDark",
   "WoodPine",
-  "WorktopStone",
   "ZincShelf"
  ],
  "colliders": [

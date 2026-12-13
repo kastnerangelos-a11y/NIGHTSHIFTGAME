@@ -1,0 +1,35 @@
+{
+ "id": "plate_crumbs",
+ "name": "Dinner plate with crumbs, a crust and a knife",
+ "category": "apt_living",
+ "dims": [
+  0.2585757076740265,
+  0.2633366882801056,
+  0.02554292418062687
+ ],
+ "lo": [
+  -0.12928785383701324,
+  -0.13333669304847717,
+  0.0
+ ],
+ "hi": [
+  0.12928785383701324,
+  0.12999999523162842,
+  0.02554292418062687
+ ],
+ "tris": 1212,
+ "lod1": 0,
+ "materials": [
+  "AptRoomsCrust",
+  "AptRoomsKetchup",
+  "Ceramic",
+  "PlasticBlack",
+  "SteelBrushed"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

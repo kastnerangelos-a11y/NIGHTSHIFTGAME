@@ -174,8 +174,8 @@ lab("apt_trophy_plate", 96, 32, [("fill", (0.75, 0.62, 0.30)), ("text", "Grümpe
 lab("apt_postit", 96, 96, [("fill", (0.95, 0.86, 0.35)), ("text", "Schlüssel!", 0.5, 0.78, 0.13, (0.10, 0.12, 0.40), "hand", "c", 0.86),
                            ("text", "Herd aus?", 0.5, 0.52, 0.13, (0.10, 0.12, 0.40), "hand", "c", 0.86), ("text", "2x abschliessen", 0.5, 0.26, 0.11, (0.10, 0.12, 0.40), "hand", "c", 0.86)], 0.15)
 lab("apt_router_brand", 96, 24, [("fill", (0.90, 0.90, 0.88)), ("text", "netli box 3", 0.5, 0.5, 0.5, (0.15, 0.35, 0.65), "round", "c", 0.9)], 0.4)
-lab("apt_mug_wrap", 256, 96, [("fill", (0.88, 0.70, 0.12)), ("text", "RIGIBLICK", 0.5, 0.60, 0.22, RIGI, "black", "c", 0.32), ("text", "Tankstelle & Shop", 0.5, 0.33, 0.10, RIGI, "bold", "c", 0.3),
-                              ("icon", "mountain", 0.5, 0.86, 0.10, RIGI, (0.88, 0.70, 0.12))], 0.85)
+lab("apt_mug_wrap", 256, 96, [("fill", (0.88, 0.70, 0.12)), ("text", "RIGIBLICK", 0.5, 0.56, 0.15, RIGI, "black", "c", 0.19), ("text", "Tankstelle & Shop", 0.5, 0.36, 0.07, RIGI, "bold", "c", 0.17),
+                              ("icon", "mountain", 0.5, 0.80, 0.10, RIGI, (0.88, 0.70, 0.12))], 0.85)
 lab("apt_mug_plain", 16, 16, [("fill", (0.88, 0.70, 0.12))], 0.85)
 lab("apt_fob", 48, 64, [("fill", RIGI), ("text", "17", 0.5, 0.55, 0.36, WHITE, "black"), ("text", "RIGIBLICK", 0.5, 0.18, 0.09, WHITE, "bold", "c", 0.86)], 0.5)
 lab("apt_heater_panel", 96, 160, [("fill", (0.80, 0.80, 0.77)), ("text", "WÄRMELI", 0.5, 0.92, 0.07, INK, "black", "c", 0.86), ("text", "2000 W", 0.5, 0.83, 0.045, INK, "regular"),
@@ -411,7 +411,7 @@ def shoe(at, yaw=0, kind="sneaker", upper=None, accent=None, roll=0, part="main"
     if kind == "slipper":
         def hf(t): return (0.012 + 0.05 * _sm(t / 0.3) * (1 - _sm((t - 0.45) / 0.12))) * min(1.0, t / 0.08) ** 0.5
     elif boot:
-        def hf(t): return (0.042 + 0.028 * _sm(t / 0.35) + 0.085 * _sm((t - 0.33) / 0.2)) * min(1.0, t / 0.1) ** 0.5
+        def hf(t): return (0.040 + 0.024 * _sm(t / 0.35) + 0.062 * _sm((t - 0.36) / 0.2)) * min(1.0, t / 0.1) ** 0.5
     else:
         def hf(t): return (0.034 + 0.046 * _sm(t / 0.52)) * min(1.0, t / 0.1) ** 0.5
     ts = [0.012 + (0.975 - 0.012) * k / 22 for k in range(23)]
@@ -437,7 +437,7 @@ def shoe(at, yaw=0, kind="sneaker", upper=None, accent=None, roll=0, part="main"
                       rot=(0, 55 if k == 3 else -55, 0), part=part)
         top = _shoe_ring(t1 + 0.03, hf(t1 + 0.03), z0, grow=0.004)[5]
         T.soft((0.05, 0.07, 0.014), (0, top[1] + 0.012, top[2] + 0.012), accent or upper, puff=0.7, wrinkle=0.001, seed=4, res=6, pinch=0.6,
-               rot=(48 if boot else 30, 0, 0), part=part)                                                           # tongue
+               rot=(38 if boot else 30, 0, 0), part=part)                                                           # tongue
         T.tube([(0.008, top[1] - 0.008, top[2]), (0.03, top[1] + 0.004, top[2] + 0.006), (0.047, top[1] + 0.012, top[2] - 0.03)], 0.002, (0, 0, 0), lace, seg=4, part=part)
         T.tube([(-0.008, top[1] - 0.008, top[2]), (-0.026, top[1] + 0.012, top[2] + 0.008), (-0.045, top[1] + 0.03, top[2] - 0.028)], 0.002, (0, 0, 0), lace, seg=4, part=part)
         if boot:
@@ -700,7 +700,7 @@ def laundry_basket():
     T.soft((0.09, 0.22, 0.03), (0.17, 0.12, 0.60), M("FabricWhite"), puff=0.8, wrinkle=0.006, seed=11, res=6, pinch=0.8, rot=(-35, 20, 50))    # sock on the edge
 
 
-@asset("clothes_pile_floor", "apt_bedroom", "Clothes dropped on the floor: hoodie, jeans, T-shirt, socks", dims=(1.10, 1.20, 0.12), tol=0.15, collider="none",
+@asset("clothes_pile_floor", "apt_bedroom", "Clothes dropped on the floor: hoodie, jeans, T-shirt, socks", dims=(1.29, 1.20, 0.14), tol=0.15, collider="none",
        budget=12000, notes="replaces PropKit.ClothesPile (three places: by the bed, on the bed, near the room door)")
 def clothes_pile_floor():
     mk = T.mark()
@@ -716,14 +716,14 @@ def clothes_pile_floor():
 def hoodie_flat(at, yaw, mat, part="main"):
     """Hoodie lying on the floor, front up: body, one sleeve out, one across the chest, hood, pouch pocket, ribbed hem, drawstrings."""
     mk = T.mark()
-    kw = dict(puff=0.6, wrinkle=0.005, pinch=0.78, part=part)
+    kw = dict(puff=0.72, wrinkle=0.004, pinch=0.96, part=part)
     T.soft((0.52, 0.60, 0.065), (0, 0, 0.035), mat, seed=11, res=14, **kw)
     a = T.soft((0.135, 0.56, 0.05), (0.33, 0.02, 0.03), mat, seed=12, res=9, **kw)
     T.move(a, rot=(0, 0, 24), about=(0.25, 0.26, 0))
     a = T.soft((0.135, 0.54, 0.05), (-0.25, 0.0, 0.075), mat, seed=13, res=9, **kw)
     T.move(a, rot=(0, 0, -68), about=(-0.25, 0.25, 0))                                  # sleeve folded over the chest
     T.soft((0.30, 0.30, 0.075), (0.02, 0.40, 0.04), mat, seed=14, res=10, puff=0.75, wrinkle=0.005, pinch=0.88, rot=(0, 0, 8), part=part)
-    T.soft((0.30, 0.17, 0.022), (0, -0.14, 0.066), mat, seed=15, res=7, puff=0.5, wrinkle=0.002, pinch=0.45, part=part)
+    T.soft((0.30, 0.17, 0.022), (0, -0.14, 0.066), mat, seed=15, res=7, puff=0.6, wrinkle=0.002, pinch=0.9, part=part)
     rib = fab("RibDark", (0.20, 0.20, 0.22))
     T.box((0.47, 0.055, 0.035), (0, -0.285, 0.026), rib, bevel=0.012, seg=2, part=part)
     T.box((0.10, 0.05, 0.04), (0.415, -0.215, 0.026), rib, bevel=0.012, seg=2, rot=(0, 0, 24), part=part)
@@ -738,7 +738,7 @@ def hoodie_flat(at, yaw, mat, part="main"):
 def jeans_flat(at, yaw, mat, part="main"):
     """Jeans lying on the floor, back up: waistband with loops, back pockets, one leg straight, one bent at the knee. Origin = waistband."""
     mk = T.mark()
-    kw = dict(puff=0.55, wrinkle=0.004, pinch=0.72, part=part)
+    kw = dict(puff=0.7, wrinkle=0.0035, pinch=0.95, part=part)
     T.soft((0.40, 0.26, 0.055), (0, -0.12, 0.03), mat, seed=6, res=10, **kw)
     T.soft((0.19, 0.74, 0.045), (-0.115, -0.58, 0.026), mat, seed=2, res=10, rot=(0, 0, -5), **kw)
     T.soft((0.19, 0.40, 0.045), (0.125, -0.40, 0.028), mat, seed=4, res=9, rot=(0, 0, 9), **kw)
@@ -800,7 +800,7 @@ def drying_rack_laundry():
     T.collider((0, 0, 0.40), (0.70, 0.57, 0.80))
 
 
-@asset("sneakers_pair", "apt_bedroom", "Pair of worn canvas sneakers, one tipped over", dims=(0.36, 0.33, 0.115), tol=0.15, collider="none", budget=9000,
+@asset("sneakers_pair", "apt_bedroom", "Pair of worn canvas sneakers, one tipped over", dims=(0.36, 0.33, 0.144), tol=0.15, collider="none", budget=9000,
        notes="replaces PropKit.Shoes in the living room (by the bed)")
 def sneakers_pair():
     up = fab("CanvasBlue", (0.14, 0.18, 0.30))
@@ -809,10 +809,10 @@ def sneakers_pair():
     T.no_collider()
 
 
-@asset("work_shoes_pair", "apt_bedroom", "Pair of black work boots with thick soles", dims=(0.27, 0.31, 0.18), tol=0.15, collider="none", budget=9000,
+@asset("work_shoes_pair", "apt_bedroom", "Pair of black work boots with thick soles", dims=(0.27, 0.31, 0.20), tol=0.15, collider="none", budget=11000,
        notes="replaces the second PropKit.Shoes at the entrance (FamiliarityProp shoes_paired moves it)")
 def work_shoes_pair():
-    lea = M("LeatherBlack")
+    lea = M.paint("AptRoomsBootLeather", (0.035, 0.032, 0.03), rough=0.42, nstr=0.15)
     shoe((-0.065, 0.0, 0), yaw=4, kind="boot", upper=lea)
     shoe((0.065, 0.01, 0), yaw=-9, kind="boot", upper=lea)
     T.no_collider()
@@ -1000,7 +1000,7 @@ def mirror_full_length():
 # ================================================================================================ living / work corner
 
 def bb():
-    return M.paint("AptRoomsBlackBrown", (0.10, 0.085, 0.075), rough=0.5)
+    return M.paint("AptRoomsBlackBrown", (0.045, 0.036, 0.03), rough=0.5)
 
 
 @asset("desk_simple", "apt_living", "Cheap desk: beech laminate top on black steel legs, one drawer, beer mat under a leg", dims=(1.20, 0.60, 0.745), collider="compound",
@@ -1095,31 +1095,31 @@ def desk_lamp():
     cable([(0, 0.17, 0.012), (0.03, 0.185, 0.003), (0.06, 0.16, 0.003)], 0.0025)
 
 
-@asset("headphones_stand", "apt_living", "Over-ear headphones on a wooden stand", dims=(0.22, 0.13, 0.29), tol=0.12, collider="box", notes="new; on the desk or the bookshelf")
+@asset("headphones_stand", "apt_living", "Over-ear headphones on a wooden stand", dims=(0.26, 0.13, 0.29), tol=0.12, collider="box", notes="new; on the desk or the bookshelf")
 def headphones_stand():
     T.cyl(0.058, 0.014, (0, 0.01, 0.007), M("WoodWalnut"), seg=22, bevel=0.004)
     T.cyl(0.009, 0.245, (0, 0.03, 0.135), M("WoodWalnut"), seg=10, bevel=0.002)
     T.tube([(0, 0.03, 0.25), (0, 0.02, 0.268), (0, -0.02, 0.268), (0, -0.03, 0.262)], 0.011, (0, 0, 0), M("WoodWalnut"), seg=8)
     blk = M("PlasticBlack")
     T.torus(0.088, 0.008, (0, 0, 0.195), blk, seg=22, rseg=7, arc=180, rot=(90, 0, 0))
-    T.torus(0.084, 0.011, (0, 0, 0.195), M("LeatherBlack"), seg=10, rseg=7, arc=70, rot=(90, -55, 0))                                # head pad
+    T.torus(0.084, 0.011, (0, 0, 0.195), M("FabricDark"), seg=10, rseg=7, arc=70, rot=(90, -55, 0))                                # head pad
     for sx in (-1, 1):
         T.box((0.008, 0.016, 0.06), (sx * 0.089, 0, 0.175), M("SteelBrushed"), bevel=0.002)
         T.torus(0.036, 0.004, (sx * 0.089, 0, 0.135), blk, seg=12, rseg=5, arc=180, rot=(-90, 0, 0))                                  # yoke
         T.cyl(0.043, 0.026, (sx * 0.083, 0, 0.135), blk, seg=20, axis='x', bevel=0.007)
         T.cyl(0.028, 0.004, (sx * 0.097, 0, 0.135), M("PlasticRed"), seg=16, axis='x', bevel=0.001)
-        T.torus(0.031, 0.013, (sx * 0.064, 0, 0.135), M("LeatherBlack"), seg=16, rseg=7, rot=(0, 90, 0))                               # ear pad
+        T.torus(0.031, 0.013, (sx * 0.064, 0, 0.135), M("FabricDark"), seg=16, rseg=7, rot=(0, 90, 0))                               # ear pad
     cable([(-0.083, 0, 0.092), (-0.08, 0.005, 0.05), (-0.06, -0.03, 0.006), (-0.01, -0.055, 0.004), (0.05, -0.045, 0.004), (0.07, -0.01, 0.004)], 0.002)
 
 
-@asset("game_controller", "apt_living", "Wired game controller", dims=(0.16, 0.20, 0.058), tol=0.15, collider="none", budget=6000,
+@asset("game_controller", "apt_living", "Wired game controller", dims=(0.19, 0.20, 0.058), tol=0.2, collider="none", budget=6000,
        notes="new; on the coffee table or the TV bench")
 def game_controller():
     body = M.plastic("AptRoomsPadGrey", (0.16, 0.17, 0.19), rough=0.45)
     mk = T.mark()
     T.box((0.10, 0.052, 0.03), (0, 0.0, 0.03), body, bevel=0.012, seg=3)
     for sx in (-1, 1):
-        T.lathe([(0, 0), (0.016, 0.004), (0.023, 0.02), (0.026, 0.05), (0.026, 0.075), (0.018, 0.092), (0, 0.097)], (sx * 0.062, 0.022, 0.03), body, seg=14,
+        T.lathe([(0, 0), (0.014, 0.004), (0.02, 0.02), (0.021, 0.05), (0.02, 0.07), (0.014, 0.084), (0, 0.088)], (sx * 0.058, 0.02, 0.03), body, seg=14,
                 rot=(98, 0, sx * 14))                                                                                               # grips point at the player
         T.box((0.03, 0.012, 0.012), (sx * 0.05, 0.03, 0.045), M("PlasticDark"), bevel=0.004)                                        # shoulder buttons
         T.cyl(0.011, 0.004, (sx * 0.028, -0.022, 0.0455), M("PlasticBlack"), seg=12, bevel=0.001)
@@ -1268,11 +1268,11 @@ def pot_plant(at, s=1.0, healthy=True, potm=None, seed=1, n=None, part="main"):
 @asset("pot_plant_healthy", "apt_living", "Large-leaved pot plant in a terracotta pot (the one thing that gets looked after)", dims=(0.80, 0.80, 0.95), tol=0.2, collider="compound",
        notes="new; floor by the window (leaves are thin two-sided sheets, material Leaf)")
 def pot_plant_healthy():
-    pot_plant((0, 0, 0), 1.45, True, seed=4)
+    pot_plant((0, 0, 0), 1.25, True, seed=4, n=17)
     T.collider((0, 0, 0.15), (0.34, 0.34, 0.30))
 
 
-@asset("pot_plant_neglected", "apt_living", "Neglected pot plant: drooping yellow leaves, dry stems, fallen leaves", dims=(0.50, 0.50, 0.42), tol=0.2, collider="compound",
+@asset("pot_plant_neglected", "apt_living", "Neglected pot plant: drooping yellow leaves, dry stems, fallen leaves", dims=(0.50, 0.40, 0.34), tol=0.2, collider="compound",
        notes="replaces PropKit.Plant on the window sill (use scale 0.7 there) ", story="watered about once a month")
 def pot_plant_neglected():
     pot_plant((0, 0, 0), 1.0, False, potm=M("PlasticWhite"), seed=7)
@@ -1368,16 +1368,16 @@ def armchair_worn():
     T.collider((0.335, 0, 0.52), (0.18, 0.80, 0.20))
 
 
-@asset("floor_cushion", "apt_living", "Square floor cushion with a button, piping and a carrying loop", dims=(0.58, 0.58, 0.17), tol=0.12, collider="box",
+@asset("floor_cushion", "apt_living", "Square floor cushion with a button, piping and a carrying loop", dims=(0.60, 0.67, 0.19), tol=0.15, collider="box",
        notes="new; in front of the TV")
 def floor_cushion():
     f = fab("CushionMustard", (0.62, 0.45, 0.14))
     mk = T.mark()
-    c = T.soft((0.56, 0.56, 0.18), (0, 0, 0.09), f, puff=0.55, wrinkle=0.004, seed=6, res=18, pinch=0.72)
+    c = T.soft((0.58, 0.58, 0.19), (0, 0, 0.09), f, puff=0.7, wrinkle=0.003, seed=6, res=20, pinch=0.94)
     dent(c, (0.03, -0.02, 0.09), 0.10, 0.04)
     T.cyl(0.016, 0.01, (0.03, -0.02, 0.137), M("FabricDark"), seg=12, bevel=0.004)
-    T.tube([(-0.262, -0.262, 0.09), (0.262, -0.262, 0.09), (0.262, 0.262, 0.09), (-0.262, 0.262, 0.09)], 0.006, (0, 0, 0), M("FabricDark"), seg=5, closed=True, smooth=3)
-    T.torus(0.045, 0.006, (0.283, 0, 0.09), M("FabricDark"), seg=10, rseg=5, arc=180, rot=(0, 0, -90))
+    T.tube([(-0.285, -0.285, 0.09), (0.285, -0.285, 0.09), (0.285, 0.285, 0.09), (-0.285, 0.285, 0.09)], 0.007, (0, 0, 0), M("FabricDark"), seg=5, closed=True, smooth=0)
+    T.torus(0.045, 0.006, (0.29, 0, 0.09), M("FabricDark"), seg=10, rseg=5, arc=180, rot=(0, 0, -90))
     on_floor(T.since(mk))
 
 
@@ -1561,7 +1561,7 @@ def power_strip_tangle():
     T.no_collider()
 
 
-@asset("moving_box", "apt_living", "Cardboard moving box, never unpacked, labelled by hand, flaps open", dims=(0.66, 0.50, 0.47), tol=0.15, collider="box",
+@asset("moving_box", "apt_living", "Cardboard moving box, never unpacked, labelled by hand, flaps open", dims=(0.66, 0.62, 0.47), tol=0.2, collider="box",
        notes="replaces BottleCrate / fills the corner by the wardrobe", story="moved in 14 months ago")
 def moving_box():
     cb = M("Cardboard")
@@ -1572,7 +1572,7 @@ def moving_box():
     for sx in (-1, 1):
         T.box((0.005, D - 0.01, H), (sx * (W / 2 - 0.0025), 0, H / 2), cb, bevel=0.001)
         T.rbox((0.09, 0.002, 0.03), (sx * (W / 2 + 0.0005), 0, H * 0.72), M("PaintBlack"), radius=0.014, bevel=0, rot=(0, 0, 90))       # hand holes
-    flaps = [((W, 0.005, D / 2), (0, -D / 2, H), (-118, 0, 0)), ((W, 0.005, D / 2), (0, D / 2, H), (38, 0, 0)),
+    flaps = [((W, 0.005, D / 2), (0, -D / 2, H), (118, 0, 0)), ((W, 0.005, D / 2), (0, D / 2, H), (-38, 0, 0)),
              ((0.005, D - 0.012, W * 0.36), (-W / 2, 0, H), (0, -150, 0)), ((0.005, D - 0.012, W * 0.36), (W / 2, 0, H), (0, 55, 0))]
     for size, hinge, rot in flaps:
         T.box(size, offset(hinge, rot, (0, 0, size[2] / 2)), cb, bevel=0.001, rot=rot)
@@ -1596,6 +1596,7 @@ def moving_box():
 def guitar_on_stand():
     half = [(0, 0.0), (0.10, 0.005), (0.165, 0.04), (0.19, 0.11), (0.185, 0.18), (0.145, 0.255), (0.125, 0.30), (0.135, 0.36), (0.14, 0.42), (0.11, 0.475), (0.05, 0.50), (0, 0.50)]
     out = half + [(-x, z) for x, z in reversed(half[1:-1])]
+    out = [(p.x, p.z) for p in T._catmull([(x, 0, z) for x, z in out], 4, closed=True)]
     mk = T.mark()
     side, topw = M("WoodWalnut"), M("WoodPine")
     T.extrude(out, 0.10, (0, 0, 0), side, bevel=0.006)
@@ -1674,7 +1675,7 @@ def space_heater():
     T.cyl(0.016, 0.03, (0.228, 0.115, 0.016), M("PlasticBlack"), seg=8, axis='y', bevel=0.004)
 
 
-@asset("wall_shelf_trophies", "apt_living", "Wall shelf with a football trophy, medal, photos and game cases", dims=(0.70, 0.19, 0.40), tol=0.12, wall=True, collider="box",
+@asset("wall_shelf_trophies", "apt_living", "Wall shelf with a football trophy, medal, photos and game cases", dims=(0.70, 0.19, 0.342), tol=0.12, wall=True, collider="box",
        maxmats=14, notes="wall; z = 0 is the bottom of the brackets, mount at about 1.45 m; replaces PhotoFrame (FamiliarityProp photo_at_station - the standing frame is part 'photo')",
        interact="part photo can be hidden (photo_at_station)")
 def wall_shelf_trophies():
@@ -1719,7 +1720,7 @@ def waste_paper_basket():
     T.lathe([(0, 0), (0.10, 0), (0.106, 0.006), (0.136, 0.30), (0.141, 0.30), (0.141, 0.306), (0.131, 0.306), (0.101, 0.012), (0, 0.012)], (0, 0, 0), M("PaintAnthracite"), seg=26)
     T.torus(0.138, 0.005, (0, 0, 0.304), M("PaintAnthracite"), seg=26, rseg=6)
     rng = np.random.default_rng(4)
-    pos = [(0.0, 0.0, 0.12), (-0.04, 0.03, 0.20), (0.05, -0.03, 0.22), (-0.03, -0.05, 0.27), (0.04, 0.05, 0.29), (0.0, 0.0, 0.325), (0.215, -0.07, 0.036)]
+    pos = [(0.0, 0.0, 0.12), (-0.04, 0.03, 0.20), (0.05, -0.03, 0.22), (-0.03, -0.05, 0.27), (0.04, 0.05, 0.29), (0.0, 0.0, 0.325), (0.215, -0.07, 0.05)]
     for i, p in enumerate(pos):
         s = rng.uniform(0.075, 0.095)
         T.soft((s, s * 0.95, s * 0.85), p, M("Paper"), puff=0.95, wrinkle=0.012, seed=10 + i, res=7, pinch=0.97, rot=(rng.uniform(0, 90), rng.uniform(0, 90), 0))

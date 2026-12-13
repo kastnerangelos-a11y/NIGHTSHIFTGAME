@@ -1,0 +1,55 @@
+{
+ "id": "wifi_router",
+ "name": "Home internet router with three antennas, status LEDs and cables",
+ "category": "apt_living",
+ "dims": [
+  0.2371726706624031,
+  0.21465913951396942,
+  0.18385440111160278
+ ],
+ "lo": [
+  -0.11552637815475464,
+  -0.0722000002861023,
+  0.0
+ ],
+ "hi": [
+  0.12164629250764847,
+  0.14245913922786713,
+  0.18385440111160278
+ ],
+ "tris": 2318,
+ "lod1": 1158,
+ "materials": [
+  "AptRoomsLanYellow",
+  "Atlas_AptRooms0",
+  "ClearPlastic",
+  "LedAmber",
+  "LedGreen",
+  "PlasticBlack",
+  "PlasticGlossBlack",
+  "PlasticLight",
+  "PlasticWhite",
+  "Rubber",
+  "RubberGrey"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0030599571764469147,
+    0.035129569470882416,
+    0.09192720055580139
+   ],
+   "size": [
+    0.2371726706624031,
+    0.21465913951396942,
+    0.18385440111160278
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "LED row on the front (5 green + 1 amber boxes) may blink",
+ "collider": "box"
+}

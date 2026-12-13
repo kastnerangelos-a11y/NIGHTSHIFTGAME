@@ -1,0 +1,92 @@
+{
+ "id": "wash_basin_pedestal",
+ "name": "Wash basin on a pedestal with mixer tap, plug and chain",
+ "category": "apt_bathroom",
+ "dims": [
+  0.5600000023841858,
+  0.44031472504138947,
+  0.9876660108566284
+ ],
+ "lo": [
+  -0.2800000011920929,
+  -0.20999999344348907,
+  0.0
+ ],
+ "hi": [
+  0.2800000011920929,
+  0.2303147315979004,
+  0.9876660108566284
+ ],
+ "tris": 3874,
+ "lod1": 1936,
+ "materials": [
+  "AptWetSoapScum",
+  "Ceramic",
+  "Chrome",
+  "PlasticBlack",
+  "PlasticBlue",
+  "PlasticRed",
+  "Rubber"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    0.01,
+    0.77
+   ],
+   "size": [
+    0.56,
+    0.44,
+    0.18
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0.1,
+    0.34
+   ],
+   "size": [
+    0.2,
+    0.18,
+    0.68
+   ]
+  },
+  {
+   "part": "lever",
+   "center": [
+    0.0,
+    0.13692200928926468,
+    0.9509072005748749
+   ],
+   "size": [
+    0.041999999433755875,
+    0.1081559807062149,
+    0.04181438684463501
+   ]
+  }
+ ],
+ "parts": {
+  "lever": {
+   "pivot": [
+    0,
+    0.17,
+    0.9349999999999999
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "angle": -28,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "tap lever (part lever, -28 deg about X); water runs into the bowl at (0, 0.05, 0.80)",
+ "collider": "compound"
+}

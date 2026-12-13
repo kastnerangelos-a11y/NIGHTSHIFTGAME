@@ -1,0 +1,51 @@
+{
+ "id": "shampoo_bottles",
+ "name": "Shampoo, shower gel and an empty conditioner bottle for the tub rim",
+ "category": "apt_bathroom",
+ "dims": [
+  0.4106000065803528,
+  0.07472641579806805,
+  0.21199999749660492
+ ],
+ "lo": [
+  -0.14959999918937683,
+  -0.03030753694474697,
+  0.0
+ ],
+ "hi": [
+  0.26100000739097595,
+  0.044418878853321075,
+  0.21199999749660492
+ ],
+ "tris": 740,
+ "lod1": 0,
+ "materials": [
+  "AptWetCapBrown",
+  "AptWetCondCream",
+  "AptWetGelBlue",
+  "AptWetShampooGreen",
+  "Atlas_AptWet0",
+  "PlasticDark",
+  "PlasticWhite"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.05570000410079956,
+    0.007055670954287052,
+    0.10599999874830246
+   ],
+   "size": [
+    0.4106000065803528,
+    0.07472641579806805,
+    0.21199999749660492
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "magazines_mail_stack",
+ "name": "Stack of mail and magazines: free paper, two magazines, reminder letters for flat 17",
+ "category": "apt_living",
+ "dims": [
+  0.33510150015354156,
+  0.34827321767807007,
+  0.03420000523328781
+ ],
+ "lo": [
+  -0.1655081957578659,
+  -0.1672719419002533,
+  0.0
+ ],
+ "hi": [
+  0.16959330439567566,
+  0.18100127577781677,
+  0.03420000523328781
+ ],
+ "tris": 346,
+ "lod1": 0,
+ "materials": [
+  "Atlas_AptRooms0",
+  "Paper"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

@@ -1,0 +1,50 @@
+{
+ "id": "headphones_stand",
+ "name": "Over-ear headphones on a wooden stand",
+ "category": "apt_living",
+ "dims": [
+  0.2575433552265167,
+  0.12563442438840866,
+  0.29079940915107727
+ ],
+ "lo": [
+  -0.12877167761325836,
+  -0.05763442814350128,
+  0.0
+ ],
+ "hi": [
+  0.12877167761325836,
+  0.06799999624490738,
+  0.29079940915107727
+ ],
+ "tris": 3144,
+ "lod1": 1572,
+ "materials": [
+  "LeatherBlack",
+  "PlasticBlack",
+  "PlasticRed",
+  "Rubber",
+  "SteelBrushed",
+  "WoodWalnut"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.005182784050703049,
+    0.14539970457553864
+   ],
+   "size": [
+    0.2575433552265167,
+    0.12563442438840866,
+    0.29079940915107727
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

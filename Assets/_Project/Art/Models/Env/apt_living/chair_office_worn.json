@@ -1,0 +1,76 @@
+{
+ "id": "chair_office_worn",
+ "name": "Worn swivel office chair, five-star base, torn seat edge",
+ "category": "apt_living",
+ "dims": [
+  0.6010275781154633,
+  0.6019698679447174,
+  1.007144570350647
+ ],
+ "lo": [
+  -0.3005138039588928,
+  -0.26265349984169006,
+  0.0006268024444580078
+ ],
+ "hi": [
+  0.30051377415657043,
+  0.33931636810302734,
+  1.007771372795105
+ ],
+ "tris": 6704,
+ "lod1": 2412,
+ "materials": [
+  "AptRoomsChairBlack",
+  "Chrome",
+  "Foam",
+  "PlasticBlack",
+  "PlasticDark",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.06
+   ],
+   "size": [
+    0.6,
+    0.6,
+    0.12
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.42
+   ],
+   "size": [
+    0.5,
+    0.5,
+    0.26
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0.29,
+    0.76
+   ],
+   "size": [
+    0.46,
+    0.12,
+    0.48
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "compound"
+}

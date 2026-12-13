@@ -1,0 +1,38 @@
+{
+ "id": "ashtray_full",
+ "name": "Full ashtray with butts and a disposable lighter",
+ "category": "apt_living",
+ "dims": [
+  0.195701465010643,
+  0.13199999928474426,
+  0.03943803161382675
+ ],
+ "lo": [
+  -0.09600000083446503,
+  -0.06599999964237213,
+  0.0
+ ],
+ "hi": [
+  0.09970146417617798,
+  0.06599999964237213,
+  0.03943803161382675
+ ],
+ "tris": 2144,
+ "lod1": 1072,
+ "materials": [
+  "AptRoomsAsh",
+  "AptRoomsFilter",
+  "AptRoomsLighter",
+  "CeramicDark",
+  "Chrome",
+  "Paper",
+  "PlasticRed",
+  "SteelDark"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

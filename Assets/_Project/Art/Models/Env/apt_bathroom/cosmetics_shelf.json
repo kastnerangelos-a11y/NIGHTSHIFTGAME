@@ -1,0 +1,55 @@
+{
+ "id": "cosmetics_shelf",
+ "name": "Glass shelf with toiletries: deodorant, cream, aftershave, comb",
+ "category": "apt_bathroom",
+ "dims": [
+  0.454203337430954,
+  0.12500000139698386,
+  0.2019999958574772
+ ],
+ "lo": [
+  -0.22499999403953552,
+  -0.125,
+  0.0020000003278255463
+ ],
+ "hi": [
+  0.22920334339141846,
+  1.3969838619232178e-09,
+  0.20399999618530273
+ ],
+ "tris": 2138,
+ "lod1": 1068,
+ "materials": [
+  "Aluminium",
+  "AptWetHairGel",
+  "Atlas_AptWet0",
+  "Brass",
+  "Chrome",
+  "ClearGreen",
+  "GlassClear",
+  "PlasticBlack",
+  "PlasticBlue",
+  "PlasticDark",
+  "PlasticWhite"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0021016746759414673,
+    -0.06249999930150807,
+    0.10299999825656414
+   ],
+   "size": [
+    0.454203337430954,
+    0.12500000139698386,
+    0.2019999958574772
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

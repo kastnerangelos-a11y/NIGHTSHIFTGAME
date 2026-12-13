@@ -1,0 +1,58 @@
+{
+ "id": "bookshelf_flatpack",
+ "name": "White flat-pack bookshelf with books, binders, a board game, a plant and odds and ends",
+ "category": "apt_living",
+ "dims": [
+  0.800000011920929,
+  0.28416700661182404,
+  1.9215000867843628
+ ],
+ "lo": [
+  -0.4000000059604645,
+  -0.14316700398921967,
+  0.0
+ ],
+ "hi": [
+  0.4000000059604645,
+  0.14100000262260437,
+  1.9215000867843628
+ ],
+ "tris": 7642,
+ "lod1": 2750,
+ "materials": [
+  "AptRoomsLeafDry",
+  "AptRoomsStemDry",
+  "Atlas_AptRooms0",
+  "Cardboard",
+  "Ceramic",
+  "LaminateBeech",
+  "LaminateWhite",
+  "Leaf",
+  "PaintBlack",
+  "Paper",
+  "Rubber",
+  "RubberGrey",
+  "Soil",
+  "TapeBrown"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.0010835006833076477,
+    0.9607500433921814
+   ],
+   "size": [
+    0.800000011920929,
+    0.28416700661182404,
+    1.9215000867843628
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

@@ -269,13 +269,13 @@ def door(W, H, c, mat, part, hinge="l", angle=105, t=0.018, hz=None, handle=True
         T.cyl(0.017, 0.012, (hx - sg * 0.035, y + t / 2 + 0.006, z + dz), M("ZincShelf"), seg=10, axis='y', bevel=0.001, part=part)
 
 
-def base_unit(W, top=True, shelves=(0.50,), worktop=True):
+def base_unit(W, top=True, shelves=(0.50,), slab=True):
     """Body of a 0.90 m high base unit: carcass, recessed plinth, worktop with front overhang."""
     carcass(W, 0.58, 0.72, 0.14, 0.01, lam(), top=top, shelves=shelves)
     T.box((W, 0.016, 0.14), (0, -0.225, 0.07), M("PlasticDark"), bevel=0.002)
     for sx in (-1, 1):
         T.box((0.016, 0.45, 0.14), (sx * (W / 2 - 0.03), 0.0, 0.07), M("PlasticDark"), bevel=0.002)
-    if worktop:
+    if slab:
         T.box((W, 0.62, 0.038), (0, -0.01, 0.881), worktop(), bevel=0.006, seg=3)
         T.box((W, 0.014, 0.05), (0, 0.293, 0.925), worktop(), bevel=0.004)          # upstand at the wall
 
@@ -368,7 +368,7 @@ def kitchen_drawer_unit():
 def kitchen_sink_unit():
     W = 0.80
     st = M("SteelBrushed")
-    base_unit(W, top=False, shelves=(), worktop=False)
+    base_unit(W, top=False, shelves=(), slab=False)
     T.box((0.018, 0.56, 0.70), (0, 0.02, 0.50), lam(), bevel=0.0015)                              # centre post
     door(0.40, 0.72, (-0.20, -0.289, 0.50), lam(), "door_l", "l")
     door(0.40, 0.72, (0.20, -0.289, 0.50), lam(), "door_r", "r")
@@ -1250,7 +1250,7 @@ LP.label("aw_deterg", 300, 390, [("fill", (0.10, 0.35, 0.70)), ("rect", 0, 0, 1,
                                  ("text", "Vollwaschmittel", 0.5, 0.88, 0.06, WHITE, "bold"), ("text", "40 Waschgänge", 0.5, 0.80, 0.04, YELLOW, "bold"),
                                  ("icon", "sun", 0.84, 0.90, 0.12, YELLOW)], smooth=0.4, atlas=A)
 LP.label("aw_wm", 512, 150, [
-    ("fill", (0.80, 0.80, 0.78)), ("text", "LAVARA", 0.10, 0.70, 0.22, (0.15, 0.25, 0.50), "black"), ("text", "1200 U/min   5 kg", 0.10, 0.36, 0.11, BLACK, "regular"),
+    ("fill", (0.80, 0.80, 0.78)), ("text", "LAVARA", 0.13, 0.70, 0.22, (0.15, 0.25, 0.50), "black"), ("text", "1200 U/min   5 kg", 0.10, 0.36, 0.11, BLACK, "regular"),
     ("circle", 0.43, 0.5, 0.40, (0.72, 0.72, 0.70)),
 ] + [("text", t, 0.43 + math.sin(math.radians(a)) * 0.165, 0.5 + math.cos(math.radians(a)) * 0.40, 0.075, BLACK, "cond")
      for t, a in (("AUS", 0), ("Koch 95", 40), ("Bunt 60", 80), ("Bunt 40", 120), ("Pflege", 160), ("Fein 30", 200), ("Wolle", 240), ("Spülen", 280), ("Pumpen", 320))] + [
@@ -1444,7 +1444,7 @@ def bathtub_shower():
     T.collider((0.815, 0, 0.34), (0.07, 0.75, 0.68))
 
 
-@asset("shower_curtain_rail", "apt_bathroom", "Shower curtain on a chrome rail, half drawn, mildew at the hem", dims=(1.75, 0.105, 1.47), hang=True,
+@asset("shower_curtain_rail", "apt_bathroom", "Shower curtain on a chrome rail, half drawn, mildew at the hem", dims=(1.75, 0.13, 1.47), hang=True,
        collider="none", budget=8000, tol=0.1,
        notes="hang=True: z = 0 is the top of the rail fittings; mount the rail at 2.00 m along the room-side rim of bathtub_shower. The curtain is bunched at the -X end")
 def shower_curtain_rail():
@@ -1610,7 +1610,7 @@ def towel_radiator():
 
 # ================================================================================================ bathroom small things
 
-@asset("toothbrush_mug", "apt_bathroom", "Tooth mug with two brushes and a squeezed toothpaste tube", dims=(0.155, 0.11, 0.205), collider="box", tol=0.15)
+@asset("toothbrush_mug", "apt_bathroom", "Tooth mug with two brushes and a squeezed toothpaste tube", dims=(0.155, 0.14, 0.205), collider="box", tol=0.15)
 def toothbrush_mug():
     T.lathe([(0, 0), (0.03, 0), (0.033, 0.004), (0.037, 0.10), (0.034, 0.10), (0.03, 0.006), (0, 0.006)], (-0.035, 0.01, 0), M("GlassFrosted"), seg=18)
     for col, tilt, a in (("PlasticBlue", 13, 30), ("PlasticGreen", 12, 200)):
@@ -1633,7 +1633,7 @@ def toothbrush_mug():
     T.lathe([(0, 0), (0.008, 0), (0.005, 0.002), (0, 0.003)], (0.02, -0.04, 0), M("PlasticBlue"), seg=8)           # dried blob
 
 
-@asset("soap_set", "apt_bathroom", "Liquid soap pump and a soap dish with a worn bar", dims=(0.20, 0.10, 0.17), collider="box", tol=0.15)
+@asset("soap_set", "apt_bathroom", "Liquid soap pump and a soap dish with a worn bar", dims=(0.20, 0.08, 0.17), collider="box", tol=0.15)
 def soap_set():
     at = (-0.055, 0.005, 0)
     bottle([(0, 0), (0.03, 0), (0.033, 0.005), (0.033, 0.10), (0.02, 0.118), (0, 0.118)], at, M.clear("AptWetSoapLilac", (0.55, 0.42, 0.70), 0.75), "aw_soap",
@@ -1650,7 +1650,7 @@ def soap_set():
     T.lathe([(0, 0), (1, 0), (0.8, 0.001), (0, 0.0015)], (0.04, 0, 0.0075), M.paint("AptWetSoapScum", (0.70, 0.78, 0.70), rough=0.5), seg=10, scale=(0.045, 0.028, 1))
 
 
-@asset("shampoo_bottles", "apt_bathroom", "Shampoo, shower gel and an empty conditioner bottle for the tub rim", dims=(0.31, 0.095, 0.215), collider="box", tol=0.15)
+@asset("shampoo_bottles", "apt_bathroom", "Shampoo, shower gel and an empty conditioner bottle for the tub rim", dims=(0.41, 0.075, 0.215), collider="box", tol=0.15)
 def shampoo_bottles():
     T.box((0.004, 0.004, 0.001), (0, 0, 0.0005), M("PlasticWhite"), bevel=0)
     bottle([(0, 0), (0.03, 0), (0.034, 0.006), (0.034, 0.15), (0.026, 0.175), (0.016, 0.182), (0, 0.182)], (-0.115, 0, 0), M.plastic("AptWetShampooGreen", (0.25, 0.50, 0.28), rough=0.3),
@@ -1670,7 +1670,7 @@ def toilet_roll_holder():
     ch = M("Chrome")
     zc = 0.17
     T.box((0.05, 0.005, 0.05), (0.065, -0.0025, zc + 0.03), ch, bevel=0.002)
-    T.tube([(0.065, -0.005, zc + 0.03), (0.065, -0.062, zc + 0.03), (0.065, -0.07, zc + 0.02), (0.065, -0.07, zc), (-0.06, -0.07, zc)], 0.005, (0, 0, 0), ch, seg=8, smooth=3)
+    T.tube([(0.065, -0.005, zc + 0.03), (0.065, -0.062, zc + 0.03), (0.065, -0.07, zc + 0.02), (0.065, -0.07, zc), (-0.06, -0.07, zc)], 0.005, (0, 0, 0), ch, seg=8, smooth=0)
     tp_roll((-0.052, -0.07, zc), rot=(0, 90, 0))
 
     def fn(U, V):
@@ -1759,7 +1759,7 @@ def cleaning_bucket():
 
 
 @asset("bathroom_scales", "apt_bathroom", "Mechanical bathroom scales with dial window", dims=(0.30, 0.30, 0.052), collider="box", tol=0.12, lod=False,
-       interact="step on: the dial disc is part dial (turns about Z)")
+       interact="step on (decoration; the needle is fixed)")
 def bathroom_scales():
     T.box((0.30, 0.30, 0.036), (0, 0, 0.024), M("PlasticWhite"), bevel=0.018, seg=3)
     for sx in (-1, 1):
@@ -1769,8 +1769,8 @@ def bathroom_scales():
     for i in range(9):
         T.box((0.23, 0.006, 0.002), (0, -0.025 + i * 0.0175, 0.046), M("RubberGrey"), bevel=0.0008, seg=1)
     T.lathe([(0.046, 0), (0.052, 0), (0.052, 0.006), (0.046, 0.008), (0.046, 0)], (0, -0.095, 0.042), M("Chrome"), seg=24)
-    T.part("dial", (0, -0.095, 0.043), (0, 0, 1), angle=300)
-    disc_label(0.046, (0, -0.095, 0.0435), "aw_scale", rot=(90, 0, 0), part="dial")
+    T.cyl(0.046, 0.001, (0, -0.095, 0.0428), M("PlasticWhite"), seg=24, bevel=0)
+    disc_label(0.046, (0, -0.095, 0.0435), "aw_scale", rot=(90, 0, 0))
     T.box((0.0015, 0.046, 0.001), (0, -0.072, 0.0455), M("PlasticRed"), bevel=0)
     T.lathe([(0, 0.008), (0.03, 0.0075), (0.046, 0.005), (0.046, 0.0045), (0, 0.0075)], (0, -0.095, 0.042), M("GlassClear"), seg=20, name="glass")
 

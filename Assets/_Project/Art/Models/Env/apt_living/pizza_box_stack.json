@@ -1,0 +1,50 @@
+{
+ "id": "pizza_box_stack",
+ "name": "Three delivery pizza boxes (Da Nonno Gino), the top one open with crusts",
+ "category": "apt_living",
+ "dims": [
+  0.38725540041923523,
+  0.4749567210674286,
+  0.44866424798965454
+ ],
+ "lo": [
+  -0.1837879866361618,
+  -0.2284674048423767,
+  0.0
+ ],
+ "hi": [
+  0.20346741378307343,
+  0.24648931622505188,
+  0.44866424798965454
+ ],
+ "tris": 1680,
+ "lod1": 0,
+ "materials": [
+  "AptRoomsCrust",
+  "AptRoomsGrease",
+  "Atlas_AptRooms0",
+  "Cardboard",
+  "Paper",
+  "PlasticWhite"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.00983971357345581,
+    0.009010955691337585,
+    0.22433212399482727
+   ],
+   "size": [
+    0.38725540041923523,
+    0.4749567210674286,
+    0.44866424798965454
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

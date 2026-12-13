@@ -1,0 +1,113 @@
+{
+ "id": "mirror_cabinet",
+ "name": "Mirror cabinet with two mirror doors, medicines and toiletries inside",
+ "category": "apt_bathroom",
+ "dims": [
+  0.550000011920929,
+  0.14959999918937683,
+  0.6040000319480896
+ ],
+ "lo": [
+  -0.2750000059604645,
+  -0.14959999918937683,
+  -0.0040000081062316895
+ ],
+ "hi": [
+  0.2750000059604645,
+  0.0,
+  0.6000000238418579
+ ],
+ "tris": 3354,
+ "lod1": 1676,
+ "materials": [
+  "Aluminium",
+  "AptWetMirror",
+  "AptWetMouthwash",
+  "Atlas_AptWet0",
+  "Chrome",
+  "ClearBrown",
+  "ClearPlastic",
+  "FabricWhite",
+  "LaminateWhite",
+  "PlasticBlack",
+  "PlasticBlue",
+  "PlasticDark",
+  "PlasticWhite",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.06499999761581421,
+    0.30000001192092896
+   ],
+   "size": [
+    0.550000011920929,
+    0.12999999523162842,
+    0.6000000238418579
+   ]
+  },
+  {
+   "part": "door_l",
+   "center": [
+    -0.13750000298023224,
+    -0.13379999622702599,
+    0.2970000207424164
+   ],
+   "size": [
+    0.2709999978542328,
+    0.03160000592470169,
+    0.6020000576972961
+   ]
+  },
+  {
+   "part": "door_r",
+   "center": [
+    0.13750000298023224,
+    -0.13379999622702599,
+    0.2970000207424164
+   ],
+   "size": [
+    0.2709999978542328,
+    0.03160000592470169,
+    0.6020000576972961
+   ]
+  }
+ ],
+ "parts": {
+  "door_l": {
+   "pivot": [
+    -0.275,
+    -0.138,
+    0.3
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -105,
+   "slide": null
+  },
+  "door_r": {
+   "pivot": [
+    0.275,
+    -0.138,
+    0.3
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": 105,
+   "slide": null
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "doors (parts door_l -105 deg, door_r +105 deg); the mirror fronts are the 'look in the mirror' target",
+ "collider": "box"
+}

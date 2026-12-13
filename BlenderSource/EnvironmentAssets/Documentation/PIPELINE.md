@@ -89,7 +89,7 @@ All tools take `mat`, `rot=(x, y, z)` degrees, `part="main"`.
 | `T.part(name, pivot, axis=(0,0,1), angle=deg)` / `slide=(x, y, z)` | declares a movable part; build its pieces with `part=name` |
 | `T.collider(centre, size)` | compound collider boxes (use with `collider="compound"`); `T.no_collider()` |
 
-A flat face rotated to lie on a table: `rot=(90, 0, 0)` turns something built in the XZ plane so that it faces up.
+A flat face rotated to lie on a table: `rot=(-90, 0, yaw)` turns something built in the XZ plane so that it faces up, with its text readable from the front (`rot=(90, 0, 0)` makes it face down). `T.quad` keeps its built winding (front = -Y); normals of loose single faces are not recalculated.
 To place a child on a tilted parent use `offset(at, rot, local)` from `assets_benchmark.py`.
 
 ### Materials (`M`)

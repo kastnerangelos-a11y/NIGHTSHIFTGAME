@@ -1,0 +1,50 @@
+{
+ "id": "soap_set",
+ "name": "Liquid soap pump and a soap dish with a worn bar",
+ "category": "apt_bathroom",
+ "dims": [
+  0.18609999120235443,
+  0.07999999821186066,
+  0.17000000178813934
+ ],
+ "lo": [
+  -0.08859999477863312,
+  -0.03999999910593033,
+  0.0
+ ],
+ "hi": [
+  0.09749999642372131,
+  0.03999999910593033,
+  0.17000000178813934
+ ],
+ "tris": 1256,
+ "lod1": 0,
+ "materials": [
+  "AptWetSoapGreen",
+  "AptWetSoapLilac",
+  "AptWetSoapScum",
+  "Atlas_AptWet0",
+  "Ceramic",
+  "PlasticWhite"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.004450000822544098,
+    0.0,
+    0.08500000089406967
+   ],
+   "size": [
+    0.18609999120235443,
+    0.07999999821186066,
+    0.17000000178813934
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

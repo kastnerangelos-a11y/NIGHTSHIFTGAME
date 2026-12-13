@@ -1,0 +1,51 @@
+{
+ "id": "bathroom_scales",
+ "name": "Mechanical bathroom scales with dial window",
+ "category": "apt_bathroom",
+ "dims": [
+  0.30000001192092896,
+  0.30000001192092896,
+  0.05000000074505806
+ ],
+ "lo": [
+  -0.15000000596046448,
+  -0.15000000596046448,
+  0.0
+ ],
+ "hi": [
+  0.15000000596046448,
+  0.15000000596046448,
+  0.05000000074505806
+ ],
+ "tris": 1602,
+ "lod1": 0,
+ "materials": [
+  "Atlas_AptWet0",
+  "Chrome",
+  "GlassClear",
+  "PlasticRed",
+  "PlasticWhite",
+  "Rubber",
+  "RubberGrey"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.02500000037252903
+   ],
+   "size": [
+    0.30000001192092896,
+    0.30000001192092896,
+    0.05000000074505806
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "step on (decoration; the needle is fixed)",
+ "collider": "box"
+}

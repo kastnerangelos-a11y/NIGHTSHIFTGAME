@@ -1,0 +1,132 @@
+{
+ "id": "tv_bench_set",
+ "name": "Flat-screen TV on a low black-brown bench with games console, set-top box and cables",
+ "category": "apt_living",
+ "dims": [
+  1.2000000476837158,
+  0.42867861688137054,
+  1.0475000143051147
+ ],
+ "lo": [
+  -0.6000000238418579,
+  -0.21199999749660492,
+  0.0
+ ],
+ "hi": [
+  0.6000000238418579,
+  0.21667861938476562,
+  1.0475000143051147
+ ],
+ "tris": 5212,
+ "lod1": 1858,
+ "materials": [
+  "AptRoomsBlackBrown",
+  "AptRoomsTeeGrey",
+  "Atlas_AptRooms0",
+  "FabricDark",
+  "LedBlue",
+  "LedGreen",
+  "LedRed",
+  "PaintAnthracite",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticGlossBlack",
+  "PlasticRed",
+  "Rubber",
+  "RubberGrey",
+  "ScreenOff",
+  "SteelBrushed"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.21
+   ],
+   "size": [
+    1.2,
+    0.4,
+    0.42
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0.03,
+    0.74
+   ],
+   "size": [
+    0.93,
+    0.1,
+    0.62
+   ]
+  },
+  {
+   "part": "door_l",
+   "center": [
+    -0.3870000094175339,
+    -0.19749999791383743,
+    0.2370000034570694
+   ],
+   "size": [
+    0.39000001549720764,
+    0.028999999165534973,
+    0.3179999887943268
+   ]
+  },
+  {
+   "part": "screen",
+   "center": [
+    0.0,
+    0.004000000189989805,
+    0.7820000052452087
+   ],
+   "size": [
+    0.8949999809265137,
+    0.01,
+    0.5049999952316284
+   ]
+  }
+ ],
+ "parts": {
+  "door_l": {
+   "pivot": [
+    -0.582,
+    -0.191,
+    0.235
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -100,
+   "slide": null
+  },
+  "screen": {
+   "pivot": [
+    0,
+    0.004,
+    0.782
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "TV: part screen is the display surface (Television.screen renderer); door_l opens -100 deg",
+ "collider": "compound"
+}

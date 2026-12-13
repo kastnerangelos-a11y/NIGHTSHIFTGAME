@@ -1,0 +1,86 @@
+{
+ "id": "wall_shelf_trophies",
+ "name": "Wall shelf with a football trophy, medal, photos and game cases",
+ "category": "apt_living",
+ "dims": [
+  0.699999988079071,
+  0.1866505742073059,
+  0.34200000762939453
+ ],
+ "lo": [
+  -0.3499999940395355,
+  -0.1866505742073059,
+  0.0
+ ],
+ "hi": [
+  0.3499999940395355,
+  0.0,
+  0.34200000762939453
+ ],
+ "tris": 2700,
+ "lod1": 1348,
+ "materials": [
+  "AptRoomsRibbonRed",
+  "Atlas_AptRooms0",
+  "Brass",
+  "Cardboard",
+  "PaintBlack",
+  "PaintCream",
+  "PaintWhite",
+  "SteelDark",
+  "WoodPine",
+  "WoodWalnut"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.09332528710365295,
+    0.17100000381469727
+   ],
+   "size": [
+    0.699999988079071,
+    0.1866505742073059,
+    0.34200000762939453
+   ]
+  },
+  {
+   "part": "photo",
+   "center": [
+    0.019999997690320015,
+    -0.06880387663841248,
+    0.253176674246788
+   ],
+   "size": [
+    0.13415240868926048,
+    0.08400949835777283,
+    0.17028847336769104
+   ]
+  }
+ ],
+ "parts": {
+  "photo": {
+   "pivot": [
+    0.02,
+    -0.08,
+    0.172
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "part photo can be hidden (photo_at_station)",
+ "collider": "box"
+}

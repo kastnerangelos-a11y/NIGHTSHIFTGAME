@@ -1,0 +1,60 @@
+{
+ "id": "coffee_table_stained",
+ "name": "Low coffee table, black-brown, ring-stained top, shelf with magazines",
+ "category": "apt_living",
+ "dims": [
+  0.8999999761581421,
+  0.5,
+  0.4004000127315521
+ ],
+ "lo": [
+  -0.44999998807907104,
+  -0.25,
+  0.0
+ ],
+ "hi": [
+  0.44999998807907104,
+  0.25,
+  0.4004000127315521
+ ],
+ "tris": 846,
+ "lod1": 0,
+ "materials": [
+  "AptRoomsBlackBrown",
+  "Atlas_AptRooms0",
+  "PlasticBlue"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.385
+   ],
+   "size": [
+    0.9,
+    0.5,
+    0.04
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.12
+   ],
+   "size": [
+    0.88,
+    0.48,
+    0.24
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "compound"
+}

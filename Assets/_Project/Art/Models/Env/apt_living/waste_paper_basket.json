@@ -1,0 +1,47 @@
+{
+ "id": "waste_paper_basket",
+ "name": "Waste-paper basket with crumpled paper, one ball missed",
+ "category": "apt_living",
+ "dims": [
+  0.4032713919878006,
+  0.2825847566127777,
+  0.3835853822529316
+ ],
+ "lo": [
+  -0.1423301249742508,
+  -0.14129237830638885,
+  -0.013281989842653275
+ ],
+ "hi": [
+  0.2609412670135498,
+  0.14129237830638885,
+  0.3703033924102783
+ ],
+ "tris": 2408,
+ "lod1": 1204,
+ "materials": [
+  "Atlas_Drinks0",
+  "PaintAnthracite",
+  "Paper"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.155
+   ],
+   "size": [
+    0.28,
+    0.28,
+    0.31
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "compound"
+}

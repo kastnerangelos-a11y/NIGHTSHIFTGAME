@@ -1,0 +1,46 @@
+{
+ "id": "bottles_cans_group",
+ "name": "Empties: beer bottles, energy cans, two crushed cans, a fallen bottle, caps",
+ "category": "apt_living",
+ "dims": [
+  0.5070957988500595,
+  0.3922617435455322,
+  0.235000004991889
+ ],
+ "lo": [
+  -0.2135000079870224,
+  -0.22263109683990479,
+  -5.587935447692871e-09
+ ],
+ "hi": [
+  0.2935957908630371,
+  0.16963064670562744,
+  0.23499999940395355
+ ],
+ "tris": 3084,
+ "lod1": 1542,
+ "materials": [
+  "Atlas_Drinks0",
+  "Brass"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.040047891438007355,
+    -0.026500225067138672,
+    0.11749999690800905
+   ],
+   "size": [
+    0.5070957988500595,
+    0.3922617435455322,
+    0.235000004991889
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}
