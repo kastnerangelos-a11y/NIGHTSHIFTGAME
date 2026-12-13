@@ -1,0 +1,48 @@
+{
+ "id": "crockery_set",
+ "name": "Clean crockery: stack of plates with bowls, two mugs, three glasses",
+ "category": "apt_kitchen",
+ "dims": [
+  0.49538493156433105,
+  0.25999999046325684,
+  0.12199999392032623
+ ],
+ "lo": [
+  -0.24500000476837158,
+  -0.12999999523162842,
+  0.0
+ ],
+ "hi": [
+  0.2503849267959595,
+  0.12999999523162842,
+  0.12199999392032623
+ ],
+ "tris": 2896,
+ "lod1": 1448,
+ "materials": [
+  "AptWetGlazeBlue",
+  "AptWetMugBlue",
+  "Ceramic",
+  "GlassClear"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0026924610137939453,
+    0.0,
+    0.060999996960163116
+   ],
+   "size": [
+    0.49538493156433105,
+    0.25999999046325684,
+    0.12199999392032623
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

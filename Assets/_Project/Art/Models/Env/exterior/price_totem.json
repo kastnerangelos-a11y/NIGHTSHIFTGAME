@@ -1,0 +1,55 @@
+{
+ "id": "price_totem",
+ "name": "Price pylon with logo head, three fuel price panels and service panel",
+ "category": "exterior",
+ "dims": [
+  1.7599999904632568,
+  0.5,
+  7.0
+ ],
+ "lo": [
+  -0.8799999952316284,
+  -0.25,
+  0.0
+ ],
+ "hi": [
+  0.8799999952316284,
+  0.25,
+  7.0
+ ],
+ "tris": 3752,
+ "lod1": 1876,
+ "materials": [
+  "Aluminium",
+  "Atlas_Exterior0",
+  "Chrome",
+  "Concrete",
+  "ExteriorTotemLine",
+  "PaintGreen",
+  "PaintGrey",
+  "PaintWhite",
+  "PlasticDark",
+  "PlasticGlossBlack",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    3.5
+   ],
+   "size": [
+    1.7599999904632568,
+    0.5,
+    7.0
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

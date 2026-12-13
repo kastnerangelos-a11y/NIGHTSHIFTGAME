@@ -1,0 +1,47 @@
+{
+ "id": "wastepaper_basket",
+ "name": "Waste-paper basket with crumpled paper",
+ "category": "office",
+ "dims": [
+  0.2919999957084656,
+  0.2919999957084656,
+  0.36033928394317627
+ ],
+ "lo": [
+  -0.1459999978542328,
+  -0.1459999978542328,
+  0.0
+ ],
+ "hi": [
+  0.1459999978542328,
+  0.1459999978542328,
+  0.36033928394317627
+ ],
+ "tris": 1872,
+ "lod1": 936,
+ "materials": [
+  "Paper",
+  "PaperBrown",
+  "PlasticDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.18016964197158813
+   ],
+   "size": [
+    0.2919999957084656,
+    0.2919999957084656,
+    0.36033928394317627
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

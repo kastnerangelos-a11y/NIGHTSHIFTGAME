@@ -1,0 +1,32 @@
+{
+ "id": "counter_mat",
+ "name": "Counter mat with lottery advert (rubber backed)",
+ "category": "checkout",
+ "dims": [
+  0.4399999976158142,
+  0.3100000023841858,
+  0.003100006841123104
+ ],
+ "lo": [
+  -0.2199999988079071,
+  -0.1550000011920929,
+  -6.752088665962219e-09
+ ],
+ "hi": [
+  0.2199999988079071,
+  0.1550000011920929,
+  0.003100000089034438
+ ],
+ "tris": 296,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Checkout0",
+  "Rubber"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

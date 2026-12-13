@@ -1,0 +1,55 @@
+{
+ "id": "roller_shutter",
+ "name": "Exterior roller shutter: box, guide rails, slatted curtain",
+ "category": "exterior",
+ "dims": [
+  1.9639999866485596,
+  0.22499999403953552,
+  1.6150000095367432
+ ],
+ "lo": [
+  -0.9819999933242798,
+  -0.22499999403953552,
+  0.0
+ ],
+ "hi": [
+  0.9819999933242798,
+  0.0,
+  1.6150000095367432
+ ],
+ "tris": 3240,
+ "lod1": 1620,
+ "materials": [
+  "Chrome",
+  "ExteriorShutterGrey",
+  "ExteriorShutterSlat",
+  "PlasticGrey",
+  "Rubber",
+  "ScreenOff"
+ ],
+ "colliders": [],
+ "parts": {
+  "curtain": {
+   "pivot": [
+    0,
+    -0.03,
+    1.31
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    0,
+    1.22
+   ]
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "curtain slides up 1.22 m into the box (part curtain); RollerShutter.panel = part curtain (move instead of scale)",
+ "collider": "none"
+}

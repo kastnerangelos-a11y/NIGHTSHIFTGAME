@@ -1,0 +1,85 @@
+{
+ "id": "key_cabinet",
+ "name": "Key cabinet with tagged keys on hook rails",
+ "category": "office",
+ "dims": [
+  0.30300000309944153,
+  0.09000000357627869,
+  0.4000000059604645
+ ],
+ "lo": [
+  -0.15299999713897705,
+  -0.09000000357627869,
+  0.0
+ ],
+ "hi": [
+  0.15000000596046448,
+  0.0,
+  0.4000000059604645
+ ],
+ "tris": 6306,
+ "lod1": 2270,
+ "materials": [
+  "Atlas_Office0",
+  "Brass",
+  "Chrome",
+  "OfficeKeyCabGrey",
+  "PaintWhite",
+  "Paper",
+  "PlasticBlue",
+  "PlasticGreen",
+  "PlasticOrange",
+  "PlasticRed",
+  "PlasticWhite",
+  "PlasticYellow",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.035999998450279236,
+    0.20000000298023224
+   ],
+   "size": [
+    0.30000001192092896,
+    0.07199999690055847,
+    0.4000000059604645
+   ]
+  },
+  {
+   "part": "door",
+   "center": [
+    -0.0015000030398368835,
+    -0.08150000125169754,
+    0.20000000298023224
+   ],
+   "size": [
+    0.30299998819828033,
+    0.017000004649162292,
+    0.4000000059604645
+   ]
+  }
+ ],
+ "parts": {
+  "door": {
+   "pivot": [
+    -0.147,
+    -0.074,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -120,
+   "slide": null
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "door opens on the left hinge (part door, 120 deg); keys hang on two rails inside",
+ "collider": "box"
+}

@@ -1,0 +1,51 @@
+{
+ "id": "backpack",
+ "name": "Slumped day backpack with a bottle in the side pocket",
+ "category": "apt_bedroom",
+ "dims": [
+  0.3596736788749695,
+  0.259026937186718,
+  0.4772054851055145
+ ],
+ "lo": [
+  -0.15000000596046448,
+  -0.11357825249433517,
+  0.0
+ ],
+ "hi": [
+  0.209673672914505,
+  0.1454486846923828,
+  0.4772054851055145
+ ],
+ "tris": 3664,
+ "lod1": 1832,
+ "materials": [
+  "AptRoomsPackGrey",
+  "AptRoomsPackOrange",
+  "Atlas_AptRooms0",
+  "Atlas_Drinks0",
+  "Chrome",
+  "FabricDark",
+  "PlasticBlack"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.029836833477020264,
+    0.01593521609902382,
+    0.23860274255275726
+   ],
+   "size": [
+    0.3596736788749695,
+    0.259026937186718,
+    0.4772054851055145
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

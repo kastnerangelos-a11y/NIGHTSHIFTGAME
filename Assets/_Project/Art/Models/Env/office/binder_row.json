@@ -1,0 +1,54 @@
+{
+ "id": "binder_row",
+ "name": "Row of lever-arch files with hand-labelled spines",
+ "category": "office",
+ "dims": [
+  0.6471388339996338,
+  0.2883000075817108,
+  0.32643383741378784
+ ],
+ "lo": [
+  -0.32850000262260437,
+  -0.14480000734329224,
+  0.0
+ ],
+ "hi": [
+  0.3186388313770294,
+  0.14350000023841858,
+  0.32643383741378784
+ ],
+ "tris": 4016,
+ "lod1": 2008,
+ "materials": [
+  "Aluminium",
+  "Atlas_Office0",
+  "Chrome",
+  "OfficeBinder0",
+  "OfficeBinder2",
+  "OfficeBinder3",
+  "OfficeBinder5",
+  "OfficeBinder7",
+  "Paper",
+  "ScreenOff"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    -0.004930585622787476,
+    -0.0006500035524368286,
+    0.16321691870689392
+   ],
+   "size": [
+    0.6471388339996338,
+    0.2883000075817108,
+    0.32643383741378784
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

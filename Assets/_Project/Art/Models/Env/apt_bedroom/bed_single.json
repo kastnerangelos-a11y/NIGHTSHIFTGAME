@@ -1,0 +1,64 @@
+{
+ "id": "bed_single",
+ "name": "Single bed, pine frame with slatted headboard, rumpled duvet and dented pillow",
+ "category": "apt_bedroom",
+ "dims": [
+  1.0935933291912079,
+  2.0799999237060547,
+  0.949999988079071
+ ],
+ "lo": [
+  -0.49395057559013367,
+  -1.0299999713897705,
+  0.0
+ ],
+ "hi": [
+  0.5996427536010742,
+  1.0499999523162842,
+  0.949999988079071
+ ],
+ "tris": 8024,
+ "lod1": 2888,
+ "materials": [
+  "AptRoomsDuvet",
+  "AptRoomsPillowCase",
+  "AptRoomsTeeGrey",
+  "AptRoomsTicking",
+  "FabricWhite",
+  "LaminateBeech",
+  "WoodPine"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.26
+   ],
+   "size": [
+    0.98,
+    2.06,
+    0.52
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    1.03,
+    0.72
+   ],
+   "size": [
+    0.96,
+    0.05,
+    0.46
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "sleep (Bed component on the root; wake point on the +X side)",
+ "collider": "compound"
+}

@@ -1,0 +1,86 @@
+{
+ "id": "desk_phone",
+ "name": "Desk telephone with handset, coiled cord and keypad",
+ "category": "checkout",
+ "dims": [
+  0.24635980278253555,
+  0.28745609521865845,
+  0.10641752183437347
+ ],
+ "lo": [
+  -0.13135980069637299,
+  -0.14555281400680542,
+  0.0
+ ],
+ "hi": [
+  0.11500000208616257,
+  0.14190328121185303,
+  0.10641752183437347
+ ],
+ "tris": 5372,
+ "lod1": 1932,
+ "materials": [
+  "Atlas_Checkout0",
+  "CheckoutPhoneGrey",
+  "ClearPlastic",
+  "LedRed",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticGrey",
+  "PlasticLight",
+  "Rubber",
+  "ScreenOff"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.009999997913837433,
+    0.01595163717865944,
+    0.03484409302473068
+   ],
+   "size": [
+    0.21000000834465027,
+    0.2519032880663872,
+    0.06968818604946136
+   ]
+  },
+  {
+   "part": "handset",
+   "center": [
+    -0.07717990037053823,
+    -0.022145219147205353,
+    0.053897675126791
+   ],
+   "size": [
+    0.1083598006516695,
+    0.24681518971920013,
+    0.10503969341516495
+   ]
+  }
+ ],
+ "parts": {
+  "handset": {
+   "pivot": [
+    -0.04800000041723251,
+    -0.004089920781552792,
+    0.06257735192775726
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    0,
+    0.15
+   ]
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "handset lifts (part handset); used for story calls",
+ "collider": "box"
+}

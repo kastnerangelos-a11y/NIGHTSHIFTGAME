@@ -1,0 +1,36 @@
+{
+ "id": "note_pad",
+ "name": "Block of sticky notes with a hand-written note and a pencil",
+ "category": "checkout",
+ "dims": [
+  0.13202666491270065,
+  0.19454844295978546,
+  0.032000006875023246
+ ],
+ "lo": [
+  -0.06324999779462814,
+  -0.1562984436750412,
+  -0.00020000501535832882
+ ],
+ "hi": [
+  0.06877666711807251,
+  0.03824999928474426,
+  0.03180000185966492
+ ],
+ "tris": 276,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Checkout0",
+  "Brass",
+  "CheckoutNoteYellow",
+  "Paper",
+  "PlasticYellow",
+  "WoodPine"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "read the note",
+ "collider": "none"
+}

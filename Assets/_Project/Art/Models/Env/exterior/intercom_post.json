@@ -1,0 +1,52 @@
+{
+ "id": "intercom_post",
+ "name": "Forecourt help-point intercom post",
+ "category": "exterior",
+ "dims": [
+  0.25999999046325684,
+  0.20100370794534683,
+  1.3868200778961182
+ ],
+ "lo": [
+  -0.12999999523162842,
+  -0.10000000149011612,
+  0.0
+ ],
+ "hi": [
+  0.12999999523162842,
+  0.10100370645523071,
+  1.3868200778961182
+ ],
+ "tris": 1638,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Exterior1",
+  "ExteriorCallRing",
+  "PaintAnthracite",
+  "PaintYellow",
+  "PlasticGlossBlack",
+  "ScreenOff",
+  "SteelBrushed",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0005018524825572968,
+    0.6934100389480591
+   ],
+   "size": [
+    0.25999999046325684,
+    0.20100370794534683,
+    1.3868200778961182
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "call button (rings the till)",
+ "collider": "box"
+}

@@ -1,0 +1,35 @@
+{
+ "id": "sign_warning_set",
+ "name": "Pump safety sign: engine off, no smoking, no phone",
+ "category": "exterior",
+ "dims": [
+  0.41999998688697815,
+  0.024000000208616257,
+  0.8999999761581421
+ ],
+ "lo": [
+  -0.20999999344348907,
+  -0.024000000208616257,
+  0.0
+ ],
+ "hi": [
+  0.20999999344348907,
+  0.0,
+  0.8999999761581421
+ ],
+ "tris": 1566,
+ "lod1": 0,
+ "materials": [
+  "Aluminium",
+  "Atlas_Exterior0",
+  "Chrome",
+  "PaintGrey",
+  "ZincShelf"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

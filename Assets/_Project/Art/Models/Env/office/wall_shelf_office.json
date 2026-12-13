@@ -1,0 +1,60 @@
+{
+ "id": "wall_shelf_office",
+ "name": "Wall shelf on steel brackets, 1.20 m",
+ "category": "office",
+ "dims": [
+  1.2000000476837158,
+  0.2669999897480011,
+  0.24000000953674316
+ ],
+ "lo": [
+  -0.6000000238418579,
+  -0.2669999897480011,
+  0.0
+ ],
+ "hi": [
+  0.6000000238418579,
+  0.0,
+  0.24000000953674316
+ ],
+ "tris": 1124,
+ "lod1": 0,
+ "materials": [
+  "Chrome",
+  "LaminateWhite",
+  "PaintGrey"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    -0.1345,
+    0.229
+   ],
+   "size": [
+    1.2,
+    0.265,
+    0.022
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    -0.06,
+    0.11
+   ],
+   "size": [
+    0.95,
+    0.12,
+    0.2
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "compound"
+}

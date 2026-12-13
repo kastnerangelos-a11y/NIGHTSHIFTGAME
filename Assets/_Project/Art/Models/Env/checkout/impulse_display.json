@@ -1,0 +1,58 @@
+{
+ "id": "impulse_display",
+ "name": "Counter display with lighters, chewing gum and caramel bars",
+ "category": "checkout",
+ "dims": [
+  0.4000000059604645,
+  0.26099999248981476,
+  0.36785000562667847
+ ],
+ "lo": [
+  -0.20000000298023224,
+  -0.12999999523162842,
+  0.0
+ ],
+ "hi": [
+  0.20000000298023224,
+  0.13099999725818634,
+  0.36785000562667847
+ ],
+ "tris": 6402,
+ "lod1": 2304,
+ "materials": [
+  "Atlas_Checkout0",
+  "Atlas_Food0",
+  "Atlas_Food1",
+  "Chrome",
+  "ClearPlastic",
+  "PaintYellow",
+  "PlasticBlack",
+  "PlasticBlue",
+  "PlasticDark",
+  "PlasticGreen",
+  "PlasticOrange",
+  "PlasticRed",
+  "PlasticYellow",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0005000010132789612,
+    0.18392500281333923
+   ],
+   "size": [
+    0.4000000059604645,
+    0.26099999248981476,
+    0.36785000562667847
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "impulse buys: lighters, gum, bars",
+ "collider": "box"
+}

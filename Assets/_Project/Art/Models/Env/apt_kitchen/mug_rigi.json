@@ -1,0 +1,48 @@
+{
+ "id": "mug_rigi",
+ "name": "The player's own mug: yellow souvenir mug from the Rigi",
+ "category": "apt_kitchen",
+ "dims": [
+  0.1160999983549118,
+  0.0812000036239624,
+  0.0949999988079071
+ ],
+ "lo": [
+  -0.05660000443458557,
+  -0.0406000018119812,
+  0.0
+ ],
+ "hi": [
+  0.05949999392032623,
+  0.0406000018119812,
+  0.0949999988079071
+ ],
+ "tris": 784,
+ "lod1": 0,
+ "materials": [
+  "AptWetCoffee",
+  "AptWetCoffeeRing",
+  "AptWetMugYellow",
+  "Atlas_AptWet0"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0014499947428703308,
+    0.0,
+    0.04749999940395355
+   ],
+   "size": [
+    0.1160999983549118,
+    0.0812000036239624,
+    0.0949999988079071
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "FamiliarityProp target (mug_at_station)",
+ "collider": "box"
+}

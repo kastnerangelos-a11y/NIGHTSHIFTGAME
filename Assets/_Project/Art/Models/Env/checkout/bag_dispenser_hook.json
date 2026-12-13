@@ -1,0 +1,36 @@
+{
+ "id": "bag_dispenser_hook",
+ "name": "Wall hook with a block of thin plastic bags and price card",
+ "category": "checkout",
+ "dims": [
+  0.25999999046325684,
+  0.08546193689107895,
+  0.4975000023841858
+ ],
+ "lo": [
+  -0.12999999523162842,
+  -0.08546193689107895,
+  0.0
+ ],
+ "hi": [
+  0.12999999523162842,
+  0.0,
+  0.4975000023841858
+ ],
+ "tris": 2060,
+ "lod1": 1030,
+ "materials": [
+  "Atlas_Checkout0",
+  "CheckoutBagWhite",
+  "Chrome",
+  "PlasticLight",
+  "PlasticWhite",
+  "SteelDark"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "tear off a plastic bag",
+ "collider": "none"
+}

@@ -1,0 +1,55 @@
+{
+ "id": "whiteboard",
+ "name": "Whiteboard with marker tray, markers and eraser",
+ "category": "office",
+ "dims": [
+  1.2020000219345093,
+  0.07500000298023224,
+  0.9110000133514404
+ ],
+ "lo": [
+  -0.6010000109672546,
+  -0.07500000298023224,
+  0.0
+ ],
+ "hi": [
+  0.6010000109672546,
+  0.0,
+  0.9110000133514404
+ ],
+ "tris": 2686,
+ "lod1": 1342,
+ "materials": [
+  "Aluminium",
+  "Atlas_Office0",
+  "FabricDark",
+  "PaintWhite",
+  "Paper",
+  "PlasticBlack",
+  "PlasticBlue",
+  "PlasticGreen",
+  "PlasticGrey",
+  "PlasticRed",
+  "PlasticWhite"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.03750000149011612,
+    0.4555000066757202
+   ],
+   "size": [
+    1.2020000219345093,
+    0.07500000298023224,
+    0.9110000133514404
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

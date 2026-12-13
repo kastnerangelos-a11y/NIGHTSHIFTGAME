@@ -1,0 +1,54 @@
+{
+ "id": "extractor_hood",
+ "name": "Wall extractor hood 0.6 m with duct, grease filter and lamps",
+ "category": "apt_kitchen",
+ "dims": [
+  0.6000000536441803,
+  0.4845000207424164,
+  0.6999999983236194
+ ],
+ "lo": [
+  -0.30000001192092896,
+  -0.4820000231266022,
+  -1.0244548320770264e-08
+ ],
+ "hi": [
+  0.30000004172325134,
+  0.002499997615814209,
+  0.699999988079071
+ ],
+ "tris": 3464,
+ "lod1": 1732,
+ "materials": [
+  "Aluminium",
+  "AptWetGrease",
+  "AptWetHoodCream",
+  "Chrome",
+  "LightWarm",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticWhite",
+  "SteelBrushed",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    1.4901161193847656e-08,
+    -0.23975001275539398,
+    0.34999998891726136
+   ],
+   "size": [
+    0.6000000536441803,
+    0.4845000207424164,
+    0.6999999983236194
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "slide switches on the front (fan, light) - decoration; lamps are emissive",
+ "collider": "box"
+}

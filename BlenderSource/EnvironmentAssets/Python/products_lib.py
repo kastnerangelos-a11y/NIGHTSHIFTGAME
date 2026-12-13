@@ -7,6 +7,9 @@ A product is defined once:  product("cola_can", "can330", wrap(...))  and can th
 Each product uses exactly one material (an atlas page): plain parts (caps, liquid, foil) sample colour swatches
 in the same atlas, so a stocked shelf is drawn with one or two materials.
 
+seg > 12 builds the detailed single-product version (pull tabs, crown caps, crimped seams ...), seg <= 12 the cheap
+shelf version (about 100-350 triangles).
+
 All brands, logos and texts are invented for this game.
 """
 import math
@@ -76,6 +79,24 @@ def _front(brand, sub, base, accent, ink, icon, style, font, tag=None):
         if icon:
             el.append(("icon", icon, 0.5, 0.82, 0.07, accent, base))
         el += [("rect", 0.3, 0.46, 0.4, 0.006, accent), ("text", sub, 0.5, 0.33, 0.07, ink, "regular", "c", 0.82)]
+    elif style == "sandwich":    # brand strip above a film window (the window itself is modelled)
+        el += [("fill", base), ("rect", -0.02, 0.63, 1.04, 0.39, accent), ("text", brand, 0.34, 0.83, 0.17, ink, font, "c", 0.5),
+               ("text", sub, 0.34, 0.69, 0.07, ink, "bold", "c", 0.56), ("rect", 0.70, 0.69, 0.26, 0.26, CREAM, 0.03),
+               ("text", "FRISCH", 0.83, 0.86, 0.05, accent, "black", "c", 0.22), ("text", "täglich", 0.83, 0.77, 0.045, accent, "script", "c", 0.22)]
+        if icon:
+            el.append(("icon", icon, 0.06, 0.82, 0.07, ink, accent))
+    elif style == "sticker":     # paper label stuck on a plain coloured container
+        el += [("fill", base), ("rect", 0.10, 0.16, 0.80, 0.60, accent, 0.03), ("rect", 0.10, 0.60, 0.80, 0.16, dark(base, 0.55), 0.03),
+               ("rect", 0.10, 0.60, 0.80, 0.05, dark(base, 0.55)), ("text", brand, 0.5, 0.675, 0.085, accent, font, "c", 0.72),
+               ("text", sub, 0.5, 0.47, 0.085, ink, "black", "c", 0.72), ("rect", 0.18, 0.395, 0.64, 0.008, ink)]
+        if icon:
+            el.append(("icon", icon, 0.5, 0.285, 0.065, ink, accent))
+    elif style == "kraft":       # paper bag: big type, coloured foot
+        el += [("fill", base), ("rect", -0.02, -0.02, 1.04, 0.24, accent), ("rect", -0.02, 0.22, 1.04, 0.012, ink),
+               ("rect", 0.08, 0.86, 0.84, 0.008, ink), ("text", brand, 0.5, 0.74, 0.12, ink, font, "c", 0.84),
+               ("text", sub, 0.5, 0.10, 0.075, WHITE, "bold", "c", 0.86)]
+        if icon:
+            el.append(("icon", icon, 0.5, 0.46, 0.14, accent, base))
     else:                         # "plain"
         el += [("fill", base), ("text", brand, 0.5, 0.62, 0.17, ink, font, "c", 0.9), ("text", sub, 0.5, 0.3, 0.08, accent, "bold", "c", 0.86)]
         if icon:
@@ -92,6 +113,18 @@ def _back(brand, base, ink, weight, text=None):
             ("text", text or "Zutaten / Ingrédients: siehe Aufdruck.", 0.5, 0.30, 0.026, ink, "regular", "c", 0.86),
             ("text", MAKER, 0.5, 0.255, 0.024, ink, "regular", "c", 0.86),
             ("barcode", 0.08, 0.04, 0.46, 0.18), ("text", weight, 0.78, 0.13, 0.055, ink, "bold", "c", 0.36)]
+
+
+def _back_plain(brand, base, ink, weight, text=None):
+    """Back of a non-food pack: instructions instead of a nutrition table."""
+    paper = light(base, 0.86)
+    rows = (text or "Gebrauchsanweisung beachten.|Ausser Reichweite von Kindern aufbewahren.|Mode d'emploi: voir emballage.").split("|")
+    el = [("fill", dark(base, 0.85)), ("text", brand, 0.5, 0.92, 0.055, ink, "bold", "c", 0.86), ("rect", 0.07, 0.36, 0.86, 0.46, paper)]
+    for i, row in enumerate(rows[:6]):
+        el.append(("text", row, 0.11, 0.77 - i * 0.07, 0.028, BLACK, "regular", "l", 0.78))
+    el += [("text", MAKER, 0.5, 0.29, 0.024, ink, "regular", "c", 0.86),
+           ("barcode", 0.08, 0.04, 0.46, 0.18), ("text", weight, 0.78, 0.13, 0.055, ink, "bold", "c", 0.36)]
+    return el
 
 
 def wrap(lid, brand, sub, base, accent, ink=WHITE, icon=None, style="band", font="black", px=(560, 240), smooth=0.62,
@@ -112,12 +145,21 @@ def wrap(lid, brand, sub, base, accent, ink=WHITE, icon=None, style="band", font
 
 
 def pack(lid, brand, sub, base, accent, ink=WHITE, icon=None, style="band", font="black", px=(300, 400), smooth=0.45,
-         weight="150 g", atlas="Food", tag=None, side=0.25, text=None):
+         weight="150 g", atlas="Food", tag=None, side=0.25, text=None, food=True):
     """Front | back | side artwork of a bag, box or bar. `side` = side width relative to the front width."""
     wf = 1.0 / (2.0 + side)
     el = [("view", 0, 0, wf, 1)] + _front(brand, sub, base, accent, ink, icon, style, font, tag)
-    el += [("view", wf, 0, 2 * wf, 1)] + _back(brand, base, ink, weight, text)
+    el += [("view", wf, 0, 2 * wf, 1)] + (_back if food else _back_plain)(brand, base, ink, weight, text)
     el += [("view", 2 * wf, 0, 1, 1), ("fill", dark(base, 0.78)), ("text", brand, 0.5, 0.5, 0.09, ink, font, "c", 0.86, 90)]
+    return LP.label(lid, int(px[0] * (2 + side)), px[1], el, smooth, atlas)
+
+
+def art(lid, front, back=None, px=(300, 400), smooth=0.45, atlas="Kiosk", side=0.0, side_el=None):
+    """Free artwork laid out like pack(): front | back | side element lists (each in its own 0..1 view)."""
+    wf = 1.0 / (2.0 + side)
+    el = [("view", 0, 0, wf, 1)] + list(front) + [("view", wf, 0, 2 * wf, 1)] + list(back if back is not None else front)
+    if side > 0:
+        el += [("view", 2 * wf, 0, 1, 1)] + list(side_el or [("fill", (0.5, 0.5, 0.5))])
     return LP.label(lid, int(px[0] * (2 + side)), px[1], el, smooth, atlas)
 
 
@@ -128,7 +170,7 @@ def parts_of(lid, side=0.25):
     return LP.sub(r, 0, 0, wf, 1), LP.sub(r, wf, 0, 2 * wf, 1), LP.sub(r, 2 * wf, 0, 1, 1)
 
 
-# ------------------------------------------------------------------------------------------------ shapes
+# ------------------------------------------------------------------------------------------------ colours
 # every shape: fn(label, at, rot, seg, part, **opts) builds geometry standing on `at`, front towards -Y
 
 def _sw(color, smooth, atlas):
@@ -140,59 +182,294 @@ def _sw(color, smooth, atlas):
 DEFAULTS = [(0.1, 0.05, 0.02), (0.8, 0.1, 0.1), (0.72, 0.73, 0.74), (0.66, 0.67, 0.68), (0.4, 0.1, 0.05), (0.75, 0.6, 0.2),
             (0.8, 0.8, 0.82), (0.9, 0.9, 0.9)]
 
+# named plain colours every product may use: name -> (colour, smoothness)
+PAL = {
+    "white": ((0.93, 0.93, 0.92), 0.55), "black": ((0.035, 0.035, 0.04), 0.55), "grey": ((0.50, 0.51, 0.52), 0.5),
+    "dgrey": ((0.20, 0.21, 0.22), 0.5), "lgrey": ((0.76, 0.77, 0.78), 0.5),
+    "alu": ((0.74, 0.75, 0.76), 0.85), "alu_dark": ((0.52, 0.53, 0.55), 0.8), "steel": ((0.66, 0.67, 0.68), 0.8),
+    "foil": ((0.82, 0.83, 0.85), 0.9), "foilgold": ((0.83, 0.68, 0.30), 0.9), "gold": ((0.78, 0.60, 0.22), 0.8),
+    "copper": ((0.72, 0.42, 0.22), 0.8), "clear": ((0.84, 0.89, 0.91), 0.96), "film": ((0.88, 0.90, 0.92), 0.93),
+    "kraft": ((0.70, 0.54, 0.36), 0.12), "paper": ((0.92, 0.90, 0.85), 0.15), "newsprint": ((0.80, 0.79, 0.74), 0.08),
+    "card": ((0.62, 0.55, 0.45), 0.1), "pulp": ((0.60, 0.61, 0.56), 0.04), "tissue": ((0.96, 0.96, 0.95), 0.03),
+    "crumb": ((0.93, 0.86, 0.68), 0.08), "bread": ((0.78, 0.56, 0.28), 0.2), "crust": ((0.52, 0.30, 0.12), 0.3),
+    "ham": ((0.88, 0.52, 0.50), 0.35), "salad": ((0.42, 0.66, 0.20), 0.3), "cheese": ((0.96, 0.78, 0.28), 0.35),
+    "egg": ((0.97, 0.95, 0.86), 0.3), "yolk": ((0.96, 0.72, 0.14), 0.3), "cucumber": ((0.66, 0.82, 0.48), 0.4),
+    "salami": ((0.56, 0.13, 0.11), 0.4), "fat": ((0.93, 0.86, 0.82), 0.35), "choc": ((0.26, 0.14, 0.08), 0.45),
+    "wafer": ((0.86, 0.66, 0.36), 0.15), "wood": ((0.82, 0.68, 0.46), 0.15), "stem": ((0.30, 0.20, 0.10), 0.2),
+    "red": ((0.78, 0.09, 0.09), 0.6), "blue": ((0.10, 0.30, 0.68), 0.6), "green": ((0.12, 0.50, 0.22), 0.6),
+    "yellow": ((0.95, 0.78, 0.10), 0.6), "orange": ((0.93, 0.47, 0.06), 0.6), "pink": ((0.90, 0.36, 0.54), 0.6),
+    "purple": ((0.42, 0.18, 0.52), 0.6), "navy": ((0.06, 0.12, 0.30), 0.6), "teal": ((0.05, 0.45, 0.46), 0.6),
+    "rubber": ((0.06, 0.06, 0.065), 0.25), "amber": ((0.42, 0.20, 0.04), 0.9), "flame": ((0.95, 0.45, 0.10), 0.5),
+}
 
-def _bottle(profile, band, cap_z):
-    def fn(lid, at, rot, seg, part, liquid=(0.1, 0.05, 0.02), cap=(0.8, 0.1, 0.1), glass=None, squash=1.0, **kw):
-        m, r = LP.use(lid)
-        atlas = LP.LABELS[lid]["atlas"]
-        body = _sw(glass if glass else liquid, 0.85, atlas)
-        top = profile[-1][1]
-        bands = [(band[0], band[1], r), (cap_z, top + 1, _sw(cap, 0.5, atlas))]
-        return T.lathe(profile, at, m, seg=seg, rot=rot, part=part, flat=body, bands=bands, scale=(1, squash, 1), name="bottle")
+
+class _Ctx:
+    """What a shape builder gets: the product's material and label, colour swatches and painted modelling tools.
+    Everything is built at the origin and moved to its place afterwards."""
+
+    def __init__(s, lid, seg, part):
+        s.lid = lid
+        s.m, s.r = LP.use(lid)
+        s.atlas = LP.LABELS[lid]["atlas"]
+        s.seg = seg
+        s.part = part
+        s.hero = seg > 12
+
+    def sw(s, c):
+        """Atlas point of a plain colour: a PAL name or an rgb tuple declared by the product."""
+        if isinstance(c, str):
+            col, sm = PAL[c]
+            return LP.flat(col, sm, s.atlas)[1]
+        return LP.flat(c, 0.7, s.atlas)[1]
+
+    def paint(s, obs, c):
+        _uvmap(obs, None, s.sw(c))
+        return obs
+
+    def box(s, size, at, c, bevel=0.0015, rot=(0, 0, 0), bseg=1, cheap_bevel=False):
+        b = bevel if (s.hero or cheap_bevel) else 0
+        return s.paint(T.box(size, at, s.m, bevel=b, seg=bseg, rot=rot, part=s.part, name="p"), c)
+
+    def cyl(s, r, h, at, c, seg=None, axis='z', r2=None, bevel=0.001, rot=(0, 0, 0)):
+        return s.paint(T.cyl(r, h, at, s.m, seg=seg or s.seg, bevel=bevel if s.hero else 0, r2=r2, axis=axis, rot=rot, part=s.part,
+                             bseg=1, name="p"), c)
+
+    def lathe(s, prof, c, bands=(), at=(0, 0, 0), rot=(0, 0, 0), seg=None, scale=(1, 1, 1)):
+        """bands = [(z0, z1, atlas rectangle | colour)]"""
+        bl = [(a, b, sp if (isinstance(sp, tuple) and len(sp) == 4) else s.sw(sp)) for a, b, sp in bands]
+        return T.lathe(prof, at, s.m, seg=seg or s.seg, rot=rot, part=s.part, flat=s.sw(c), bands=bl, scale=scale, name="p")
+
+    def tube(s, pts, r, c, seg=6, at=(0, 0, 0), rot=(0, 0, 0), smooth=4, closed=False, radii=None):
+        return s.paint(T.tube(pts, r, at, s.m, seg=seg, rot=rot, part=s.part, closed=closed, smooth=smooth, radii=radii, name="p"), c)
+
+    def extrude(s, outline, depth, at, c, bevel=0.001, rot=(0, 0, 0)):
+        return s.paint(T.extrude(outline, depth, at, s.m, bevel=bevel if s.hero else 0, seg=1, rot=rot, part=s.part, name="p"), c)
+
+    def proj(s, obs, front=None, back=None, c="white", axis="y", thr=0.5, ext=None):
+        """Planar print: faces looking to the front (-Y, or up with axis='z') show `front`, the opposite ones `back`,
+        everything else the plain colour c. The rectangles span the bounding box of the pieces (or ext=(lo, hi))."""
+        obs = obs if isinstance(obs, (list, tuple)) else [obs]
+        if ext is None:
+            co = np.array([v.co[:] for ob in obs for v in ob.data.vertices])
+            lo, hi = co.min(0), co.max(0)
+        else:
+            lo, hi = np.array(ext[0], float), np.array(ext[1], float)
+        d = np.maximum(hi - lo, 1e-9)
+        ia, ib = (0, 2) if axis == "y" else (0, 1)
+
+        def fn(n, f):
+            k = -n.y if axis == "y" else n.z
+            if k > thr and front:
+                return front, lambda co: ((co[ia] - lo[ia]) / d[ia], (co[ib] - lo[ib]) / d[ib])
+            if k < -thr and back:
+                if axis == "y":
+                    return back, lambda co: (1 - (co[ia] - lo[ia]) / d[ia], (co[ib] - lo[ib]) / d[ib])
+                return back, lambda co: ((co[ia] - lo[ia]) / d[ia], 1 - (co[ib] - lo[ib]) / d[ib])
+            return None
+        _uvmap(obs, fn, s.sw(c))
+        return obs
+
+
+def _uvmap(obs, fn, pt):
+    """fn(normal, face) -> (rect, st(co) -> (s, t)) or None for the plain colour at atlas point pt."""
+    for ob in (obs if isinstance(obs, (list, tuple)) else [obs]):
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        uv = T._uv(bm)
+        lay = bm.faces.layers.int.get("uvlock") or bm.faces.layers.int.new("uvlock")
+        bm.normal_update()
+        for f in bm.faces:
+            f[lay] = 1
+            r = fn(f.normal, f) if fn else None
+            for l in f.loops:
+                if r is None:
+                    l[uv].uv = pt
+                else:
+                    rect, st = r
+                    a, b = st(l.vert.co)
+                    a, b = min(1.0, max(0.0, a)), min(1.0, max(0.0, b))
+                    l[uv].uv = (rect[0] + (rect[2] - rect[0]) * a, rect[1] + (rect[3] - rect[1]) * b)
+        bm.to_mesh(ob.data)
+        bm.free()
+
+
+def _wrapfn(build, **defaults):
+    """Turns build(ctx, **opts) into a shape function fn(label, at, rot, seg, part, **opts)."""
+    def fn(lid, at, rot, seg, part, **kw):
+        mk = T.mark()
+        build(_Ctx(lid, seg, part), **{**defaults, **kw})
+        obs = T.since(mk)
+        if tuple(at) != (0, 0, 0) or tuple(rot) != (0, 0, 0):
+            T.move(obs, by=at, rot=rot)
+        return obs
     return fn
+
+
+def _fluted(c, r, z0, z1, col, n=21, amp=0.08, rtop=0.80):
+    """Skirt with n flutes and a flat top: crown caps, knurled lids."""
+    bm = bmesh.new()
+    seg = 2 * n
+    hh = z1 - z0
+
+    def ring(rad, z, a):
+        return [bm.verts.new((-rad * (1 + (a if i % 2 else -a * 0.35)) * math.sin(2 * math.pi * i / seg),
+                              rad * (1 + (a if i % 2 else -a * 0.35)) * math.cos(2 * math.pi * i / seg), z)) for i in range(seg)]
+    rings = [ring(r, z0, amp), ring(r * 0.985, z0 + hh * 0.55, amp * 0.5), ring(r * 0.97, z1 - hh * 0.14, 0), ring(r * rtop, z1, 0)]
+    for a, b in zip(rings, rings[1:]):
+        for i in range(seg):
+            j = (i + 1) % seg
+            bm.faces.new((a[i], a[j], b[j], b[i]))
+    bm.faces.new(rings[-1])
+    ob = T._emit("flute", bm, c.m, (0, 0, 0), (0, 0, 0), c.part, lock=True)
+    return c.paint(ob, col)
+
+
+def _loft(c, st, n=8, e=0.6, name="loft"):
+    """Skin along X through stations (x, half depth, half height, centre z[, centre y]); the section is a superellipse
+    (e = 1 ellipse, smaller = boxier). Both ends are closed."""
+    bm = bmesh.new()
+    rings = []
+    for s_ in st:
+        x, a, b, zc = s_[:4]
+        yc = s_[4] if len(s_) > 4 else 0.0
+        ring = []
+        for k in range(n):
+            t = 2 * math.pi * (k + 0.5) / n
+            cs, sn = math.cos(t), math.sin(t)
+            ring.append(bm.verts.new((x, yc + a * math.copysign(abs(cs) ** e, cs), zc + b * math.copysign(abs(sn) ** e, sn))))
+        rings.append(ring)
+    for a, b in zip(rings, rings[1:]):
+        for k in range(n):
+            j = (k + 1) % n
+            bm.faces.new((a[k], b[k], b[j], a[j]))
+    bm.faces.new(rings[0])
+    bm.faces.new(list(reversed(rings[-1])))
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+    return T._emit(name, bm, c.m, (0, 0, 0), (0, 0, 0), c.part, lock=True)
+
+
+def _flowwrap(c, w, d, h, front, back, fin=0.009, col="foil", puff=1.0, zig=True):
+    """Flow-wrapped bar lying along X: plump body, flat crimped fins at both ends, artwork on top."""
+    n = 10 if c.hero else 6
+    t = min(h * 0.9, w * 0.12)
+    hz = h / 2
+    xs = [(-w / 2, 0.0006), (-w / 2 + fin, 0.0007), (-w / 2 + fin + t * 0.5, hz * 0.72), (-w / 2 + fin + t, hz)]
+    if c.hero:
+        xs += [(-w * 0.15, hz * puff), (w * 0.15, hz * puff)]
+    xs += [(w / 2 - fin - t, hz), (w / 2 - fin - t * 0.5, hz * 0.72), (w / 2 - fin, 0.0007), (w / 2, 0.0006)]
+    ob = _loft(c, [(x, d / 2 * (0.97 if b < hz * 0.5 else 1.0), b, hz) for x, b in xs], n=n, e=0.55, name="flowwrap")
+    if c.hero and zig:       # pinked fin edges
+        me = ob.data
+        for v in me.vertices:
+            if abs(abs(v.co.x) - w / 2) < 1e-5:
+                k = int(round((v.co.y + d / 2) / (d / 6)))
+                v.co.x -= math.copysign(0.0016 if k % 2 else 0.0, v.co.x)
+    c.proj(ob, front, back, col, axis="z", thr=0.0)
+    return ob
+
+
+# ------------------------------------------------------------------------------------------------ classic shapes
+
+def _bottle(profile, band, cap_z, hero=None, fill=None, extra=None):
+    """Lathed bottle. hero = detailed profile for single-product renders, fill = (z0, z1) of the empty head space
+    of a clear bottle, extra(ctx, opts) adds modelled details (crown cap ...) to the detailed version."""
+    def build(c, liquid=(0.1, 0.05, 0.02), cap=(0.8, 0.1, 0.1), glass=None, squash=1.0, **kw):
+        prof = hero if (c.hero and hero) else profile
+        top = prof[-1][1]
+        bands = [(band[0], band[1], c.r)]
+        if fill and not glass:
+            bands.append((fill[0], fill[1], light(liquid, 0.55)))
+        bands.append((cap_z, top + 1, cap))
+        c.lathe(prof, glass if glass else liquid, bands, scale=(1, squash, 1))
+        if c.hero and extra:
+            extra(c, dict(liquid=liquid, cap=cap, glass=glass))
+    return _wrapfn(build)
 
 
 def _can(r, h, neck=0.8):
-    def fn(lid, at, rot, seg, part, **kw):
-        m, rc = LP.use(lid)
-        atlas = LP.LABELS[lid]["atlas"]
-        alu = _sw((0.72, 0.73, 0.74), 0.8, atlas)
-        prof = [(0, 0.004), (r * 0.62, 0.004), (r * 0.74, 0.0), (r * 0.86, 0.002), (r, 0.012), (r, h - 0.016), (r * neck + 0.002, h - 0.004),
-                (r * neck + 0.002, h), (r * neck - 0.001, h), (r * neck - 0.003, h - 0.004), (0, h - 0.004)]
-        return T.lathe(prof, at, m, seg=seg, rot=rot, part=part, flat=alu, bands=[(0.012, h - 0.016, rc)], name="can")
-    return fn
+    def build(c, **kw):
+        rn = r * neck
+        if c.hero:
+            prof = [(0, 0.006), (r * 0.55, 0.005), (r * 0.68, 0.0015), (r * 0.74, 0.0), (r * 0.80, 0.0015), (r * 0.9, 0.006), (r, 0.016),
+                    (r, h - 0.018), (rn + 0.0015, h - 0.006), (rn + 0.002, h - 0.003), (rn + 0.002, h - 0.0008), (rn + 0.001, h),
+                    (rn - 0.0008, h), (rn - 0.0015, h - 0.001), (rn - 0.002, h - 0.0045), (rn - 0.006, h - 0.0045), (0, h - 0.004)]
+            c.lathe(prof, "alu", [(0.016, h - 0.018, c.r)])
+            z = h - 0.004
+            c.cyl(rn * 0.36, 0.0006, (0, -rn * 0.42, z), "alu_dark", seg=16, bevel=0)          # scored opening
+            ob = T.extrude(T.rounded_rect(0.015, 0.025, 0.0065, 4), 0.0011, (0, rn * 0.12, z + 0.0012), c.m, bevel=0, rot=(90, 0, 0),
+                           part=c.part, name="tab", holes=None)
+            c.paint(ob, "steel")
+            c.cyl(0.0032, 0.0012, (0, -rn * 0.06, z + 0.0018), "alu", seg=10, bevel=0)           # rivet
+            c.cyl(0.0042, 0.0004, (0, rn * 0.34, z + 0.0019), "alu_dark", seg=10, bevel=0)       # finger hole
+        else:
+            prof = [(0, 0.004), (r * 0.62, 0.004), (r * 0.74, 0.0), (r * 0.86, 0.002), (r, 0.012), (r, h - 0.016), (rn + 0.002, h - 0.004),
+                    (rn + 0.002, h), (rn - 0.001, h), (rn - 0.003, h - 0.004), (0, h - 0.004)]
+            c.lathe(prof, "alu", [(0.012, h - 0.016, c.r)])
+    return _wrapfn(build)
 
 
 def _tin(r, h):
     """Food tin with a paper label and ribbed steel ends."""
-    def fn(lid, at, rot, seg, part, **kw):
-        m, rc = LP.use(lid)
-        steel = _sw((0.66, 0.67, 0.68), 0.75, LP.LABELS[lid]["atlas"])
-        prof = [(0, 0.002), (r * 0.9, 0.002), (r * 0.93, 0.0), (r + 0.0015, 0.0), (r + 0.0015, 0.004), (r, 0.005), (r, h - 0.005),
-                (r + 0.0015, h - 0.004), (r + 0.0015, h), (r * 0.93, h), (r * 0.9, h - 0.003), (0, h - 0.003)]
-        return T.lathe(prof, at, m, seg=seg, rot=rot, part=part, flat=steel, bands=[(0.005, h - 0.005, rc)], name="tin")
-    return fn
+    def build(c, **kw):
+        if c.hero:
+            prof = [(0, 0.0025), (r * 0.35, 0.0025), (r * 0.40, 0.0015), (r * 0.62, 0.0015), (r * 0.67, 0.0025), (r * 0.88, 0.0025),
+                    (r * 0.92, 0.0), (r + 0.0016, 0.0), (r + 0.0016, 0.0035), (r, 0.0048), (r, h - 0.0048), (r + 0.0016, h - 0.0035),
+                    (r + 0.0016, h), (r * 0.94, h), (r * 0.92, h - 0.003), (r * 0.70, h - 0.003), (r * 0.66, h - 0.0018), (r * 0.42, h - 0.0018),
+                    (r * 0.38, h - 0.003), (0, h - 0.003)]
+        else:
+            prof = [(0, 0.002), (r * 0.9, 0.002), (r * 0.93, 0.0), (r + 0.0015, 0.0), (r + 0.0015, 0.004), (r, 0.005), (r, h - 0.005),
+                    (r + 0.0015, h - 0.004), (r + 0.0015, h), (r * 0.93, h), (r * 0.9, h - 0.003), (0, h - 0.003)]
+        c.lathe(prof, "steel", [(0.0048, h - 0.0048, c.r)])
+        if c.hero and kw.get("ringpull"):
+            _ring_pull(c, r, h - 0.003)
+    return _wrapfn(build)
+
+
+def _ring_pull(c, r, z):
+    """Easy-open ring on a tin lid."""
+    c.paint(T.torus(r * 0.30, 0.0011, (0, -r * 0.42, z + 0.0016), c.m, seg=14, rseg=5, part=c.part), "alu")
+    c.box((r * 0.2, r * 0.34, 0.001), (0, -r * 0.02, z + 0.0012), "alu", bevel=0)
+    c.cyl(0.003, 0.0014, (0, r * 0.12, z + 0.0012), "alu", seg=8, bevel=0)
 
 
 def _jar(r, h):
-    def fn(lid, at, rot, seg, part, content=(0.4, 0.1, 0.05), lidc=(0.75, 0.6, 0.2), **kw):
-        m, rc = LP.use(lid)
-        atlas = LP.LABELS[lid]["atlas"]
-        prof = [(0, 0), (r * 0.9, 0), (r, 0.008), (r, h * 0.72), (r * 0.86, h * 0.80), (r * 0.82, h * 0.86),
-                (r * 0.9, h * 0.86), (r * 0.9, h), (0, h)]
-        return T.lathe(prof, at, m, seg=seg, rot=rot, part=part, flat=_sw(content, 0.85, atlas),
-                       bands=[(h * 0.16, h * 0.66, rc), (h * 0.86, h + 1, _sw(lidc, 0.6, atlas))], name="jar")
-    return fn
+    def build(c, content=(0.4, 0.1, 0.05), lidc=(0.75, 0.6, 0.2), **kw):
+        if c.hero:
+            prof = [(0, 0.004), (r * 0.5, 0.003), (r * 0.8, 0.0), (r * 0.94, 0.002), (r, 0.010), (r, h * 0.15), (r * 1.0, h * 0.67),
+                    (r, h * 0.70), (r * 0.97, h * 0.75), (r * 0.89, h * 0.80), (r * 0.84, h * 0.83), (r * 0.84, h * 0.85), (r * 0.87, h * 0.86),
+                    (0, h * 0.86)]
+            c.lathe(prof, content, [(h * 0.16, h * 0.66, c.r)])
+            _fluted(c, r * 0.915, h * 0.855, h, lidc, n=18, amp=0.035, rtop=0.93)
+            c.cyl(r * 0.30, 0.0008, (0, 0, h + 0.0003), lidc, seg=14, bevel=0)                    # safety button
+            for k in range(6):                                                                    # lid lugs
+                a = math.radians(k * 60 + 30)
+                c.box((0.010, 0.0022, 0.0030), (r * 0.915 * math.sin(a), -r * 0.915 * math.cos(a), h * 0.855 + 0.0012), lidc, bevel=0.0006,
+                      rot=(0, 0, math.degrees(a)))
+        else:
+            prof = [(0, 0), (r * 0.9, 0), (r, 0.008), (r, h * 0.72), (r * 0.86, h * 0.80), (r * 0.82, h * 0.86),
+                    (r * 0.9, h * 0.86), (r * 0.9, h), (0, h)]
+            c.lathe(prof, content, [(h * 0.16, h * 0.66, c.r), (h * 0.86, h + 1, lidc)])
+    return _wrapfn(build)
 
 
-def _cup(r0, r1, h):
-    """Sealed cup (instant noodles, yoghurt): wrap label, foil lid."""
-    def fn(lid, at, rot, seg, part, foil=(0.8, 0.8, 0.82), **kw):
-        m, rc = LP.use(lid)
-        atlas = LP.LABELS[lid]["atlas"]
-        prof = [(0, 0.003), (r0 * 0.8, 0.003), (r0 * 0.85, 0), (r0, 0), (r1, h - 0.004), (r1 + 0.004, h - 0.003), (r1 + 0.004, h), (0, h + 0.001)]
-        return T.lathe(prof, at, m, seg=seg, rot=rot, part=part, flat=_sw(foil, 0.7, atlas), bands=[(0.0, h - 0.004, rc)], name="cup")
-    return fn
+def _cup(r0, r1, h, step=0.0):
+    """Sealed cup (instant noodles, yoghurt): wrap label, rolled rim, foil lid with a pull tab."""
+    def build(c, foil=(0.8, 0.8, 0.82), **kw):
+        if c.hero:
+            rs = r0 + (r1 - r0) * 0.80
+            prof = [(0, 0.004), (r0 * 0.78, 0.004), (r0 * 0.84, 0.0), (r0, 0.0), (rs, h * 0.80)]
+            if step:
+                prof += [(rs + step, h * 0.815)]
+            prof += [(r1, h - 0.006), (r1 + 0.0028, h - 0.0052), (r1 + 0.0045, h - 0.0034), (r1 + 0.0045, h - 0.0014), (r1 + 0.0032, h - 0.0002),
+                     (r1 - 0.002, h - 0.0002), (r1 - 0.004, h - 0.0012), (0, h - 0.0008)]
+            c.lathe(prof, foil, [(0.0, h - 0.006, c.r)])
+            a = math.radians(35)
+            c.box((0.013, 0.012, 0.0005), ((r1 + 0.008) * math.sin(a), -(r1 + 0.008) * math.cos(a), h - 0.0006), foil, bevel=0,
+                  rot=(-12, 0, math.degrees(a)))
+        else:
+            prof = [(0, 0.003), (r0 * 0.8, 0.003), (r0 * 0.85, 0), (r0, 0), (r1, h - 0.004), (r1 + 0.004, h - 0.003), (r1 + 0.004, h), (0, h + 0.001)]
+            c.lathe(prof, foil, [(0.0, h - 0.004, c.r)])
+    return _wrapfn(build)
 
 
 def _box(w, d, h):
@@ -203,6 +480,30 @@ def _box(w, d, h):
         return T.mapped_box((w, d, h), (at[0], at[1], at[2] + h / 2), m, dict(front=f, back=b, left=s, right=s, top=e, bottom=e),
                             bevel=min(0.0015, d * 0.2), rot=rot, part=part, name="box")
     return fn
+
+
+def _carton_box(w, d, h, flaps="top"):
+    """Printed cardboard box with visible closing flaps (cereal, tea, biscuits) or a hinged flip-top (cigarettes)."""
+    plain = _box(w, d, h)
+
+    def build(c, side=0.25, **kw):
+        plain(c.lid, (0, 0, 0), (0, 0, 0), c.seg, c.part, side=side)
+        if not c.hero:
+            return
+        f, b, s = parts_of(c.lid, side)
+        col = LP.sub(s, 0.03, 0.03, 0.09, 0.07)
+        if flaps == "top":           # tuck flap: a slightly proud top panel and the thumb notch of the flap
+            ob = T.box((w - 0.004, d - 0.0015, 0.0008), (0, 0.0008, h + 0.0002), c.m, bevel=0, part=c.part, name="p")
+            _uvmap(ob, lambda n, fa: (col, lambda co: (0.5, 0.5)), c.sw("white"))
+            c.box((min(0.03, w * 0.3), 0.0012, 0.0035), (0, -d / 2 + 0.0002, h - 0.0018), "card", bevel=0)
+            c.box((w * 0.5, 0.0005, 0.0012), (0, -d / 2 - 0.0001, h - 0.0006), "card", bevel=0)      # flap edge
+        else:                        # flip-top: lid seam around the pack, hinge at the back
+            zl = h * 0.72
+            c.box((w + 0.0006, 0.0005, 0.0008), (0, -d / 2 - 0.0001, zl), "dgrey", bevel=0)
+            for sx in (-1, 1):
+                c.box((0.0005, d * 1.05, 0.0008), (sx * (w / 2 + 0.0001), 0, zl + d * 0.25), "dgrey", bevel=0, rot=(sx * 0 + 27, 0, 0))
+            c.box((w - 0.002, d - 0.002, 0.0006), (0, 0, h + 0.0001), "foil", bevel=0)
+    return _wrapfn(build)
 
 
 def _lying_box(w, d, h):
@@ -219,33 +520,75 @@ def _lying_box(w, d, h):
     return fn
 
 
-def _bag(w, h, d, crimp=0.035, stand=True):
-    """Pillow bag: inflated middle, flat crimped seams at top and bottom, pinched sides."""
-    def fn(lid, at, rot, seg, part, side=0.25, **kw):
-        m, _ = LP.use(lid)
-        fr, bk, _s = parts_of(lid, side)
-        nx = 6 if seg <= 12 else 10
-        ny = 8 if seg <= 12 else 14
-        rng = np.random.default_rng(sum(ord(c) for c in lid))
+def _choc_bar(w, d, h, stand=False):
+    """Chocolate tablet: printed paper sleeve around a gold foil wrap whose folded ends show."""
+    def build(c, side=0.15, foil="foilgold", **kw):
+        f, b, s = parts_of(c.lid, side)
+        sl = w * 0.86
+        ob = T.box((sl, d, h), (0, 0, h / 2), c.m, bevel=0.0008 if c.hero else 0, seg=1, part=c.part, name="sleeve")
+        c.proj(ob, f, b, "white", axis="z", thr=0.5, ext=((-w / 2, -d / 2, 0), (w / 2, d / 2, h)))
+        inner = T.box((w, d - 0.003, h * 0.78), (0, 0, h / 2), c.m, bevel=0.0012 if c.hero else 0, seg=1, part=c.part, name="foil")
+        c.paint(inner, foil)
+        if c.hero:
+            for sx in (-1, 1):       # folded foil ends and the squares of the tablet under the foil
+                c.box((0.0006, d * 0.55, h * 0.80), (sx * (w / 2 + 0.0002), 0, h / 2), foil, bevel=0)
+                for k in range(3):
+                    c.box((0.0012, d * 0.26, 0.0006), (sx * (w / 2 - (w - sl) / 4), (k - 1) * d * 0.31, h * 0.89 + 0.0002), foil, bevel=0)
+            c.box((sl * 0.5, 0.0006, h * 0.5), (0, d / 2 + 0.0001, h / 2), "white", bevel=0)      # glued sleeve seam (back edge)
+
+    def fn_stand(c, **kw):
+        mk = T.mark()
+        build(c, **kw)
+        obs = T.since(mk)
+        T.move(obs, by=(0, 0, -h / 2))
+        T.move(obs, rot=(90, 0, 0))
+        T.move(obs, rot=(0, 90, 0))
+        T.move(obs, by=(0, 0, w / 2))
+    return _wrapfn(fn_stand if stand else build)
+
+
+def _bag(w, h, d, crimp=0.035, stand=True, puff=1.0):
+    """Pillow bag: inflated middle, flat crimped seams with a pinked (zig-zag) edge at top and bottom, pleats that
+    run out of the seams, pinched sides."""
+    def build(c, side=0.25, **kw):
+        fr, bk, _s = parts_of(c.lid, side)
+        hero = c.hero
+        nx = 16 if hero else 6
+        cz = crimp / h * 2
+        body = list(np.linspace(-(1 - cz), 1 - cz, 15 if hero else 7))
+        if hero:
+            vs = [-1.0, -(1 - cz * 0.5)] + body + [1 - cz * 0.5, 1.0]
+        else:
+            vs = [-1.0] + body + [1.0]
+        ny = len(vs) - 1
+        rng = np.random.default_rng(sum(ord(ch) for ch in c.lid))
+        bump = rng.normal(0, 1, (ny + 1, nx + 1))
+        ph = rng.uniform(0, 6.28)
         bm = bmesh.new()
         uv = T._uv(bm)
-        bump = rng.normal(0, 1, (ny + 1, nx + 1))
         for sgn, rect in ((-1, fr), (1, bk)):
             grid = []
-            for j in range(ny + 1):
+            for j, b in enumerate(vs):
                 row = []
                 for i in range(nx + 1):
-                    u, v = i / nx, j / ny
-                    a, b = 2 * u - 1, 2 * v - 1
-                    cz = crimp / h * 2
-                    if abs(b) > 1 - cz:         # crimped seam
-                        t = 0.0012
+                    a = 2 * i / nx - 1
+                    z = (b + 1) / 2 * h
+                    if abs(b) > 1 - cz + 1e-6:      # crimped seam
+                        rib = hero and abs(b) < 1 - 1e-6
+                        t = 0.0024 if rib else 0.0010
+                        fz = 0.0
+                        if hero and abs(b) > 1 - 1e-6 and i % 2:
+                            z -= math.copysign(0.0022, b)       # pinked edge
                     else:
                         bb = b / (1 - cz)
-                        t = d / 2 * max(0.0, 1 - abs(a) ** 2.4) ** 0.6 * max(0.0, 1 - abs(bb) ** 2.2) ** 0.55
-                        t = max(t, 0.0012) + bump[j, i] * d * 0.035 * (1 - abs(a)) * (1 - abs(bb))
-                    x = a * w / 2 * (1 - 0.05 * (1 - abs(b)) * (1 - abs(a) ** 2))   # slight waist where the bag is full
-                    row.append(bm.verts.new((x, sgn * t, v * h)))
+                        fx = max(0.0, 1 - abs(a) ** 2.2) ** 0.5
+                        fz = max(0.0, 1 - abs(bb) ** 2.6) ** 0.45
+                        t = d / 2 * puff * fx * fz
+                        pleat = math.sin(a * 8.5 + ph + sgn) * abs(bb) ** 3 * fx * (1 - abs(bb) ** 8)
+                        t += d * (0.07 * pleat + 0.03 * bump[j, i] * fx * fz)
+                        t = max(t, 0.0010)
+                    x = a * w / 2 * (1 - 0.06 * fz * (1 - a * a))      # the bag gets narrower where it is full
+                    row.append(bm.verts.new((x, sgn * t, z)))
                 grid.append(row)
             for j in range(ny):
                 for i in range(nx):
@@ -260,101 +603,201 @@ def _bag(w, h, d, crimp=0.035, stand=True):
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0026)
         if not stand:
             bm.transform(T.xf((0, 0, d / 2), (-90, 0, 0)) @ T.xf((0, 0, -h / 2)))
-        return T._emit("bag", bm, m, at, rot, part, lock=True)
-    return fn
+        T._emit("bag", bm, c.m, (0, 0, 0), (0, 0, 0), c.part, lock=True)
+    return _wrapfn(build)
 
 
 def _carton(w, d, h, gable=True):
-    """Drinks carton: printed box, gable top with a screw cap (or a flat brick with a straw hole)."""
-    def fn(lid, at, rot, seg, part, side=0.25, cap=(0.9, 0.9, 0.9), **kw):
-        m, _ = LP.use(lid)
-        f, b, s = parts_of(lid, side)
-        atlas = LP.LABELS[lid]["atlas"]
+    """Drinks carton: printed box, gable top with folded-in gussets, sealed fin and a screw cap (or a flat brick
+    with a foil straw hole and a straw glued to the back)."""
+    def build(c, side=0.25, cap=(0.9, 0.9, 0.9), **kw):
+        m = c.m
+        f, b, s = parts_of(c.lid, side)
         e = LP.sub(s, 0.02, 0.02, 0.1, 0.06)
         hb = h - (d * 0.42 if gable else 0)
-        mk = T.mark()
-        T.mapped_box((w, d, hb), (at[0], at[1], at[2] + hb / 2), m, dict(front=LP.sub(f, 0, 0, 1, hb / h), back=LP.sub(b, 0, 0, 1, hb / h),
-                     left=LP.sub(s, 0, 0, 1, hb / h), right=LP.sub(s, 0, 0, 1, hb / h), top=e, bottom=e), bevel=0.0012, part=part, name="carton")
+        T.mapped_box((w, d, hb), (0, 0, hb / 2), m, dict(front=LP.sub(f, 0, 0, 1, hb / h), back=LP.sub(b, 0, 0, 1, hb / h),
+                     left=LP.sub(s, 0, 0, 1, hb / h), right=LP.sub(s, 0, 0, 1, hb / h), top=e, bottom=e), bevel=0.0012, part=c.part, name="carton")
         if gable:
             bm = bmesh.new()
             uv = T._uv(bm)
             g = h - hb
-            z0 = at[2] + hb - 0.0005
-            v = [bm.verts.new(c) for c in ((-w / 2, -d / 2, 0), (w / 2, -d / 2, 0), (w / 2, d / 2, 0), (-w / 2, d / 2, 0),
-                                           (-w / 2, 0, g * 0.72), (w / 2, 0, g * 0.72), (-w / 2, -0.0008, g), (w / 2, -0.0008, g),
-                                           (-w / 2, 0.0008, g), (w / 2, 0.0008, g))]
+            z0 = hb - 0.0005
+            gr = g * 0.70
+            ind = d * 0.30 if c.hero else 0.0          # how far the side gussets fold in
+            ft = 0.0009
+            v = [bm.verts.new(co) for co in ((-w / 2, -d / 2, 0), (w / 2, -d / 2, 0), (w / 2, d / 2, 0), (-w / 2, d / 2, 0),
+                                             (-w / 2, 0, gr), (w / 2, 0, gr), (-w / 2, -ft, g), (w / 2, -ft, g),
+                                             (-w / 2, ft, g), (w / 2, ft, g), (-w / 2 + ind, 0, gr * 0.42), (w / 2 - ind, 0, gr * 0.42))]
+
             def face(idx, rect, uvs):
                 fa = bm.faces.new([v[i] for i in idx])
-                for l, c in zip(fa.loops, uvs):
-                    l[uv].uv = (rect[0] + (rect[2] - rect[0]) * c[0], rect[1] + (rect[3] - rect[1]) * c[1])
+                for l, cc in zip(fa.loops, uvs):
+                    l[uv].uv = (rect[0] + (rect[2] - rect[0]) * cc[0], rect[1] + (rect[3] - rect[1]) * cc[1])
             top0 = hb / h
             face((0, 1, 5, 4), f, ((0, top0), (1, top0), (1, 1), (0, 1)))
             face((2, 3, 4, 5), b, ((0, top0), (1, top0), (1, 1), (0, 1)))
-            face((3, 0, 4), s, ((0, top0), (1, top0), (0.5, 1)))
-            face((1, 2, 5), s, ((0, top0), (1, top0), (0.5, 1)))
+            if c.hero:
+                face((3, 0, 10), s, ((0, top0), (1, top0), (0.5, 0.97)))
+                face((0, 4, 10), s, ((1, top0), (0.5, 1), (0.5, 0.97)))
+                face((4, 3, 10), s, ((0.5, 1), (0, top0), (0.5, 0.97)))
+                face((1, 2, 11), s, ((0, top0), (1, top0), (0.5, 0.97)))
+                face((2, 5, 11), s, ((1, top0), (0.5, 1), (0.5, 0.97)))
+                face((5, 1, 11), s, ((0.5, 1), (0, top0), (0.5, 0.97)))
+            else:
+                face((3, 0, 4), s, ((0, top0), (1, top0), (0.5, 1)))
+                face((1, 2, 5), s, ((0, top0), (1, top0), (0.5, 1)))
             face((4, 5, 7, 6), s, ((0, 0.9), (1, 0.9), (1, 1), (0, 1)))
             face((5, 4, 8, 9), s, ((0, 0.9), (1, 0.9), (1, 1), (0, 1)))
             face((6, 7, 9, 8), s, ((0, 0.9), (1, 0.9), (1, 0.92), (0, 0.92)))
-            T._emit("gable", bm, m, (at[0], at[1], z0), (0, 0, 0), part, lock=True)
-            cp = _sw(cap, 0.5, atlas)
-            T.lathe([(0, 0), (0.014, 0), (0.014, 0.011), (0, 0.011)], (at[0] + w * 0.0, at[1] - d * 0.26, z0 + g * 0.30), m, seg=max(8, seg),
-                    rot=(38, 0, 0), part=part, flat=cp, name="cap")
-        obs = T.since(mk)
-        if tuple(rot) != (0, 0, 0):
-            T.move(obs, rot=rot, about=at)
-        return obs
-    return fn
+            face((4, 6, 8), s, ((0, 0.9), (0, 1), (0.02, 1)))
+            face((5, 9, 7), s, ((0, 0.9), (0, 1), (0.02, 1)))
+            T._emit("gable", bm, m, (0, 0, z0), (0, 0, 0), c.part, lock=True)
+            if c.hero:
+                cprof = [(0, 0), (0.0165, 0), (0.0165, 0.0018), (0.0142, 0.0022), (0.0142, 0.0045), (0.0148, 0.0048), (0.0148, 0.0122),
+                         (0.0135, 0.0132), (0, 0.0132)]
+            else:
+                cprof = [(0, 0), (0.014, 0), (0.014, 0.011), (0, 0.011)]
+            sl = math.degrees(math.atan2(gr, d / 2))
+            c.lathe(cprof, cap, at=(0, -d * 0.26, z0 + gr * 0.44), rot=(sl, 0, 0), seg=max(8, c.seg))
+        elif c.hero:
+            c.cyl(0.0045, 0.0004, (w * 0.28, -d * 0.2, h + 0.0001), "foil", seg=12, bevel=0)          # straw hole
+            c.box((0.008, 0.0035, 0.088), (w * 0.05, d / 2 + 0.0016, h * 0.5), "film", bevel=0.001, rot=(0, 24, 0))   # straw in its wrapper
+            c.box((0.0042, 0.003, 0.080), (w * 0.05, d / 2 + 0.0022, h * 0.5), "white", bevel=0.001, rot=(0, 24, 0))
+            for sx in (-1, 1):       # folded and glued ears of the brick
+                c.box((0.0008, d * 0.62, 0.012), (sx * (w / 2 + 0.0003), 0, h - 0.008), "white", bevel=0)
+    return _wrapfn(build)
 
 
 def _wedge(w, d, h):
-    """Sandwich wedge pack: triangular carton, printed front, lying on its long side."""
-    def fn(lid, at, rot, seg, part, side=0.25, **kw):
-        m, _ = LP.use(lid)
-        f, b, s = parts_of(lid, side)
-        bm = bmesh.new()
-        uv = T._uv(bm)
-        v = [bm.verts.new(c) for c in ((-w / 2, -d / 2, 0), (w / 2, -d / 2, 0), (w / 2, d / 2, 0), (-w / 2, d / 2, 0),
-                                       (-w / 2, d / 2, h), (w / 2, d / 2, h))]
-        def face(idx, rect, uvs):
-            fa = bm.faces.new([v[i] for i in idx])
-            for l, c in zip(fa.loops, uvs):
-                l[uv].uv = (rect[0] + (rect[2] - rect[0]) * c[0], rect[1] + (rect[3] - rect[1]) * c[1])
-        face((0, 1, 5, 4), f, ((0, 0), (1, 0), (1, 1), (0, 1)))            # sloping printed front
-        face((2, 3, 4, 5), b, ((0, 0), (1, 0), (1, 1), (0, 1)))
-        face((3, 2, 1, 0), s, ((0, 0), (1, 0), (1, 1), (0, 1)))
-        face((3, 0, 4), s, ((0, 0), (1, 0), (0, 1)))
-        face((1, 2, 5), s, ((0, 0), (1, 0), (1, 1)))
-        return T._emit("wedge", bm, m, at, rot, part, lock=True)
-    return fn
+    """Sandwich wedge pack lying on its long side: bevelled triangular carton with a printed brand strip and a film
+    window in the sloping front that shows the cut faces of the two sandwich halves."""
+    def build(c, side=0.25, fill=("salad", "ham"), fill2=("cheese", "ham"), **kw):
+        f, b, s = parts_of(c.lid, side)
+        L = math.hypot(d, h)
+        ca, sa = d / L, h / L
+        ob = T.extrude([(-d / 2, 0), (d / 2, 0), (d / 2, h)], w, (0, 0, 0), c.m, bevel=0.0018 if c.hero else 0, seg=1, rot=(0, 0, 90),
+                       part=c.part, name="wedge")
+
+        def fn(n, fa):
+            if n.y < -0.3 and n.z > 0.3:
+                return f, lambda co: (co.x / w + 0.5, ((co.y + d / 2) * ca + co.z * sa) / L)
+            if n.y > 0.7:
+                return b, lambda co: (0.5 - co.x / w, co.z / h)
+            if abs(n.x) > 0.7:
+                return s, lambda co: (co.y / d + 0.5, co.z / h)
+            return None
+        _uvmap(ob, fn, c.sw("paper"))
+        th = -(90 - math.degrees(math.atan2(h, d)))
+
+        def slab(x, v0, v1, ww, col, off=0.0012, bev=0.0008):
+            v = (v0 + v1) / 2 * L
+            c.box((ww, 0.0024, (v1 - v0) * L), (x, -d / 2 + v * ca - off * sa, v * sa + off * ca), col, bevel=bev, rot=(th, 0, 0))
+        ww = w * 0.90
+        slab(0, 0.055, 0.605, ww + 0.004, "film", 0.0002, 0.001)            # film window
+        layers = [("crust", 0.008), ("crumb", 0.085), (fill[0], 0.03), (fill[1], 0.045), ("crumb", 0.085), ("crust", 0.008),
+                  ("black", 0.014),
+                  ("crust", 0.008), ("crumb", 0.085), (fill2[0], 0.03), (fill2[1], 0.045), ("crumb", 0.085), ("crust", 0.008)]
+        v = 0.07
+        for col, t in layers:
+            if col != "black" and (c.hero or t > 0.01):
+                slab(0, v, v + t, ww, col, 0.0016 if col in ("crumb", "crust") else 0.0022)
+            v += t
+        if c.hero:
+            slab(0, 0.615, 0.632, 0.03, "paper", 0.0006)                        # tear strip tab
+            for sx in (-1, 1):                                                  # crust at the ends of the cut faces
+                slab(sx * (ww / 2 - 0.001), 0.07, 0.325, 0.004, "crust", 0.0018)
+                slab(sx * (ww / 2 - 0.001), 0.34, 0.60, 0.004, "crust", 0.0018)
+    return _wrapfn(build)
 
 
 # PET and glass bottle profiles: (radius, z)
-def _pet(r, h, neck=0.0135, capr=0.0155, caph=0.016):
+def _pet(r, h, neck=0.0135, capr=0.0155, caph=0.016, hero=False):
     sh = h - caph - 0.012        # shoulder top
-    return [(0, 0.004), (r * 0.5, 0.004), (r * 0.72, 0.0), (r * 0.94, 0.004), (r, 0.016), (r, h * 0.24), (r * 0.93, h * 0.27), (r, h * 0.30),
-            (r, h * 0.62), (r * 0.96, h * 0.66), (r * 0.80, h * 0.76), (r * 0.52, h * 0.85), (neck, sh), (neck, h - caph - 0.003),
-            (neck + 0.003, h - caph - 0.002), (neck + 0.003, h - caph), (capr, h - caph), (capr, h - 0.002), (capr - 0.002, h), (0, h)]
+    if not hero:
+        return [(0, 0.004), (r * 0.5, 0.004), (r * 0.72, 0.0), (r * 0.94, 0.004), (r, 0.016), (r, h * 0.24), (r * 0.93, h * 0.27), (r, h * 0.30),
+                (r, h * 0.62), (r * 0.96, h * 0.66), (r * 0.80, h * 0.76), (r * 0.52, h * 0.85), (neck, sh), (neck, h - caph - 0.003),
+                (neck + 0.003, h - caph - 0.002), (neck + 0.003, h - caph), (capr, h - caph), (capr, h - 0.002), (capr - 0.002, h), (0, h)]
+    c0 = h - caph
+    return [(0, 0.007), (r * 0.30, 0.006), (r * 0.52, 0.002), (r * 0.72, 0.0), (r * 0.90, 0.003), (r, 0.014), (r, h * 0.085),
+            (r * 0.955, h * 0.10), (r, h * 0.115), (r, h * 0.165), (r * 0.955, h * 0.18), (r, h * 0.195), (r, h * 0.245),
+            (r * 0.93, h * 0.268), (r * 0.975, h * 0.30), (r * 0.975, h * 0.615), (r, h * 0.632), (r * 0.99, h * 0.652),
+            (r * 0.935, h * 0.672), (r * 0.955, h * 0.695), (r * 0.865, h * 0.727), (r * 0.875, h * 0.748), (r * 0.72, h * 0.795),
+            (r * 0.52, h * 0.85), (neck + 0.0012, sh - 0.004), (neck, sh), (neck, c0 - 0.0068), (neck + 0.0038, c0 - 0.0062),
+            (neck + 0.0038, c0 - 0.0048), (neck, c0 - 0.0042), (neck, c0 - 0.0012), (capr - 0.0003, c0 - 0.0012), (capr - 0.0003, c0 + 0.0026),
+            (capr - 0.0012, c0 + 0.0030), (capr - 0.0012, c0 + 0.0036), (capr, c0 + 0.0040), (capr, h - 0.0022), (capr - 0.0022, h), (0, h)]
 
 
-def _glass(r, h, neck, nh, capr=None, caph=0.008):
-    """Glass bottle: body, shoulder, long neck, crown cap / screw cap."""
+def _glass(r, h, neck, nh, capr=None, caph=0.008, hero=False):
+    """Glass bottle: body, shoulder, long neck, crown cap / screw cap / capsule."""
     capr = capr or neck + 0.0025
     bh = h - nh
-    return [(0, 0.005), (r * 0.6, 0.005), (r * 0.8, 0.0), (r * 0.96, 0.003), (r, 0.014), (r, bh * 0.80), (r * 0.93, bh * 0.90), (r * 0.72, bh * 0.99),
-            (neck * 1.5, bh + nh * 0.22), (neck * 1.08, bh + nh * 0.5), (neck, h - caph - 0.006), (neck + 0.002, h - caph - 0.004),
-            (neck + 0.002, h - caph), (capr, h - caph), (capr, h - 0.002), (capr - 0.002, h), (0, h)]
+    if not hero:
+        return [(0, 0.005), (r * 0.6, 0.005), (r * 0.8, 0.0), (r * 0.96, 0.003), (r, 0.014), (r, bh * 0.80), (r * 0.93, bh * 0.90), (r * 0.72, bh * 0.99),
+                (neck * 1.5, bh + nh * 0.22), (neck * 1.08, bh + nh * 0.5), (neck, h - caph - 0.006), (neck + 0.002, h - caph - 0.004),
+                (neck + 0.002, h - caph), (capr, h - caph), (capr, h - 0.002), (capr - 0.002, h), (0, h)]
+    p = [(0, 0.009), (r * 0.40, 0.007), (r * 0.68, 0.002), (r * 0.84, 0.0), (r * 0.96, 0.003), (r, 0.012), (r, bh * 0.80)]
+    z0, z1 = bh * 0.80, bh + nh * 0.34
+    for k in range(1, 8):
+        t = k / 7
+        p.append((neck * 1.22 + (r - neck * 1.22) * (0.5 + 0.5 * math.cos(math.pi * t)), z0 + (z1 - z0) * t))
+    p += [(neck * 1.06, bh + nh * 0.62), (neck, h - caph - 0.009), (neck + 0.0022, h - caph - 0.0075), (neck + 0.0022, h - caph - 0.0035),
+          (neck + 0.0008, h - caph - 0.0015), (neck + 0.0008, h - caph), (capr, h - caph), (capr, h - 0.002), (capr - 0.002, h), (0, h)]
+    return p
+
+
+def _crown(r, h, caph=0.008):
+    def extra(c, o):
+        _fluted(c, r * 1.04, h - caph - 0.0006, h + 0.0006, o["cap"], n=21, amp=0.075, rtop=0.80)
+    return extra
+
+
+def _capsule(neck, h, caph):
+    """Wine capsule: the foil's pressed rings and the flat top disc."""
+    def extra(c, o):
+        rr = neck + 0.0026
+        for z in (h - caph + 0.004, h - 0.012, h - 0.0145):
+            c.paint(T.torus(rr, 0.0005, (0, 0, z), c.m, seg=20, rseg=4, part=c.part), o["cap"])
+        c.cyl(rr * 0.72, 0.0006, (0, 0, h + 0.0001), o["cap"], seg=16, bevel=0)
+    return extra
+
+
+def _screwcap(capr, h, caph):
+    """Knurled metal screw cap with a tamper ring."""
+    def extra(c, o):
+        _fluted(c, capr + 0.0006, h - caph * 0.72, h + 0.0004, o["cap"], n=30, amp=0.022, rtop=0.9)
+    return extra
+
+
+def _petcap(capr, h, caph=0.016):
+    def extra(c, o):
+        _fluted(c, capr + 0.0004, h - caph + 0.0045, h - 0.0018, o["cap"], n=36, amp=0.02, rtop=0.99)
+    return extra
+
+
+def _pet_shape(r, h, **k):
+    return _bottle(_pet(r, h, **k), (h * 0.31, h * 0.61), h - 0.016, hero=_pet(r, h, hero=True, **k), fill=(h * 0.775, h - 0.0165),
+                   extra=_petcap(0.0155, h))
 
 
 SHAPES = {
     # id: (builder, (w, d, h))
-    "pet05": (_bottle(_pet(0.0325, 0.215), (0.215 * 0.31, 0.215 * 0.61), 0.215 - 0.016), (0.065, 0.065, 0.215)),
-    "pet15": (_bottle(_pet(0.046, 0.335), (0.335 * 0.31, 0.335 * 0.61), 0.335 - 0.016), (0.092, 0.092, 0.335)),
-    "pet033": (_bottle(_pet(0.029, 0.17), (0.17 * 0.31, 0.17 * 0.61), 0.17 - 0.016), (0.058, 0.058, 0.17)),
-    "beer033": (_bottle(_glass(0.030, 0.235, 0.0125, 0.085), (0.03, 0.115), 0.235 - 0.008), (0.06, 0.06, 0.235)),
-    "wine075": (_bottle(_glass(0.0375, 0.305, 0.0135, 0.105, caph=0.03), (0.04, 0.15), 0.305 - 0.03), (0.075, 0.075, 0.305)),
-    "spirit07": (_bottle(_glass(0.041, 0.27, 0.015, 0.07, caph=0.022), (0.035, 0.155), 0.27 - 0.022), (0.082, 0.082, 0.27)),
+    "pet05": (_pet_shape(0.0325, 0.215), (0.065, 0.065, 0.215)),
+    "pet15": (_pet_shape(0.046, 0.335), (0.092, 0.092, 0.335)),
+    "pet033": (_pet_shape(0.029, 0.17), (0.058, 0.058, 0.17)),
+    "beer033": (_bottle(_glass(0.030, 0.235, 0.0125, 0.085), (0.03, 0.115), 0.235 - 0.008, hero=_glass(0.030, 0.235, 0.0125, 0.085, hero=True),
+                        extra=_crown(0.015, 0.235)), (0.06, 0.06, 0.235)),
+    "wine075": (_bottle(_glass(0.0375, 0.305, 0.0135, 0.105, caph=0.03), (0.04, 0.15), 0.305 - 0.03,
+                        hero=_glass(0.0375, 0.305, 0.0135, 0.105, capr=0.0157, caph=0.052, hero=True), extra=_capsule(0.0135, 0.305, 0.052)),
+                (0.075, 0.075, 0.305)),
+    "spirit07": (_bottle(_glass(0.041, 0.27, 0.015, 0.07, caph=0.022), (0.035, 0.155), 0.27 - 0.022,
+                         hero=_glass(0.041, 0.27, 0.015, 0.07, caph=0.022, hero=True), extra=_screwcap(0.0175, 0.27, 0.022)), (0.082, 0.082, 0.27)),
     "smoothie": (_bottle([(0, 0.003), (0.02, 0.003), (0.026, 0), (0.028, 0.006), (0.028, 0.105), (0.024, 0.118), (0.016, 0.126), (0.016, 0.13),
-                          (0.019, 0.13), (0.019, 0.146), (0.017, 0.148), (0, 0.148)], (0.02, 0.1), 0.13), (0.056, 0.056, 0.148)),
+                          (0.019, 0.13), (0.019, 0.146), (0.017, 0.148), (0, 0.148)], (0.02, 0.1), 0.13,
+                         hero=[(0, 0.005), (0.012, 0.004), (0.020, 0.001), (0.0245, 0.0), (0.0272, 0.002), (0.028, 0.007), (0.028, 0.017),
+                               (0.0272, 0.019), (0.0272, 0.101), (0.028, 0.103), (0.028, 0.107), (0.0265, 0.113), (0.0225, 0.120),
+                               (0.0175, 0.1245), (0.016, 0.126), (0.016, 0.1285), (0.0178, 0.1288), (0.0178, 0.1298), (0.0192, 0.130),
+                               (0.0192, 0.133), (0.0186, 0.1334), (0.0192, 0.1338), (0.0192, 0.146), (0.0175, 0.148), (0, 0.148)],
+                         extra=lambda c, o: _fluted(c, 0.0196, 0.1345, 0.1465, o["cap"], n=30, amp=0.018, rtop=0.99)), (0.056, 0.056, 0.148)),
     "can330": (_can(0.033, 0.115), (0.066, 0.066, 0.115)),
     "can250": (_can(0.0265, 0.134, 0.86), (0.053, 0.053, 0.134)),
     "can500": (_can(0.033, 0.168), (0.066, 0.066, 0.168)),
@@ -362,22 +805,22 @@ SHAPES = {
     "tin200": (_tin(0.0425, 0.042), (0.085, 0.085, 0.042)),
     "jar": (_jar(0.036, 0.115), (0.072, 0.072, 0.115)),
     "jar_tall": (_jar(0.031, 0.15), (0.062, 0.062, 0.15)),
-    "noodle_cup": (_cup(0.034, 0.047, 0.108), (0.102, 0.102, 0.108)),
+    "noodle_cup": (_cup(0.034, 0.047, 0.108, step=0.0022), (0.102, 0.102, 0.108)),
     "yoghurt": (_cup(0.026, 0.033, 0.075), (0.074, 0.074, 0.075)),
     "bag_chips": (_bag(0.19, 0.27, 0.075), (0.19, 0.075, 0.27)),
     "bag_small": (_bag(0.13, 0.18, 0.05, 0.025), (0.13, 0.05, 0.18)),
     "bag_sweets": (_bag(0.12, 0.19, 0.035, 0.03), (0.12, 0.035, 0.19)),
     "bag_coffee": (_bag(0.11, 0.24, 0.07, 0.04), (0.11, 0.07, 0.24)),
     "bag_flat": (_bag(0.16, 0.11, 0.03, 0.018, stand=False), (0.16, 0.11, 0.03)),
-    "box_cereal": (_box(0.19, 0.065, 0.28), (0.19, 0.065, 0.28)),
-    "box_tea": (_box(0.13, 0.065, 0.075), (0.13, 0.065, 0.075)),
-    "box_biscuit": (_box(0.16, 0.05, 0.065), (0.16, 0.05, 0.065)),
-    "box_small": (_box(0.075, 0.03, 0.11), (0.075, 0.03, 0.11)),
-    "box_pack": (_box(0.056, 0.023, 0.088), (0.056, 0.023, 0.088)),
-    "box_pizza": (_box(0.27, 0.035, 0.27), (0.27, 0.035, 0.27)),
-    "bar": (_lying_box(0.155, 0.075, 0.011), (0.155, 0.075, 0.011)),
-    "bar_small": (_lying_box(0.11, 0.035, 0.016), (0.11, 0.035, 0.016)),
-    "bar_stand": (_box(0.075, 0.011, 0.155), (0.075, 0.011, 0.155)),
+    "box_cereal": (_carton_box(0.19, 0.065, 0.28), (0.19, 0.065, 0.28)),
+    "box_tea": (_carton_box(0.13, 0.065, 0.075), (0.13, 0.065, 0.075)),
+    "box_biscuit": (_carton_box(0.16, 0.05, 0.065), (0.16, 0.05, 0.065)),
+    "box_small": (_carton_box(0.075, 0.03, 0.11), (0.075, 0.03, 0.11)),
+    "box_pack": (_carton_box(0.056, 0.023, 0.088, flaps="flip"), (0.056, 0.023, 0.088)),
+    "box_pizza": (_carton_box(0.27, 0.035, 0.27), (0.27, 0.035, 0.27)),
+    "bar": (_choc_bar(0.155, 0.075, 0.011), (0.155, 0.075, 0.011)),
+    "bar_small": (_wrapfn(lambda c, side=0.45, **kw: _flowwrap(c, 0.11, 0.035, 0.016, *parts_of(c.lid, side)[:2])), (0.11, 0.035, 0.016)),
+    "bar_stand": (_choc_bar(0.155, 0.075, 0.011, stand=True), (0.075, 0.011, 0.155)),
     "carton1l": (_carton(0.071, 0.071, 0.235), (0.071, 0.071, 0.235)),
     "carton05": (_carton(0.058, 0.058, 0.175), (0.058, 0.058, 0.175)),
     "brick025": (_carton(0.063, 0.04, 0.105, gable=False), (0.063, 0.04, 0.105)),
@@ -385,11 +828,500 @@ SHAPES = {
 }
 
 
+def shape(sid, size, **defaults):
+    """Registers build(ctx, **opts) as shape `sid` with the footprint size (w, d, h)."""
+    def deco(build):
+        SHAPES[sid] = (_wrapfn(build, **defaults), size)
+        return build
+    return deco
+
+
+# ------------------------------------------------------------------------------------------------ car and kiosk shapes
+
+def _cut(c, ob, cutter):
+    cutter.data.materials.append(c.m)
+    return T.cut(ob, cutter)
+
+
+def _card(c, w, h, t=0.0012, z0=0.0, hole=True, y=0.0):
+    """Backing card of a blister / hang pack, standing in the XZ plane, with a euro hang slot."""
+    ob = T.box((w, t, h), (0, y, z0 + h / 2), c.m, bevel=0.0004 if c.hero else 0, seg=1, part=c.part, name="card")
+    if hole and c.hero:
+        _cut(c, ob, T.cutter_box((min(0.03, w * 0.36), 0.02, 0.006), (0, y, z0 + h - 0.011)))
+        _cut(c, ob, T.cutter_cyl(0.0048, 0.02, (0, y, z0 + h - 0.0095), axis='y', seg=10))
+    return ob
+
+
+def _bubble(c, w, h, d, at, col="clear", t=0.0012):
+    """Walls of a clear blister bubble (the contents stay visible)."""
+    x, y, z = at
+    for sx in (-1, 1):
+        c.box((t, d, h), (x + sx * (w - t) / 2, y - d / 2, z), col, bevel=0)
+    for sz in (-1, 1):
+        c.box((w, d, t), (x, y - d / 2, z + sz * (h - t) / 2), col, bevel=0)
+    if c.hero:       # welded flange on the card
+        for sx in (-1, 1):
+            c.box((0.004, 0.0005, h + 0.008), (x + sx * (w / 2 + 0.002), y - 0.0002, z), col, bevel=0)
+        for sz in (-1, 1):
+            c.box((w + 0.008, 0.0005, 0.004), (x, y - 0.0002, z + sz * (h / 2 + 0.002)), col, bevel=0)
+
+
+def _stadium(c, w, d, z0, z1, front, back, col="film", n=None, thr=0.25):
+    """Printed film band with rounded ends around a group of rolls / cans (outline in XY, from z0 to z1)."""
+    n = n or (5 if c.hero else 2)
+    ob = T.extrude(T.rounded_rect(w, d, min(w, d) / 2 - 0.0005, n), z1 - z0, (0, 0, 0), c.m, bevel=0.002 if c.hero else 0, seg=1,
+                   part=c.part, name="band")
+    T.move(ob, rot=(90, 0, 0))
+    T.move(ob, by=(0, 0, (z0 + z1) / 2))
+    c.proj(ob, front, back, col, thr=thr)
+    return ob
+
+
+@shape("oil1l", (0.115, 0.062, 0.235))
+def _oil(c, side=0.25, body=(0.12, 0.12, 0.13), cap=(0.8, 0.1, 0.1), **kw):
+    """Motor oil bottle 1 l: flat sided, grip hole, neck offset to the left."""
+    f, b, s = parts_of(c.lid, side)
+    D, H = 0.062, 0.213
+    o = [(-0.0515, 0), (0.0515, 0), (0.0575, 0.008), (0.0575, 0.150), (0.050, 0.168), (0.012, 0.196), (-0.016, 0.203), (-0.020, H),
+         (-0.050, H), (-0.054, 0.203), (-0.0575, 0.190), (-0.0575, 0.008)]
+    ob = T.extrude(o, D, (0, 0, 0), c.m, bevel=0.007 if c.hero else 0, seg=2, part=c.part, name="oil")
+    if c.hero:
+        _cut(c, ob, T.extrude(T.rounded_rect(0.015, 0.064, 0.007, 3), 0.2, (0.036, 0, 0.112), None, bevel=0, rot=(0, -10, 0), name="cutter"))
+    c.proj(ob, f, b, body, thr=0.6, ext=((-0.0575, -D / 2, 0.0), (0.024, D / 2, 0.20)))
+    c.lathe([(0, 0), (0.0125, 0), (0.0125, 0.004), (0.0152, 0.005), (0.0152, 0.020), (0.0135, 0.022), (0, 0.022)], cap, at=(-0.035, 0, H))
+    if c.hero:
+        _fluted(c, 0.0156, H + 0.0055, H + 0.0222, cap, n=24, amp=0.03, rtop=0.9).data.transform(T.xf((-0.035, 0, 0)))
+        c.box((0.0008, 0.007, 0.105), (0.0577, 0, 0.078), "film", bevel=0)          # level view stripe
+
+
+@shape("jerry5l", (0.19, 0.125, 0.30))
+def _jerry(c, side=0.25, body=(0.25, 0.55, 0.85), cap=(0.1, 0.1, 0.1), **kw):
+    """Screen-wash canister 5 l with a moulded handle and a screw cap at the front corner."""
+    f, b, s = parts_of(c.lid, side)
+    Hb = 0.245
+    ob = T.extrude(T.rounded_rect(0.19, Hb, 0.024, 4 if c.hero else 2), 0.125, (0, 0, Hb / 2), c.m, bevel=0.012 if c.hero else 0, seg=2,
+                   part=c.part, name="jerry")
+    c.proj(ob, f, b, body, thr=0.6)
+    hb = 0.006 if c.hero else 0
+    c.box((0.024, 0.032, 0.050), (-0.078, 0, Hb + 0.020), body, bevel=hb, bseg=2, cheap_bevel=False)
+    c.box((0.112, 0.032, 0.024), (-0.034, 0, Hb + 0.043), body, bevel=0.008, bseg=2)
+    c.box((0.024, 0.032, 0.040), (0.010, 0, Hb + 0.016), body, bevel=hb, bseg=2)
+    c.cyl(0.021, 0.022, (0.062, 0, Hb + 0.008), body, seg=max(8, c.seg))
+    c.lathe([(0, 0), (0.026, 0), (0.026, 0.003), (0.0245, 0.004), (0.0245, 0.026), (0.022, 0.029), (0, 0.029)], cap, at=(0.062, 0, Hb + 0.018),
+            seg=max(8, c.seg))
+    if c.hero:
+        _fluted(c, 0.0252, Hb + 0.0225, Hb + 0.0472, cap, n=28, amp=0.03, rtop=0.9).data.transform(T.xf((0.062, 0, 0)))
+        for sx in (-1, 1):       # stiffening grooves on the narrow sides
+            for z in (0.07, 0.12, 0.17):
+                c.box((0.0012, 0.085, 0.012), (sx * 0.0951, 0, z), dark(body, 0.8), bevel=0)
+
+
+@shape("canister10l", (0.23, 0.19, 0.325))
+def _canister(c, side=0.25, body=(0.90, 0.90, 0.92), cap=(0.10, 0.30, 0.68), **kw):
+    """Exhaust-fluid canister 10 l: squat body, recessed top handle, big cap, clipped-on filler spout."""
+    f, b, s = parts_of(c.lid, side)
+    Hb = 0.275
+    ob = T.extrude(T.rounded_rect(0.23, Hb, 0.03, 4 if c.hero else 2), 0.19, (0, 0, Hb / 2), c.m, bevel=0.016 if c.hero else 0, seg=2,
+                   part=c.part, name="canister")
+    c.proj(ob, f, b, body, thr=0.6)
+    for sx in (-1, 1):
+        c.box((0.026, 0.04, 0.045), (sx * 0.052 - 0.03, 0.03, Hb + 0.018), body, bevel=0.007, bseg=2)
+    c.box((0.13, 0.04, 0.024), (-0.03, 0.03, Hb + 0.038), body, bevel=0.009, bseg=2)
+    c.cyl(0.027, 0.02, (0.065, -0.045, Hb + 0.006), body, seg=max(8, c.seg))
+    c.lathe([(0, 0), (0.033, 0), (0.033, 0.004), (0.031, 0.005), (0.031, 0.030), (0.028, 0.034), (0, 0.034)], cap, at=(0.065, -0.045, Hb + 0.014),
+            seg=max(8, c.seg))
+    if c.hero:
+        _fluted(c, 0.0318, Hb + 0.0195, Hb + 0.0482, cap, n=30, amp=0.03, rtop=0.9).data.transform(T.xf((0.065, -0.045, 0)))
+        c.tube([(-0.09, 0.098, 0.20), (-0.06, 0.102, 0.24), (0.0, 0.102, 0.25), (0.06, 0.102, 0.22), (0.085, 0.100, 0.14)], 0.009, "black", seg=8)
+        c.cyl(0.013, 0.03, (0.087, 0.100, 0.125), cap, seg=12)
+        for z in (0.09, 0.14, 0.19):
+            for sx in (-1, 1):
+                c.box((0.0012, 0.13, 0.014), (sx * 0.1151, 0, z), dark(body, 0.8), bevel=0)
+
+
+@shape("spray_can", (0.066, 0.066, 0.215))
+def _spray(c, cap=(0.1, 0.3, 0.68), **kw):
+    """Aerosol can (de-icer): printed body, domed shoulder, valve cup and a spray cap with a nozzle."""
+    r, hb = 0.033, 0.160
+    prof = [(0, 0.006), (r * 0.6, 0.004), (r * 0.9, 0.0), (r, 0.003), (r, 0.006), (r - 0.0008, 0.008), (r - 0.0008, hb), (r, hb + 0.002),
+            (r * 0.96, hb + 0.006), (r * 0.72, hb + 0.016), (0.0135, hb + 0.021), (0.0135, hb + 0.024), (0, hb + 0.024)]
+    c.lathe(prof if c.hero else prof[2:4] + prof[5:7] + prof[8:], "alu", [(0.008, hb, c.r)])
+    cp = [(0, hb + 0.004), (r - 0.0005, hb + 0.004), (r - 0.0005, hb + 0.012), (r * 0.80, hb + 0.022), (0.016, hb + 0.050), (0.0145, hb + 0.055), (0, hb + 0.055)]
+    c.lathe(cp, cap)
+    if c.hero:
+        c.box((0.010, 0.014, 0.010), (0, -0.012, hb + 0.046), dark(cap, 0.8), bevel=0.002)      # nozzle recess
+        c.cyl(0.0018, 0.004, (0, -0.0195, hb + 0.046), "white", seg=8, axis='y', bevel=0)
+        c.box((0.014, 0.018, 0.002), (0, 0.0, hb + 0.0555), dark(cap, 0.8), bevel=0.0008)        # finger pad
+
+
+@shape("hang_card", (0.078, 0.006, 0.125))
+def _hang_card(c, side=0.06, **kw):
+    """Hanging air freshener: scalloped scented card in a film sleeve with a printed header and an elastic loop."""
+    f, b, s = parts_of(c.lid, side)
+    w, h = 0.078, 0.125
+    ext = ((-w / 2, -0.003, 0), (w / 2, 0.003, h))
+    c.box((w, 0.0012, h - 0.028), (0, 0.0012, (h - 0.028) / 2), "film", bevel=0)
+    n = 22 if c.hero else 10
+    o = []
+    for k in range(n):       # scalloped cone outline
+        a = 2 * math.pi * k / n
+        rr = 1 + (0.07 * math.cos(a * 11) if c.hero else 0)
+        o.append((0.031 * rr * math.cos(a), 0.047 + 0.041 * rr * math.sin(a)))
+    ob = T.extrude(o, 0.0022, (0, -0.0006, 0), c.m, bevel=0.0005 if c.hero else 0, seg=1, part=c.part, name="scent")
+    hd = _card(c, w, 0.028, 0.0026, z0=h - 0.028)
+    c.proj([ob, hd], f, b, "paper", ext=ext)
+    if c.hero:
+        c.tube([(0, -0.0012, 0.084), (-0.004, -0.0016, 0.096), (0, -0.002, 0.108), (0.004, -0.0016, 0.096), (0, -0.0012, 0.084)], 0.0005, "white",
+               seg=4, smooth=3)
+        c.cyl(0.0022, 0.0028, (0, -0.0006, 0.083), "paper", seg=8, axis='y', bevel=0)
+
+
+def _lighter(c, at, col, hero, cheap_only_body=False):
+    """Pocket gas lighter standing at `at`: oval tank, metal hood, spark wheel, red gas lever."""
+    x, y, z = at
+    ob = T.extrude(T.rounded_rect(0.0235, 0.012, 0.0055, 3 if hero else 1), 0.062, (0, 0, 0), c.m, bevel=0.0008 if hero else 0, seg=1,
+                   part=c.part, name="lighter")
+    T.move(ob, rot=(90, 0, 0))
+    T.move(ob, by=(x, y, z + 0.031))
+    c.box((0.0215, 0.0105, 0.0125), (x, y, z + 0.0675), "alu", bevel=0.0012)
+    if hero:
+        c.cyl(0.0036, 0.007, (x - 0.004, y, z + 0.0755), "dgrey", seg=10, axis='y', bevel=0)
+        c.box((0.0095, 0.0085, 0.0045), (x + 0.0062, y, z + 0.0755), "red", bevel=0.001)
+        c.box((0.0235, 0.0122, 0.0012), (x, y, z + 0.0008), "dgrey", bevel=0)
+    return ob
+
+
+@shape("lighter", (0.0235, 0.012, 0.079))
+def _lighter_one(c, col=(0.8, 0.1, 0.1), side=0.06, **kw):
+    f, b, s = parts_of(c.lid, side)
+    ob = _lighter(c, (0, 0, 0), col, c.hero)
+    c.proj(ob, f, b, col, thr=0.5)
+
+
+@shape("lighter_tray", (0.215, 0.15, 0.125))
+def _lighter_tray(c, side=0.06, cols=("red", "blue", "green", "yellow", "orange", "pink", "purple", "black"), **kw):
+    """Counter display: stepped cardboard tray with a printed header and two rows of eight lighters."""
+    f, b, s = parts_of(c.lid, side)
+    w, d = 0.215, 0.15
+    base = c.box((w, d, 0.030), (0, 0, 0.015), "card", bevel=0.0015)
+    c.proj(T.box((w + 0.0006, 0.002, 0.034), (0, -d / 2 + 0.0008, 0.017), c.m, bevel=0, part=c.part, name="lip"), LP.sub(f, 0, 0, 1, 0.27), None, "card")
+    c.box((w, d * 0.5, 0.028), (0, d * 0.25, 0.044), "card", bevel=0.0015)                 # rear step
+    hd = T.box((w, 0.003, 0.125), (0, d / 2 - 0.0015, 0.0625), c.m, bevel=0.0006 if c.hero else 0, seg=1, part=c.part, name="header")
+    c.proj(hd, LP.sub(f, 0, 0.27, 1, 1), b, "card", ext=((-w / 2, 0, 0.055), (w / 2, 0.1, 0.125)))
+    for sx in (-1, 1):
+        c.box((0.003, d, 0.045), (sx * (w / 2 - 0.0015), 0, 0.0225), "card", bevel=0)
+    for row_, (y, z) in enumerate(((-0.035, 0.012), (0.035, 0.040))):
+        for k in range(8):
+            col = cols[(k + row_ * 3) % len(cols)]
+            ob = _lighter(c, (-0.0875 + k * 0.025, y, z), col, c.hero)
+            c.paint(ob, col)
+
+
+@shape("blister_batt", (0.085, 0.019, 0.125))
+def _blister_batt(c, side=0.06, body="black", **kw):
+    """Blister card with four AA cells."""
+    f, b, s = parts_of(c.lid, side)
+    cd = _card(c, 0.085, 0.125, y=0.0088)
+    c.proj(cd, f, b, "card")
+    r, hh = 0.0071, 0.050
+    for k in range(4):
+        x = -0.0225 + k * 0.015
+        c.lathe([(0, 0), (r * 0.8, 0), (r, 0.001), (r, hh * 0.93), (r * 0.9, hh * 0.95), (r * 0.36, hh * 0.95), (r * 0.36, hh), (0, hh)], body,
+                [(hh * 0.60, hh * 0.945, "copper"), (hh * 0.945, hh + 1, "alu"), (-1, 0.0008, "alu")], at=(x, 0.0008, 0.022), seg=12 if c.hero else 6)
+    _bubble(c, 0.066, 0.056, 0.0165, (0, 0.0082, 0.047))
+
+
+@shape("blister_cable", (0.09, 0.022, 0.17))
+def _blister_cable(c, side=0.06, cable="white", **kw):
+    """Blister card with a coiled phone charging cable."""
+    f, b, s = parts_of(c.lid, side)
+    cd = _card(c, 0.09, 0.17, y=0.0104)
+    c.proj(cd, f, b, "card")
+    y0 = 0.0098
+    for k, (R, yy) in enumerate(((0.027, -0.006), (0.0245, -0.0115), (0.0285, -0.0105))[:3 if c.hero else 1]):
+        ob = T.torus(R, 0.0021 if c.hero else 0.004, (0, y0 + yy + 0.002, 0.068), c.m, seg=24 if c.hero else 10, rseg=6 if c.hero else 4,
+                     rot=(90, 0, 0), part=c.part)
+        c.paint(ob, cable)
+    c.box((0.0125, 0.0075, 0.024), (-0.012, y0 - 0.0045, 0.069), cable, bevel=0.002)       # USB-A grip
+    c.box((0.0118, 0.0044, 0.012), (-0.012, y0 - 0.0045, 0.087), "alu", bevel=0.0006)
+    c.box((0.010, 0.006, 0.020), (0.012, y0 - 0.0045, 0.069), cable, bevel=0.002)          # USB-C grip
+    c.box((0.0082, 0.0026, 0.0065), (0.012, y0 - 0.0045, 0.0825), "alu", bevel=0.001)
+    if c.hero:
+        c.box((0.012, 0.004, 0.006), (0, y0 - 0.011, 0.094), "dgrey", bevel=0.001)         # cable tie
+    _bubble(c, 0.074, 0.074, 0.019, (0, y0, 0.068))
+
+
+@shape("sticker_pack", (0.10, 0.006, 0.145))
+def _sticker_pack(c, side=0.06, **kw):
+    """Film sleeve with a printed card and a round toll / parking sticker."""
+    f, b, s = parts_of(c.lid, side)
+    w, h = 0.10, 0.145
+    cd = _card(c, w, h, 0.0014, y=0.0018)
+    ob = T.cyl(0.034, 0.0014, (0, 0.0004, 0.058), c.m, seg=8, bevel=0, axis='y', rot=(0, 22.5, 0), part=c.part, name="sticker")
+    c.proj([cd, ob], f, b, "paper", ext=((-w / 2, -1, 0), (w / 2, 1, h)))
+    c.box((w + 0.004, 0.0008, h - 0.022), (0, 0.003, (h - 0.022) / 2), "film", bevel=0)
+    if c.hero:
+        ring = T.torus(0.0345, 0.0006, (0, -0.0003, 0.058), c.m, seg=8, rseg=4, rot=(90, 22.5, 0), part=c.part)
+        c.paint(ring, "white")
+
+
+@shape("map_folded", (0.112, 0.014, 0.20))
+def _map(c, side=0.06, **kw):
+    """Folded road map: accordion folds, the cover leaf slightly open."""
+    f, b, s = parts_of(c.lid, side)
+    w, h, n = 0.112, 0.20, 6
+    t = 0.0019
+    ext = ((-w / 2, -1, 0), (w / 2, 1, h))
+    for k in range(n):
+        y = -0.0052 + k * (t + 0.0002)
+        tilt = (1.6 if k == 0 else 0.5 * (k % 2)) if c.hero else 0
+        ob = T.box((w - (0.0006 if k % 2 else 0), t, h - (0.0008 if k % 2 else 0)), (0, y - (0.0016 if (k == 0 and c.hero) else 0), h / 2), c.m,
+                   bevel=0.0005 if c.hero else 0, seg=1, rot=(-tilt, 0, 0), part=c.part, name="leaf")
+        if k == 0:
+            c.proj(ob, f, None, "paper", ext=ext)
+        elif k == n - 1:
+            c.proj(ob, None, b, "paper", ext=ext)
+        else:
+            c.paint(ob, "paper")
+        if not c.hero and k == 0:
+            T.move(ob, by=(0, 0.0, 0))
+    if c.hero:
+        for k in range(3):       # folds seen at the spine
+            c.box((0.0012, 0.0035, h - 0.004), (-w / 2 - 0.0002, -0.003 + k * 0.0042, h / 2), "paper", bevel=0.0005)
+
+
+@shape("newspaper", (0.32, 0.235, 0.02))
+def _newspaper(c, side=0.06, **kw):
+    """Folded newspaper lying flat: fold towards the front, loose page edges at the back, title page up."""
+    f, b, s = parts_of(c.lid, side)
+    w, d, h = 0.32, 0.235, 0.019
+    o = [(-d / 2 + 0.005, 0), (d / 2 - 0.002, 0), (d / 2, 0.002), (d / 2, 0.010), (d / 2 - 0.004, 0.0125), (0, 0.0165), (-d / 2 + 0.006, h),
+         (-d / 2 + 0.0015, 0.0165), (-d / 2, 0.011), (-d / 2 + 0.0012, 0.004)]
+    if not c.hero:
+        o = [o[0], o[1], o[3], o[6], o[8]]
+    ob = T.extrude(o, w, (0, 0, 0), c.m, bevel=0.001 if c.hero else 0, seg=1, rot=(0, 0, 90), part=c.part, name="paper")
+    c.proj(ob, f, b, "newsprint", axis="z", thr=0.55)
+    if c.hero:
+        for k in range(4):       # page edges and supplements
+            c.box((w - 0.004 - k * 0.002, 0.004, 0.0011), (0.001 * (k % 2), d / 2 + 0.0008 - k * 0.0006, 0.0025 + k * 0.0026), "newsprint", bevel=0)
+        for sx in (-1, 1):
+            for k in range(3):
+                c.box((0.0012, d - 0.02, 0.0010), (sx * (w / 2 + 0.0003), 0.004, 0.004 + k * 0.0035), "newsprint", bevel=0)
+
+
+@shape("magazine", (0.21, 0.012, 0.285))
+def _magazine(c, side=0.06, **kw):
+    """Glossy magazine standing upright: stapled spine on the left, cover curling open at the free edge."""
+    f, b, s = parts_of(c.lid, side)
+    w, h = 0.21, 0.285
+    ext = ((-w / 2, -1, 0), (w / 2, 1, h))
+    if not c.hero:
+        ob = T.box((w, 0.005, h), (0, 0, h / 2), c.m, bevel=0, part=c.part, name="mag")
+        c.proj(ob, f, b, "white", ext=ext)
+        return
+
+    def curl(u, v):
+        return 0.0052 * max(0.0, u * 0.5 + 0.5) ** 2.2 * (0.55 + 0.45 * v)
+    cover = T.sheet(w, h, curl, (0, 0, 0), c.m, res=(8, 6), thickness=0.0005, part=c.part, name="cover")
+    T.move(cover, rot=(90, 0, 0))
+    T.move(cover, by=(0, -0.0032, h / 2))
+    c.proj(cover, f, None, "white", ext=ext, thr=0.3)
+    pages = c.box((w - 0.002, 0.0042, h - 0.002), (0.0006, -0.0005, h / 2), "white", bevel=0.0004)
+    back = T.box((w, 0.0006, h), (0, 0.0019, h / 2), c.m, bevel=0, part=c.part, name="back")
+    c.proj(back, None, b, "white", ext=ext)
+    c.cyl(0.0032, h, (-w / 2 + 0.0006, -0.0005, h / 2), "white", seg=8, bevel=0)             # rounded spine
+    for z in (h * 0.3, h * 0.7):
+        c.box((0.0008, 0.0012, 0.012), (-w / 2 - 0.0026, -0.0005, z), "alu", bevel=0)          # staples
+
+
+@shape("scratch_pad", (0.108, 0.158, 0.016))
+def _scratch_pad(c, side=0.06, **kw):
+    """Pad of scratch cards on a cardboard back, the top cards fanned out."""
+    f, b, s = parts_of(c.lid, side)
+    w, d = 0.10, 0.15
+    c.box((w + 0.004, d + 0.004, 0.0015), (0, 0, 0.00075), "card", bevel=0)
+    st = T.box((w, d, 0.010), (0, 0, 0.0065), c.m, bevel=0, part=c.part, name="pad")
+    c.proj(st, f, b, "paper", axis="z")
+    c.box((w + 0.001, 0.012, 0.0112), (0, d / 2 - 0.006, 0.0066), "red", bevel=0.001)          # glued binding strip
+    for k, (a, dx) in enumerate(((2.5, 0.001), (-3.5, -0.0015), (5.0, 0.002))[:3 if c.hero else 1]):
+        ob = T.box((w, d, 0.0005), (dx, -0.0015 * (k + 1), 0.0118 + k * 0.0009), c.m, bevel=0, rot=(0, 0, a), part=c.part, name="ticket")
+        c.proj(ob, f, b, "paper", axis="z")
+
+
+@shape("tin_flat", (0.061, 0.096, 0.021))
+def _tin_flat(c, side=0.06, **kw):
+    """Hinged pocket tin (mints) lying flat: printed lid with a rolled edge, two hinge knuckles at the back."""
+    f, b, s = parts_of(c.lid, side)
+    w, d, h = 0.06, 0.095, 0.021
+    n = 5 if c.hero else 2
+    base = T.extrude(T.rounded_rect(w - 0.001, d - 0.001, 0.011, n), 0.014, (0, 0, 0), c.m, bevel=0.0015 if c.hero else 0, seg=1, part=c.part, name="tin")
+    T.move(base, rot=(90, 0, 0))
+    T.move(base, by=(0, 0, 0.007))
+    c.proj(base, None, b, "alu", axis="z")
+    lid = T.extrude(T.rounded_rect(w, d, 0.0115, n), 0.008, (0, 0, 0), c.m, bevel=0.0012 if c.hero else 0, seg=1, part=c.part, name="lid")
+    T.move(lid, rot=(90, 0, 0))
+    T.move(lid, by=(0, 0, h - 0.004))
+    c.proj(lid, f, None, "alu", axis="z", thr=0.6)
+    if c.hero:
+        for sx in (-1, 1):
+            c.cyl(0.0016, 0.012, (sx * 0.014, d / 2 + 0.0004, 0.0125), "alu", seg=8, axis='x', bevel=0)
+        c.box((0.014, 0.0012, 0.003), (0, -d / 2 - 0.0002, 0.0135), "alu", bevel=0.0005)       # thumb catch
+
+
+@shape("display_box", (0.165, 0.125, 0.125))
+def _display_box(c, side=0.06, pw=0.0235, pd=0.011, ph=0.072, **kw):
+    """Counter display carton: printed lip and tear-open header, rows of small upright packs (label back half =
+    the pack's own front)."""
+    f, b, s = parts_of(c.lid, side)
+    w, d = 0.165, 0.125
+    c.box((w, d, 0.004), (0, 0, 0.002), "card", bevel=0)
+    lip = T.box((w, 0.002, 0.032), (0, -d / 2 + 0.001, 0.016), c.m, bevel=0, part=c.part, name="lip")
+    c.proj(lip, LP.sub(f, 0, 0, 1, 0.26), None, "card")
+    for sx in (-1, 1):
+        ob = T.extrude([(-d / 2, 0), (d / 2, 0), (d / 2, 0.075), (-d / 2, 0.032)], 0.002, (0, 0, 0), c.m, bevel=0, rot=(0, 0, 90), part=c.part, name="side")
+        T.move(ob, by=(sx * (w / 2 - 0.001), 0, 0))
+        c.paint(ob, "card")
+    hd = T.box((w, 0.002, 0.125), (0, d / 2 - 0.001, 0.0625), c.m, bevel=0.0005 if c.hero else 0, seg=1, part=c.part, name="header")
+    c.proj(hd, LP.sub(f, 0, 0.26, 1, 1), None, "card", ext=((-w / 2, -1, 0.072), (w / 2, 1, 0.125)))
+    nx = int((w - 0.008) // (pw + 0.002))
+    ny = 5 if c.hero else 3
+    step = (d - 0.012) / ny
+    for j in range(ny):
+        for i in range(nx):
+            x = -(nx - 1) / 2 * (pw + 0.0022) + i * (pw + 0.0022)
+            y = -d / 2 + 0.008 + step * (j + 0.5) - 0.004
+            ob = T.box((pw, pd, ph), (x, y, 0.004 + ph / 2 + j * 0.0015), c.m, bevel=0.0006 if c.hero else 0, seg=1, rot=(-9, 0, 0), part=c.part, name="pk")
+            c.proj(ob, b, None, "foil", thr=0.5)
+
+
+@shape("shot", (0.04, 0.04, 0.098))
+def _shot(c, cap=(0.1, 0.1, 0.1), **kw):
+    """Energy shot: small shrink-sleeved bottle with a tall ribbed cap."""
+    r, h = 0.02, 0.098
+    prof = [(0, 0.003), (r * 0.7, 0.002), (r * 0.9, 0.0), (r, 0.004), (r, 0.058), (r * 0.94, 0.064), (r * 0.74, 0.071), (0.0128, 0.074),
+            (0.0128, 0.076), (0.0146, 0.0765), (0.0146, h - 0.002), (0.013, h), (0, h)]
+    c.lathe(prof, cap, [(0.004, 0.0735, c.r)])
+    if c.hero:
+        _fluted(c, 0.0149, 0.079, h + 0.0002, cap, n=24, amp=0.03, rtop=0.9)
+
+
+@shape("tissue_pack", (0.108, 0.054, 0.027))
+def _tissues(c, side=0.3, **kw):
+    """Pocket pack of paper tissues: soft film pack, sealed ends, resealable flap on top."""
+    f, b, s = parts_of(c.lid, side)
+    ob = _flowwrap(c, 0.108, 0.054, 0.027, f, b, fin=0.003, col="film", zig=False)
+    if c.hero:
+        fl = T.extrude(T.rounded_rect(0.05, 0.03, 0.008, 3), 0.0006, (0, 0, 0), c.m, bevel=0, part=c.part, name="flap")
+        T.move(fl, rot=(90, 0, 0))
+        T.move(fl, by=(0.0, 0.002, 0.0271))
+        c.paint(fl, "white")
+
+
+def _rolls(c, nx, nz, r, hr, core, band, front, back, tint="tissue"):
+    """Paper rolls in a printed film wrap: nx side by side, nz layers."""
+    seg = 16 if c.hero else 8
+    for k in range(nz):
+        for i in range(nx):
+            x = (i - (nx - 1) / 2) * 2 * r
+            z = k * hr
+            if c.hero:
+                prof = [(0, z + 0.004), (core, z + 0.004), (core, z + 0.0005), (core + 0.003, z), (r - 0.003, z), (r, z + 0.003), (r, z + hr - 0.003),
+                        (r - 0.003, z + hr), (core + 0.003, z + hr), (core, z + hr - 0.0005), (core, z + hr - 0.012), (0, z + hr - 0.012)]
+                c.lathe(prof, tint, [(z + hr - 0.013, z + hr - 0.0004, "card")] if k == nz - 1 else [], at=(x, 0, 0), seg=seg)
+            else:
+                c.lathe([(0, z), (r, z), (r, z + hr), (core, z + hr), (0, z + hr - 0.002)], tint,
+                        [(z + hr - 0.003, z + hr + 1, "card")] if k == nz - 1 else [], at=(x, 0, 0), seg=seg)
+    H = nz * hr
+    _stadium(c, nx * 2 * r + 0.002, 2 * r + 0.002, H * band[0], H * band[1], front, back)
+
+
+@shape("tp4", (0.212, 0.107, 0.196))
+def _tp4(c, side=0.25, **kw):
+    f, b, s = parts_of(c.lid, side)
+    _rolls(c, 2, 2, 0.0525, 0.098, 0.021, (0.14, 0.86), f, b)
+    if c.hero:       # carrying loop of the film
+        c.tube([(-0.03, 0, 0.170), (-0.022, 0, 0.204), (0.022, 0, 0.204), (0.03, 0, 0.170)], 0.0022, "film", seg=5, smooth=3)
+
+
+@shape("kroll2", (0.226, 0.114, 0.23))
+def _kroll(c, side=0.25, **kw):
+    f, b, s = parts_of(c.lid, side)
+    _rolls(c, 2, 1, 0.056, 0.23, 0.022, (0.10, 0.90), f, b)
+
+
+@shape("squeeze_dish", (0.078, 0.05, 0.245))
+def _dish(c, liquid=(0.45, 0.80, 0.20), cap=(0.93, 0.93, 0.92), **kw):
+    """Washing-up liquid: oval waisted bottle, push-pull cap."""
+    r, h = 0.039, 0.245
+    prof = [(0, 0.004), (r * 0.6, 0.003), (r * 0.88, 0.0), (r, 0.006), (r, 0.03), (r * 0.9, 0.075), (r * 0.86, 0.11), (r * 0.92, 0.15), (r * 0.98, 0.175),
+            (r * 0.9, 0.193), (r * 0.6, 0.208), (0.019, 0.213), (0.019, 0.216), (0, 0.216)]
+    c.lathe(prof, liquid, [(0.035, 0.17, c.r)], scale=(1, 0.64, 1))
+    c.lathe([(0, 0.212), (0.0165, 0.212), (0.0165, 0.224), (0.012, 0.228), (0.006, 0.230), (0.006, 0.236), (0.0085, 0.237), (0.0085, 0.243), (0.006, h), (0, h)],
+            cap, [(0.2295, h + 1, "red")], seg=max(8, c.seg))
+
+
+def _pouch(w, h, d, seal=0.012, zipper=False):
+    """Stand-up pouch: gusseted round bottom, flat welded sides and top (with a tear notch / zipper line)."""
+    def build(c, side=0.25, **kw):
+        fr, bk, _s = parts_of(c.lid, side)
+        nx = 12 if c.hero else 6
+        vs = list(np.linspace(0, 1 - seal / h, 9 if c.hero else 5)) + [1.0]
+        bm = bmesh.new()
+        uv = T._uv(bm)
+        rows = {}
+        for sgn, rect in ((-1, fr), (1, bk)):
+            grid = []
+            for v in vs:
+                rw = []
+                for i in range(nx + 1):
+                    a = 2 * i / nx - 1
+                    fx = max(0.0, 1 - abs(a) ** 2.4) ** 0.55
+                    fz = 0.0 if v > 1 - seal / h + 1e-6 else math.cos(math.pi / 2 * v / (1 - seal / h)) ** 0.75
+                    t = max(0.0010, d / 2 * fx * (0.12 + 0.88 * fz) * (1.0 if v > 1e-6 else 0.93))
+                    if v > 1 - seal / h - 1e-6:
+                        t = 0.0010
+                    rw.append(bm.verts.new((a * w / 2, sgn * t, v * h)))
+                grid.append(rw)
+            rows[sgn] = grid[0]
+            for j in range(len(vs) - 1):
+                for i in range(nx):
+                    q = (grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i])
+                    fa = bm.faces.new(q if sgn < 0 else tuple(reversed(q)))
+                    for l in fa.loops:
+                        s_ = l.vert.co.x / w + 0.5
+                        if sgn > 0:
+                            s_ = 1 - s_
+                        l[uv].uv = (rect[0] + (rect[2] - rect[0]) * min(1, max(0, s_)), rect[1] + (rect[3] - rect[1]) * min(1, max(0, l.vert.co.z / h)))
+        for i in range(nx):       # bottom gusset
+            fa = bm.faces.new((rows[-1][i + 1], rows[-1][i], rows[1][i], rows[1][i + 1]))
+            for l in fa.loops:
+                l[uv].uv = (fr[0] + (fr[2] - fr[0]) * 0.5, fr[1] + (fr[3] - fr[1]) * 0.004)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0026)
+        T._emit("pouch", bm, c.m, (0, 0, 0), (0, 0, 0), c.part, lock=True)
+        if c.hero and zipper:
+            for sy in (-1, 1):
+                c.box((w - 0.012, 0.0012, 0.003), (0, sy * 0.0014, h - seal - 0.012), "film", bevel=0.0005)
+    return build
+
+
+SHAPES["pouch"] = (_wrapfn(_pouch(0.095, 0.14, 0.034)), (0.095, 0.034, 0.14))
+SHAPES["pouch_big"] = (_wrapfn(_pouch(0.15, 0.22, 0.06, 0.02, zipper=True)), (0.15, 0.06, 0.22))
+SHAPES["flowwrap"] = (_wrapfn(lambda c, side=0.3, **kw: _flowwrap(c, 0.15, 0.045, 0.021, *parts_of(c.lid, side)[:2])), (0.15, 0.045, 0.021))
+
+
+# ------------------------------------------------------------------------------------------------ products
+
 def product(pid, shape, lid, name=None, **opts):
     PRODUCTS[pid] = dict(shape=shape, label=lid, opts=opts, size=SHAPES[shape][1], name=name or pid)
     atlas = LP.LABELS[lid]["atlas"]
-    for c in DEFAULTS + [v for v in opts.values() if isinstance(v, tuple) and len(v) == 3]:
+    for c in DEFAULTS + [v for v in opts.values() if isinstance(v, tuple) and len(v) == 3 and not isinstance(v[0], str)]:
         LP.swatch(c, 0.7, atlas)
+    for c in [v for v in opts.values() if isinstance(v, tuple) and len(v) == 3 and not isinstance(v[0], str)]:
+        LP.swatch(dark(c, 0.8), 0.7, atlas)
+    if "liquid" in opts and not opts.get("glass"):
+        LP.swatch(light(opts["liquid"], 0.55), 0.7, atlas)
+    for col, sm in PAL.values():
+        LP.swatch(col, sm, atlas)
     return pid
 
 

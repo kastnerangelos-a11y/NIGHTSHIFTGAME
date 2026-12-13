@@ -1,0 +1,48 @@
+{
+ "id": "bollard_steel",
+ "name": "Steel protection bollard, yellow with reflective bands",
+ "category": "exterior",
+ "dims": [
+  0.20000000298023224,
+  0.20000000298023224,
+  1.0
+ ],
+ "lo": [
+  -0.10000000149011612,
+  -0.10000000149011612,
+  0.0
+ ],
+ "hi": [
+  0.10000000149011612,
+  0.10000000149011612,
+  1.0
+ ],
+ "tris": 1484,
+ "lod1": 0,
+ "materials": [
+  "ExteriorReflexWhite",
+  "PaintBlack",
+  "PaintYellow",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "size": [
+    0.20000000298023224,
+    0.20000000298023224,
+    1.0
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

@@ -1,0 +1,46 @@
+{
+ "id": "pallet_euro",
+ "name": "Euro pallet 120 x 80 cm, used",
+ "category": "storage",
+ "dims": [
+  1.2057019472122192,
+  0.80406254529953,
+  0.14550000429153442
+ ],
+ "lo": [
+  -0.6028062701225281,
+  -0.4024912118911743,
+  0.0
+ ],
+ "hi": [
+  0.6028956770896912,
+  0.4015713334083557,
+  0.14550000429153442
+ ],
+ "tris": 2760,
+ "lod1": 1380,
+ "materials": [
+  "SteelDark",
+  "WoodPallet"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.072
+   ],
+   "size": [
+    1.2,
+    0.8,
+    0.144
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "compound"
+}

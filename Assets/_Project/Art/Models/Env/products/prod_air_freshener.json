@@ -1,0 +1,45 @@
+{
+ "id": "prod_air_freshener",
+ "name": "Duftberg hanging car air freshener",
+ "category": "products",
+ "dims": [
+  0.07800000160932541,
+  0.004284066963009536,
+  0.125
+ ],
+ "lo": [
+  -0.039000000804662704,
+  -0.002484066877514124,
+  0.0
+ ],
+ "hi": [
+  0.039000000804662704,
+  0.0018000000854954123,
+  0.125
+ ],
+ "tris": 496,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Kiosk1"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.0003420333960093558,
+    0.0625
+   ],
+   "size": [
+    0.07800000160932541,
+    0.004284066963009536,
+    0.125
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "pick up / scan / restock",
+ "collider": "box"
+}

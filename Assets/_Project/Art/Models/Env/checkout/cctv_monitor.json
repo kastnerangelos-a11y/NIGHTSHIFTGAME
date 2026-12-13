@@ -1,0 +1,51 @@
+{
+ "id": "cctv_monitor",
+ "name": "Counter-top CCTV monitor showing a four-way camera split",
+ "category": "checkout",
+ "dims": [
+  0.27000001072883606,
+  0.14129561930894852,
+  0.24304482340812683
+ ],
+ "lo": [
+  -0.13500000536441803,
+  -0.06000000238418579,
+  0.0
+ ],
+ "hi": [
+  0.13500000536441803,
+  0.08129561692476273,
+  0.24304482340812683
+ ],
+ "tris": 1800,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Checkout0",
+  "Chrome",
+  "LedRed",
+  "PlasticBlack",
+  "PlasticDark",
+  "Rubber",
+  "ScreenOff"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.010647807270288467,
+    0.12152241170406342
+   ],
+   "size": [
+    0.27000001072883606,
+    0.14129561930894852,
+    0.24304482340812683
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "look at the cameras (screen is the interaction target)",
+ "collider": "box"
+}

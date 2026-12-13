@@ -1,0 +1,123 @@
+{
+ "id": "fridge_freezer_flat",
+ "name": "Fridge with freezer compartment (old, white), magnets, menu and shopping list on the door",
+ "category": "apt_kitchen",
+ "dims": [
+  0.550000011920929,
+  0.6348042190074921,
+  1.4500000476837158
+ ],
+ "lo": [
+  -0.2750000059604645,
+  -0.32499998807907104,
+  0.0
+ ],
+ "hi": [
+  0.2750000059604645,
+  0.309804230928421,
+  1.4500000476837158
+ ],
+ "tris": 10814,
+ "lod1": 3890,
+ "materials": [
+  "Aluminium",
+  "AptWetApplianceWhite",
+  "AptWetButter",
+  "AptWetEgg",
+  "AptWetFrost",
+  "AptWetTubClear",
+  "Atlas_AptWet0",
+  "Atlas_Drinks0",
+  "Atlas_Food0",
+  "Atlas_Food1",
+  "Ceramic",
+  "ClearPlastic",
+  "GlassClear",
+  "LightWarm",
+  "PaintBlack",
+  "PlasticBlack",
+  "PlasticBlue",
+  "PlasticDark",
+  "PlasticGreen",
+  "PlasticLight",
+  "PlasticRed",
+  "PlasticWhite",
+  "PlasticYellow",
+  "RubberGrey"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0330214723944664,
+    0.7250000238418579
+   ],
+   "size": [
+    0.550000011920929,
+    0.5535655170679092,
+    1.4500000476837158
+   ]
+  },
+  {
+   "part": "door",
+   "center": [
+    1.4901161193847656e-08,
+    -0.23874998837709427,
+    0.6099999845027924
+   ],
+   "size": [
+    0.5499999821186066,
+    0.17249999940395355,
+    0.8999999165534973
+   ]
+  },
+  {
+   "part": "door_freezer",
+   "center": [
+    1.4901161193847656e-08,
+    -0.27950000017881393,
+    1.2575000524520874
+   ],
+   "size": [
+    0.5499999821186066,
+    0.09099997580051422,
+    0.375
+   ]
+  }
+ ],
+ "parts": {
+  "door": {
+   "pivot": [
+    0.263,
+    -0.24,
+    0.6
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": 110,
+   "slide": null
+  },
+  "door_freezer": {
+   "pivot": [
+    0.263,
+    -0.24,
+    1.26
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": 110,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "fridge door (part door, +110 deg, hinge on the right edge), freezer door (part door_freezer, +110 deg); food sits on the shelves",
+ "collider": "box"
+}

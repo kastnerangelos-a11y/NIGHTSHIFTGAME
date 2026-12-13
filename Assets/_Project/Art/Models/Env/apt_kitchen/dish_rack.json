@@ -1,0 +1,50 @@
+{
+ "id": "dish_rack",
+ "name": "Wire dish rack on a drip tray with plates, glasses and cutlery",
+ "category": "apt_kitchen",
+ "dims": [
+  0.4399999976158142,
+  0.320000022649765,
+  0.2940689092501998
+ ],
+ "lo": [
+  -0.2199999988079071,
+  -0.1600000113248825,
+  -6.51925802230835e-09
+ ],
+ "hi": [
+  0.2199999988079071,
+  0.1600000113248825,
+  0.2940689027309418
+ ],
+ "tris": 3738,
+ "lod1": 1868,
+ "materials": [
+  "AptWetGlazeBlue",
+  "Ceramic",
+  "GlassClear",
+  "PaintWhite",
+  "PlasticLight",
+  "SteelBrushed"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.14703444810584188
+   ],
+   "size": [
+    0.4399999976158142,
+    0.320000022649765,
+    0.2940689092501998
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

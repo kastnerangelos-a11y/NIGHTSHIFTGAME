@@ -1,0 +1,82 @@
+{
+ "id": "first_aid_box",
+ "name": "Wall-mounted first-aid cabinet",
+ "category": "checkout",
+ "dims": [
+  0.3050000071525574,
+  0.12799999117851257,
+  0.4000000059604645
+ ],
+ "lo": [
+  -0.1550000011920929,
+  -0.12799999117851257,
+  0.0
+ ],
+ "hi": [
+  0.15000000596046448,
+  0.0,
+  0.4000000059604645
+ ],
+ "tris": 2086,
+ "lod1": 1042,
+ "materials": [
+  "Atlas_Checkout0",
+  "CheckoutAidGreen",
+  "Chrome",
+  "FabricWhite",
+  "PaintWhite",
+  "PlasticBlue",
+  "PlasticOrange",
+  "PlasticRed",
+  "PlasticWhite",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.05400000140070915,
+    0.20000000298023224
+   ],
+   "size": [
+    0.30000001192092896,
+    0.1080000028014183,
+    0.4000000059604645
+   ]
+  },
+  {
+   "part": "door",
+   "center": [
+    -0.002499997615814209,
+    -0.11799999698996544,
+    0.20000000298023224
+   ],
+   "size": [
+    0.3050000071525574,
+    0.01999998837709427,
+    0.4000000059604645
+   ]
+  }
+ ],
+ "parts": {
+  "door": {
+   "pivot": [
+    -0.15,
+    -0.108,
+    0.0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -110,
+   "slide": null
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "door opens (part door, hinge on the left, 110 deg)",
+ "collider": "box"
+}

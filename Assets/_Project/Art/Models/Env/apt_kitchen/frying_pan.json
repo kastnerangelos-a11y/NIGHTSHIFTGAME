@@ -1,0 +1,51 @@
+{
+ "id": "frying_pan",
+ "name": "Non-stick frying pan with old oil and a wooden spatula",
+ "category": "apt_kitchen",
+ "dims": [
+  0.491466224193573,
+  0.27000001072883606,
+  0.07773079443722963
+ ],
+ "lo": [
+  -0.23500001430511475,
+  -0.13500000536441803,
+  -1.3967044651508331e-05
+ ],
+ "hi": [
+  0.25646620988845825,
+  0.13500000536441803,
+  0.07771682739257812
+ ],
+ "tris": 1462,
+ "lod1": 0,
+ "materials": [
+  "AptWetBurnt",
+  "AptWetPanBlack",
+  "Chrome",
+  "ClearBrown",
+  "PlasticBlack",
+  "SteelBrushed",
+  "WoodPine"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.010733097791671753,
+    0.0,
+    0.03885143017396331
+   ],
+   "size": [
+    0.491466224193573,
+    0.27000001072883606,
+    0.07773079443722963
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

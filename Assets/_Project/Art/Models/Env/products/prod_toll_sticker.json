@@ -1,0 +1,45 @@
+{
+ "id": "prod_toll_sticker",
+ "name": "Passmarke annual road sticker (invented), in film sleeve",
+ "category": "products",
+ "dims": [
+  0.10400000214576721,
+  0.0043000016012229025,
+  0.14499999582767487
+ ],
+ "lo": [
+  -0.052000001072883606,
+  -0.0009000015561468899,
+  0.0
+ ],
+ "hi": [
+  0.052000001072883606,
+  0.0034000000450760126,
+  0.14499999582767487
+ ],
+ "tris": 208,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Kiosk1"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0012499992444645613,
+    0.07249999791383743
+   ],
+   "size": [
+    0.10400000214576721,
+    0.0043000016012229025,
+    0.14499999582767487
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "pick up / scan / restock",
+ "collider": "box"
+}

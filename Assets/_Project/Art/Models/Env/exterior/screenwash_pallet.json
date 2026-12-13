@@ -1,0 +1,51 @@
+{
+ "id": "screenwash_pallet",
+ "name": "Pallet display of screen-wash canisters with offer sign",
+ "category": "exterior",
+ "dims": [
+  1.2100000381469727,
+  0.800000011920929,
+  1.5199999809265137
+ ],
+ "lo": [
+  -0.6000000238418579,
+  -0.4000000059604645,
+  0.0
+ ],
+ "hi": [
+  0.6100000143051147,
+  0.4000000059604645,
+  1.5199999809265137
+ ],
+ "tris": 6360,
+ "lod1": 2288,
+ "materials": [
+  "Atlas_Exterior0",
+  "ExteriorWashBlue",
+  "PaintWhite",
+  "PlasticWhite",
+  "TapeBrown",
+  "WoodPallet",
+  "WoodPine"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.004999995231628418,
+    0.0,
+    0.7599999904632568
+   ],
+   "size": [
+    1.2100000381469727,
+    0.800000011920929,
+    1.5199999809265137
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

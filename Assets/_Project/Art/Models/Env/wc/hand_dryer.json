@@ -1,0 +1,50 @@
+{
+ "id": "hand_dryer",
+ "name": "Warm-air hand dryer with sensor",
+ "category": "wc",
+ "dims": [
+  0.2648036479949951,
+  0.1459999978542328,
+  0.28100000123959035
+ ],
+ "lo": [
+  -0.13240182399749756,
+  -0.1459999978542328,
+  -0.0010000000474974513
+ ],
+ "hi": [
+  0.13240182399749756,
+  0.0,
+  0.2800000011920929
+ ],
+ "tris": 2092,
+ "lod1": 1046,
+ "materials": [
+  "Atlas_WC0",
+  "Chrome",
+  "EnamelWhite",
+  "LedGreen",
+  "PlasticGrey",
+  "ScreenOff"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.0729999989271164,
+    0.13950000057229772
+   ],
+   "size": [
+    0.2648036479949951,
+    0.1459999978542328,
+    0.28100000123959035
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "runs when hands are near (sound + LED)",
+ "collider": "box"
+}

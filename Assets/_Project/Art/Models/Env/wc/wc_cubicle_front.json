@@ -1,0 +1,131 @@
+{
+ "id": "wc_cubicle_front",
+ "name": "Toilet cubicle front: two pilasters, door with lock indicator, head rail",
+ "category": "wc",
+ "dims": [
+  1.0019999742507935,
+  0.12622863799333572,
+  2.0275001525878906
+ ],
+ "lo": [
+  -0.5009999871253967,
+  -0.06137499958276749,
+  0.0
+ ],
+ "hi": [
+  0.5009999871253967,
+  0.06485363841056824,
+  2.0275001525878906
+ ],
+ "tris": 3856,
+ "lod1": 1916,
+ "materials": [
+  "Aluminium",
+  "LaminateGrey",
+  "PlasticGreen",
+  "PlasticRed",
+  "SteelDark",
+  "WCCubicleBlue"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    -0.41,
+    0,
+    1.06
+   ],
+   "size": [
+    0.18,
+    0.04,
+    1.84
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0.41,
+    0,
+    1.06
+   ],
+   "size": [
+    0.18,
+    0.04,
+    1.84
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    2.0
+   ],
+   "size": [
+    1.0,
+    0.05,
+    0.06
+   ]
+  },
+  {
+   "part": "door",
+   "center": [
+    -0.0017202645540237427,
+    0.0017393194139003754,
+    1.059999942779541
+   ],
+   "size": [
+    0.6565594971179962,
+    0.12622863799333572,
+    1.7999999523162842
+   ]
+  },
+  {
+   "part": "indicator",
+   "center": [
+    -0.25999999046325684,
+    -0.025499999523162842,
+    1.074999988079071
+   ],
+   "size": [
+    0.03600001335144043,
+    0.01,
+    0.018000006675720215
+   ]
+  }
+ ],
+ "parts": {
+  "door": {
+   "pivot": [
+    0.318,
+    0.0,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": 95,
+   "slide": null
+  },
+  "indicator": {
+   "pivot": [
+    -0.26,
+    -0.0255,
+    1.075
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": 180,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "door opens inwards on the right pilaster (part door, 95 deg); the indicator disc is part 'indicator' (turn 180 deg about Y: green / red)",
+ "collider": "compound"
+}

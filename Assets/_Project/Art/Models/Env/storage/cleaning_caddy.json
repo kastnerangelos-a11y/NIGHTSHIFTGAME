@@ -1,0 +1,51 @@
+{
+ "id": "cleaning_caddy",
+ "name": "Cleaning caddy with spray bottles, cloths and sponge",
+ "category": "storage",
+ "dims": [
+  0.42231032252311707,
+  0.2643345892429352,
+  0.3100000023841858
+ ],
+ "lo": [
+  -0.19662711024284363,
+  -0.1321672946214676,
+  0.0
+ ],
+ "hi": [
+  0.22568321228027344,
+  0.1321672946214676,
+  0.3100000023841858
+ ],
+ "tris": 2972,
+ "lod1": 1486,
+ "materials": [
+  "Atlas_Storage0",
+  "PlasticGreen",
+  "PlasticRed",
+  "PlasticWhite",
+  "PlasticYellow",
+  "StorageCaddyBlue",
+  "StorageClothPink"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.014528051018714905,
+    0.0,
+    0.1550000011920929
+   ],
+   "size": [
+    0.42231032252311707,
+    0.2643345892429352,
+    0.3100000023841858
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "carryable set for cleaning tasks",
+ "collider": "box"
+}

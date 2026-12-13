@@ -1,0 +1,37 @@
+{
+ "id": "canopy_downlight",
+ "name": "Canopy LED downlight, surface mounted",
+ "category": "exterior",
+ "dims": [
+  0.6200000047683716,
+  0.6200000047683716,
+  0.10350000113248825
+ ],
+ "lo": [
+  -0.3100000023841858,
+  -0.3100000023841858,
+  -0.10350000113248825
+ ],
+ "hi": [
+  0.3100000023841858,
+  0.3100000023841858,
+  0.0
+ ],
+ "tris": 2456,
+ "lod1": 1228,
+ "materials": [
+  "Aluminium",
+  "LightCool",
+  "PaintGrey",
+  "PaintWhite",
+  "PlasticBlack",
+  "PlasticGlossBlack",
+  "SteelDark"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": true,
+ "interact": "",
+ "collider": "none"
+}

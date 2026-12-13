@@ -1,0 +1,81 @@
+{
+ "id": "wheelie_bin",
+ "name": "1100 litre four-wheel waste container with hinged lid",
+ "category": "exterior",
+ "dims": [
+  1.4200000762939453,
+  1.1570000052452087,
+  1.3334808126091957
+ ],
+ "lo": [
+  -0.7100000381469727,
+  -0.5899999737739563,
+  0.001519225537776947
+ ],
+ "hi": [
+  0.7100000381469727,
+  0.5670000314712524,
+  1.3350000381469727
+ ],
+ "tris": 6374,
+ "lod1": 2294,
+ "materials": [
+  "Atlas_Exterior0",
+  "ExteriorBinBag",
+  "ExteriorBinGreen",
+  "PaintWhite",
+  "PlasticBlack",
+  "PlasticRed",
+  "RubberGrey",
+  "SteelDark",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.01600000262260437,
+    0.6112212650477886
+   ],
+   "size": [
+    1.4200000762939453,
+    1.1020000576972961,
+    1.2194040790200233
+   ]
+  },
+  {
+   "part": "lid",
+   "center": [
+    0.0,
+    -0.02499997615814209,
+    1.2625000476837158
+   ],
+   "size": [
+    1.3700000047683716,
+    1.1299999952316284,
+    0.14499998092651367
+   ]
+  }
+ ],
+ "parts": {
+  "lid": {
+   "pivot": [
+    0,
+    0.535,
+    1.2
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "angle": -75,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "lid opens backwards (part lid, hinge on the rear rim, 75 deg); TrashContainer.lid = part lid",
+ "collider": "box"
+}

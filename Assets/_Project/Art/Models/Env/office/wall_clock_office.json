@@ -1,0 +1,78 @@
+{
+ "id": "wall_clock_office",
+ "name": "Round office wall clock",
+ "category": "office",
+ "dims": [
+  0.3199999928474426,
+  0.04600000664611548,
+  0.3199999928474426
+ ],
+ "lo": [
+  -0.1599999964237213,
+  -0.04600000008940697,
+  0.0
+ ],
+ "hi": [
+  0.1599999964237213,
+  6.556708509464215e-09,
+  0.3199999928474426
+ ],
+ "tris": 1402,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Office0",
+  "GlassClear",
+  "PlasticBlack",
+  "PlasticRed",
+  "PlasticWhite"
+ ],
+ "colliders": [],
+ "parts": {
+  "hand_hour": {
+   "pivot": [
+    0,
+    -0.033,
+    0.16
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": 360,
+   "slide": null
+  },
+  "hand_minute": {
+   "pivot": [
+    0,
+    -0.035,
+    0.16
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": 360,
+   "slide": null
+  },
+  "hand_second": {
+   "pivot": [
+    0,
+    -0.037,
+    0.16
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": 360,
+   "slide": null
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "hands are parts (hand_hour, hand_minute, hand_second rotate about Y) so the game can show the shift time",
+ "collider": "none"
+}

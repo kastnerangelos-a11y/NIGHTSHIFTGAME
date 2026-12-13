@@ -1,0 +1,51 @@
+{
+ "id": "kettle_electric",
+ "name": "Electric jug kettle on its base, white plastic",
+ "category": "apt_kitchen",
+ "dims": [
+  0.24176740646362305,
+  0.164000004529953,
+  0.24400000274181366
+ ],
+ "lo": [
+  -0.10459315776824951,
+  -0.0820000022649765,
+  0.0
+ ],
+ "hi": [
+  0.13717424869537354,
+  0.0820000022649765,
+  0.24400000274181366
+ ],
+ "tris": 1652,
+ "lod1": 0,
+ "materials": [
+  "AptWetScale",
+  "ClearPlastic",
+  "LedRed",
+  "PlasticDark",
+  "PlasticLight",
+  "PlasticWhite",
+  "Water"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.01629054546356201,
+    0.0,
+    0.12200000137090683
+   ],
+   "size": [
+    0.24176740646362305,
+    0.164000004529953,
+    0.24400000274181366
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "boil water (switch at the handle glows)",
+ "collider": "box"
+}

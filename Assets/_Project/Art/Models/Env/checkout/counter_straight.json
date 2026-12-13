@@ -1,0 +1,55 @@
+{
+ "id": "counter_straight",
+ "name": "Sales counter, straight module 1.2 m (Rigiblick green, laminate top)",
+ "category": "checkout",
+ "dims": [
+  1.2000000476837158,
+  0.8044999837875366,
+  1.0045000314712524
+ ],
+ "lo": [
+  -0.6000000238418579,
+  -0.40449997782707214,
+  0.0
+ ],
+ "hi": [
+  0.6000000238418579,
+  0.4000000059604645,
+  1.0045000314712524
+ ],
+ "tris": 4242,
+ "lod1": 2120,
+ "materials": [
+  "Aluminium",
+  "Atlas_Checkout0",
+  "Cardboard",
+  "LaminateBeech",
+  "LaminateGrey",
+  "PaintGreen",
+  "Paper",
+  "PaperBrown",
+  "PlasticBlack",
+  "PlasticDark",
+  "RubberGrey"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.002249985933303833,
+    0.5022500157356262
+   ],
+   "size": [
+    1.2000000476837158,
+    0.8044999837875366,
+    1.0045000314712524
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "staff side (+Y) has open shelf compartments",
+ "collider": "box"
+}

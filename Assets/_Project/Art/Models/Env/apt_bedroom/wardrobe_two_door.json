@@ -1,0 +1,113 @@
+{
+ "id": "wardrobe_two_door",
+ "name": "Flat-pack wardrobe, two doors, hanging rail with clothes, shelf with folded clothes",
+ "category": "apt_bedroom",
+ "dims": [
+  1.0,
+  0.6060000360012054,
+  1.9500000476837158
+ ],
+ "lo": [
+  -0.5,
+  -0.3160000145435333,
+  0.0
+ ],
+ "hi": [
+  0.5,
+  0.2900000214576721,
+  1.9500000476837158
+ ],
+ "tris": 17434,
+ "lod1": 4356,
+ "materials": [
+  "AptRoomsDenim",
+  "AptRoomsHoodieGrey",
+  "AptRoomsJacketNavy",
+  "AptRoomsRigiFleece",
+  "AptRoomsTeeRed",
+  "Atlas_AptRooms0",
+  "Cardboard",
+  "Chrome",
+  "FabricDark",
+  "FabricWhite",
+  "LaminateBeech",
+  "LaminateWhite",
+  "PlasticWhite",
+  "SteelBrushed"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.01000000536441803,
+    0.9750000238418579
+   ],
+   "size": [
+    1.0,
+    0.5600000321865082,
+    1.9500000476837158
+   ]
+  },
+  {
+   "part": "door_l",
+   "center": [
+    -0.25,
+    -0.28700000047683716,
+    1.0110000371932983
+   ],
+   "size": [
+    0.4959999918937683,
+    0.058000028133392334,
+    1.8680000305175781
+   ]
+  },
+  {
+   "part": "door_r",
+   "center": [
+    0.25,
+    -0.28700000047683716,
+    1.0110000371932983
+   ],
+   "size": [
+    0.4959999918937683,
+    0.058000028133392334,
+    1.8680000305175781
+   ]
+  }
+ ],
+ "parts": {
+  "door_l": {
+   "pivot": [
+    -0.5,
+    -0.279,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -110,
+   "slide": null
+  },
+  "door_r": {
+   "pivot": [
+    0.5,
+    -0.279,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": 110,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "doors swing open (parts door_l -110 deg, door_r +110 deg)",
+ "collider": "box"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "coat_hook_wall",
+ "name": "Double coat hook, chrome",
+ "category": "wc",
+ "dims": [
+  0.07236373424530029,
+  0.054499998688697815,
+  0.0820000022649765
+ ],
+ "lo": [
+  -0.036181867122650146,
+  -0.054499998688697815,
+  0.0
+ ],
+ "hi": [
+  0.036181867122650146,
+  0.0,
+  0.0820000022649765
+ ],
+ "tris": 1588,
+ "lod1": 0,
+ "materials": [
+  "Chrome",
+  "SteelDark"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

@@ -1,0 +1,58 @@
+{
+ "id": "cctv_recorder",
+ "name": "CCTV network recorder with status LEDs",
+ "category": "office",
+ "dims": [
+  0.38509929180145264,
+  0.2872311770915985,
+  0.06399999558925629
+ ],
+ "lo": [
+  -0.19254964590072632,
+  -0.12950000166893005,
+  0.0
+ ],
+ "hi": [
+  0.19254964590072632,
+  0.15773117542266846,
+  0.06399999558925629
+ ],
+ "tris": 3026,
+ "lod1": 1512,
+ "materials": [
+  "Atlas_Office0",
+  "Brass",
+  "Chrome",
+  "LedAmber",
+  "LedBlue",
+  "LedGreen",
+  "LedRed",
+  "PaintBlack",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticGlossBlack",
+  "Rubber",
+  "ScreenOff",
+  "SteelBrushed"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.014115586876869202,
+    0.03199999779462814
+   ],
+   "size": [
+    0.38509929180145264,
+    0.2872311770915985,
+    0.06399999558925629
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

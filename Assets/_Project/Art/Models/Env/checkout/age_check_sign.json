@@ -1,0 +1,34 @@
+{
+ "id": "age_check_sign",
+ "name": "Age-check sign 'Kein Alkohol unter 16 / 18' on stand-offs",
+ "category": "checkout",
+ "dims": [
+  0.41999998688697815,
+  0.023500001057982445,
+  0.30000001192092896
+ ],
+ "lo": [
+  -0.20999999344348907,
+  -0.023500001057982445,
+  0.0
+ ],
+ "hi": [
+  0.20999999344348907,
+  0.0,
+  0.30000001192092896
+ ],
+ "tris": 1242,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Checkout0",
+  "Chrome",
+  "ClearPlastic",
+  "PlasticWhite"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

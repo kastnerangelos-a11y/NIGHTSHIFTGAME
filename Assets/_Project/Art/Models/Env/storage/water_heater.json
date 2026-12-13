@@ -1,0 +1,56 @@
+{
+ "id": "water_heater",
+ "name": "Wall-mounted electric water heater 80 l with pipes and safety valve",
+ "category": "storage",
+ "dims": [
+  0.46000000834465027,
+  0.5160000340547413,
+  1.0602596008393448
+ ],
+ "lo": [
+  -0.23000000417232513,
+  -0.5160000324249268,
+  -0.000259658059803769
+ ],
+ "hi": [
+  0.23000000417232513,
+  1.6298145055770874e-09,
+  1.059999942779541
+ ],
+ "tris": 3054,
+ "lod1": 1526,
+ "materials": [
+  "Atlas_Storage0",
+  "Brass",
+  "Chrome",
+  "EnamelWhite",
+  "LedRed",
+  "PaintGrey",
+  "PlasticBlue",
+  "PlasticDark",
+  "PlasticGrey",
+  "PlasticLight",
+  "PlasticRed",
+  "PlasticWhite"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.2580000153975561,
+    0.5298701423598686
+   ],
+   "size": [
+    0.46000000834465027,
+    0.5160000340547413,
+    1.0602596008393448
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

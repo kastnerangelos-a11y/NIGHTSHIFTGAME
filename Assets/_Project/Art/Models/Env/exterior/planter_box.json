@@ -1,0 +1,51 @@
+{
+ "id": "planter_box",
+ "name": "Concrete planter trough with a boxwood shrub",
+ "category": "exterior",
+ "dims": [
+  1.0214303731918335,
+  0.49164704978466034,
+  0.9934917092323303
+ ],
+ "lo": [
+  -0.5099999904632568,
+  -0.23195894062519073,
+  0.0
+ ],
+ "hi": [
+  0.5114303827285767,
+  0.2596881091594696,
+  0.9934917092323303
+ ],
+ "tris": 2992,
+ "lod1": 1496,
+ "materials": [
+  "Concrete",
+  "ExteriorLeafDark",
+  "Leaf",
+  "PaintGreen",
+  "Paper",
+  "Soil",
+  "WoodWalnut"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0007151961326599121,
+    0.013864584267139435,
+    0.49674585461616516
+   ],
+   "size": [
+    1.0214303731918335,
+    0.49164704978466034,
+    0.9934917092323303
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

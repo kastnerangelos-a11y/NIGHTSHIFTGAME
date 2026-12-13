@@ -1,0 +1,50 @@
+{
+ "id": "laundry_basket",
+ "name": "Slatted plastic laundry basket, overflowing",
+ "category": "apt_bedroom",
+ "dims": [
+  0.5096652656793594,
+  0.47724950313568115,
+  0.6788675785064697
+ ],
+ "lo": [
+  -0.22825832664966583,
+  -0.24899117648601532,
+  0.0
+ ],
+ "hi": [
+  0.2814069390296936,
+  0.22825832664966583,
+  0.6788675785064697
+ ],
+ "tris": 5240,
+ "lod1": 1886,
+ "materials": [
+  "AptRoomsDenim",
+  "AptRoomsRigiFleece",
+  "AptRoomsTeeGrey",
+  "FabricWhite",
+  "PlasticLight",
+  "TowelBlue"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.026574306190013885,
+    -0.010366424918174744,
+    0.33943378925323486
+   ],
+   "size": [
+    0.5096652656793594,
+    0.47724950313568115,
+    0.6788675785064697
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

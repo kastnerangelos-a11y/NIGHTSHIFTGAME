@@ -1,0 +1,80 @@
+{
+ "id": "defibrillator_box",
+ "name": "Defibrillator wall cabinet with clear door and alarm lamp",
+ "category": "exterior",
+ "dims": [
+  0.4000000059604645,
+  0.2150000035762787,
+  0.5099999904632568
+ ],
+ "lo": [
+  -0.20000000298023224,
+  -0.2150000035762787,
+  0.0
+ ],
+ "hi": [
+  0.20000000298023224,
+  0.0,
+  0.5099999904632568
+ ],
+ "tris": 1800,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Exterior0",
+  "Chrome",
+  "ClearPlastic",
+  "ExteriorAedCase",
+  "ExteriorAedGreen",
+  "ExteriorAedLamp",
+  "LedGreen",
+  "PlasticBlack"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.09000000357627869,
+    0.2549999952316284
+   ],
+   "size": [
+    0.4000000059604645,
+    0.18000000715255737,
+    0.5099999904632568
+   ]
+  },
+  {
+   "part": "door",
+   "center": [
+    -7.450580596923828e-09,
+    -0.19749999791383743,
+    0.23000000417232513
+   ],
+   "size": [
+    0.3999999910593033,
+    0.03500001132488251,
+    0.46000000834465027
+   ]
+  }
+ ],
+ "parts": {
+  "door": {
+   "pivot": [
+    -0.195,
+    -0.185,
+    0.23
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -110,
+   "slide": null
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "door opens (part door, hinge on the left, 110 deg)",
+ "collider": "box"
+}

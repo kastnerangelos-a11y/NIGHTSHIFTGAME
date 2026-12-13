@@ -1,0 +1,48 @@
+{
+ "id": "carrier_bag_stack",
+ "name": "Stack of flat paper carrier bags with Rigiblick print",
+ "category": "checkout",
+ "dims": [
+  0.3327765017747879,
+  0.4300300180912018,
+  0.07400000945199281
+ ],
+ "lo": [
+  -0.16677650809288025,
+  -0.21499928832054138,
+  -1.0477378964424133e-09
+ ],
+ "hi": [
+  0.16599999368190765,
+  0.2150307297706604,
+  0.07400000840425491
+ ],
+ "tris": 956,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Checkout0",
+  "Cardboard",
+  "Paper",
+  "PaperBrown"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    -0.0003882572054862976,
+    1.5720725059509277e-05,
+    0.03700000367825851
+   ],
+   "size": [
+    0.3327765017747879,
+    0.4300300180912018,
+    0.07400000945199281
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "take a carrier bag for the customer",
+ "collider": "box"
+}

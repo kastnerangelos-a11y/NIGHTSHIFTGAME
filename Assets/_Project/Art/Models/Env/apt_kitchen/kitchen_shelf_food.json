@@ -1,0 +1,49 @@
+{
+ "id": "kitchen_shelf_food",
+ "name": "Wall shelf with dry food: cereal, pasta, instant noodles, coffee",
+ "category": "apt_kitchen",
+ "dims": [
+  0.800000011920929,
+  0.2199999988516185,
+  0.48000001907348633
+ ],
+ "lo": [
+  -0.4000000059604645,
+  -0.2199999988079071,
+  0.0
+ ],
+ "hi": [
+  0.4000000059604645,
+  4.371138867531599e-11,
+  0.48000001907348633
+ ],
+ "tris": 1756,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Food0",
+  "Atlas_Food1",
+  "LaminateBeech",
+  "PaintWhite",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.10999999938209785,
+    0.24000000953674316
+   ],
+   "size": [
+    0.800000011920929,
+    0.2199999988516185,
+    0.48000001907348633
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "food pickups stand on the board (top at z = 0.20)",
+ "collider": "box"
+}

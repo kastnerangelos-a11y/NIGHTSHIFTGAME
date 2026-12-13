@@ -1,0 +1,45 @@
+{
+ "id": "prod_icecoffee_can",
+ "name": "Kafi Chalt iced coffee, 25 cl can",
+ "category": "beverages",
+ "dims": [
+  0.05299999937415123,
+  0.05299999937415123,
+  0.1340000033378601
+ ],
+ "lo": [
+  -0.026499999687075615,
+  -0.026499999687075615,
+  0.0
+ ],
+ "hi": [
+  0.026499999687075615,
+  0.026499999687075615,
+  0.1340000033378601
+ ],
+ "tris": 360,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Drinks0"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.06700000166893005
+   ],
+   "size": [
+    0.05299999937415123,
+    0.05299999937415123,
+    0.1340000033378601
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "pick up / scan / restock",
+ "collider": "box"
+}

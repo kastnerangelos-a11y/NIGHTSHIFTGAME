@@ -1,0 +1,55 @@
+{
+ "id": "vacuum_post",
+ "name": "Coin-operated car vacuum cleaner with boom and hose",
+ "category": "exterior",
+ "dims": [
+  0.6409913599491119,
+  0.6435973942279816,
+  1.9275312423706055
+ ],
+ "lo": [
+  -0.3509913682937622,
+  -0.35359740257263184,
+  0.0
+ ],
+ "hi": [
+  0.28999999165534973,
+  0.28999999165534973,
+  1.9275312423706055
+ ],
+ "tris": 4468,
+ "lod1": 2234,
+ "materials": [
+  "Atlas_Exterior0",
+  "Chrome",
+  "ExteriorVacHose",
+  "PaintAnthracite",
+  "PaintBlack",
+  "PaintYellow",
+  "PlasticBlack",
+  "PlasticGreen",
+  "ScreenOff",
+  "SteelBrushed",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    -0.030495688319206238,
+    -0.03179870545864105,
+    0.9637656211853027
+   ],
+   "size": [
+    0.6409913599491119,
+    0.6435973942279816,
+    1.9275312423706055
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "examine; coin slot",
+ "collider": "box"
+}

@@ -1,0 +1,33 @@
+{
+ "id": "floor_drain",
+ "name": "Floor drain with slotted stainless grate",
+ "category": "wc",
+ "dims": [
+  0.15000000596046448,
+  0.15000000596046448,
+  0.011000004131346941
+ ],
+ "lo": [
+  -0.07500000298023224,
+  -0.07500000298023224,
+  -3.259629011154175e-09
+ ],
+ "hi": [
+  0.07500000298023224,
+  0.07500000298023224,
+  0.01100000087171793
+ ],
+ "tris": 848,
+ "lod1": 0,
+ "materials": [
+  "ScreenOff",
+  "SteelBrushed",
+  "SteelDark"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

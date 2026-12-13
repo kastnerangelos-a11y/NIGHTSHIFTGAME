@@ -1,0 +1,89 @@
+{
+ "id": "counter_end",
+ "name": "Sales counter, end module with customer bag shelf and lockable staff drawer",
+ "category": "checkout",
+ "dims": [
+  1.2000000476837158,
+  0.8044999837875366,
+  1.0
+ ],
+ "lo": [
+  -0.6000000238418579,
+  -0.40449997782707214,
+  0.0
+ ],
+ "hi": [
+  0.6000000238418579,
+  0.4000000059604645,
+  1.0
+ ],
+ "tris": 5790,
+ "lod1": 2082,
+ "materials": [
+  "Aluminium",
+  "Atlas_Checkout0",
+  "Cardboard",
+  "Chrome",
+  "LaminateBeech",
+  "LaminateGrey",
+  "PaintAnthracite",
+  "PaintGreen",
+  "Paper",
+  "PaperBrown",
+  "PlasticBlack",
+  "PlasticDark",
+  "RubberGrey"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.002249985933303833,
+    0.5
+   ],
+   "size": [
+    1.2000000476837158,
+    0.8044999837875366,
+    1.0
+   ]
+  },
+  {
+   "part": "drawer",
+   "center": [
+    0.29499998688697815,
+    0.10597670078277588,
+    0.871999979019165
+   ],
+   "size": [
+    0.5649999976158142,
+    0.5419533848762512,
+    0.15999996662139893
+   ]
+  }
+ ],
+ "parts": {
+  "drawer": {
+   "pivot": [
+    0.295,
+    0.35,
+    0.87
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    0.4,
+    0
+   ]
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "staff drawer slides out to +Y (part drawer, 0.40 m, lockable)",
+ "collider": "box"
+}

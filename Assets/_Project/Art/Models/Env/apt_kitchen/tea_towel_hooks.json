@@ -1,0 +1,36 @@
+{
+ "id": "tea_towel_hooks",
+ "name": "Hook rail with a hanging tea towel and a pot holder",
+ "category": "apt_kitchen",
+ "dims": [
+  0.39400000870227814,
+  0.054999999701976776,
+  0.5500201409304282
+ ],
+ "lo": [
+  -0.20900000631809235,
+  -0.054999999701976776,
+  -2.018861414398998e-05
+ ],
+ "hi": [
+  0.1850000023841858,
+  0.0,
+  0.5499999523162842
+ ],
+ "tris": 4880,
+ "lod1": 2440,
+ "materials": [
+  "AptWetPadCheck",
+  "AptWetTeaTowel",
+  "Chrome",
+  "FabricRed",
+  "FabricWhite",
+  "WoodPine"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

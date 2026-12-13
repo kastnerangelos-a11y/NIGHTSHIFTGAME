@@ -1,0 +1,50 @@
+{
+ "id": "parking_sign",
+ "name": "Customer parking sign on a post",
+ "category": "exterior",
+ "dims": [
+  0.5,
+  0.08999999985098839,
+  2.4560000896453857
+ ],
+ "lo": [
+  -0.25,
+  -0.02500000223517418,
+  0.0
+ ],
+ "hi": [
+  0.25,
+  0.06499999761581421,
+  2.4560000896453857
+ ],
+ "tris": 2608,
+ "lod1": 1304,
+ "materials": [
+  "Aluminium",
+  "Atlas_Exterior0",
+  "Atlas_Exterior1",
+  "Concrete",
+  "PlasticBlack",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.019999997690320015,
+    1.2280000448226929
+   ],
+   "size": [
+    0.5,
+    0.08999999985098839,
+    2.4560000896453857
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

@@ -1,0 +1,54 @@
+{
+ "id": "coffee_maker_filter",
+ "name": "Filter coffee maker with glass carafe, yesterday's coffee",
+ "category": "apt_kitchen",
+ "dims": [
+  0.19574826210737228,
+  0.2549999952316284,
+  0.33399999141693115
+ ],
+ "lo": [
+  -0.09000000357627869,
+  -0.12999999523162842,
+  0.0
+ ],
+ "hi": [
+  0.1057482585310936,
+  0.125,
+  0.33399999141693115
+ ],
+ "tris": 2232,
+ "lod1": 1116,
+ "materials": [
+  "AptWetCoffee",
+  "AptWetCoffeeRing",
+  "ClearSmoke",
+  "GlassClear",
+  "LedRed",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticLight",
+  "PlasticWhite",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.007874127477407455,
+    -0.002499997615814209,
+    0.16699999570846558
+   ],
+   "size": [
+    0.19574826210737228,
+    0.2549999952316284,
+    0.33399999141693115
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "brew / pour coffee (carafe on the hot plate)",
+ "collider": "box"
+}

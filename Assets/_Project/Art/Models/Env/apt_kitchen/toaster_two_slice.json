@@ -1,0 +1,83 @@
+{
+ "id": "toaster_two_slice",
+ "name": "Two-slice toaster with a slice left in it",
+ "category": "apt_kitchen",
+ "dims": [
+  0.3189999908208847,
+  0.20794833451509476,
+  0.22094017267227173
+ ],
+ "lo": [
+  -0.14999999105930328,
+  -0.09997262805700302,
+  0.0
+ ],
+ "hi": [
+  0.16899999976158142,
+  0.10797570645809174,
+  0.22094017267227173
+ ],
+ "tris": 2436,
+ "lod1": 1164,
+ "materials": [
+  "AptWetCrust",
+  "AptWetToast",
+  "PlasticBlack",
+  "PlasticLight",
+  "Rubber",
+  "SteelBrushed",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.005500011146068573,
+    0.004001539200544357,
+    0.11047008633613586
+   ],
+   "size": [
+    0.3110000044107437,
+    0.20794833451509476,
+    0.22094017267227173
+   ]
+  },
+  {
+   "part": "lever",
+   "center": [
+    0.15800000727176666,
+    0.0,
+    0.125
+   ],
+   "size": [
+    0.021999984979629517,
+    0.03400000184774399,
+    0.013999998569488525
+   ]
+  }
+ ],
+ "parts": {
+  "lever": {
+   "pivot": [
+    0.15,
+    0,
+    0.125
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    0,
+    -0.055
+   ]
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "push the lever down (part lever, slides 0.055 m down)",
+ "collider": "box"
+}

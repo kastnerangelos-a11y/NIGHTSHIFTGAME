@@ -1,0 +1,33 @@
+{
+ "id": "sign_wc_door",
+ "name": "WC door sign with ladies / gents and baby-changing pictograms",
+ "category": "wc",
+ "dims": [
+  0.23999999463558197,
+  0.007000000216066837,
+  0.15000000596046448
+ ],
+ "lo": [
+  -0.11999999731779099,
+  -0.007000000216066837,
+  0.0
+ ],
+ "hi": [
+  0.11999999731779099,
+  0.0,
+  0.15000000596046448
+ ],
+ "tris": 576,
+ "lod1": 0,
+ "materials": [
+  "Aluminium",
+  "Atlas_WC0",
+  "Chrome"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

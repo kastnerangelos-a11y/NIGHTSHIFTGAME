@@ -1,0 +1,60 @@
+{
+ "id": "network_router_switch",
+ "name": "Router and network switch with patch cables",
+ "category": "office",
+ "dims": [
+  0.37977099418640137,
+  0.2180703803896904,
+  0.19583360850811005
+ ],
+ "lo": [
+  -0.19003672897815704,
+  -0.10987622290849686,
+  0.0
+ ],
+ "hi": [
+  0.18973426520824432,
+  0.10819415748119354,
+  0.19583360850811005
+ ],
+ "tris": 4178,
+ "lod1": 2088,
+ "materials": [
+  "Atlas_Office0",
+  "ClearPlastic",
+  "LedAmber",
+  "LedBlue",
+  "LedGreen",
+  "PaintAnthracite",
+  "PlasticBlack",
+  "PlasticBlue",
+  "PlasticDark",
+  "PlasticGrey",
+  "PlasticLight",
+  "PlasticRed",
+  "PlasticWhite",
+  "PlasticYellow",
+  "Rubber",
+  "ScreenOff"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    -0.00015123188495635986,
+    -0.0008410327136516571,
+    0.09791680425405502
+   ],
+   "size": [
+    0.37977099418640137,
+    0.2180703803896904,
+    0.19583360850811005
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

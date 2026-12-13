@@ -1,0 +1,50 @@
+{
+ "id": "utensil_jar",
+ "name": "Stoneware jar with cooking utensils: wooden spoon, spatula, whisk, ladle",
+ "category": "apt_kitchen",
+ "dims": [
+  0.1299457997083664,
+  0.13830174505710602,
+  0.3282579481601715
+ ],
+ "lo": [
+  -0.071407750248909,
+  -0.07717622071504593,
+  0.0
+ ],
+ "hi": [
+  0.0585380494594574,
+  0.06112552434206009,
+  0.3282579481601715
+ ],
+ "tris": 1996,
+ "lod1": 998,
+ "materials": [
+  "AptWetJarCream",
+  "PaintBlue",
+  "PlasticBlack",
+  "PlasticDark",
+  "SteelBrushed",
+  "WoodPine"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    -0.0064348503947257996,
+    -0.00802534818649292,
+    0.16412897408008575
+   ],
+   "size": [
+    0.1299457997083664,
+    0.13830174505710602,
+    0.3282579481601715
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

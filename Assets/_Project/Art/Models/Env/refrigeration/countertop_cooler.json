@@ -1,0 +1,84 @@
+{
+ "id": "countertop_cooler",
+ "name": "Countertop glass-door drinks cooler, stocked with cans",
+ "category": "refrigeration",
+ "dims": [
+  0.4300000071525574,
+  0.49400000274181366,
+  0.7200000286102295
+ ],
+ "lo": [
+  -0.2150000035762787,
+  -0.2639999985694885,
+  0.0
+ ],
+ "hi": [
+  0.2150000035762787,
+  0.23000000417232513,
+  0.7200000286102295
+ ],
+ "tris": 9274,
+ "lod1": 3336,
+ "materials": [
+  "Atlas_Drinks0",
+  "Atlas_Drinks1",
+  "Atlas_Screens0",
+  "Chrome",
+  "GlassFridge",
+  "LightCool",
+  "PaintAnthracite",
+  "PaintWhite",
+  "PlasticBlack",
+  "PlasticWhite",
+  "Rubber",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.012757889926433563,
+    0.36000001430511475
+   ],
+   "size": [
+    0.4300000071525574,
+    0.43448422849178314,
+    0.7200000286102295
+   ]
+  },
+  {
+   "part": "door",
+   "center": [
+    7.450580596923828e-09,
+    -0.2094999998807907,
+    0.36000001057982445
+   ],
+   "size": [
+    0.4299999922513962,
+    0.10899999737739563,
+    0.5199999883770943
+   ]
+  }
+ ],
+ "parts": {
+  "door": {
+   "pivot": [
+    0.20299999999999999,
+    -0.185,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": 105,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "glass door opens on the right hinge (part door, 105 deg)",
+ "collider": "box"
+}

@@ -1,0 +1,51 @@
+{
+ "id": "display_rack_outdoor",
+ "name": "Outdoor sales rack: firewood bundles, charcoal, kindling",
+ "category": "exterior",
+ "dims": [
+  1.3199999332427979,
+  0.5144999921321869,
+  1.7200000286102295
+ ],
+ "lo": [
+  -0.6599999666213989,
+  -0.2644999921321869,
+  0.0
+ ],
+ "hi": [
+  0.6599999666213989,
+  0.25,
+  1.7200000286102295
+ ],
+ "tris": 8372,
+ "lod1": 3012,
+ "materials": [
+  "Atlas_Exterior0",
+  "PaintAnthracite",
+  "PaintGreen",
+  "PlasticBlack",
+  "PlasticYellow",
+  "WoodPallet",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.007249996066093445,
+    0.8600000143051147
+   ],
+   "size": [
+    1.3199999332427979,
+    0.5144999921321869,
+    1.7200000286102295
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

@@ -1,0 +1,35 @@
+{
+ "id": "sneakers_pair",
+ "name": "Pair of worn canvas sneakers, one tipped over",
+ "category": "apt_bedroom",
+ "dims": [
+  0.3945479840040207,
+  0.2834708094596863,
+  0.1444117189384997
+ ],
+ "lo": [
+  -0.12514029443264008,
+  -0.1401706337928772,
+  -6.05359673500061e-09
+ ],
+ "hi": [
+  0.2694076895713806,
+  0.14330017566680908,
+  0.14441171288490295
+ ],
+ "tris": 7772,
+ "lod1": 2796,
+ "materials": [
+  "AptRoomsCanvasBlue",
+  "FabricDark",
+  "FabricWhite",
+  "PlasticWhite",
+  "Rubber"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

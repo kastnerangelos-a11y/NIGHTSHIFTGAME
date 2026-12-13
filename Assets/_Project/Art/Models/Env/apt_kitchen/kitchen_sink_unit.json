@@ -1,0 +1,137 @@
+{
+ "id": "kitchen_sink_unit",
+ "name": "Sink unit 0.8 m: stainless top with bowl and drainer, mixer tap, two doors",
+ "category": "apt_kitchen",
+ "dims": [
+  0.800000011920929,
+  0.6310000121593475,
+  1.138171672821045
+ ],
+ "lo": [
+  -0.4000000059604645,
+  -0.3310000002384186,
+  0.0
+ ],
+ "hi": [
+  0.4000000059604645,
+  0.30000001192092896,
+  1.138171672821045
+ ],
+ "tris": 6976,
+ "lod1": 2508,
+ "materials": [
+  "Aluminium",
+  "AptWetFrontWhite",
+  "AptWetWaterStain",
+  "Chrome",
+  "PlasticBlack",
+  "PlasticBlue",
+  "PlasticDark",
+  "PlasticLight",
+  "PlasticRed",
+  "SteelBrushed",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.009999990463256836,
+    0.5690858364105225
+   ],
+   "size": [
+    0.800000011920929,
+    0.6200000047683716,
+    1.138171672821045
+   ]
+  },
+  {
+   "part": "door_l",
+   "center": [
+    -0.20000000298023224,
+    -0.2994999885559082,
+    0.5000000149011612
+   ],
+   "size": [
+    0.3959999978542328,
+    0.06300002336502075,
+    0.7160000503063202
+   ]
+  },
+  {
+   "part": "door_r",
+   "center": [
+    0.20000000298023224,
+    -0.2994999885559082,
+    0.5000000149011612
+   ],
+   "size": [
+    0.3959999978542328,
+    0.06300002336502075,
+    0.7160000503063202
+   ]
+  },
+  {
+   "part": "lever",
+   "center": [
+    -0.09000000357627869,
+    0.20192201435565948,
+    1.0009071826934814
+   ],
+   "size": [
+    0.041999995708465576,
+    0.1081559956073761,
+    0.041814327239990234
+   ]
+  }
+ ],
+ "parts": {
+  "door_l": {
+   "pivot": [
+    -0.4,
+    -0.289,
+    0.5
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -105,
+   "slide": null
+  },
+  "door_r": {
+   "pivot": [
+    0.4,
+    -0.289,
+    0.5
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": 105,
+   "slide": null
+  },
+  "lever": {
+   "pivot": [
+    -0.09,
+    0.235,
+    0.985
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "angle": -28,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "tap lever (part lever, tilts -28 deg about X); doors (parts door_l -105 deg, door_r +105 deg)",
+ "collider": "box"
+}

@@ -1,0 +1,78 @@
+{
+ "id": "wall_clock_kitchen",
+ "name": "Round kitchen wall clock, red plastic rim",
+ "category": "apt_kitchen",
+ "dims": [
+  0.28999999165534973,
+  0.04200001322248781,
+  0.28999999165534973
+ ],
+ "lo": [
+  -0.14499999582767487,
+  -0.04200000688433647,
+  0.0
+ ],
+ "hi": [
+  0.14499999582767487,
+  6.3381513371041365e-09,
+  0.28999999165534973
+ ],
+ "tris": 994,
+ "lod1": 0,
+ "materials": [
+  "AptWetClockRed",
+  "Atlas_AptWet0",
+  "GlassClear",
+  "PlasticBlack",
+  "PlasticRed"
+ ],
+ "colliders": [],
+ "parts": {
+  "hand_hour": {
+   "pivot": [
+    0,
+    -0.019,
+    0.145
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": 360,
+   "slide": null
+  },
+  "hand_minute": {
+   "pivot": [
+    0,
+    -0.022,
+    0.145
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": 360,
+   "slide": null
+  },
+  "hand_second": {
+   "pivot": [
+    0,
+    -0.025,
+    0.145
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": 360,
+   "slide": null
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "hands are parts hand_hour, hand_minute, hand_second (turn about Y, pivot in the middle)",
+ "collider": "none"
+}

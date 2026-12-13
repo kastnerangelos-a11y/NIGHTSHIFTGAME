@@ -1,0 +1,51 @@
+{
+ "id": "counter_corner",
+ "name": "Sales counter, corner module with chamfered outer corner and poster frame",
+ "category": "checkout",
+ "dims": [
+  0.800000011920929,
+  0.8000000417232513,
+  1.0000000149011612
+ ],
+ "lo": [
+  -0.4000000059604645,
+  -0.4000000059604645,
+  -1.4901161193847656e-08
+ ],
+ "hi": [
+  0.4000000059604645,
+  0.40000003576278687,
+  1.0
+ ],
+ "tris": 1350,
+ "lod1": 0,
+ "materials": [
+  "Aluminium",
+  "Atlas_Checkout0",
+  "LaminateBeech",
+  "PaintGreen",
+  "PlasticBlack",
+  "RubberGrey",
+  "SteelBrushed"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    1.4901161193847656e-08,
+    0.4999999925494194
+   ],
+   "size": [
+    0.800000011920929,
+    0.8000000417232513,
+    1.0000000149011612
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

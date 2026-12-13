@@ -1,0 +1,52 @@
+{
+ "id": "ashtray_bin",
+ "name": "Outdoor ashtray pillar with stub plate",
+ "category": "exterior",
+ "dims": [
+  0.3199999928474426,
+  0.3199999928474426,
+  1.0
+ ],
+ "lo": [
+  -0.1599999964237213,
+  -0.1599999964237213,
+  0.0
+ ],
+ "hi": [
+  0.1599999964237213,
+  0.1599999964237213,
+  1.0
+ ],
+ "tris": 2794,
+ "lod1": 1396,
+ "materials": [
+  "Atlas_Exterior0",
+  "Chrome",
+  "ExteriorAsh",
+  "PaintBlue",
+  "Paper",
+  "ScreenOff",
+  "SteelBrushed",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "size": [
+    0.3199999928474426,
+    0.3199999928474426,
+    1.0
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

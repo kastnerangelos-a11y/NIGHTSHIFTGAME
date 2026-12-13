@@ -1,0 +1,49 @@
+{
+ "id": "mop",
+ "name": "String mop with blue handle",
+ "category": "storage",
+ "dims": [
+  0.22643207013607025,
+  0.20728302001953125,
+  1.4188418458215892
+ ],
+ "lo": [
+  -0.10821659117937088,
+  -0.10547568649053574,
+  0.0011581112630665302
+ ],
+ "hi": [
+  0.11821547895669937,
+  0.10180733352899551,
+  1.4199999570846558
+ ],
+ "tris": 3612,
+ "lod1": 1806,
+ "materials": [
+  "PlasticBlack",
+  "PlasticBlue",
+  "ScreenOff",
+  "StorageMopBlue",
+  "StorageMopStrand"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.004999443888664246,
+    -0.001834176480770111,
+    0.7105790341738611
+   ],
+   "size": [
+    0.22643207013607025,
+    0.20728302001953125,
+    1.4188418458215892
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "carryable (Carryable 'mop'): wipe up spills",
+ "collider": "box"
+}

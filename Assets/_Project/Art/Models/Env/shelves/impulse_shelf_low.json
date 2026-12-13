@@ -1,0 +1,53 @@
+{
+ "id": "impulse_shelf_low",
+ "name": "Low impulse shelf with chocolate, bars and chewing gum on sloping trays",
+ "category": "shelves",
+ "dims": [
+  0.800000011920929,
+  0.4000000059604645,
+  1.0499999523162842
+ ],
+ "lo": [
+  -0.4000000059604645,
+  -0.20000000298023224,
+  0.0
+ ],
+ "hi": [
+  0.4000000059604645,
+  0.20000000298023224,
+  1.0499999523162842
+ ],
+ "tris": 7828,
+ "lod1": 2818,
+ "materials": [
+  "Atlas_Food0",
+  "Atlas_Food1",
+  "Atlas_Shop0",
+  "Atlas_Signs0",
+  "ClearPlastic",
+  "PaintGreen",
+  "PaintGrey",
+  "PaintWhite",
+  "PlasticLight"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.5249999761581421
+   ],
+   "size": [
+    0.800000011920929,
+    0.4000000059604645,
+    1.0499999523162842
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

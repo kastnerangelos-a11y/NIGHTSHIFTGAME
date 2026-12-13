@@ -1,0 +1,53 @@
+{
+ "id": "wall_shelf_bay",
+ "name": "Wall shelf bay 1.0 m, five levels (empty, for restocking)",
+ "category": "shelves",
+ "dims": [
+  1.0004338026046753,
+  0.4672999978065491,
+  2.1999998092651367
+ ],
+ "lo": [
+  -0.5002169013023376,
+  -0.23229999840259552,
+  0.0
+ ],
+ "hi": [
+  0.5002169013023376,
+  0.23499999940395355,
+  2.1999998092651367
+ ],
+ "tris": 3200,
+ "lod1": 1600,
+ "materials": [
+  "Atlas_Shop0",
+  "Atlas_Signs0",
+  "PaintGreen",
+  "PaintGrey",
+  "PaintWhite",
+  "PlasticBlack",
+  "PlasticLight",
+  "SteelDark",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0013500005006790161,
+    1.0999999046325684
+   ],
+   "size": [
+    1.0004338026046753,
+    0.4672999978065491,
+    2.1999998092651367
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "restock target: five levels",
+ "collider": "box"
+}

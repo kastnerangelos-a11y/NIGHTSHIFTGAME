@@ -1,0 +1,33 @@
+{
+ "id": "poster_band",
+ "name": "Band tour poster (NEBELHORN), taped to the wall, one corner loose",
+ "category": "apt_bedroom",
+ "dims": [
+  0.4501774311065674,
+  0.034947678446769714,
+  0.6223806273192167
+ ],
+ "lo": [
+  -0.22493620216846466,
+  -0.034947678446769714,
+  -0.011416567489504814
+ ],
+ "hi": [
+  0.22524122893810272,
+  0.0,
+  0.6109640598297119
+ ],
+ "tris": 1196,
+ "lod1": 0,
+ "materials": [
+  "AptRoomsTape",
+  "Atlas_AptRooms0",
+  "Paper"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

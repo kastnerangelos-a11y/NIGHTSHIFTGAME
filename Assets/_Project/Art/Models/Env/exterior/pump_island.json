@@ -1,0 +1,50 @@
+{
+ "id": "pump_island",
+ "name": "Pump island kerb with rounded ends, steel edge and yellow noses",
+ "category": "exterior",
+ "dims": [
+  5.524784564971924,
+  1.2247843742370605,
+  0.21000003069639206
+ ],
+ "lo": [
+  -2.762392282485962,
+  -0.6123921871185303,
+  -2.2351741790771484e-08
+ ],
+ "hi": [
+  2.762392282485962,
+  0.6123921871185303,
+  0.21000000834465027
+ ],
+ "tris": 5432,
+ "lod1": 1954,
+ "materials": [
+  "CastIron",
+  "Concrete",
+  "ExteriorIslandTop",
+  "PaintBlack",
+  "PaintYellow",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.10499999299645424
+   ],
+   "size": [
+    5.524784564971924,
+    1.2247843742370605,
+    0.21000003069639206
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

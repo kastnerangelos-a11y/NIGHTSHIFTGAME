@@ -1,0 +1,82 @@
+{
+ "id": "fuse_box",
+ "name": "Electrical distribution board with breakers behind a smoked door",
+ "category": "office",
+ "dims": [
+  0.41999998688697815,
+  0.13199999928474426,
+  0.6225000023841858
+ ],
+ "lo": [
+  -0.20999999344348907,
+  -0.13199999928474426,
+  0.0
+ ],
+ "hi": [
+  0.20999999344348907,
+  0.0,
+  0.6225000023841858
+ ],
+ "tris": 8024,
+ "lod1": 2886,
+ "materials": [
+  "Atlas_Office0",
+  "ClearSmoke",
+  "PaintWhite",
+  "PlasticBlue",
+  "PlasticDark",
+  "PlasticGrey",
+  "PlasticLight",
+  "PlasticRed",
+  "PlasticWhite",
+  "PlasticYellow"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.06199999898672104,
+    0.3112500011920929
+   ],
+   "size": [
+    0.41999998688697815,
+    0.12399999797344208,
+    0.6225000023841858
+   ]
+  },
+  {
+   "part": "door",
+   "center": [
+    0.003999993205070496,
+    -0.11950000002980232,
+    0.28999999072402716
+   ],
+   "size": [
+    0.40799999237060547,
+    0.02499999850988388,
+    0.5600000042468309
+   ]
+  }
+ ],
+ "parts": {
+  "door": {
+   "pivot": [
+    0.2,
+    -0.106,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": 120,
+   "slide": null
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "door opens on the right hinge (part door, 120 deg); breakers are levers (story: power cut)",
+ "collider": "box"
+}

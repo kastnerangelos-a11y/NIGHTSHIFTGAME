@@ -1,0 +1,48 @@
+{
+ "id": "canister_stack",
+ "name": "Stack of 5 l screen-wash canisters",
+ "category": "storage",
+ "dims": [
+  0.6000000238418579,
+  0.2829030603170395,
+  0.5733683705329895
+ ],
+ "lo": [
+  -0.30000001192092896,
+  -0.14000000059604645,
+  0.0
+ ],
+ "hi": [
+  0.30000001192092896,
+  0.14290305972099304,
+  0.5733683705329895
+ ],
+ "tris": 3078,
+ "lod1": 1538,
+ "materials": [
+  "Atlas_Storage0",
+  "Cardboard",
+  "PlasticRed",
+  "StorageCanisterBlue"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0014515295624732971,
+    0.28668418526649475
+   ],
+   "size": [
+    0.6000000238418579,
+    0.2829030603170395,
+    0.5733683705329895
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

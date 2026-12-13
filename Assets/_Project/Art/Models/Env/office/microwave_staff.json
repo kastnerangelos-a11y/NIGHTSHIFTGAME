@@ -1,0 +1,81 @@
+{
+ "id": "microwave_staff",
+ "name": "Staff microwave oven",
+ "category": "office",
+ "dims": [
+  0.46621236205101013,
+  0.39149853587150574,
+  0.26499998569488525
+ ],
+ "lo": [
+  -0.23310618102550507,
+  -0.18700000643730164,
+  0.0
+ ],
+ "hi": [
+  0.23310618102550507,
+  0.2044985294342041,
+  0.26499998569488525
+ ],
+ "tris": 3014,
+ "lod1": 1506,
+ "materials": [
+  "Atlas_Office0",
+  "Chrome",
+  "GlassClear",
+  "GlassDark",
+  "OfficeMicrowaveSilver",
+  "PlasticBlack",
+  "PlasticDark",
+  "Rubber",
+  "ScreenOff"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.011749260127544403,
+    0.13249999284744263
+   ],
+   "size": [
+    0.46621236205101013,
+    0.3854985386133194,
+    0.26499998569488525
+   ]
+  },
+  {
+   "part": "door",
+   "center": [
+    -0.06000000238418579,
+    -0.16850000619888306,
+    0.13750001043081284
+   ],
+   "size": [
+    0.3349999785423279,
+    0.03700000047683716,
+    0.2500000149011612
+   ]
+  }
+ ],
+ "parts": {
+  "door": {
+   "pivot": [
+    -0.225,
+    -0.152,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -100,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "door opens on the left hinge (part door, 100 deg)",
+ "collider": "box"
+}

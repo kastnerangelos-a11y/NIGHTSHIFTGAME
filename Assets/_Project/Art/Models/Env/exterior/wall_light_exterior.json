@@ -1,0 +1,34 @@
+{
+ "id": "wall_light_exterior",
+ "name": "Exterior bulkhead wall light with guard",
+ "category": "exterior",
+ "dims": [
+  0.30000001192092896,
+  0.11558155715465546,
+  0.1599999964237213
+ ],
+ "lo": [
+  -0.15000000596046448,
+  -0.11558155715465546,
+  0.0
+ ],
+ "hi": [
+  0.15000000596046448,
+  0.0,
+  0.1599999964237213
+ ],
+ "tris": 2492,
+ "lod1": 1246,
+ "materials": [
+  "Chrome",
+  "LightWarm",
+  "PaintAnthracite",
+  "PlasticGrey"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

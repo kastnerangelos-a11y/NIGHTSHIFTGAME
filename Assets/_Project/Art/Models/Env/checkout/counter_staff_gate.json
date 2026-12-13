@@ -1,0 +1,121 @@
+{
+ "id": "counter_staff_gate",
+ "name": "Staff gate: swing gate with lift-up counter flap between two posts",
+ "category": "checkout",
+ "dims": [
+  0.9020000100135803,
+  0.8044999837875366,
+  1.003000020980835
+ ],
+ "lo": [
+  -0.4519999921321869,
+  -0.40449997782707214,
+  0.0
+ ],
+ "hi": [
+  0.45000001788139343,
+  0.4000000059604645,
+  1.003000020980835
+ ],
+ "tris": 2930,
+ "lod1": 1464,
+ "materials": [
+  "Aluminium",
+  "Atlas_Checkout0",
+  "Chrome",
+  "LaminateBeech",
+  "PaintGreen",
+  "PlasticBlack",
+  "PlasticDark",
+  "SteelBrushed",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    -0.43,
+    0.03,
+    0.48
+   ],
+   "size": [
+    0.04,
+    0.7,
+    0.96
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0.43,
+    0.03,
+    0.48
+   ],
+   "size": [
+    0.04,
+    0.7,
+    0.96
+   ]
+  },
+  {
+   "part": "gate",
+   "center": [
+    -0.0032063424587249756,
+    -0.30000001192092896,
+    0.5199999734759331
+   ],
+   "size": [
+    0.8264126777648926,
+    0.09000003337860107,
+    0.7799999862909317
+   ]
+  },
+  {
+   "part": "flap",
+   "center": [
+    -0.002250000834465027,
+    -0.002249985933303833,
+    0.9759999811649323
+   ],
+   "size": [
+    0.8994999825954437,
+    0.8044999837875366,
+    0.05400007963180542
+   ]
+  }
+ ],
+ "parts": {
+  "gate": {
+   "pivot": [
+    -0.405,
+    -0.3,
+    0.0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": 95,
+   "slide": null
+  },
+  "flap": {
+   "pivot": [
+    -0.45,
+    0.0,
+    0.96
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": -95,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "gate swings to the staff side (part gate, hinge at -X post, 95 deg); flap lifts (part flap, hinge on the -X edge, 95 deg)",
+ "collider": "compound"
+}

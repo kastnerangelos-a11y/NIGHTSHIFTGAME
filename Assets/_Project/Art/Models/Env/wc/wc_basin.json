@@ -1,0 +1,91 @@
+{
+ "id": "wc_basin",
+ "name": "Pedestal wash basin with mixer tap, trap and angle valves",
+ "category": "wc",
+ "dims": [
+  0.5504000186920166,
+  0.4692423790693283,
+  0.9841250777244568
+ ],
+ "lo": [
+  -0.2752000093460083,
+  -0.23420000076293945,
+  0.0
+ ],
+ "hi": [
+  0.2752000093460083,
+  0.23504237830638885,
+  0.9841250777244568
+ ],
+ "tris": 3796,
+ "lod1": 1898,
+ "materials": [
+  "Ceramic",
+  "Chrome",
+  "PlasticBlue",
+  "PlasticRed",
+  "SteelBrushed",
+  "WCSoapBar"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.77
+   ],
+   "size": [
+    0.56,
+    0.47,
+    0.2
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0.1,
+    0.35
+   ],
+   "size": [
+    0.22,
+    0.26,
+    0.7
+   ]
+  },
+  {
+   "part": "lever",
+   "center": [
+    0.0,
+    0.1396104022860527,
+    0.9665625393390656
+   ],
+   "size": [
+    0.040946971625089645,
+    0.10277919471263885,
+    0.03512507677078247
+   ]
+  }
+ ],
+ "parts": {
+  "lever": {
+   "pivot": [
+    0,
+    0.17,
+    0.95
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "angle": 25,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "tap runs (lever is part lever, about X, 25 deg)",
+ "collider": "compound"
+}

@@ -1,0 +1,47 @@
+{
+ "id": "traffic_cone",
+ "name": "Traffic cone with reflective sleeve",
+ "category": "exterior",
+ "dims": [
+  0.2800000011920929,
+  0.2800000011920929,
+  0.5000000055879354
+ ],
+ "lo": [
+  -0.14000000059604645,
+  -0.14000000059604645,
+  -5.587935447692871e-09
+ ],
+ "hi": [
+  0.14000000059604645,
+  0.14000000059604645,
+  0.5
+ ],
+ "tris": 1148,
+ "lod1": 0,
+ "materials": [
+  "ExteriorConeOrange",
+  "ExteriorReflexWhite",
+  "Rubber"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.24999999720603228
+   ],
+   "size": [
+    0.2800000011920929,
+    0.2800000011920929,
+    0.5000000055879354
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

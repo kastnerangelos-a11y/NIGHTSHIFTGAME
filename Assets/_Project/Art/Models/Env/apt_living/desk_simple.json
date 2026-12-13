@@ -1,0 +1,123 @@
+{
+ "id": "desk_simple",
+ "name": "Cheap desk: beech laminate top on black steel legs, one drawer, beer mat under a leg",
+ "category": "apt_living",
+ "dims": [
+  1.2243350744247437,
+  0.6273350715637207,
+  0.7490000128746033
+ ],
+ "lo": [
+  -0.6223350763320923,
+  -0.32733505964279175,
+  0.0
+ ],
+ "hi": [
+  0.6019999980926514,
+  0.30000001192092896,
+  0.7490000128746033
+ ],
+ "tris": 3594,
+ "lod1": 1796,
+ "materials": [
+  "Atlas_AptRooms0",
+  "Cardboard",
+  "LaminateBeech",
+  "LaminateWhite",
+  "PaintBlack",
+  "PlasticBlack",
+  "PlasticDark",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.72
+   ],
+   "size": [
+    1.2,
+    0.6,
+    0.05
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0.35,
+    -0.03,
+    0.65
+   ],
+   "size": [
+    0.38,
+    0.48,
+    0.14
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    -0.565,
+    0,
+    0.35
+   ],
+   "size": [
+    0.04,
+    0.56,
+    0.7
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0.565,
+    0,
+    0.35
+   ],
+   "size": [
+    0.04,
+    0.56,
+    0.7
+   ]
+  },
+  {
+   "part": "drawer",
+   "center": [
+    0.3500000089406967,
+    -0.07250000536441803,
+    0.6570000052452087
+   ],
+   "size": [
+    0.35200002789497375,
+    0.4670000374317169,
+    0.11800003051757812
+   ]
+  }
+ ],
+ "parts": {
+  "drawer": {
+   "pivot": [
+    0.35,
+    -0.268,
+    0.657
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    -0.26,
+    0
+   ]
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "drawer slides (part drawer, 0.26 m)",
+ "collider": "compound"
+}

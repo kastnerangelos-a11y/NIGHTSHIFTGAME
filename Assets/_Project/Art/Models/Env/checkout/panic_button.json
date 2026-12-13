@@ -1,0 +1,57 @@
+{
+ "id": "panic_button",
+ "name": "Hold-up alarm button box for under the counter",
+ "category": "checkout",
+ "dims": [
+  0.09000000357627869,
+  0.07300000637769699,
+  0.15900000929832458
+ ],
+ "lo": [
+  -0.04500000178813934,
+  -0.07300000637769699,
+  -0.0010000020265579224
+ ],
+ "hi": [
+  0.04500000178813934,
+  0.0,
+  0.15800000727176666
+ ],
+ "tris": 1350,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Checkout0",
+  "PaintYellow",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticGrey",
+  "PlasticRed",
+  "SteelBrushed",
+  "SteelDark"
+ ],
+ "colliders": [],
+ "parts": {
+  "button": {
+   "pivot": [
+    0,
+    -0.053,
+    0.05
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    0.008,
+    0
+   ]
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "press the alarm (part button, 8 mm)",
+ "collider": "none"
+}

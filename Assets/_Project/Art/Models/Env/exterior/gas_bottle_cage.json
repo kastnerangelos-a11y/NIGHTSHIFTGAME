@@ -1,0 +1,83 @@
+{
+ "id": "gas_bottle_cage",
+ "name": "Propane exchange cage with cylinders, lockable door and warning signs",
+ "category": "exterior",
+ "dims": [
+  1.340000033378601,
+  0.7589857578277588,
+  1.8512041568756104
+ ],
+ "lo": [
+  -0.6700000166893005,
+  -0.38949286937713623,
+  0.0
+ ],
+ "hi": [
+  0.6700000166893005,
+  0.36949288845062256,
+  1.8512041568756104
+ ],
+ "tris": 13498,
+ "lod1": 4858,
+ "materials": [
+  "Atlas_Exterior0",
+  "Brass",
+  "Chrome",
+  "ExteriorGasGrey",
+  "ExteriorGasRed",
+  "PaintAnthracite",
+  "PaintBlue",
+  "PaintWhite",
+  "PlasticBlack",
+  "SteelDark",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.009999990463256836,
+    0.9256020784378052
+   ],
+   "size": [
+    1.340000033378601,
+    0.7589857578277588,
+    1.8512041568756104
+   ]
+  },
+  {
+   "part": "door",
+   "center": [
+    -0.2970000207424164,
+    -0.3254999965429306,
+    0.9299999997019768
+   ],
+   "size": [
+    0.6240000128746033,
+    0.06099995970726013,
+    1.6400000005960464
+   ]
+  }
+ ],
+ "parts": {
+  "door": {
+   "pivot": [
+    -0.585,
+    -0.31,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -110,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "left door opens (part door, hinge on the left post, 110 deg); padlocked - key at the till",
+ "collider": "box"
+}

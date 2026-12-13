@@ -1,0 +1,38 @@
+{
+ "id": "cleaning_schedule_sleeve",
+ "name": "Cleaning schedule in a plastic sleeve with a pen on a string",
+ "category": "wc",
+ "dims": [
+  0.24767155945301056,
+  0.014800009434111416,
+  0.39029762148857117
+ ],
+ "lo": [
+  -0.12187203764915466,
+  -0.013000000268220901,
+  0.0
+ ],
+ "hi": [
+  0.1257995218038559,
+  0.0018000091658905149,
+  0.39029762148857117
+ ],
+ "tris": 646,
+ "lod1": 0,
+ "materials": [
+  "Atlas_WC0",
+  "Chrome",
+  "ClearPlastic",
+  "FabricWhite",
+  "Paper",
+  "PlasticBlue",
+  "PlasticWhite",
+  "TapeBrown"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "read the Reinigungsplan (Readable target; from night 3 a third set of initials appears - swap the sheet material)",
+ "collider": "none"
+}

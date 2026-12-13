@@ -1,0 +1,63 @@
+{
+ "id": "chair_office_swivel",
+ "name": "Swivel office chair with worn fabric, armrests and five-star base",
+ "category": "office",
+ "dims": [
+  0.6349999904632568,
+  0.6208186745643616,
+  0.9775609374046326
+ ],
+ "lo": [
+  -0.3174999952316284,
+  -0.2665504813194275,
+  0.0
+ ],
+ "hi": [
+  0.3174999952316284,
+  0.3542681932449341,
+  0.9775609374046326
+ ],
+ "tris": 6468,
+ "lod1": 2328,
+ "materials": [
+  "Chrome",
+  "OfficeChairBlue",
+  "OfficeChairWorn",
+  "PlasticBlack",
+  "PlasticDark",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.27
+   ],
+   "size": [
+    0.62,
+    0.62,
+    0.54
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0.29,
+    0.74
+   ],
+   "size": [
+    0.48,
+    0.14,
+    0.48
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "compound"
+}

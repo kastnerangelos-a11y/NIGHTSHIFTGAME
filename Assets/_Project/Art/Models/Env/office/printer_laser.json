@@ -1,0 +1,85 @@
+{
+ "id": "printer_laser",
+ "name": "Laser printer with paper cassette and printed sheets in the output tray",
+ "category": "office",
+ "dims": [
+  0.40288013219833374,
+  0.45478205382823944,
+  0.29999998211860657
+ ],
+ "lo": [
+  -0.2028801292181015,
+  -0.21599999070167542,
+  0.0
+ ],
+ "hi": [
+  0.20000000298023224,
+  0.23878206312656403,
+  0.29999998211860657
+ ],
+ "tris": 3410,
+ "lod1": 1704,
+ "materials": [
+  "Atlas_Office0",
+  "ClearPlastic",
+  "LedGreen",
+  "Paper",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticGrey",
+  "PlasticLight",
+  "Rubber"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    -0.0014400631189346313,
+    0.018391035497188568,
+    0.14999999105930328
+   ],
+   "size": [
+    0.40288013219833374,
+    0.4407820552587509,
+    0.29999998211860657
+   ]
+  },
+  {
+   "part": "paper_tray",
+   "center": [
+    0.0,
+    -0.024499990046024323,
+    0.05000000074505806
+   ],
+   "size": [
+    0.3400000035762787,
+    0.3830000013113022,
+    0.06199999898672104
+   ]
+  }
+ ],
+ "parts": {
+  "paper_tray": {
+   "pivot": [
+    0,
+    -0.2,
+    0.05
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    -0.25,
+    0
+   ]
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "paper cassette slides out (part paper_tray, 0.25 m)",
+ "collider": "box"
+}

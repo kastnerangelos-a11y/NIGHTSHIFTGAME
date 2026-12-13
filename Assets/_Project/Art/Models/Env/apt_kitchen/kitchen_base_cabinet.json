@@ -1,0 +1,83 @@
+{
+ "id": "kitchen_base_cabinet",
+ "name": "Kitchen base unit 0.6 m, white laminate door, worktop",
+ "category": "apt_kitchen",
+ "dims": [
+  0.6000000238418579,
+  0.6310000121593475,
+  0.949999988079071
+ ],
+ "lo": [
+  -0.30000001192092896,
+  -0.3310000002384186,
+  0.0
+ ],
+ "hi": [
+  0.30000001192092896,
+  0.30000001192092896,
+  0.949999988079071
+ ],
+ "tris": 3364,
+ "lod1": 1682,
+ "materials": [
+  "Aluminium",
+  "AptWetBagWhite",
+  "AptWetBowlOrange",
+  "AptWetFrontWhite",
+  "PlasticBlack",
+  "PlasticDark",
+  "SteelBrushed",
+  "SteelDark",
+  "WoodPine",
+  "WorktopStone",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.009999990463256836,
+    0.4749999940395355
+   ],
+   "size": [
+    0.6000000238418579,
+    0.6200000047683716,
+    0.949999988079071
+   ]
+  },
+  {
+   "part": "door",
+   "center": [
+    1.4901161193847656e-08,
+    -0.2994999885559082,
+    0.5000000149011612
+   ],
+   "size": [
+    0.5960000455379486,
+    0.06300002336502075,
+    0.7160000503063202
+   ]
+  }
+ ],
+ "parts": {
+  "door": {
+   "pivot": [
+    -0.3,
+    -0.289,
+    0.5
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -105,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "door opens on the left hinge (part door, -105 deg)",
+ "collider": "box"
+}

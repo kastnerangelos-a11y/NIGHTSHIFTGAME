@@ -1,0 +1,48 @@
+{
+ "id": "boxes_flat_stack",
+ "name": "Stack of flattened cardboard boxes tied with string",
+ "category": "storage",
+ "dims": [
+  0.9444000124931335,
+  0.8044000267982483,
+  0.09365569893270731
+ ],
+ "lo": [
+  -0.4722000062465668,
+  -0.40220001339912415,
+  0.0005000000819563866
+ ],
+ "hi": [
+  0.4722000062465668,
+  0.40220001339912415,
+  0.0941556990146637
+ ],
+ "tris": 1028,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Storage0",
+  "Cardboard",
+  "PaperBrown",
+  "TapeBrown"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.04732784954831004
+   ],
+   "size": [
+    0.9444000124931335,
+    0.8044000267982483,
+    0.09365569893270731
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

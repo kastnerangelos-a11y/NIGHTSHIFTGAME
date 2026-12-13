@@ -1,0 +1,80 @@
+{
+ "id": "saucepan_lidded",
+ "name": "Stainless saucepan with lid, cold pasta water inside",
+ "category": "apt_kitchen",
+ "dims": [
+  0.34830063581466675,
+  0.17800000309944153,
+  0.1469999998807907
+ ],
+ "lo": [
+  -0.1583510935306549,
+  -0.08900000154972076,
+  0.0
+ ],
+ "hi": [
+  0.18994954228401184,
+  0.08900000154972076,
+  0.1469999998807907
+ ],
+ "tris": 1172,
+ "lod1": 0,
+ "materials": [
+  "AptWetStarch",
+  "PlasticBlack",
+  "SteelBrushed",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.015799224376678467,
+    0.0,
+    0.052000001072883606
+   ],
+   "size": [
+    0.34830063581466675,
+    0.17800000309944153,
+    0.10400000214576721
+   ]
+  },
+  {
+   "part": "lid",
+   "center": [
+    -0.07000000029802322,
+    0.0,
+    0.12550000101327896
+   ],
+   "size": [
+    0.17670218646526337,
+    0.17800000309944153,
+    0.0429999977350235
+   ]
+  }
+ ],
+ "parts": {
+  "lid": {
+   "pivot": [
+    -0.07,
+    0,
+    0.104
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    0,
+    0.15
+   ]
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "lift the lid (part lid, slides 0.15 m up)",
+ "collider": "box"
+}

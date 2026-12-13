@@ -1,0 +1,49 @@
+{
+ "id": "sack_truck",
+ "name": "Sack truck (hand trolley) with solid rubber wheels",
+ "category": "storage",
+ "dims": [
+  0.5149999856948853,
+  0.49619029462337494,
+  1.1587942838668823
+ ],
+ "lo": [
+  -0.2574999928474426,
+  -0.23499999940395355,
+  0.0
+ ],
+ "hi": [
+  0.2574999928474426,
+  0.2611902952194214,
+  1.1587942838668823
+ ],
+ "tris": 2864,
+ "lod1": 1432,
+ "materials": [
+  "PaintGrey",
+  "PaintWhite",
+  "Rubber",
+  "SteelDark",
+  "StorageTruckRed"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.013095147907733917,
+    0.5793971419334412
+   ],
+   "size": [
+    0.5149999856948853,
+    0.49619029462337494,
+    1.1587942838668823
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "examine / push; stands upright on its toe plate",
+ "collider": "box"
+}

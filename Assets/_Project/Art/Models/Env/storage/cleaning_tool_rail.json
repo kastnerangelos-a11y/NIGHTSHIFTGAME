@@ -1,0 +1,56 @@
+{
+ "id": "cleaning_tool_rail",
+ "name": "Wall rail with clips holding squeegee, scrubbing brush, dust brush and cloth",
+ "category": "storage",
+ "dims": [
+  0.6300000250339508,
+  0.07375000417232513,
+  0.42500001192092896
+ ],
+ "lo": [
+  -0.33000001311302185,
+  -0.07375000417232513,
+  0.0
+ ],
+ "hi": [
+  0.30000001192092896,
+  0.0,
+  0.42500001192092896
+ ],
+ "tris": 2698,
+ "lod1": 1348,
+ "materials": [
+  "Aluminium",
+  "Atlas_Storage0",
+  "PlasticBlue",
+  "PlasticDark",
+  "PlasticGreen",
+  "PlasticYellow",
+  "Rubber",
+  "RubberGrey",
+  "StorageBristleWhite",
+  "StorageClothGrey",
+  "StorageDuster",
+  "WoodPine"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    -0.015000000596046448,
+    -0.03687500208616257,
+    0.21250000596046448
+   ],
+   "size": [
+    0.6300000250339508,
+    0.07375000417232513,
+    0.42500001192092896
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

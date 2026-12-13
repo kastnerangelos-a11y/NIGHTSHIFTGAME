@@ -1,0 +1,35 @@
+{
+ "id": "mirror_full_length",
+ "name": "Full-length wall mirror in a thin black frame",
+ "category": "apt_bedroom",
+ "dims": [
+  0.42000001668930054,
+  0.024000000208616257,
+  1.4200000008568168
+ ],
+ "lo": [
+  -0.21000000834465027,
+  -0.024000000208616257,
+  -4.377216100692749e-08
+ ],
+ "hi": [
+  0.21000000834465027,
+  0.0,
+  1.4199999570846558
+ ],
+ "tris": 1082,
+ "lod1": 0,
+ "materials": [
+  "Atlas_AptRooms0",
+  "Cardboard",
+  "Chrome",
+  "PaintBlack",
+  "PlasticGrey"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

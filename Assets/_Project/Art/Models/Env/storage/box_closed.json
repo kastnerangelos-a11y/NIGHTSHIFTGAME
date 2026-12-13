@@ -1,0 +1,48 @@
+{
+ "id": "box_closed",
+ "name": "Cardboard box, closed and taped, with supplier label (restock box)",
+ "category": "storage",
+ "dims": [
+  0.503000020980835,
+  0.4009000062942505,
+  0.3643999993801117
+ ],
+ "lo": [
+  -0.2515000104904175,
+  -0.20090000331401825,
+  0.0
+ ],
+ "hi": [
+  0.2515000104904175,
+  0.20000000298023224,
+  0.3643999993801117
+ ],
+ "tris": 392,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Storage0",
+  "Cardboard",
+  "ScreenOff",
+  "TapeBrown"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.00045000016689300537,
+    0.18219999969005585
+   ],
+   "size": [
+    0.503000020980835,
+    0.4009000062942505,
+    0.3643999993801117
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "carryable restock box (Carryable 'stockbox')",
+ "collider": "box"
+}

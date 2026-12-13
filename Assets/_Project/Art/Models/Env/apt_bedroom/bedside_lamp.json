@@ -1,0 +1,51 @@
+{
+ "id": "bedside_lamp",
+ "name": "Small bedside lamp, ceramic base, fabric shade, cord switch",
+ "category": "apt_bedroom",
+ "dims": [
+  0.2098720669746399,
+  0.24879558384418488,
+  0.3639865815639496
+ ],
+ "lo": [
+  -0.09831421822309494,
+  -0.11479993164539337,
+  0.0
+ ],
+ "hi": [
+  0.11155784875154495,
+  0.1339956521987915,
+  0.3639865815639496
+ ],
+ "tris": 1366,
+ "lod1": 0,
+ "materials": [
+  "AptRoomsLampGlaze",
+  "AptRoomsLampShade",
+  "Brass",
+  "Chrome",
+  "LightWarm",
+  "PlasticBlack",
+  "PlasticWhite"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.006621815264225006,
+    0.009597860276699066,
+    0.1819932907819748
+   ],
+   "size": [
+    0.2098720669746399,
+    0.24879558384418488,
+    0.3639865815639496
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "light source inside the shade (z = 0.25)",
+ "collider": "box"
+}

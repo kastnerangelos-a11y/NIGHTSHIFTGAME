@@ -1,0 +1,84 @@
+{
+ "id": "time_clock",
+ "name": "Time clock (punch clock) with card slot, display and keys",
+ "category": "office",
+ "dims": [
+  0.23999999463558197,
+  0.13199999928474426,
+  0.31600000662729144
+ ],
+ "lo": [
+  -0.11999999731779099,
+  -0.13199999928474426,
+  -0.004000000189989805
+ ],
+ "hi": [
+  0.11999999731779099,
+  0.0,
+  0.31200000643730164
+ ],
+ "tris": 1614,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Office0",
+  "Chrome",
+  "LedGreen",
+  "LedRed",
+  "OfficeBeige",
+  "PaintGrey",
+  "PlasticDark",
+  "PlasticGreen",
+  "PlasticGrey",
+  "PlasticRed",
+  "PlasticWhite",
+  "ScreenOff"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.06599999964237213,
+    0.15400000312365592
+   ],
+   "size": [
+    0.23999999463558197,
+    0.13199999928474426,
+    0.31600000662729144
+   ]
+  },
+  {
+   "part": "display",
+   "center": [
+    0.0,
+    -0.13015000522136688,
+    0.1550000011920929
+   ],
+   "size": [
+    0.15000000596046448,
+    0.01,
+    0.050000011920928955
+   ]
+  }
+ ],
+ "parts": {
+  "display": {
+   "pivot": [
+    0,
+    -0.1305,
+    0.155
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": 0,
+   "slide": null
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "clock in / out (TimeClock); the display face is part 'display' (0.15 x 0.05 m LCD, the game writes the time onto it)",
+ "collider": "box"
+}

@@ -1,0 +1,90 @@
+{
+ "id": "roll_cage",
+ "name": "Roll cage (wire-mesh delivery trolley) on castors",
+ "category": "storage",
+ "dims": [
+  0.7009999752044678,
+  0.8102084994316101,
+  1.6850016117095947
+ ],
+ "lo": [
+  -0.3499999940395355,
+  -0.41020849347114563,
+  0.0
+ ],
+ "hi": [
+  0.35099998116493225,
+  0.4000000059604645,
+  1.6850016117095947
+ ],
+ "tris": 4098,
+ "lod1": 2048,
+ "materials": [
+  "Atlas_Storage0",
+  "PlasticDark",
+  "PlasticWhite",
+  "PlasticYellow",
+  "RubberGrey",
+  "SteelDark",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.085
+   ],
+   "size": [
+    0.7,
+    0.8,
+    0.17
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    -0.33799999999999997,
+    0,
+    0.93
+   ],
+   "size": [
+    0.03,
+    0.8,
+    1.54
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0.33799999999999997,
+    0,
+    0.93
+   ],
+   "size": [
+    0.03,
+    0.8,
+    1.54
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0.388,
+    0.93
+   ],
+   "size": [
+    0.7,
+    0.03,
+    1.54
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "examine / push; cartons are loaded through the open front (-Y)",
+ "collider": "compound"
+}

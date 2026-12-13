@@ -1,0 +1,118 @@
+{
+ "id": "chest_freezer_stocked",
+ "name": "Ice-cream chest freezer, stocked with ice-cream boxes and frozen pizza",
+ "category": "refrigeration",
+ "dims": [
+  1.5600000619888306,
+  0.7836686074733734,
+  0.9210000038146973
+ ],
+ "lo": [
+  -0.7800000309944153,
+  -0.36399999260902405,
+  0.0
+ ],
+ "hi": [
+  0.7800000309944153,
+  0.41966861486434937,
+  0.9210000038146973
+ ],
+ "tris": 9770,
+ "lod1": 3514,
+ "materials": [
+  "Aluminium",
+  "Atlas_Food0",
+  "Atlas_Shop0",
+  "Chrome",
+  "EnamelWhite",
+  "GlassFridge",
+  "LedGreen",
+  "PaintWhite",
+  "PlasticDark",
+  "PlasticGrey",
+  "PlasticWhite"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.02783431112766266,
+    0.44599997997283936
+   ],
+   "size": [
+    1.5600000619888306,
+    0.7836686074733734,
+    0.8919999599456787
+   ]
+  },
+  {
+   "part": "lid_l",
+   "center": [
+    -0.35999999940395355,
+    0.0,
+    0.8980000019073486
+   ],
+   "size": [
+    0.7700000107288361,
+    0.6080000400543213,
+    0.018000006675720215
+   ]
+  },
+  {
+   "part": "lid_r",
+   "center": [
+    0.35999999940395355,
+    0.0,
+    0.9120000004768372
+   ],
+   "size": [
+    0.7700000107288361,
+    0.6080000400543213,
+    0.018000006675720215
+   ]
+  }
+ ],
+ "parts": {
+  "lid_l": {
+   "pivot": [
+    -0.36,
+    0,
+    0.892
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0.66,
+    0,
+    0
+   ]
+  },
+  "lid_r": {
+   "pivot": [
+    0.36,
+    0,
+    0.906
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    -0.66,
+    0,
+    0
+   ]
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "glass lids slide sideways (parts lid_l, lid_r)",
+ "collider": "box"
+}

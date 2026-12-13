@@ -1,0 +1,47 @@
+{
+ "id": "recycling_corner",
+ "name": "Recycling: crate of empty glass bottles and a paper bag of PET",
+ "category": "apt_kitchen",
+ "dims": [
+  0.7214946746826172,
+  0.30000001192092896,
+  0.40135131776332855
+ ],
+ "lo": [
+  -0.36000001430511475,
+  -0.15000000596046448,
+  -0.00023265182971954346
+ ],
+ "hi": [
+  0.36149466037750244,
+  0.15000000596046448,
+  0.401118665933609
+ ],
+ "tris": 7136,
+ "lod1": 2568,
+ "materials": [
+  "Atlas_Drinks0",
+  "PaperBrown",
+  "PlasticGreen"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0007473230361938477,
+    0.0,
+    0.20044300705194473
+   ],
+   "size": [
+    0.7214946746826172,
+    0.30000001192092896,
+    0.40135131776332855
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

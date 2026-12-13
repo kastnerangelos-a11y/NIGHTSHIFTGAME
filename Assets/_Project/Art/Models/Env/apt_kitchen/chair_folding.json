@@ -1,0 +1,61 @@
+{
+ "id": "chair_folding",
+ "name": "Folding chair, steel tube with slatted beech seat",
+ "category": "apt_kitchen",
+ "dims": [
+  0.42800000309944153,
+  0.508025124669075,
+  0.7960645034909248
+ ],
+ "lo": [
+  -0.21400000154972076,
+  -0.2489130049943924,
+  -0.005064554512500763
+ ],
+ "hi": [
+  0.21400000154972076,
+  0.2591121196746826,
+  0.7909999489784241
+ ],
+ "tris": 2088,
+ "lod1": 1044,
+ "materials": [
+  "AptWetTubeGrey",
+  "Chrome",
+  "LaminateBeech",
+  "Rubber"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    -0.02,
+    0.23
+   ],
+   "size": [
+    0.44,
+    0.44,
+    0.46
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0.17,
+    0.62
+   ],
+   "size": [
+    0.44,
+    0.1,
+    0.34
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "sit",
+ "collider": "compound"
+}

@@ -1,0 +1,54 @@
+{
+ "id": "dirty_dishes",
+ "name": "Stack of unwashed dishes: plates, bowl, glasses, mug, cutlery",
+ "category": "apt_kitchen",
+ "dims": [
+  0.32999061048030853,
+  0.33594678342342377,
+  0.15935800969600677
+ ],
+ "lo": [
+  -0.16499999165534973,
+  -0.18594679236412048,
+  0.0
+ ],
+ "hi": [
+  0.1649906188249588,
+  0.14999999105930328,
+  0.15935800969600677
+ ],
+ "tris": 2468,
+ "lod1": 1234,
+ "materials": [
+  "AptWetCrust",
+  "AptWetGlazeBlue",
+  "AptWetJuice",
+  "AptWetMilk",
+  "AptWetSauce",
+  "Ceramic",
+  "FabricWhite",
+  "GlassClear",
+  "PaintRed",
+  "SteelBrushed"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    -4.686415195465088e-06,
+    -0.0179734006524086,
+    0.07967900484800339
+   ],
+   "size": [
+    0.32999061048030853,
+    0.33594678342342377,
+    0.15935800969600677
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "examine ('You'll wash them tomorrow.')",
+ "collider": "box"
+}

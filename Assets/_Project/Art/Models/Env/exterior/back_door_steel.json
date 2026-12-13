@@ -1,0 +1,109 @@
+{
+ "id": "back_door_steel",
+ "name": "Steel delivery / emergency exit door with frame, panic bar inside",
+ "category": "exterior",
+ "dims": [
+  1.1200000047683716,
+  0.21712955832481384,
+  2.1600000858306885
+ ],
+ "lo": [
+  -0.5600000023841858,
+  -0.12000000476837158,
+  0.0
+ ],
+ "hi": [
+  0.5600000023841858,
+  0.09712955355644226,
+  2.1600000858306885
+ ],
+ "tris": 2306,
+ "lod1": 1152,
+ "materials": [
+  "Aluminium",
+  "Atlas_Exterior0",
+  "Brass",
+  "ExteriorDoorGrey",
+  "ExteriorPanicRed",
+  "PaintAnthracite",
+  "PaintBlack",
+  "PaintGreen",
+  "PaintWhite",
+  "SteelBrushed",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    -0.53,
+    0,
+    1.065
+   ],
+   "size": [
+    0.06,
+    0.14,
+    2.13
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0.53,
+    0,
+    1.065
+   ],
+   "size": [
+    0.06,
+    0.14,
+    2.13
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    2.13
+   ],
+   "size": [
+    1.12,
+    0.14,
+    0.06
+   ]
+  },
+  {
+   "part": "leaf",
+   "center": [
+    -0.010230809450149536,
+    -0.01143522560596466,
+    1.0549998879432678
+   ],
+   "size": [
+    1.0104616284370422,
+    0.21712955832481384,
+    2.079999804496765
+   ]
+  }
+ ],
+ "parts": {
+  "leaf": {
+   "pivot": [
+    -0.495,
+    -0.045,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -100,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "leaf opens outwards (part leaf, hinge on the left seen from outside, -100 deg); Door.openAngle",
+ "collider": "compound"
+}

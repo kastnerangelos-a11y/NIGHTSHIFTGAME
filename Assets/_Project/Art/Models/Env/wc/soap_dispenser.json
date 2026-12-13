@@ -1,0 +1,78 @@
+{
+ "id": "soap_dispenser",
+ "name": "Wall-mounted liquid soap dispenser",
+ "category": "wc",
+ "dims": [
+  0.10000000149011612,
+  0.10499999672174454,
+  0.2199999988079071
+ ],
+ "lo": [
+  -0.05000000074505806,
+  -0.10499999672174454,
+  0.0
+ ],
+ "hi": [
+  0.05000000074505806,
+  0.0,
+  0.2199999988079071
+ ],
+ "tris": 1298,
+ "lod1": 0,
+ "materials": [
+  "Atlas_WC0",
+  "Chrome",
+  "ClearSmoke",
+  "PlasticGrey",
+  "PlasticWhite",
+  "WCSoapPink"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.04975000023841858,
+    0.10999999940395355
+   ],
+   "size": [
+    0.10000000149011612,
+    0.09950000047683716,
+    0.2199999988079071
+   ]
+  },
+  {
+   "part": "lever",
+   "center": [
+    0.0,
+    -0.06900000013411045,
+    0.035999998450279236
+   ],
+   "size": [
+    0.08500000089406967,
+    0.07199999317526817,
+    0.030000001192092896
+   ]
+  }
+ ],
+ "parts": {
+  "lever": {
+   "pivot": [
+    0,
+    -0.03,
+    0.035
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "angle": 12,
+   "slide": null
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "press the bar (part lever, about X, 12 deg)",
+ "collider": "box"
+}

@@ -1,0 +1,111 @@
+{
+ "id": "pedal_bin_staff",
+ "name": "Steel pedal bin 20 l for behind the counter",
+ "category": "checkout",
+ "dims": [
+  0.3140000104904175,
+  0.37845124304294586,
+  0.44699999690055847
+ ],
+ "lo": [
+  -0.15700000524520874,
+  -0.20945124328136444,
+  0.0
+ ],
+ "hi": [
+  0.15700000524520874,
+  0.16899999976158142,
+  0.44699999690055847
+ ],
+ "tris": 3128,
+ "lod1": 1564,
+ "materials": [
+  "CheckoutBinBag",
+  "Paper",
+  "PaperBrown",
+  "PlasticBlack",
+  "PlasticGrey",
+  "Rubber",
+  "SteelBrushed",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.02022562175989151,
+    0.20499999821186066
+   ],
+   "size": [
+    0.30399999022483826,
+    0.37845124304294586,
+    0.4099999964237213
+   ]
+  },
+  {
+   "part": "liner",
+   "center": [
+    -1.9058585166931152e-05,
+    0.0,
+    0.23000000044703484
+   ],
+   "size": [
+    0.2980862557888031,
+    0.29812437295913696,
+    0.3500000014901161
+   ]
+  },
+  {
+   "part": "lid",
+   "center": [
+    0.0,
+    0.0015000030398368835,
+    0.4245000034570694
+   ],
+   "size": [
+    0.3140000104904175,
+    0.31700001657009125,
+    0.04499998688697815
+   ]
+  }
+ ],
+ "parts": {
+  "liner": {
+   "pivot": [
+    0,
+    0,
+    0.055
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    0,
+    0.42
+   ]
+  },
+  "lid": {
+   "pivot": [
+    0,
+    0.155,
+    0.408
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "angle": -80,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "lid opens (part lid, hinge at the back, 80 deg); liner bucket lifts out to empty (part liner, 0.42 m up)",
+ "collider": "box"
+}

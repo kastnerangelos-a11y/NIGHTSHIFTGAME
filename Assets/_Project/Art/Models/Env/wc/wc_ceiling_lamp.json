@@ -1,0 +1,34 @@
+{
+ "id": "wc_ceiling_lamp",
+ "name": "Ceiling dome lamp with opal glass",
+ "category": "wc",
+ "dims": [
+  0.3199999928474426,
+  0.32012826204299927,
+  0.10400000214576721
+ ],
+ "lo": [
+  -0.1599999964237213,
+  -0.16012826561927795,
+  -0.10400000214576721
+ ],
+ "hi": [
+  0.1599999964237213,
+  0.1599999964237213,
+  0.0
+ ],
+ "tris": 880,
+ "lod1": 0,
+ "materials": [
+  "Chrome",
+  "PaintWhite",
+  "ScreenOff",
+  "WCLampOpal"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": true,
+ "interact": "light source (emissive opal dome; flicker)",
+ "collider": "none"
+}

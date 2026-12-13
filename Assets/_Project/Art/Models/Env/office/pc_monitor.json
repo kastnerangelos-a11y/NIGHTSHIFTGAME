@@ -1,0 +1,49 @@
+{
+ "id": "pc_monitor",
+ "name": "24 inch office monitor on a tilt stand",
+ "category": "office",
+ "dims": [
+  0.5450000166893005,
+  0.1899999976158142,
+  0.47714311303570867
+ ],
+ "lo": [
+  -0.27250000834465027,
+  -0.07500000298023224,
+  -4.190951585769653e-09
+ ],
+ "hi": [
+  0.27250000834465027,
+  0.11499999463558197,
+  0.4771431088447571
+ ],
+ "tris": 1950,
+ "lod1": 974,
+ "materials": [
+  "Atlas_Screens0",
+  "LedBlue",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticGlossBlack"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.019999995827674866,
+    0.23857155232690275
+   ],
+   "size": [
+    0.5450000166893005,
+    0.1899999976158142,
+    0.47714311303570867
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "screen shows the back-office UI (OfficeComputer)",
+ "collider": "box"
+}

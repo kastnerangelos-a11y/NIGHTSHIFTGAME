@@ -1,0 +1,45 @@
+{
+ "id": "prod_choco_milk_brick",
+ "name": "SchoggiMuuh chocolate milk brick",
+ "category": "beverages",
+ "dims": [
+  0.06440000236034393,
+  0.043699998408555984,
+  0.10530000180006027
+ ],
+ "lo": [
+  -0.03220000118017197,
+  -0.019999999552965164,
+  0.0
+ ],
+ "hi": [
+  0.03220000118017197,
+  0.02369999885559082,
+  0.10530000180006027
+ ],
+ "tris": 200,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Drinks0"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.001849999651312828,
+    0.052650000900030136
+   ],
+   "size": [
+    0.06440000236034393,
+    0.043699998408555984,
+    0.10530000180006027
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "pick up / scan / restock",
+ "collider": "box"
+}

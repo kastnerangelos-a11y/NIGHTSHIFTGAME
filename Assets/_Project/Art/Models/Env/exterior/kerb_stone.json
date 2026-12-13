@@ -1,0 +1,47 @@
+{
+ "id": "kerb_stone",
+ "name": "Granite kerb stone, 1 m piece on a concrete haunch",
+ "category": "exterior",
+ "dims": [
+  1.0,
+  0.2200000360608101,
+  0.25
+ ],
+ "lo": [
+  -0.5,
+  -0.07500002533197403,
+  0.0
+ ],
+ "hi": [
+  0.5,
+  0.14500001072883606,
+  0.25
+ ],
+ "tris": 516,
+ "lod1": 0,
+ "materials": [
+  "Concrete",
+  "ExteriorGranite",
+  "ExteriorMortar"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.034999992698431015,
+    0.125
+   ],
+   "size": [
+    1.0,
+    0.2200000360608101,
+    0.25
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

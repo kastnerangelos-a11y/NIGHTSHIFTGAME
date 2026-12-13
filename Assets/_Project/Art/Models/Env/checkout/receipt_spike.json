@@ -1,0 +1,36 @@
+{
+ "id": "receipt_spike",
+ "name": "Receipt spike with impaled till slips",
+ "category": "checkout",
+ "dims": [
+  0.14006422460079193,
+  0.14131316542625427,
+  0.15299999713897705
+ ],
+ "lo": [
+  -0.07003211230039597,
+  -0.07065658271312714,
+  0.0
+ ],
+ "hi": [
+  0.07003211230039597,
+  0.07065658271312714,
+  0.15299999713897705
+ ],
+ "tris": 1036,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Checkout0",
+  "CheckoutSlipYellow",
+  "Chrome",
+  "PaintBlack",
+  "Paper",
+  "Rubber"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

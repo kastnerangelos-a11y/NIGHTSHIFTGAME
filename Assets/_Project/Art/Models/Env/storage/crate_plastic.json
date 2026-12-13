@@ -1,0 +1,46 @@
+{
+ "id": "crate_plastic",
+ "name": "Stackable plastic crate 60 x 40 cm with handle holes",
+ "category": "storage",
+ "dims": [
+  0.6000000238418579,
+  0.40300001204013824,
+  0.3200000305660069
+ ],
+ "lo": [
+  -0.30000001192092896,
+  -0.203000009059906,
+  -7.916241884231567e-09
+ ],
+ "hi": [
+  0.30000001192092896,
+  0.20000000298023224,
+  0.320000022649765
+ ],
+ "tris": 3656,
+ "lod1": 1828,
+ "materials": [
+  "Paper",
+  "StorageCrateGrey"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.0015000030398368835,
+    0.16000000736676157
+   ],
+   "size": [
+    0.6000000238418579,
+    0.40300001204013824,
+    0.3200000305660069
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "carryable; stacks at 0.30 m pitch",
+ "collider": "box"
+}

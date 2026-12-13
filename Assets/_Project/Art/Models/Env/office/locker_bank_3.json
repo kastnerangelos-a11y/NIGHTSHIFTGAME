@@ -1,0 +1,138 @@
+{
+ "id": "locker_bank_3",
+ "name": "Staff lockers, bank of three with vents, number plates and one padlock",
+ "category": "office",
+ "dims": [
+  0.9079999923706055,
+  0.5209999978542328,
+  1.912000060081482
+ ],
+ "lo": [
+  -0.45399999618530273,
+  -0.2709999978542328,
+  0.0
+ ],
+ "hi": [
+  0.45399999618530273,
+  0.25,
+  1.912000060081482
+ ],
+ "tris": 9242,
+ "lod1": 3326,
+ "materials": [
+  "Aluminium",
+  "Atlas_Office0",
+  "Brass",
+  "Cardboard",
+  "Chrome",
+  "OfficeLockerBlue",
+  "OfficeLockerGrey",
+  "PaintAnthracite",
+  "PlasticBlack",
+  "ScreenOff",
+  "SteelDark",
+  "TapeBrown"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.01000000536441803,
+    0.956000030040741
+   ],
+   "size": [
+    0.9079999923706055,
+    0.47999998927116394,
+    1.912000060081482
+   ]
+  },
+  {
+   "part": "door1",
+   "center": [
+    -0.3020000159740448,
+    -0.25050000101327896,
+    0.949999988079071
+   ],
+   "size": [
+    0.2919999957084656,
+    0.040999993681907654,
+    1.6759999990463257
+   ]
+  },
+  {
+   "part": "door2",
+   "center": [
+    -0.001999996602535248,
+    -0.25050000101327896,
+    0.949999988079071
+   ],
+   "size": [
+    0.29200001060962677,
+    0.040999993681907654,
+    1.6759999990463257
+   ]
+  },
+  {
+   "part": "door3",
+   "center": [
+    0.2980000078678131,
+    -0.25050000101327896,
+    0.949999988079071
+   ],
+   "size": [
+    0.2919999957084656,
+    0.040999993681907654,
+    1.6759999990463257
+   ]
+  }
+ ],
+ "parts": {
+  "door1": {
+   "pivot": [
+    -0.44199999999999995,
+    -0.232,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -110,
+   "slide": null
+  },
+  "door2": {
+   "pivot": [
+    -0.142,
+    -0.232,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -110,
+   "slide": null
+  },
+  "door3": {
+   "pivot": [
+    0.158,
+    -0.232,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -110,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "doors open on the left hinge (parts door1..door3, 110 deg); locker 3 (right) is the player's, locker 2 has a padlock",
+ "collider": "box"
+}

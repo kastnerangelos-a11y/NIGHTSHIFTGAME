@@ -1,0 +1,63 @@
+{
+ "id": "kitchen_table_small",
+ "name": "Small two-person kitchen table, laminate top, beech legs",
+ "category": "apt_kitchen",
+ "dims": [
+  0.7520000338554382,
+  0.7520000338554382,
+  0.7419999837875366
+ ],
+ "lo": [
+  -0.3760000169277191,
+  -0.3760000169277191,
+  0.0
+ ],
+ "hi": [
+  0.3760000169277191,
+  0.3760000169277191,
+  0.7419999837875366
+ ],
+ "tris": 2576,
+ "lod1": 1288,
+ "materials": [
+  "AptWetCoffeeRing",
+  "Cardboard",
+  "LaminateBeech",
+  "LaminateWhite",
+  "PlasticDark",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.7
+   ],
+   "size": [
+    0.75,
+    0.75,
+    0.08
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.33
+   ],
+   "size": [
+    0.66,
+    0.66,
+    0.66
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "compound"
+}

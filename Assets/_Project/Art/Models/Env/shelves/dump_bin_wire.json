@@ -1,0 +1,50 @@
+{
+ "id": "dump_bin_wire",
+ "name": "Wire dump bin on castors with loose bargain sweets and a price sign",
+ "category": "shelves",
+ "dims": [
+  0.6299999952316284,
+  0.6600000262260437,
+  1.1592478044331074
+ ],
+ "lo": [
+  -0.3149999976158142,
+  -0.33000001311302185,
+  0.0007521621882915497
+ ],
+ "hi": [
+  0.3149999976158142,
+  0.33000001311302185,
+  1.159999966621399
+ ],
+ "tris": 7508,
+ "lod1": 2658,
+ "materials": [
+  "Atlas_Food0",
+  "Atlas_Shop0",
+  "PlasticRed",
+  "RubberGrey",
+  "SteelDark",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.5803760644048452
+   ],
+   "size": [
+    0.6299999952316284,
+    0.6600000262260437,
+    1.1592478044331074
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

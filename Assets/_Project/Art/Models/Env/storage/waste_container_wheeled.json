@@ -1,0 +1,78 @@
+{
+ "id": "waste_container_wheeled",
+ "name": "Wheeled waste container 240 l with hinged lid",
+ "category": "storage",
+ "dims": [
+  0.6000000238418579,
+  0.7710000276565552,
+  1.0530000925064087
+ ],
+ "lo": [
+  -0.30000001192092896,
+  -0.4100000262260437,
+  0.0
+ ],
+ "hi": [
+  0.30000001192092896,
+  0.3610000014305115,
+  1.0530000925064087
+ ],
+ "tris": 3142,
+ "lod1": 1570,
+ "materials": [
+  "Atlas_Storage0",
+  "Paper",
+  "PlasticDark",
+  "Rubber",
+  "SteelDark",
+  "StorageBinGreen"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.004500001668930054,
+    0.5049999952316284
+   ],
+   "size": [
+    0.5799999833106995,
+    0.7310000061988831,
+    1.0099999904632568
+   ]
+  },
+  {
+   "part": "lid",
+   "center": [
+    0.0,
+    -0.040000006556510925,
+    1.0223426520824432
+   ],
+   "size": [
+    0.6000000238418579,
+    0.7400000393390656,
+    0.06131488084793091
+   ]
+  }
+ ],
+ "parts": {
+  "lid": {
+   "pivot": [
+    0,
+    0.315,
+    1.005
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "angle": -95,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "lid opens on the rear hinge (part lid, about X, -95 deg); bin bags are thrown in",
+ "collider": "box"
+}

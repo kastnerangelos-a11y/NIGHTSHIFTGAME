@@ -1,0 +1,57 @@
+{
+ "id": "canopy_column_cladding_2",
+ "name": "Canopy column cladding, pump number 2",
+ "category": "exterior",
+ "dims": [
+  0.6000000238418579,
+  0.6669999957084656,
+  5.199999809265137
+ ],
+ "lo": [
+  -0.30000001192092896,
+  -0.35199999809265137,
+  0.0
+ ],
+ "hi": [
+  0.30000001192092896,
+  0.3149999976158142,
+  5.199999809265137
+ ],
+ "tris": 3458,
+ "lod1": 1728,
+ "materials": [
+  "Atlas_Exterior0",
+  "Chrome",
+  "Concrete",
+  "PaintGreen",
+  "PaintGrey",
+  "PaintWhite",
+  "PaintYellow",
+  "PlasticBlack",
+  "PlasticGrey",
+  "PlasticRed",
+  "SteelBrushed",
+  "SteelDark",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.01850000023841858,
+    2.5999999046325684
+   ],
+   "size": [
+    0.6000000238418579,
+    0.6669999957084656,
+    5.199999809265137
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

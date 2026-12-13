@@ -1,0 +1,56 @@
+{
+ "id": "card_terminal",
+ "name": "Card payment terminal with keypad on a swivel tilt stand",
+ "category": "checkout",
+ "dims": [
+  0.10999999940395355,
+  0.18705414980649948,
+  0.17563195526599884
+ ],
+ "lo": [
+  -0.054999999701976776,
+  -0.07469642907381058,
+  0.0
+ ],
+ "hi": [
+  0.054999999701976776,
+  0.1123577207326889,
+  0.17563195526599884
+ ],
+ "tris": 2486,
+ "lod1": 1242,
+ "materials": [
+  "Atlas_Checkout0",
+  "LedGreen",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticGlossBlack",
+  "PlasticGreen",
+  "PlasticGrey",
+  "PlasticRed",
+  "PlasticYellow",
+  "Rubber",
+  "ScreenOff",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.018830645829439163,
+    0.08781597763299942
+   ],
+   "size": [
+    0.10999999940395355,
+    0.18705414980649948,
+    0.17563195526599884
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "customer pays here: keypad, card slot at the bottom edge, contactless on the screen",
+ "collider": "box"
+}

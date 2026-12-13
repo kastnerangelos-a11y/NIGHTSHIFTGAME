@@ -1,0 +1,34 @@
+{
+ "id": "ceiling_light_office",
+ "name": "Surface-mounted twin-tube office luminaire with louvre",
+ "category": "office",
+ "dims": [
+  1.2599999904632568,
+  0.30000001192092896,
+  0.08300000429153442
+ ],
+ "lo": [
+  -0.6299999952316284,
+  -0.15000000596046448,
+  -0.08300000429153442
+ ],
+ "hi": [
+  0.6299999952316284,
+  0.15000000596046448,
+  0.0
+ ],
+ "tris": 1504,
+ "lod1": 0,
+ "materials": [
+  "Aluminium",
+  "LightCool",
+  "PaintWhite",
+  "PlasticWhite"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": true,
+ "interact": "light source: two emissive tubes (flicker / power cut)",
+ "collider": "none"
+}

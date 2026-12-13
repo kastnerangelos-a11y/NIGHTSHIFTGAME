@@ -1,0 +1,33 @@
+{
+ "id": "wc_notice_sign",
+ "name": "Printed notice 'please leave the WC clean' in a snap frame",
+ "category": "wc",
+ "dims": [
+  0.30000001192092896,
+  0.012000000104308128,
+  0.15999999921768904
+ ],
+ "lo": [
+  -0.15000000596046448,
+  -0.012000000104308128,
+  -2.7939677238464355e-09
+ ],
+ "hi": [
+  0.15000000596046448,
+  0.0,
+  0.1599999964237213
+ ],
+ "tris": 544,
+ "lod1": 0,
+ "materials": [
+  "Aluminium",
+  "Atlas_WC0",
+  "PlasticWhite"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

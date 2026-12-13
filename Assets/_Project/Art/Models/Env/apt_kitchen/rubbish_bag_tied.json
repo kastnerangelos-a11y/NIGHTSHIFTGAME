@@ -1,0 +1,47 @@
+{
+ "id": "rubbish_bag_tied",
+ "name": "Full 35 l rubbish bag, tied, waiting to go down",
+ "category": "apt_kitchen",
+ "dims": [
+  0.3965478241443634,
+  0.40059390664100647,
+  0.5133453607559204
+ ],
+ "lo": [
+  -0.19834214448928833,
+  -0.19751869142055511,
+  0.0
+ ],
+ "hi": [
+  0.19820567965507507,
+  0.20307521522045135,
+  0.5133453607559204
+ ],
+ "tris": 1232,
+ "lod1": 0,
+ "materials": [
+  "AptWetBagFee",
+  "PlasticBlue",
+  "PlasticRed"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    -6.823241710662842e-05,
+    0.00277826189994812,
+    0.2566726803779602
+   ],
+   "size": [
+    0.3965478241443634,
+    0.40059390664100647,
+    0.5133453607559204
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

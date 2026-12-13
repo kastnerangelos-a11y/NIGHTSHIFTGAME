@@ -1,0 +1,137 @@
+{
+ "id": "microwave_oven",
+ "name": "Microwave oven with dial controls",
+ "category": "apt_kitchen",
+ "dims": [
+  0.46000000834465027,
+  0.4078162610530853,
+  0.271827936405316
+ ],
+ "lo": [
+  -0.23000000417232513,
+  -0.19900000095367432,
+  -7.79333058744669e-05
+ ],
+ "hi": [
+  0.23000000417232513,
+  0.208816260099411,
+  0.27175000309944153
+ ],
+ "tris": 5556,
+ "lod1": 1998,
+ "materials": [
+  "AptWetApplianceWhite",
+  "AptWetBurnt",
+  "Atlas_AptWet0",
+  "GlassClear",
+  "GlassDark",
+  "PaintCream",
+  "PaperBrown",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticLight",
+  "Rubber"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.013158135116100311,
+    0.13583603489678353
+   ],
+   "size": [
+    0.46000000834465027,
+    0.3913162499666214,
+    0.271827936405316
+   ]
+  },
+  {
+   "part": "dial_power",
+   "center": [
+    0.16599999368190765,
+    -0.18800000101327896,
+    0.18400000035762787
+   ],
+   "size": [
+    0.041999995708465576,
+    0.02199999988079071,
+    0.041999995708465576
+   ]
+  },
+  {
+   "part": "dial_time",
+   "center": [
+    0.16599999368190765,
+    -0.18800000101327896,
+    0.10400000214576721
+   ],
+   "size": [
+    0.041999995708465576,
+    0.02199999988079071,
+    0.041999995708465576
+   ]
+  },
+  {
+   "part": "door",
+   "center": [
+    -0.0625,
+    -0.17599999904632568,
+    0.14500000327825546
+   ],
+   "size": [
+    0.33500000834465027,
+    0.02000001072883606,
+    0.2500000149011612
+   ]
+  }
+ ],
+ "parts": {
+  "dial_power": {
+   "pivot": [
+    0.166,
+    -0.177,
+    0.184
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": 270,
+   "slide": null
+  },
+  "dial_time": {
+   "pivot": [
+    0.166,
+    -0.177,
+    0.104
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": 270,
+   "slide": null
+  },
+  "door": {
+   "pivot": [
+    -0.228,
+    -0.166,
+    0.145
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -100,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "door opens on the left hinge (part door, -100 deg); dials are parts dial_power, dial_time (turn about Y)",
+ "collider": "box"
+}

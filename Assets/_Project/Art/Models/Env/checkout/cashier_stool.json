@@ -1,0 +1,64 @@
+{
+ "id": "cashier_stool",
+ "name": "Cashier's high swivel chair with foot ring, worn and taped seat",
+ "category": "checkout",
+ "dims": [
+  0.5250388383865356,
+  0.5037363916635513,
+  1.0475468635559082
+ ],
+ "lo": [
+  -0.2625194191932678,
+  -0.22629933059215546,
+  0.0
+ ],
+ "hi": [
+  0.2625194191932678,
+  0.2774370610713959,
+  1.0475468635559082
+ ],
+ "tris": 4312,
+ "lod1": 2156,
+ "materials": [
+  "CheckoutGaffer",
+  "CheckoutSeatBlue",
+  "Chrome",
+  "Foam",
+  "PlasticBlack",
+  "PlasticDark",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.375
+   ],
+   "size": [
+    0.5,
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0.235,
+    0.9
+   ],
+   "size": [
+    0.38,
+    0.08,
+    0.28
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "sit down",
+ "collider": "compound"
+}

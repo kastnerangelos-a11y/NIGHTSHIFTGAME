@@ -1,0 +1,56 @@
+{
+ "id": "pc_tower",
+ "name": "Mid-tower office PC",
+ "category": "office",
+ "dims": [
+  0.18607791513204575,
+  0.42900000512599945,
+  0.4039999842643738
+ ],
+ "lo": [
+  -0.09407791495323181,
+  -0.21400000154972076,
+  0.0
+ ],
+ "hi": [
+  0.09200000017881393,
+  0.2150000035762787,
+  0.4039999842643738
+ ],
+ "tris": 4110,
+ "lod1": 2054,
+ "materials": [
+  "Atlas_Signs0",
+  "Chrome",
+  "LedAmber",
+  "LedGreen",
+  "PaintBlack",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticGrey",
+  "Rubber",
+  "ScreenOff",
+  "SteelBrushed",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    -0.0010389573872089386,
+    0.0005000010132789612,
+    0.2019999921321869
+   ],
+   "size": [
+    0.18607791513204575,
+    0.42900000512599945,
+    0.4039999842643738
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

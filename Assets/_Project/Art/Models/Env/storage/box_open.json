@@ -1,0 +1,49 @@
+{
+ "id": "box_open",
+ "name": "Open cardboard box with crisp bags inside",
+ "category": "storage",
+ "dims": [
+  0.7887223064899445,
+  0.7695890963077545,
+  0.524856448173523
+ ],
+ "lo": [
+  -0.363855242729187,
+  -0.3748670816421509,
+  0.0
+ ],
+ "hi": [
+  0.42486706376075745,
+  0.39472201466560364,
+  0.524856448173523
+ ],
+ "tris": 2200,
+ "lod1": 1086,
+ "materials": [
+  "Atlas_Food0",
+  "Atlas_Storage0",
+  "Cardboard",
+  "ScreenOff",
+  "TapeBrown"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.030505910515785217,
+    0.00992746651172638,
+    0.2624282240867615
+   ],
+   "size": [
+    0.7887223064899445,
+    0.7695890963077545,
+    0.524856448173523
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

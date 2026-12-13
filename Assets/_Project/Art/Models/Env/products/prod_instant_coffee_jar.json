@@ -1,0 +1,45 @@
+{
+ "id": "prod_instant_coffee_jar",
+ "name": "Wachmacher instant coffee",
+ "category": "products",
+ "dims": [
+  0.06199999898672104,
+  0.06199999898672104,
+  0.15070000290870667
+ ],
+ "lo": [
+  -0.03099999949336052,
+  -0.03099999949336052,
+  0.0
+ ],
+ "hi": [
+  0.03099999949336052,
+  0.03099999949336052,
+  0.15070000290870667
+ ],
+ "tris": 1046,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Food1"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.07535000145435333
+   ],
+   "size": [
+    0.06199999898672104,
+    0.06199999898672104,
+    0.15070000290870667
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "pick up / scan / restock",
+ "collider": "box"
+}

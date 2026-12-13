@@ -1,0 +1,54 @@
+{
+ "id": "noticeboard_cork",
+ "name": "Cork noticeboard with rota, notices and a hand-written note",
+ "category": "office",
+ "dims": [
+  1.2000000476837158,
+  0.024000000208616257,
+  0.800000011920929
+ ],
+ "lo": [
+  -0.6000000238418579,
+  -0.024000000208616257,
+  0.0
+ ],
+ "hi": [
+  0.6000000238418579,
+  0.0,
+  0.800000011920929
+ ],
+ "tris": 2194,
+ "lod1": 1096,
+ "materials": [
+  "Aluminium",
+  "Atlas_Office0",
+  "Chrome",
+  "OfficeCork",
+  "Paper",
+  "PlasticBlue",
+  "PlasticGreen",
+  "PlasticGrey",
+  "PlasticRed",
+  "PlasticYellow"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.012000000104308128,
+    0.4000000059604645
+   ],
+   "size": [
+    1.2000000476837158,
+    0.024000000208616257,
+    0.800000011920929
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "read the rota (Dienstplan, left) - Readable target",
+ "collider": "box"
+}

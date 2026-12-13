@@ -1,0 +1,36 @@
+{
+ "id": "stapler",
+ "name": "Desk stapler",
+ "category": "checkout",
+ "dims": [
+  0.16105661541223526,
+  0.041999999433755875,
+  0.05776397883892059
+ ],
+ "lo": [
+  -0.07999999821186066,
+  -0.020999999716877937,
+  0.0
+ ],
+ "hi": [
+  0.0810566172003746,
+  0.020999999716877937,
+  0.05776397883892059
+ ],
+ "tris": 948,
+ "lod1": 0,
+ "materials": [
+  "CheckoutStaplerRed",
+  "Chrome",
+  "PlasticBlack",
+  "Rubber",
+  "SteelBrushed",
+  "SteelDark"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

@@ -1,0 +1,84 @@
+{
+ "id": "fridge_mini",
+ "name": "Staff mini fridge with a pink post-it",
+ "category": "office",
+ "dims": [
+  0.47999998927116394,
+  0.546999990940094,
+  0.8449999690055847
+ ],
+ "lo": [
+  -0.23999999463558197,
+  -0.27699998021125793,
+  0.0
+ ],
+ "hi": [
+  0.23999999463558197,
+  0.27000001072883606,
+  0.8449999690055847
+ ],
+ "tris": 3120,
+ "lod1": 1560,
+ "materials": [
+  "Atlas_Drinks0",
+  "Atlas_Food1",
+  "Atlas_Office0",
+  "EnamelWhite",
+  "GlassClear",
+  "LaminateWhite",
+  "Paper",
+  "PlasticBlack",
+  "PlasticLight",
+  "PlasticRed",
+  "PlasticWhite",
+  "RubberGrey"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.020000003278255463,
+    0.42249998450279236
+   ],
+   "size": [
+    0.47999998927116394,
+    0.5000000149011612,
+    0.8449999690055847
+   ]
+  },
+  {
+   "part": "door",
+   "center": [
+    0.0,
+    -0.23649999499320984,
+    0.42625001072883606
+   ],
+   "size": [
+    0.47999998927116394,
+    0.08099997043609619,
+    0.7724999785423279
+   ]
+  }
+ ],
+ "parts": {
+  "door": {
+   "pivot": [
+    0.22799999999999998,
+    -0.2,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": 110,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "door opens on the right hinge (part door, 110 deg); shelves with staff food inside",
+ "collider": "box"
+}

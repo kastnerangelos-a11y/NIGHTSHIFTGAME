@@ -1,0 +1,33 @@
+{
+ "id": "manhole_cover",
+ "name": "Round cast-iron manhole cover with frame",
+ "category": "exterior",
+ "dims": [
+  0.7200000286102295,
+  0.7200000286102295,
+  0.027499999850988388
+ ],
+ "lo": [
+  -0.36000001430511475,
+  -0.36000001430511475,
+  0.0
+ ],
+ "hi": [
+  0.36000001430511475,
+  0.36000001430511475,
+  0.027499999850988388
+ ],
+ "tris": 4084,
+ "lod1": 2042,
+ "materials": [
+  "CastIron",
+  "ExteriorIronRust",
+  "ScreenOff"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

@@ -1,0 +1,52 @@
+{
+ "id": "magazine_rack",
+ "name": "Magazine and newspaper rack: four magazine tiers, two newspaper stacks",
+ "category": "shelves",
+ "dims": [
+  0.9000000357627869,
+  0.42199987173080444,
+  1.5
+ ],
+ "lo": [
+  -0.45000001788139343,
+  -0.21112459897994995,
+  0.0
+ ],
+ "hi": [
+  0.45000001788139343,
+  0.2108752727508545,
+  1.5
+ ],
+ "tris": 3472,
+ "lod1": 1736,
+ "materials": [
+  "Atlas_Shop0",
+  "Chrome",
+  "PaintAnthracite",
+  "PaintGreen",
+  "PaintGrey",
+  "PaintWhite",
+  "Paper",
+  "PaperBrown"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.0001246631145477295,
+    0.75
+   ],
+   "size": [
+    0.9000000357627869,
+    0.42199987173080444,
+    1.5
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "examine the newspapers (front page of the Rigi Kurier)",
+ "collider": "box"
+}

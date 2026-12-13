@@ -1,0 +1,36 @@
+{
+ "id": "ceiling_light_tube",
+ "name": "Fluorescent batten light with wire guard",
+ "category": "storage",
+ "dims": [
+  1.2599183917045593,
+  0.10400000214576721,
+  0.11098638095427305
+ ],
+ "lo": [
+  -0.6200000047683716,
+  -0.052000001072883606,
+  -0.10999999940395355
+ ],
+ "hi": [
+  0.6399183869361877,
+  0.052000001072883606,
+  0.0009863815503194928
+ ],
+ "tris": 1168,
+ "lod1": 0,
+ "materials": [
+  "Aluminium",
+  "LightCool",
+  "PaintWhite",
+  "PlasticGrey",
+  "PlasticWhite",
+  "ZincShelf"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": true,
+ "interact": "light source: emissive tube (flicker / power cut)",
+ "collider": "none"
+}

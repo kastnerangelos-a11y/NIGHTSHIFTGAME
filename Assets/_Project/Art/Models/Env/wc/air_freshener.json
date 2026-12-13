@@ -1,0 +1,50 @@
+{
+ "id": "air_freshener",
+ "name": "Automatic air freshener unit",
+ "category": "wc",
+ "dims": [
+  0.08500000089406967,
+  0.07499999552965164,
+  0.20000000298023224
+ ],
+ "lo": [
+  -0.042500000447034836,
+  -0.07499999552965164,
+  0.0
+ ],
+ "hi": [
+  0.042500000447034836,
+  0.0,
+  0.20000000298023224
+ ],
+ "tris": 1302,
+ "lod1": 0,
+ "materials": [
+  "Atlas_WC0",
+  "LedGreen",
+  "PlasticGrey",
+  "PlasticLight",
+  "PlasticWhite",
+  "ScreenOff"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.03749999776482582,
+    0.10000000149011612
+   ],
+   "size": [
+    0.08500000089406967,
+    0.07499999552965164,
+    0.20000000298023224
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "sprays with a hiss at intervals (sound cue)",
+ "collider": "box"
+}

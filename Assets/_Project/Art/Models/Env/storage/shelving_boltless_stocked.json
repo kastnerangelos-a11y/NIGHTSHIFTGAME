@@ -1,0 +1,58 @@
+{
+ "id": "shelving_boltless_stocked",
+ "name": "Boltless shelving bay stocked with cartons, drinks trays and canisters",
+ "category": "storage",
+ "dims": [
+  1.4156314134597778,
+  0.6100000143051147,
+  2.3044002056121826
+ ],
+ "lo": [
+  -0.7049999833106995,
+  -0.3050000071525574,
+  0.0
+ ],
+ "hi": [
+  0.7106314301490784,
+  0.3050000071525574,
+  2.3044002056121826
+ ],
+ "tris": 22036,
+ "lod1": 5508,
+ "materials": [
+  "Atlas_Drinks0",
+  "Atlas_Storage0",
+  "Cardboard",
+  "ClearPlastic",
+  "PlasticBlack",
+  "PlasticRed",
+  "PlasticWhite",
+  "ScreenOff",
+  "StorageCanisterBlue",
+  "StorageChipboard",
+  "StorageRackBlue",
+  "StorageRackOrange",
+  "TapeBrown",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.002815723419189453,
+    0.0,
+    1.1522001028060913
+   ],
+   "size": [
+    1.4156314134597778,
+    0.6100000143051147,
+    2.3044002056121826
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

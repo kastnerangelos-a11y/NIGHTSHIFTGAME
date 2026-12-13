@@ -1,0 +1,78 @@
+{
+ "id": "first_aid_cabinet",
+ "name": "First-aid wall cabinet",
+ "category": "office",
+ "dims": [
+  0.3239999860525131,
+  0.13199999928474426,
+  0.42000001668930054
+ ],
+ "lo": [
+  -0.1639999896287918,
+  -0.13199999928474426,
+  0.0
+ ],
+ "hi": [
+  0.1599999964237213,
+  0.0,
+  0.42000001668930054
+ ],
+ "tris": 1592,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Office0",
+  "Chrome",
+  "PaintGreen",
+  "PaintRed",
+  "PaintWhite",
+  "PlasticBlue"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.05349999666213989,
+    0.21000000834465027
+   ],
+   "size": [
+    0.3199999928474426,
+    0.10699999332427979,
+    0.42000001668930054
+   ]
+  },
+  {
+   "part": "door",
+   "center": [
+    -0.0020000040531158447,
+    -0.12000000104308128,
+    0.20999999344348907
+   ],
+   "size": [
+    0.32399997115135193,
+    0.023999996483325958,
+    0.41999998688697815
+   ]
+  }
+ ],
+ "parts": {
+  "door": {
+   "pivot": [
+    -0.156,
+    -0.108,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -110,
+   "slide": null
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "door opens on the left hinge (part door, 110 deg); shelves with dressings inside",
+ "collider": "box"
+}

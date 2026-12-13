@@ -1,0 +1,36 @@
+{
+ "id": "clipboard_checklist",
+ "name": "Clipboard with the night-shift checklist and a ballpoint",
+ "category": "checkout",
+ "dims": [
+  0.23199999332427979,
+  0.32896311581134796,
+  0.028130147606134415
+ ],
+ "lo": [
+  -0.11599999666213989,
+  -0.16249999403953552,
+  0.0
+ ],
+ "hi": [
+  0.11599999666213989,
+  0.16646312177181244,
+  0.028130147606134415
+ ],
+ "tris": 968,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Checkout0",
+  "Chrome",
+  "Paper",
+  "PlasticBlue",
+  "SteelDark",
+  "WoodWalnut"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "read / tick the shift checklist",
+ "collider": "none"
+}

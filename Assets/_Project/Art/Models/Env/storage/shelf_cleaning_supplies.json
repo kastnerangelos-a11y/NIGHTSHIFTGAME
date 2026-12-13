@@ -1,0 +1,51 @@
+{
+ "id": "shelf_cleaning_supplies",
+ "name": "Wall shelf with cleaning supplies and toilet-roll packs",
+ "category": "storage",
+ "dims": [
+  0.800000011920929,
+  0.23999999463558197,
+  0.702951617538929
+ ],
+ "lo": [
+  -0.4000000059604645,
+  -0.23999999463558197,
+  -0.009999997913837433
+ ],
+ "hi": [
+  0.4000000059604645,
+  0.0,
+  0.6929516196250916
+ ],
+ "tris": 4970,
+ "lod1": 2484,
+ "materials": [
+  "Atlas_Storage0",
+  "LaminateWhite",
+  "PaintGrey",
+  "PaperBrown",
+  "PlasticRed",
+  "PlasticWhite",
+  "StorageCanisterBlue"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.11999999731779099,
+    0.34147581085562706
+   ],
+   "size": [
+    0.800000011920929,
+    0.23999999463558197,
+    0.702951617538929
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

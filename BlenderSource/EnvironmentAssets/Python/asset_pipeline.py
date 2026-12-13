@@ -147,6 +147,7 @@ def finish(A, meta):
         groups.setdefault(ob["part"], []).append(ob)
     if "main" not in groups:
         raise RuntimeError("asset has no 'main' part")
+    own_lod = groups.pop("__lod1", None)      # pieces built with part="__lod1": a hand-made low version of the asset
     parts = {}
     for pname, obs in groups.items():
         ob = _join(obs, meta["id"] if pname == "main" else f"{meta['id']}__{pname}")
@@ -165,7 +166,12 @@ def finish(A, meta):
     lo, hi = _bounds(parts.values())
     tris = sum(_tris(o) for o in parts.values())
     lods = []
-    if meta["lod"] and tris > 1800:
+    if own_lod:
+        l = _join(own_lod, meta["id"] + "_LOD1")
+        _shade(l)
+        l.parent = root
+        lods.append(l)
+    elif meta["lod"] and tris > 1800:
         ratio = 0.5 if tris < 5000 else (0.36 if tris < 15000 else 0.25)
         for pname, ob in parts.items():
             if _tris(ob) < 120:

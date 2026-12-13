@@ -1,0 +1,49 @@
+{
+ "id": "chopping_board_bread",
+ "name": "Chopping board with half a loaf, two slices and the bread knife",
+ "category": "apt_kitchen",
+ "dims": [
+  0.36000001430511475,
+  0.23999999463558197,
+  0.10286971926689148
+ ],
+ "lo": [
+  -0.18000000715255737,
+  -0.11999999731779099,
+  0.0
+ ],
+ "hi": [
+  0.18000000715255737,
+  0.11999999731779099,
+  0.10286971926689148
+ ],
+ "tris": 3874,
+ "lod1": 1936,
+ "materials": [
+  "AptWetCrumb",
+  "AptWetCrust",
+  "LaminateBeech",
+  "PlasticBlack",
+  "SteelBrushed"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.05143485963344574
+   ],
+   "size": [
+    0.36000001430511475,
+    0.23999999463558197,
+    0.10286971926689148
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "eat a slice of bread",
+ "collider": "box"
+}

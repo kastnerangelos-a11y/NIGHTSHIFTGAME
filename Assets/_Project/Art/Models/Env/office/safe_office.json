@@ -1,0 +1,113 @@
+{
+ "id": "safe_office",
+ "name": "Office safe with keypad, handle wheel and cash boxes inside",
+ "category": "office",
+ "dims": [
+  0.5060000121593475,
+  0.5550000369548798,
+  0.6000000238418579
+ ],
+ "lo": [
+  -0.25,
+  -0.2850000262260437,
+  0.0
+ ],
+ "hi": [
+  0.25600001215934753,
+  0.27000001072883606,
+  0.6000000238418579
+ ],
+ "tris": 5862,
+ "lod1": 2106,
+ "materials": [
+  "Atlas_Office0",
+  "Chrome",
+  "LeatherBlack",
+  "LedGreen",
+  "LedRed",
+  "OfficeSafeGrey",
+  "PaintBlue",
+  "PaintGrey",
+  "PaintRed",
+  "PaperBrown",
+  "PlasticBlack",
+  "PlasticDark",
+  "ScreenOff",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.040000006556510925,
+    0.30000001192092896
+   ],
+   "size": [
+    0.5,
+    0.46000000834465027,
+    0.6000000238418579
+   ]
+  },
+  {
+   "part": "door",
+   "center": [
+    0.006000012159347534,
+    -0.20914999395608902,
+    0.29999999701976776
+   ],
+   "size": [
+    0.5,
+    0.09629999101161957,
+    0.5879999697208405
+   ]
+  },
+  {
+   "part": "wheel",
+   "center": [
+    0.06000000052154064,
+    -0.26250001043081284,
+    0.3205000013113022
+   ],
+   "size": [
+    0.16295141354203224,
+    0.04500003159046173,
+    0.14500001072883606
+   ]
+  }
+ ],
+ "parts": {
+  "door": {
+   "pivot": [
+    0.238,
+    -0.2,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": 115,
+   "slide": null
+  },
+  "wheel": {
+   "pivot": [
+    0.06,
+    -0.24,
+    0.3
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": -90,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "door opens on the right hinge (part door, 115 deg); handle wheel turns (part wheel, about Y); keypad keys are separate boxes",
+ "collider": "box"
+}

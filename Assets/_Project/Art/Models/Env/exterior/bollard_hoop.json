@@ -1,0 +1,48 @@
+{
+ "id": "bollard_hoop",
+ "name": "Hoop barrier protecting the pump island end",
+ "category": "exterior",
+ "dims": [
+  0.9599999785423279,
+  0.20000000298023224,
+  0.9544423818588257
+ ],
+ "lo": [
+  -0.47999998927116394,
+  -0.10000000149011612,
+  0.0
+ ],
+ "hi": [
+  0.47999998927116394,
+  0.10000000149011612,
+  0.9544423818588257
+ ],
+ "tris": 1988,
+ "lod1": 994,
+ "materials": [
+  "ExteriorReflexRed",
+  "PaintBlack",
+  "PaintYellow",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.47722119092941284
+   ],
+   "size": [
+    0.9599999785423279,
+    0.20000000298023224,
+    0.9544423818588257
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

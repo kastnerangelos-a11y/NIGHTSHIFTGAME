@@ -1,0 +1,78 @@
+{
+ "id": "step_ladder",
+ "name": "Folding step ladder, two steps and platform, aluminium",
+ "category": "storage",
+ "dims": [
+  0.47200000286102295,
+  0.6470000147819519,
+  0.982695460319519
+ ],
+ "lo": [
+  -0.23600000143051147,
+  -0.28700000047683716,
+  0.0
+ ],
+ "hi": [
+  0.23600000143051147,
+  0.36000001430511475,
+  0.982695460319519
+ ],
+ "tris": 2234,
+ "lod1": 1116,
+ "materials": [
+  "Aluminium",
+  "Atlas_Storage0",
+  "PaintYellow",
+  "PlasticBlack",
+  "Rubber",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.038499996066093445,
+    0.4913477301597595
+   ],
+   "size": [
+    0.47200000286102295,
+    0.4970000088214874,
+    0.982695460319519
+   ]
+  },
+  {
+   "part": "rear",
+   "center": [
+    0.0,
+    0.18968720734119415,
+    0.30025285482406616
+   ],
+   "size": [
+    0.4359999895095825,
+    0.3406256139278412,
+    0.6005057096481323
+   ]
+  }
+ ],
+ "parts": {
+  "rear": {
+   "pivot": [
+    0,
+    0.02,
+    0.6
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "angle": 24,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "examine; rear frame folds (part rear, hinge at the top, 24 deg)",
+ "collider": "box"
+}

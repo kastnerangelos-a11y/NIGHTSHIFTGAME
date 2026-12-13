@@ -1,0 +1,82 @@
+{
+ "id": "kitchen_wall_cabinet",
+ "name": "Kitchen wall cabinet 0.55 m with crockery",
+ "category": "apt_kitchen",
+ "dims": [
+  0.550000011920929,
+  0.3720000088214874,
+  0.699999988079071
+ ],
+ "lo": [
+  -0.2750000059604645,
+  -0.3720000088214874,
+  0.0
+ ],
+ "hi": [
+  0.2750000059604645,
+  0.0,
+  0.699999988079071
+ ],
+ "tris": 5064,
+ "lod1": 1820,
+ "materials": [
+  "Aluminium",
+  "AptWetFrontWhite",
+  "AptWetMugBlue",
+  "Atlas_Food0",
+  "Atlas_Food1",
+  "Cardboard",
+  "Ceramic",
+  "CeramicDark",
+  "GlassClear",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.1599999964237213,
+    0.3499999940395355
+   ],
+   "size": [
+    0.550000011920929,
+    0.3199999928474426,
+    0.699999988079071
+   ]
+  },
+  {
+   "part": "door",
+   "center": [
+    -1.4901161193847656e-08,
+    -0.34049999713897705,
+    0.34999997913837433
+   ],
+   "size": [
+    0.5459999740123749,
+    0.06300002336502075,
+    0.695999950170517
+   ]
+  }
+ ],
+ "parts": {
+  "door": {
+   "pivot": [
+    -0.275,
+    -0.33,
+    0.35
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -105,
+   "slide": null
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "door opens on the left hinge (part door, -105 deg); crockery inside",
+ "collider": "box"
+}

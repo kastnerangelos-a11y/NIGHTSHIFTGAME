@@ -1,0 +1,84 @@
+{
+ "id": "receipt_printer",
+ "name": "Thermal receipt printer with paper tongue and a curled receipt",
+ "category": "checkout",
+ "dims": [
+  0.14835497736930847,
+  0.23139741271734238,
+  0.24500000476837158
+ ],
+ "lo": [
+  -0.07249999791383743,
+  -0.09300000220537186,
+  0.0
+ ],
+ "hi": [
+  0.07585497945547104,
+  0.13839741051197052,
+  0.24500000476837158
+ ],
+ "tris": 2064,
+ "lod1": 982,
+ "materials": [
+  "Atlas_Checkout0",
+  "LedGreen",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticGrey",
+  "Rubber",
+  "ScreenOff",
+  "SteelBrushed"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.001677490770816803,
+    0.02269870415329933,
+    0.08924958854913712
+   ],
+   "size": [
+    0.14835497736930847,
+    0.23139741271734238,
+    0.17849917709827423
+   ]
+  },
+  {
+   "part": "receipt",
+   "center": [
+    0.0,
+    -0.0447665061801672,
+    0.18800000101327896
+   ],
+   "size": [
+    0.07800000160932541,
+    0.018466990441083908,
+    0.11400000751018524
+   ]
+  }
+ ],
+ "parts": {
+  "receipt": {
+   "pivot": [
+    0,
+    -0.05,
+    0.132
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    -0.06,
+    0.1
+   ]
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "prints the receipt; tear it off (part receipt lifts away)",
+ "collider": "box"
+}

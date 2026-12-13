@@ -1,0 +1,83 @@
+{
+ "id": "ice_chest",
+ "name": "Outdoor ice-bag freezer chest with hinged lid",
+ "category": "exterior",
+ "dims": [
+  1.2623156309127808,
+  0.7669780254364014,
+  0.9675000309944153
+ ],
+ "lo": [
+  -0.6299999952316284,
+  -0.39897802472114563,
+  0.0
+ ],
+ "hi": [
+  0.6323156356811523,
+  0.36800000071525574,
+  0.9675000309944153
+ ],
+ "tris": 5458,
+ "lod1": 1962,
+ "materials": [
+  "Atlas_Exterior0",
+  "Chrome",
+  "LedGreen",
+  "PaintAnthracite",
+  "PaintWhite",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticWhite",
+  "Rubber",
+  "SteelBrushed",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.003657817840576172,
+    0.0014999955892562866,
+    0.45350000262260437
+   ],
+   "size": [
+    1.2573156356811523,
+    0.7330000102519989,
+    0.9070000052452087
+   ]
+  },
+  {
+   "part": "lid",
+   "center": [
+    0.0,
+    -0.021989017724990845,
+    0.9162499904632568
+   ],
+   "size": [
+    1.2599999904632568,
+    0.7539780139923096,
+    0.1025000810623169
+   ]
+  }
+ ],
+ "parts": {
+  "lid": {
+   "pivot": [
+    0,
+    0.35,
+    0.89
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "angle": -70,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "lid opens upwards (part lid, hinge at the rear top edge, 70 deg); ice bags inside",
+ "collider": "box"
+}

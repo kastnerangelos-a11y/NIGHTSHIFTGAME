@@ -1,0 +1,37 @@
+{
+ "id": "cctv_camera",
+ "name": "CCTV bullet camera on a wall bracket",
+ "category": "exterior",
+ "dims": [
+  0.10999999940395355,
+  0.3058544434607029,
+  0.22213932126760483
+ ],
+ "lo": [
+  -0.054999999701976776,
+  -0.3058544397354126,
+  -0.054999999701976776
+ ],
+ "hi": [
+  0.054999999701976776,
+  3.725290298461914e-09,
+  0.16713932156562805
+ ],
+ "tris": 2416,
+ "lod1": 1208,
+ "materials": [
+  "Chrome",
+  "GlassDark",
+  "LedRed",
+  "PaintWhite",
+  "PlasticBlack",
+  "PlasticGlossBlack",
+  "Rubber"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

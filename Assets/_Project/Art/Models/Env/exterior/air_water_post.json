@@ -1,0 +1,61 @@
+{
+ "id": "air_water_post",
+ "name": "Air and water service post: tyre inflator with gauge and hose, water tap",
+ "category": "exterior",
+ "dims": [
+  0.573479562997818,
+  0.3500000089406967,
+  1.659999966621399
+ ],
+ "lo": [
+  -0.27999913692474365,
+  -0.18000000715255737,
+  0.0
+ ],
+ "hi": [
+  0.29348042607307434,
+  0.17000000178813934,
+  1.659999966621399
+ ],
+ "tris": 5088,
+ "lod1": 1830,
+ "materials": [
+  "Atlas_Exterior0",
+  "Brass",
+  "Chrome",
+  "ExteriorAirDigits",
+  "ExteriorWaterHose",
+  "GlassClear",
+  "PaintBlue",
+  "PaintGrey",
+  "PaintWhite",
+  "PlasticBlue",
+  "PlasticDark",
+  "PlasticGreen",
+  "PlasticRed",
+  "Rubber",
+  "ScreenOff",
+  "SteelBrushed",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.006740644574165344,
+    -0.005000002682209015,
+    0.8299999833106995
+   ],
+   "size": [
+    0.573479562997818,
+    0.3500000089406967,
+    1.659999966621399
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "use: tyre inflator (examine / small task)",
+ "collider": "box"
+}

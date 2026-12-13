@@ -1,0 +1,35 @@
+{
+ "id": "work_shoes_pair",
+ "name": "Pair of black work boots with thick soles",
+ "category": "apt_bedroom",
+ "dims": [
+  0.23746800422668457,
+  0.2940034568309784,
+  0.23080509016290307
+ ],
+ "lo": [
+  -0.11436471343040466,
+  -0.14099018275737762,
+  -6.05359673500061e-09
+ ],
+ "hi": [
+  0.12310329079627991,
+  0.15301327407360077,
+  0.23080508410930634
+ ],
+ "tris": 9440,
+ "lod1": 3398,
+ "materials": [
+  "AptRoomsLaceTan",
+  "Chrome",
+  "FabricDark",
+  "LeatherBlack",
+  "Rubber"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

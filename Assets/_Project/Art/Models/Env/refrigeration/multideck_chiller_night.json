@@ -1,0 +1,64 @@
+{
+ "id": "multideck_chiller_night",
+ "name": "Open multideck chiller 1.25 m with the night blind pulled down",
+ "category": "refrigeration",
+ "dims": [
+  1.2500000596046448,
+  0.8030000030994415,
+  2.0
+ ],
+ "lo": [
+  -0.625,
+  -0.40299999713897705,
+  0.0
+ ],
+ "hi": [
+  0.6250000596046448,
+  0.4000000059604645,
+  2.0
+ ],
+ "tris": 12680,
+ "lod1": 4564,
+ "materials": [
+  "Aluminium",
+  "Atlas_Drinks0",
+  "Atlas_Drinks1",
+  "Atlas_Food1",
+  "Atlas_Screens0",
+  "Atlas_Shop0Glow",
+  "Atlas_Signs0",
+  "ClearPlastic",
+  "GlassClear",
+  "LightCool",
+  "PaintAnthracite",
+  "PaintWhite",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticGlossBlack",
+  "PlasticGrey",
+  "PlasticLight",
+  "PlasticWhite",
+  "ShopNightBlind",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    2.9802322387695312e-08,
+    -0.0014999955892562866,
+    1.0
+   ],
+   "size": [
+    1.2500000596046448,
+    0.8030000030994415,
+    2.0
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

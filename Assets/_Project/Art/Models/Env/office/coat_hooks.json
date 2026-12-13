@@ -1,0 +1,53 @@
+{
+ "id": "coat_hooks",
+ "name": "Coat rail with a hi-vis vest and a work jacket",
+ "category": "office",
+ "dims": [
+  1.0734764337539673,
+  0.18045321106910706,
+  0.8300000131130219
+ ],
+ "lo": [
+  -0.5,
+  -0.18045321106910706,
+  0.09999999403953552
+ ],
+ "hi": [
+  0.5734764337539673,
+  0.0,
+  0.9300000071525574
+ ],
+ "tris": 7388,
+ "lod1": 2658,
+ "materials": [
+  "Brass",
+  "Chrome",
+  "FabricDark",
+  "OfficeHiVis",
+  "OfficeJacketNavy",
+  "OfficeReflective",
+  "PaintGreen",
+  "SteelDark",
+  "WoodOak"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.03673821687698364,
+    -0.09022660553455353,
+    0.5150000005960464
+   ],
+   "size": [
+    1.0734764337539673,
+    0.18045321106910706,
+    0.8300000131130219
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

@@ -1,0 +1,60 @@
+{
+ "id": "bench_outdoor",
+ "name": "Outdoor bench, hardwood slats on cast-iron frames",
+ "category": "exterior",
+ "dims": [
+  1.600000023841858,
+  0.6100000143051147,
+  0.8126890659332275
+ ],
+ "lo": [
+  -0.800000011920929,
+  -0.29500001668930054,
+  0.0
+ ],
+ "hi": [
+  0.800000011920929,
+  0.3149999976158142,
+  0.8126890659332275
+ ],
+ "tris": 3564,
+ "lod1": 1782,
+ "materials": [
+  "CastIron",
+  "Chrome",
+  "WoodOak"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    0.0,
+    0.23
+   ],
+   "size": [
+    1.6,
+    0.56,
+    0.46
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0.22,
+    0.64
+   ],
+   "size": [
+    1.6,
+    0.16,
+    0.36
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "compound"
+}

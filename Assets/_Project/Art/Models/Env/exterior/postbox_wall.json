@@ -1,0 +1,51 @@
+{
+ "id": "postbox_wall",
+ "name": "Wall letter box of the village post (invented, no real logo)",
+ "category": "exterior",
+ "dims": [
+  0.46000000834465027,
+  0.23499999940395355,
+  0.6600000262260437
+ ],
+ "lo": [
+  -0.23000000417232513,
+  -0.23499999940395355,
+  0.0
+ ],
+ "hi": [
+  0.23000000417232513,
+  0.0,
+  0.6600000262260437
+ ],
+ "tris": 2106,
+ "lod1": 1052,
+ "materials": [
+  "Atlas_Exterior0",
+  "Chrome",
+  "PaintBlack",
+  "PaintWhite",
+  "PaintYellow",
+  "ScreenOff",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.11749999970197678,
+    0.33000001311302185
+   ],
+   "size": [
+    0.46000000834465027,
+    0.23499999940395355,
+    0.6600000262260437
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

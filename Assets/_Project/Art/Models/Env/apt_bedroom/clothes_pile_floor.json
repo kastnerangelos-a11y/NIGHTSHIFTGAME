@@ -1,0 +1,38 @@
+{
+ "id": "clothes_pile_floor",
+ "name": "Clothes dropped on the floor: hoodie, jeans, T-shirt, socks",
+ "category": "apt_bedroom",
+ "dims": [
+  1.2924732565879822,
+  1.1273102760314941,
+  0.14382728934288025
+ ],
+ "lo": [
+  -0.5910507440567017,
+  -0.6206470727920532,
+  0.0
+ ],
+ "hi": [
+  0.7014225125312805,
+  0.5066632032394409,
+  0.14382728934288025
+ ],
+ "tris": 10976,
+ "lod1": 3950,
+ "materials": [
+  "AptRoomsDenim",
+  "AptRoomsDenimDark",
+  "AptRoomsHoodieGrey",
+  "AptRoomsRibDark",
+  "AptRoomsTeeRed",
+  "FabricDark",
+  "FabricWhite",
+  "Leather"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

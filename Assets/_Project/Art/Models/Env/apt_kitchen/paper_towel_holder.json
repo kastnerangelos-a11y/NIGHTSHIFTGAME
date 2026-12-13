@@ -1,0 +1,48 @@
+{
+ "id": "paper_towel_holder",
+ "name": "Kitchen roll on a wooden stand, one sheet half torn off",
+ "category": "apt_kitchen",
+ "dims": [
+  0.18846137821674347,
+  0.165410116314888,
+  0.302105532027781
+ ],
+ "lo": [
+  -0.0729999989271164,
+  -0.0924101173877716,
+  -0.0021055201068520546
+ ],
+ "hi": [
+  0.11546137928962708,
+  0.0729999989271164,
+  0.30000001192092896
+ ],
+ "tris": 1252,
+ "lod1": 0,
+ "materials": [
+  "Cardboard",
+  "LaminateBeech",
+  "Paper",
+  "PlasticLight"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.02123069018125534,
+    -0.009705059230327606,
+    0.14894724590703845
+   ],
+   "size": [
+    0.18846137821674347,
+    0.165410116314888,
+    0.302105532027781
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

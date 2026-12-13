@@ -1,0 +1,34 @@
+{
+ "id": "phone_charger_cable",
+ "name": "Phone charger: plug adapter and a coiled cable on the floor",
+ "category": "apt_bedroom",
+ "dims": [
+  0.37781907618045807,
+  0.2446531504392624,
+  0.02449999935925007
+ ],
+ "lo": [
+  -0.19900000095367432,
+  -0.13365314900875092,
+  0.0
+ ],
+ "hi": [
+  0.17881907522678375,
+  0.11100000143051147,
+  0.02449999935925007
+ ],
+ "tris": 1564,
+ "lod1": 0,
+ "materials": [
+  "Brass",
+  "Chrome",
+  "PlasticGrey",
+  "PlasticWhite"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

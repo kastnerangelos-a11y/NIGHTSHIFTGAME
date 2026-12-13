@@ -1,0 +1,45 @@
+{
+ "id": "prod_deicer_spray",
+ "name": "Frostfrei windscreen de-icer spray, 400 ml",
+ "category": "products",
+ "dims": [
+  0.06599999964237213,
+  0.06599999964237213,
+  0.21649999916553497
+ ],
+ "lo": [
+  -0.032999999821186066,
+  -0.032999999821186066,
+  0.0
+ ],
+ "hi": [
+  0.032999999821186066,
+  0.032999999821186066,
+  0.21649999916553497
+ ],
+ "tris": 756,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Kiosk1"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.10824999958276749
+   ],
+   "size": [
+    0.06599999964237213,
+    0.06599999964237213,
+    0.21649999916553497
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "pick up / scan / restock",
+ "collider": "box"
+}

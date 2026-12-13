@@ -3,7 +3,7 @@ The Rigiblick product range: every product sold in the shop (and found at home),
 All brands are invented for this game. Variants that only differ in colour / flavour reuse a shape and are
 listed in VARIANTS - they fill shelves but are not counted as separate assets.
 """
-from products_lib import wrap, pack, product, dark, light
+from products_lib import wrap, pack, art, product, dark, light, mix, MAKER
 from label_painter import WHITE, BLACK, CREAM
 
 RED = (0.72, 0.07, 0.08); NAVY = (0.06, 0.12, 0.30); SKY = (0.36, 0.66, 0.86); ICE = (0.80, 0.91, 0.96)
@@ -125,10 +125,10 @@ L = wrap("l_wachmacher", "WACHMACHER", "Instant Kaffee", CHAR, GOLD, CREAM, "bea
 product("instant_coffee_jar", "jar_tall", L, "Wachmacher instant coffee", content=(0.13, 0.07, 0.03), lidc=CHAR)
 L = pack("l_roestwerk", "RÖSTWERK", "Crema  ganze Bohnen", (0.13, 0.10, 0.09), GOLD, CREAM, "bean", "dark", "cond", px=(240, 440), weight="500 g", smooth=0.5, side=0.6)
 product("coffee_beans_bag", "bag_coffee", L, "Röstwerk coffee beans, 500 g", side=0.6)
-L = pack("l_znueni", "Znüni", "Schinken & Ei", CREAM, GREEN, dark(GREEN, 0.7), "wheat", "window", "round", px=(330, 200), weight="180 g", side=0.45, text="Weizenbrot, Schinken, Ei, Salat. Gekühlt lagern.")
-product("sandwich_ham", "wedge", L, "Znüni ham & egg sandwich", side=0.45)
-L = pack("l_znueni_k", "Znüni", "Käse & Gurke", CREAM, ORANGE, dark(BROWN, 0.7), "wheat", "window", "round", px=(330, 200), weight="180 g", side=0.45, text="Weizenbrot, Bergkäse, Gurke. Gekühlt lagern.")
-var("sandwich_cheese", "wedge", L, side=0.45)
+L = pack("l_znueni", "Znüni", "Schinken & Ei", CREAM, GREEN, WHITE, "wheat", "sandwich", "round", px=(330, 200), weight="180 g", side=0.45, text="Weizenbrot, Schinken, Ei, Salat. Gekühlt lagern.")
+product("sandwich_ham", "wedge", L, "Znüni ham & egg sandwich", side=0.45, fill=("salad", "ham"), fill2=("egg", "ham"))
+L = pack("l_znueni_k", "Znüni", "Käse & Gurke", CREAM, ORANGE, WHITE, "wheat", "sandwich", "round", px=(330, 200), weight="180 g", side=0.45, text="Weizenbrot, Bergkäse, Gurke. Gekühlt lagern.")
+var("sandwich_cheese", "wedge", L, side=0.45, fill=("cucumber", "cheese"), fill2=("cucumber", "cheese"))
 L = pack("l_ofefrisch", "OFEFRISCH", "Pizza Margherita", (0.12, 0.30, 0.16), RED, CREAM, "flame", "badge", "black", px=(360, 360), weight="350 g", side=0.13, text="Tiefgekühlt. Bei -18 °C lagern.")
 product("frozen_pizza", "box_pizza", L, "Ofefrisch frozen pizza", side=0.13)
 L = pack("l_hoernli", "Hörnli", "Teigwaren", YELLOW, BLUE, NAVY, "wheat", "band", "round", px=(260, 360), weight="500 g", smooth=0.6)
@@ -140,3 +140,195 @@ for pid, nm, c, a in (("smokes_red", "NORDWAND", RED, WHITE), ("smokes_blue", "N
     L = pack("l_" + pid, nm, "Filter 20", c, a, a if c != (0.92, 0.90, 0.84) else NAVY, None, "plain", "cond", px=(150, 230), weight="20", side=0.41,
              text="Rauchen schadet Ihrer Gesundheit.")
     (product if pid == "smokes_red" else var)(pid, "box_pack", L, "Cigarette pack (fictional brand)", side=0.41)
+
+
+# ---------------------------------------------------------------------------------------------- car, kiosk, household
+def kiosk(lid, brand, sub, base, accent, ink=WHITE, icon=None, style="band", font="black", px=(300, 400), weight="", side=0.25, text=None,
+          smooth=0.5, tag=None):
+    return pack(lid, brand, sub, base, accent, ink, icon, style, font, px=px, smooth=smooth, weight=weight, atlas="Kiosk", side=side, text=text,
+                food=False, tag=tag)
+
+
+OILTXT = "Für Benzin- und Dieselmotoren.|Altöl bei der Sammelstelle abgeben.|Huile moteur - rapporter l'huile usagée.|Ausser Reichweite von Kindern aufbewahren."
+L = kiosk("l_oil", "VOLLGAS", "5W-30", (0.13, 0.13, 0.14), SILVER, BLACK, "drop", "sticker", "impact", px=(210, 460), weight="1 L", text=OILTXT)
+product("motor_oil", "oil1l", L, "Vollgas 5W-30 motor oil, 1 l bottle", body=(0.13, 0.13, 0.14), cap=RED)
+L = kiosk("l_oil_b", "VOLLGAS", "10W-40", (0.72, 0.56, 0.16), CREAM, BLACK, "drop", "sticker", "impact", px=(210, 460), weight="1 L", text=OILTXT)
+var("motor_oil_10w40", "oil1l", L, body=(0.72, 0.56, 0.16), cap=CHAR)
+WASHTXT = "Scheibenreiniger gebrauchsfertig.|Frostschutz bis -20 °C.|Lave-glace prêt à l'emploi.|Nicht trinken. Enthält Ethanol."
+L = kiosk("l_wash", "KLARBLICK", "Winter -20°C", (0.22, 0.52, 0.86), WHITE, NAVY, "snow", "sticker", "cond", px=(330, 420), weight="5 L", text=WASHTXT)
+product("screenwash_5l", "jerry5l", L, "Klarblick screen wash -20 °C, 5 l canister", body=(0.22, 0.52, 0.86), cap=NAVY)
+L = kiosk("l_wash_s", "KLARBLICK", "Sommer Citrus", (0.55, 0.82, 0.30), WHITE, dark(GREEN, 0.7), "citrus", "sticker", "cond", px=(330, 420), weight="5 L", text=WASHTXT)
+var("screenwash_summer_5l", "jerry5l", L, body=(0.55, 0.82, 0.30), cap=GREEN)
+L = kiosk("l_noxab", "NOXAB", "Harnstoff 32.5%", (0.90, 0.90, 0.92), (0.10, 0.32, 0.70), WHITE, "drop", "sticker", "impact", px=(360, 430), weight="10 L",
+          text="Harnstofflösung für Diesel mit SCR-Kat.|Nur in den blauen Tank füllen!|Solution d'urée pour moteurs diesel.|Vor Frost schützen (-11 °C).")
+product("exhaust_fluid_10l", "canister10l", L, "Noxab diesel exhaust fluid, 10 l canister", body=(0.90, 0.90, 0.92), cap=BLUE)
+L = wrap("l_deicer", "FROSTFREI", "Scheiben-Enteiser", ICE, BLUE, NAVY, "snow", "diag", "impact", px=(520, 380), weight="400 ml", atlas="Kiosk", smooth=0.75)
+product("deicer_spray", "spray_can", L, "Frostfrei windscreen de-icer spray, 400 ml", cap=BLUE)
+
+
+def _fresh(lid, scent, c1, c2, icon):
+    fr = [("grad", dark(c1, 0.75), light(c1, 0.25)), ("rect", -0.02, 0.775, 1.04, 0.25, WHITE), ("text", "DUFTBERG", 0.5, 0.80, 0.045, c2, "black", "c", 0.6),
+          ("ellipse", 0.5, 0.38, 0.40, 0.33, c2), ("ellipse", 0.5, 0.38, 0.36, 0.30, light(c1, 0.75)),
+          ("icon", icon, 0.5, 0.44, 0.13, c2, c1), ("text", scent, 0.5, 0.24, 0.05, c2, "round", "c", 0.6),
+          ("text", "Autoduft", 0.5, 0.165, 0.03, c2, "regular", "c", 0.5)]
+    bk = [("fill", light(c1, 0.75)), ("rect", -0.02, 0.775, 1.04, 0.25, WHITE), ("barcode", 0.2, 0.80, 0.6, 0.11),
+          ("text", "DUFTBERG", 0.5, 0.56, 0.05, c2, "black", "c", 0.6), ("text", scent, 0.5, 0.46, 0.04, c2, "round", "c", 0.6),
+          ("text", "Folie nach und nach", 0.5, 0.33, 0.026, c2, "regular", "c", 0.6), ("text", "abziehen. Hält 6 Wochen.", 0.5, 0.28, 0.026, c2, "regular", "c", 0.6)]
+    return art(lid, fr, bk, px=(190, 300), smooth=0.4, side=0.06)
+
+
+product("air_freshener", "hang_card", _fresh("l_duft", "Alpenwald", GREEN, dark(GREEN, 0.5), "mountain"), "Duftberg hanging car air freshener", side=0.06)
+var("air_freshener_vanilla", "hang_card", _fresh("l_duft_v", "Vanille", YELLOW, BROWN, "sun"), side=0.06)
+var("air_freshener_ocean", "hang_card", _fresh("l_duft_o", "Seebrise", SKY, NAVY, "drop"), side=0.06)
+
+
+def _lighter_art(lid, col):
+    ink = WHITE if sum(col) < 1.8 else BLACK
+    fr = [("fill", col), ("text", "FLÄMMLI", 0.5, 0.42, 0.11, ink, "impact", "c", 0.62, 90), ("icon", "flame", 0.5, 0.80, 0.07, ink, col)]
+    bk = [("fill", col), ("rect", 0.12, 0.2, 0.76, 0.5, WHITE), ("barcode", 0.16, 0.5, 0.68, 0.18),
+          ("text", "Von Kindern", 0.5, 0.40, 0.035, BLACK, "regular", "c", 0.68), ("text", "fernhalten", 0.5, 0.33, 0.035, BLACK, "regular", "c", 0.68)]
+    return art(lid, fr, bk, px=(64, 170), smooth=0.8, side=0.06)
+
+
+product("lighter", "lighter", _lighter_art("l_lighter", RED), "Flämmli pocket lighter", side=0.06, col=RED)
+for _n, _c in (("blue", BLUE), ("green", GREEN), ("yellow", YELLOW), ("black", CHAR)):
+    var("lighter_" + _n, "lighter", _lighter_art("l_lighter_" + _n, _c), side=0.06, col=_c)
+L = art("l_lighter_tray", [("grad", dark(RED, 0.6), RED), ("text", "FLÄMMLI", 0.5, 0.80, 0.14, YELLOW, "impact", "c", 0.7),
+                           ("icon", "flame", 0.12, 0.80, 0.09, YELLOW, RED), ("icon", "flame", 0.88, 0.80, 0.09, YELLOW, RED),
+                           ("text", "Feuerzeug  nachfüllbar", 0.5, 0.56, 0.06, WHITE, "bold", "c", 0.8), ("circle", 0.86, 0.42, 0.09, YELLOW),
+                           ("text", "2.50", 0.86, 0.42, 0.055, BLACK, "black", "c", 0.14), ("rect", -0.02, -0.02, 1.04, 0.28, dark(RED, 0.45)),
+                           ("text", "FLÄMMLI  ·  FLÄMMLI  ·  FLÄMMLI", 0.5, 0.13, 0.08, YELLOW, "impact", "c", 0.92)],
+        [("fill", (0.62, 0.55, 0.45)), ("barcode", 0.3, 0.3, 0.4, 0.3)], px=(430, 250), smooth=0.4, side=0.06)
+product("lighter_display", "lighter_tray", L, "Counter display tray with 16 Flämmli lighters", side=0.06)
+
+L = art("l_batt", [("grad", (0.05, 0.05, 0.06), (0.16, 0.16, 0.18)), ("poly", [(-0.02, 0.60), (1.02, 0.72), (1.02, 1.02), (-0.02, 1.02)], ORANGE),
+                   ("text", "VOLTAN", 0.5, 0.80, 0.09, BLACK, "impact", "c", 0.6), ("text", "AA  LR6  1.5 V", 0.5, 0.09, 0.045, WHITE, "bold", "c", 0.8),
+                   ("icon", "bolt", 0.14, 0.09, 0.04, ORANGE), ("circle", 0.86, 0.70, 0.07, WHITE), ("text", "4x", 0.86, 0.70, 0.05, BLACK, "black", "c", 0.12)],
+        [("fill", (0.16, 0.16, 0.18)), ("text", "VOLTAN  Alkaline", 0.5, 0.80, 0.04, ORANGE, "bold", "c", 0.8), ("rect", 0.08, 0.34, 0.84, 0.36, CREAM),
+         ("text", "Nicht aufladen. Nicht ins Feuer werfen.", 0.5, 0.62, 0.024, BLACK, "regular", "c", 0.78),
+         ("text", "Ne pas recharger ni jeter au feu.", 0.5, 0.55, 0.024, BLACK, "regular", "c", 0.78),
+         ("text", "Batterien zurück zur Verkaufsstelle.", 0.5, 0.48, 0.024, BLACK, "regular", "c", 0.78),
+         ("text", MAKER, 0.5, 0.40, 0.02, BLACK, "regular", "c", 0.78), ("barcode", 0.2, 0.06, 0.6, 0.2)], px=(230, 340), smooth=0.5, side=0.06)
+product("batteries_aa", "blister_batt", L, "Voltan AA batteries, blister of four", side=0.06)
+L = art("l_cable", [("grad", (0.80, 0.86, 0.90), WHITE), ("rect", -0.02, 0.78, 1.04, 0.24, TEAL), ("text", "STROMLI", 0.5, 0.875, 0.07, WHITE, "round", "c", 0.6),
+                    ("text", "USB-C Ladekabel", 0.5, 0.12, 0.04, TEAL, "bold", "c", 0.84), ("text", "1 m  ·  Schnellladen 3 A", 0.5, 0.055, 0.028, CHAR, "regular", "c", 0.84),
+                    ("icon", "bolt", 0.88, 0.70, 0.04, TEAL)],
+        [("fill", WHITE), ("rect", -0.02, 0.78, 1.04, 0.24, TEAL), ("text", "STROMLI", 0.5, 0.875, 0.05, WHITE, "round", "c", 0.6),
+         ("text", "USB-A auf USB-C, 1 m", 0.5, 0.66, 0.03, CHAR, "bold", "c", 0.84), ("text", "Für Smartphones und Tablets.", 0.5, 0.58, 0.024, CHAR, "regular", "c", 0.84),
+         ("text", "2 Jahre Garantie.", 0.5, 0.52, 0.024, CHAR, "regular", "c", 0.84), ("barcode", 0.2, 0.08, 0.6, 0.16)], px=(230, 430), smooth=0.5, side=0.06)
+product("phone_cable", "blister_cable", L, "Stromli USB-C charging cable, blister card", side=0.06)
+L = art("l_plakette", [("fill", (0.93, 0.93, 0.90)), ("rect", -0.02, 0.82, 1.04, 0.20, NAVY), ("text", "PASSMARKE 2027", 0.5, 0.895, 0.05, WHITE, "black", "c", 0.62),
+                       ("circle", 0.5, 0.40, 0.235, (0.85, 0.20, 0.45)), ("circle", 0.5, 0.40, 0.19, (0.95, 0.80, 0.86)), ("icon", "mountain", 0.5, 0.45, 0.10, (0.85, 0.20, 0.45), WHITE),
+                       ("text", "27", 0.5, 0.29, 0.085, NAVY, "black", "c", 0.3), ("text", "Jahreskleber Alpenstrassen", 0.5, 0.74, 0.03, NAVY, "bold", "c", 0.9),
+                       ("text", "CHF 40.–", 0.5, 0.05, 0.04, NAVY, "black", "c", 0.5)],
+        [("fill", (0.93, 0.93, 0.90)), ("text", "Innen an die Frontscheibe kleben.", 0.5, 0.80, 0.028, NAVY, "regular", "c", 0.86),
+         ("text", "Nicht übertragbar.", 0.5, 0.73, 0.028, NAVY, "regular", "c", 0.86), ("barcode", 0.2, 0.1, 0.6, 0.18)], px=(220, 320), smooth=0.5, side=0.06)
+product("toll_sticker", "sticker_pack", L, "Passmarke annual road sticker (invented), in film sleeve", side=0.06)
+L = art("l_map", [("fill", (0.16, 0.42, 0.30)), ("rect", -0.02, 0.70, 1.04, 0.32, (0.95, 0.80, 0.16)), ("text", "WEGWEISER", 0.5, 0.90, 0.045, BLACK, "black", "c", 0.84),
+                  ("text", "Zentralschweiz", 0.5, 0.80, 0.055, BLACK, "serif", "c", 0.86), ("text", "Strassenkarte 1:100 000", 0.5, 0.735, 0.026, BLACK, "bold", "c", 0.86),
+                  ("rect", 0.10, 0.14, 0.80, 0.48, (0.86, 0.90, 0.78)), ("poly", [(0.10, 0.30), (0.34, 0.42), (0.52, 0.36), (0.70, 0.50), (0.90, 0.44), (0.90, 0.14), (0.10, 0.14)], (0.50, 0.72, 0.88)),
+                  ("line", 0.12, 0.56, 0.44, 0.44, 0.012, (0.85, 0.25, 0.15)), ("line", 0.44, 0.44, 0.88, 0.58, 0.012, (0.85, 0.25, 0.15)),
+                  ("line", 0.30, 0.62, 0.44, 0.44, 0.007, (0.95, 0.75, 0.15)), ("icon", "mountain", 0.70, 0.56, 0.035, (0.45, 0.42, 0.36), WHITE),
+                  ("circle", 0.44, 0.44, 0.014, BLACK), ("text", "Luzern · Zug · Schwyz · Rigi · Gotthard", 0.5, 0.07, 0.022, WHITE, "regular", "c", 0.9)],
+        [("fill", (0.16, 0.42, 0.30)), ("text", "WEGWEISER Karten", 0.5, 0.88, 0.035, (0.95, 0.80, 0.16), "black", "c", 0.84), ("rect", 0.1, 0.36, 0.8, 0.42, (0.86, 0.90, 0.78)),
+         ("text", "Mit Ortsverzeichnis,", 0.5, 0.66, 0.026, BLACK, "regular", "c", 0.74), ("text", "Pässen und Tankstellen.", 0.5, 0.60, 0.026, BLACK, "regular", "c", 0.74),
+         ("text", "Ausgabe 2026", 0.5, 0.50, 0.026, BLACK, "bold", "c", 0.74), ("barcode", 0.2, 0.08, 0.6, 0.18)], px=(220, 390), smooth=0.35, side=0.06)
+product("road_map", "map_folded", L, "Wegweiser folded road map of central Switzerland", side=0.06)
+
+
+def _news(lid, title, head, sub, mast=BLACK, font="times", paper=(0.86, 0.85, 0.80), band=None, photo=(0.36, 0.44, 0.50), seed=1):
+    G = (0.42, 0.42, 0.41)
+    fr = [("fill", paper)]
+    if band:
+        fr += [("rect", -0.02, 0.83, 1.04, 0.19, band)]
+    fr += [("text", title, 0.5, 0.905, 0.10, mast, font, "c", 0.9), ("rect", 0.04, 0.825, 0.92, 0.006, BLACK),
+           ("text", "Unabhängige Zeitung für Küssnacht, Merlischachen und die Rigi-Region   ·   Fr. 3.50", 0.5, 0.80, 0.016, G, "regular", "c", 0.9),
+           ("rect", 0.04, 0.78, 0.92, 0.003, BLACK), ("text", head, 0.05, 0.705, 0.058, BLACK, "serif", "l", 0.58),
+           ("text", sub, 0.05, 0.625, 0.026, G, "regular", "l", 0.58), ("rect", 0.66, 0.50, 0.30, 0.26, photo),
+           ("icon", "mountain", 0.81, 0.60, 0.09, dark(photo, 0.55), light(photo, 0.7)), ("rect", 0.66, 0.47, 0.22, 0.008, G)]
+    for cl in range(4):
+        y = 0.56 if cl < 3 else 0.43
+        k = 0
+        while y > 0.05:
+            wd = 0.205 * (1.0 if (k * 7 + cl * 3 + seed) % 6 else 0.6)
+            fr.append(("rect", 0.05 + cl * 0.23, y, wd, 0.007, G))
+            y -= 0.024
+            k += 1
+    bk = [("fill", paper), ("rect", 0.05, 0.52, 0.90, 0.42, (0.90, 0.80, 0.25)), ("text", "RIGIBLICK TANKSTELLE & SHOP", 0.5, 0.82, 0.06, BLACK, "impact", "c", 0.84),
+          ("text", "24 Stunden für Sie da  ·  Kaffee, Gipfeli, Znüni", 0.5, 0.70, 0.032, BLACK, "bold", "c", 0.84),
+          ("text", "Luzernerstrasse, Merlischachen", 0.5, 0.60, 0.028, BLACK, "regular", "c", 0.84),
+          ("text", "Wetter: Hochnebel, oben sonnig", 0.05, 0.42, 0.034, BLACK, "serif", "l", 0.5), ("icon", "sun", 0.86, 0.36, 0.07, G)]
+    for k in range(10):
+        bk.append(("rect", 0.05, 0.34 - k * 0.028, 0.60 * (1.0 if k % 4 else 0.7), 0.007, G))
+    return art(lid, fr, bk, px=(480, 350), smooth=0.08, side=0.06)
+
+
+product("newspaper_rigibote", "newspaper", _news("l_news", "Rigi-Bote", "Nebel am See: Fähre fällt aus", "Seit drei Nächten kein Kursschiff ab Merlischachen"),
+        "Rigi-Bote local newspaper, folded", side=0.06)
+var("newspaper_tagespost", "newspaper", _news("l_news_t", "Zentralschweizer Tagespost", "Gotthard: Stau bis Erstfeld", "Geduld gefragt am Wochenende",
+                                              font="serif", photo=(0.50, 0.40, 0.34), seed=3), side=0.06)
+var("newspaper_blitz", "newspaper", _news("l_news_b", "BLITZ", "Wer klopft nachts ans Fenster?", "Anwohner in Angst – die Polizei schweigt", mast=WHITE,
+                                          font="impact", band=RED, paper=(0.90, 0.89, 0.85), photo=(0.20, 0.20, 0.24), seed=5), side=0.06)
+
+
+def _mag(lid, title, c1, c2, icon, lines, font="impact", price="CHF 6.90"):
+    fr = [("grad", dark(c1, 0.55), c1), ("text", title, 0.5, 0.895, 0.085, c2, font, "c", 0.9), ("rect", 0.05, 0.825, 0.90, 0.005, c2),
+          ("circle", 0.56, 0.47, 0.20, light(c1, 0.35)), ("icon", icon, 0.56, 0.47, 0.15, c2, c1)]
+    for k, ln in enumerate(lines):
+        fr.append(("text", ln, 0.06, 0.76 - k * 0.055 if k < 2 else 0.24 - (k - 2) * 0.05, 0.032 if k else 0.04, WHITE if k % 2 == 0 else c2, "bold", "l", 0.6))
+    fr += [("barcode", 0.70, 0.03, 0.25, 0.085), ("text", price, 0.06, 0.05, 0.026, WHITE, "bold", "l", 0.4), ("text", "Nr. 12 / 2026", 0.94, 0.80, 0.018, WHITE, "regular", "r", 0.4)]
+    bk = [("fill", light(c1, 0.8)), ("rect", 0.08, 0.30, 0.84, 0.56, c1), ("text", "ABO", 0.5, 0.70, 0.10, c2, "impact", "c", 0.7),
+          ("text", "12 Ausgaben für CHF 69.–", 0.5, 0.52, 0.035, WHITE, "bold", "c", 0.74), ("text", "Jetzt bestellen!", 0.5, 0.42, 0.035, WHITE, "script", "c", 0.74),
+          ("text", MAKER, 0.5, 0.12, 0.016, dark(c1, 0.5), "regular", "c", 0.8)]
+    return art(lid, fr, bk, px=(310, 420), smooth=0.85, side=0.06)
+
+
+product("magazine_auto", "magazine", _mag("l_mag_auto", "AUTO & ALP", RED, YELLOW, "bolt", ["Test: 9 Winterreifen", "Pässe im Schnee", "Occasionen", "ab CHF 5000"]),
+        "Auto & Alp car magazine", side=0.06)
+var("magazine_landfrau", "magazine", _mag("l_mag_land", "Landfrau", (0.20, 0.50, 0.30), CREAM, "wheat", ["Zopf wie vom Grosi", "Garten im Advent", "Stricken:", "warme Socken"], font="serif",
+                                          price="CHF 5.50"), side=0.06)
+var("magazine_raetsel", "magazine", _mag("l_mag_raetsel", "RÄTSEL-SPASS", YELLOW, NAVY, "star", ["150 Kreuzworträtsel", "Sudoku extra", "Gewinnen:", "1000 Franken"], font="black",
+                                         price="CHF 3.90"), side=0.06)
+var("magazine_tv", "magazine", _mag("l_mag_tv", "TV-WOCHE", BLUE, WHITE, "sun", ["Das ganze Programm", "13.–19. Dezember", "Krimi-Tipp:", "Die Nachtschicht"], font="black",
+                                    price="CHF 2.80"), side=0.06)
+
+L = art("l_scratch", [("grad", (0.75, 0.10, 0.12), (0.95, 0.60, 0.10)), ("text", "GLÜCKSRAPPEN", 0.5, 0.90, 0.055, YELLOW, "impact", "c", 0.9),
+                      ("text", "Rubbeln & gewinnen", 0.5, 0.82, 0.03, WHITE, "script", "c", 0.8), ("rect", 0.10, 0.30, 0.80, 0.44, (0.70, 0.71, 0.73), 0.03),
+                      ("icon", "star", 0.27, 0.62, 0.05, (0.55, 0.56, 0.58)), ("icon", "star", 0.50, 0.62, 0.05, (0.55, 0.56, 0.58)), ("icon", "star", 0.73, 0.62, 0.05, (0.55, 0.56, 0.58)),
+                      ("icon", "star", 0.27, 0.42, 0.05, (0.55, 0.56, 0.58)), ("icon", "star", 0.50, 0.42, 0.05, (0.55, 0.56, 0.58)), ("icon", "star", 0.73, 0.42, 0.05, (0.55, 0.56, 0.58)),
+                      ("text", "3 gleiche Beträge = Gewinn", 0.5, 0.23, 0.026, WHITE, "bold", "c", 0.84), ("text", "bis CHF 50 000.–", 0.5, 0.15, 0.05, YELLOW, "black", "c", 0.84),
+                      ("circle", 0.86, 0.065, 0.05, YELLOW), ("text", "5.–", 0.86, 0.065, 0.04, BLACK, "black", "c", 0.12), ("text", "Ab 18 Jahren", 0.30, 0.06, 0.022, WHITE, "regular", "c", 0.4)],
+        [("fill", WHITE), ("text", "Spielregeln", 0.5, 0.88, 0.04, BLACK, "bold", "c", 0.8), ("text", "Feld freirubbeln. Gewinne bis CHF 50.–", 0.5, 0.78, 0.022, BLACK, "regular", "c", 0.86),
+         ("text", "zahlt die Verkaufsstelle sofort aus.", 0.5, 0.73, 0.022, BLACK, "regular", "c", 0.86), ("barcode", 0.2, 0.1, 0.6, 0.14)], px=(230, 345), smooth=0.75, side=0.06)
+product("scratch_cards", "scratch_pad", L, "Glücksrappen scratch cards, counter pad", side=0.06)
+L = art("l_mints", [("fill", (0.90, 0.92, 0.94)), ("rect", 0.08, 0.06, 0.84, 0.88, NAVY, 0.08), ("rect", 0.12, 0.085, 0.76, 0.83, (0.90, 0.92, 0.94), 0.065),
+                    ("text", "BISE", 0.5, 0.66, 0.13, NAVY, "serif", "c", 0.62), ("icon", "snow", 0.5, 0.44, 0.08, SKY), ("text", "Pfefferminz", 0.5, 0.26, 0.05, NAVY, "script", "c", 0.6),
+                    ("text", "extra stark  ·  ohne Zucker", 0.5, 0.15, 0.026, NAVY, "regular", "c", 0.62)],
+        [("fill", (0.74, 0.75, 0.76)), ("nutri", 0.12, 0.42, 0.76, 0.44, BLACK, (0.86, 0.87, 0.88)), ("barcode", 0.2, 0.10, 0.6, 0.2)], px=(170, 270), smooth=0.85, side=0.06)
+product("mints_tin", "tin_flat", L, "Bise peppermints, pocket tin", side=0.06)
+L = art("l_gum_disp", [("grad", dark(TEAL, 0.7), MINT), ("text", "FRISCHLUFT", 0.5, 0.80, 0.13, WHITE, "cond", "c", 0.86), ("icon", "snow", 0.10, 0.80, 0.07, WHITE),
+                       ("icon", "snow", 0.90, 0.80, 0.07, WHITE), ("text", "Kaugummi  ·  zuckerfrei", 0.5, 0.60, 0.06, dark(TEAL, 0.45), "bold", "c", 0.8),
+                       ("circle", 0.87, 0.42, 0.085, YELLOW), ("text", "1.90", 0.87, 0.42, 0.05, BLACK, "black", "c", 0.14),
+                       ("rect", -0.02, -0.02, 1.04, 0.28, dark(TEAL, 0.5)), ("text", "FRISCHLUFT  Minze", 0.5, 0.13, 0.085, WHITE, "cond", "c", 0.9)],
+        [("grad", dark(TEAL, 0.8), MINT), ("rect", -0.02, 0.32, 1.04, 0.40, WHITE), ("text", "FRISCHLUFT", 0.5, 0.52, 0.11, TEAL, "cond", "c", 0.2, 90),
+         ("icon", "snow", 0.5, 0.86, 0.06, WHITE), ("text", "Minze", 0.5, 0.14, 0.06, WHITE, "bold", "c", 0.8)], px=(330, 250), smooth=0.45, side=0.06)
+product("gum_display", "display_box", L, "Counter display box of Frischluft chewing gum", side=0.06)
+L = wrap("l_shot", "NACHTFALTER", "Wach-Shot  Guarana", CHAR, NEON, WHITE, "bolt", "dark", "impact", px=(300, 170), weight="60 ml", atlas="Kiosk", smooth=0.8)
+product("energy_shot", "shot", L, "Nachtfalter energy shot, 60 ml", cap=CHAR)
+L = kiosk("l_tissues", "Nastüechli", "4-lagig  10 Stück", SKY, WHITE, WHITE, "drop", "badge", "round", px=(260, 130), weight="10 Stk", side=0.3, smooth=0.8,
+          text="Taschentücher aus Zellstoff.|Mouchoirs en papier, 4 épaisseurs.")
+product("tissues_pocket", "tissue_pack", L, "Nastüechli pocket tissues", side=0.3)
+L = kiosk("l_tp", "WULCHE", "WC-Papier 3-lagig", (0.60, 0.74, 0.90), WHITE, NAVY, "drop", "window", "round", px=(330, 220), weight="4 Rollen", smooth=0.8,
+          text="Toilettenpapier, 3-lagig, 150 Blatt.|Papier hygiénique 3 épaisseurs.|100% Recyclingpapier.")
+product("toilet_paper_4", "tp4", L, "Wulche toilet paper, pack of four rolls")
+L = kiosk("l_kroll", "WÜSCH & WEG", "Haushaltpapier", (0.95, 0.50, 0.20), YELLOW, WHITE, "sun", "badge", "round", px=(330, 270), weight="2 Rollen", smooth=0.8,
+          text="Haushaltpapier, extra saugstark.|Essuie-tout, 2 rouleaux.")
+product("kitchen_roll_2", "kroll2", L, "Wüsch & Weg kitchen roll, pack of two")
+L = wrap("l_dish", "GLANZLI", "Abwaschmittel Zitrone", YELLOW, GREEN, dark(GREEN, 0.6), "citrus", "badge", "round", px=(380, 280), weight="500 ml", atlas="Kiosk", smooth=0.7)
+product("dish_soap", "squeeze_dish", L, "Glanzli washing-up liquid, 500 ml", liquid=(0.62, 0.84, 0.16), cap=(0.93, 0.93, 0.92))
+L = kiosk("l_miauz", "MIAUZ", "Rind in Sauce", PURPLE, PINK, WHITE, "heart", "badge", "round", px=(230, 340), weight="85 g", smooth=0.8,
+          text="Alleinfuttermittel für ausgewachsene Katzen.|Aliment complet pour chats adultes.")
+product("cat_food_pouch", "pouch", L, "Miauz cat food pouch, 85 g")
+L = kiosk("l_waudi", "WAUDI", "Kaustängeli Poulet", (0.75, 0.16, 0.12), YELLOW, WHITE, "heart", "diag", "black", px=(270, 400), weight="200 g", smooth=0.75,
+          text="Ergänzungsfuttermittel für Hunde.|Bâtonnets à mâcher pour chiens.|Wiederverschliessbar.")
+product("dog_treats", "pouch_big", L, "Waudi dog chew sticks, 200 g zip pouch")

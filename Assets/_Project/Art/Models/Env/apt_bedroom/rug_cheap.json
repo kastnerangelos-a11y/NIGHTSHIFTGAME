@@ -1,0 +1,32 @@
+{
+ "id": "rug_cheap",
+ "name": "Cheap woven rug with a worn pattern, fringe and a kicked-up corner",
+ "category": "apt_bedroom",
+ "dims": [
+  1.6595104932785034,
+  1.1003482341766357,
+  0.0671311691403389
+ ],
+ "lo": [
+  -0.8297552466392517,
+  -0.5500888228416443,
+  0.0
+ ],
+ "hi": [
+  0.8297552466392517,
+  0.5502594113349915,
+  0.0671311691403389
+ ],
+ "tris": 5712,
+ "lod1": 2056,
+ "materials": [
+  "Atlas_AptRooms0",
+  "FabricBeige"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

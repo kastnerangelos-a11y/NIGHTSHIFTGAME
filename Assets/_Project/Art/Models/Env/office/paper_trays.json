@@ -1,0 +1,48 @@
+{
+ "id": "paper_trays",
+ "name": "Stacked letter trays with delivery note and printouts",
+ "category": "office",
+ "dims": [
+  0.2549999952316284,
+  0.33500000834465027,
+  0.11699999868869781
+ ],
+ "lo": [
+  -0.1274999976158142,
+  -0.16750000417232513,
+  0.0
+ ],
+ "hi": [
+  0.1274999976158142,
+  0.16750000417232513,
+  0.11699999868869781
+ ],
+ "tris": 1812,
+ "lod1": 906,
+ "materials": [
+  "Atlas_Office0",
+  "Chrome",
+  "Paper",
+  "PlasticDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.05849999934434891
+   ],
+   "size": [
+    0.2549999952316284,
+    0.33500000834465027,
+    0.11699999868869781
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

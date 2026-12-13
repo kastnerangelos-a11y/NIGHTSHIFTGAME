@@ -1,0 +1,53 @@
+{
+ "id": "fruit_bowl",
+ "name": "Fruit bowl: two apples, an orange, bananas past their best",
+ "category": "apt_kitchen",
+ "dims": [
+  0.30000001192092896,
+  0.30000001192092896,
+  0.11249086260795593
+ ],
+ "lo": [
+  -0.15000000596046448,
+  -0.15000000596046448,
+  0.0
+ ],
+ "hi": [
+  0.15000000596046448,
+  0.15000000596046448,
+  0.11249086260795593
+ ],
+ "tris": 1692,
+ "lod1": 0,
+ "materials": [
+  "AptWetAppleGreen",
+  "AptWetAppleRed",
+  "AptWetBanana",
+  "AptWetBananaSpot",
+  "AptWetGlazeGreen",
+  "AptWetOrange",
+  "Leaf",
+  "PlasticBlack",
+  "WoodWalnut"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.056245431303977966
+   ],
+   "size": [
+    0.30000001192092896,
+    0.30000001192092896,
+    0.11249086260795593
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "eat an apple",
+ "collider": "box"
+}

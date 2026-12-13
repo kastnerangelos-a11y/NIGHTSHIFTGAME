@@ -1,0 +1,104 @@
+{
+ "id": "forecourt_bin_unit",
+ "name": "Forecourt service unit: hooded bin, paper-towel dispenser, squeegee bucket",
+ "category": "exterior",
+ "dims": [
+  0.9850000143051147,
+  0.4399999976158142,
+  1.5199999809265137
+ ],
+ "lo": [
+  -0.4950000047683716,
+  -0.2199999988079071,
+  0.0
+ ],
+ "hi": [
+  0.49000000953674316,
+  0.2199999988079071,
+  1.5199999809265137
+ ],
+ "tris": 3912,
+ "lod1": 1956,
+ "materials": [
+  "Atlas_Exterior0",
+  "Chrome",
+  "ClearSmoke",
+  "ExteriorBinBag",
+  "PaintAnthracite",
+  "PaintGreen",
+  "PaintWhite",
+  "Paper",
+  "PlasticBlack",
+  "PlasticBlue",
+  "PlasticYellow",
+  "Rubber",
+  "SteelBrushed",
+  "SteelDark",
+  "Water"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    -0.27,
+    0,
+    0.56
+   ],
+   "size": [
+    0.45,
+    0.43,
+    1.11
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0.24,
+    0.02,
+    0.76
+   ],
+   "size": [
+    0.5,
+    0.4,
+    1.52
+   ]
+  },
+  {
+   "part": "squeegee",
+   "center": [
+    0.26511722803115845,
+    -0.061090873554348946,
+    0.9181061685085297
+   ],
+   "size": [
+    0.247430682182312,
+    0.1272416077554226,
+    0.6659920811653137
+   ]
+  }
+ ],
+ "parts": {
+  "squeegee": {
+   "pivot": [
+    0.27,
+    -0.02,
+    0.62
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    0,
+    0.35
+   ]
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "squeegee lifts out of the bucket (part squeegee, slides 0.35 m up); bin = TrashBin target",
+ "collider": "compound"
+}

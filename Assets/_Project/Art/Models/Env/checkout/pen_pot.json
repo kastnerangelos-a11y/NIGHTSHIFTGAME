@@ -1,0 +1,53 @@
+{
+ "id": "pen_pot",
+ "name": "Pen pot with ballpoints, marker, scissors handle and a ruler",
+ "category": "checkout",
+ "dims": [
+  0.08643745258450508,
+  0.0820000022649765,
+  0.17648977041244507
+ ],
+ "lo": [
+  -0.04100000113248825,
+  -0.04100000113248825,
+  0.0
+ ],
+ "hi": [
+  0.04543745145201683,
+  0.04100000113248825,
+  0.17648977041244507
+ ],
+ "tris": 2112,
+ "lod1": 1056,
+ "materials": [
+  "Chrome",
+  "ClearPlastic",
+  "PlasticBlack",
+  "PlasticBlue",
+  "PlasticGreen",
+  "PlasticOrange",
+  "PlasticRed",
+  "PlasticYellow",
+  "SteelBrushed"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.00221872515976429,
+    0.0,
+    0.08824488520622253
+   ],
+   "size": [
+    0.08643745258450508,
+    0.0820000022649765,
+    0.17648977041244507
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

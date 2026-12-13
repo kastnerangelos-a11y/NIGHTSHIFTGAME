@@ -1,0 +1,47 @@
+{
+ "id": "crate_bottles",
+ "name": "Drinks crate with twenty beer bottles",
+ "category": "storage",
+ "dims": [
+  0.4000000059604645,
+  0.29999998211860657,
+  0.25999999046325684
+ ],
+ "lo": [
+  -0.20000000298023224,
+  -0.14999999105930328,
+  0.0
+ ],
+ "hi": [
+  0.20000000298023224,
+  0.14999999105930328,
+  0.25999999046325684
+ ],
+ "tris": 6068,
+ "lod1": 2184,
+ "materials": [
+  "Atlas_Drinks0",
+  "Atlas_Storage0",
+  "PlasticBlue"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.12999999523162842
+   ],
+   "size": [
+    0.4000000059604645,
+    0.29999998211860657,
+    0.25999999046325684
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "carryable (deposit crates, 'Depot')",
+ "collider": "box"
+}

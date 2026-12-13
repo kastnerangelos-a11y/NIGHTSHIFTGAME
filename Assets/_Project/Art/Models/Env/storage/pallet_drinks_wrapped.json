@@ -1,0 +1,52 @@
+{
+ "id": "pallet_drinks_wrapped",
+ "name": "Pallet with a stretch-wrapped stack of drinks cartons and water six-packs",
+ "category": "storage",
+ "dims": [
+  1.2279999256134033,
+  0.828000009059906,
+  1.2625000476837158
+ ],
+ "lo": [
+  -0.6139999628067017,
+  -0.414000004529953,
+  0.0
+ ],
+ "hi": [
+  0.6139999628067017,
+  0.414000004529953,
+  1.2625000476837158
+ ],
+ "tris": 22082,
+ "lod1": 5520,
+ "materials": [
+  "Atlas_Drinks0",
+  "Atlas_Storage0",
+  "Cardboard",
+  "ClearPlastic",
+  "PaperBrown",
+  "SteelDark",
+  "TapeBrown",
+  "WoodPallet"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.072
+   ],
+   "size": [
+    1.2,
+    0.8,
+    0.144
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

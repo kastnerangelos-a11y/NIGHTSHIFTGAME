@@ -1,0 +1,59 @@
+{
+ "id": "kettle_mug_set",
+ "name": "Break-corner tray: electric kettle, mugs, instant coffee and sugar",
+ "category": "office",
+ "dims": [
+  0.41999998688697815,
+  0.29786473512649536,
+  0.23800000548362732
+ ],
+ "lo": [
+  -0.20999999344348907,
+  -0.14000000059604645,
+  0.0
+ ],
+ "hi": [
+  0.20999999344348907,
+  0.1578647345304489,
+  0.23800000548362732
+ ],
+ "tris": 3494,
+ "lod1": 1746,
+ "materials": [
+  "Atlas_Food1",
+  "Atlas_Office0",
+  "Ceramic",
+  "Chrome",
+  "LedBlue",
+  "OfficeCoffee",
+  "OfficeMugBlue",
+  "OfficeMugYellow",
+  "Paper",
+  "PaperBrown",
+  "PlasticBlack",
+  "PlasticDark",
+  "Rubber",
+  "SteelBrushed",
+  "Water"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.008932366967201233,
+    0.11900000274181366
+   ],
+   "size": [
+    0.41999998688697815,
+    0.29786473512649536,
+    0.23800000548362732
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

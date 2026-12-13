@@ -1,0 +1,89 @@
+{
+ "id": "night_pay_hatch",
+ "name": "Night-pay window with speaker grille and cash drawer",
+ "category": "exterior",
+ "dims": [
+  0.8999999761581421,
+  0.3151088058948517,
+  1.1309999227523804
+ ],
+ "lo": [
+  -0.44999998807907104,
+  -0.3151088058948517,
+  0.0
+ ],
+ "hi": [
+  0.44999998807907104,
+  0.0,
+  1.1309999227523804
+ ],
+ "tris": 2604,
+ "lod1": 1302,
+ "materials": [
+  "Aluminium",
+  "Atlas_Exterior0",
+  "Atlas_Exterior1",
+  "Chrome",
+  "ExteriorNightStrip",
+  "GlassClear",
+  "PaintAnthracite",
+  "PaintWhite",
+  "PlasticBlack",
+  "PlasticDark",
+  "ScreenOff",
+  "SteelBrushed",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.15000000596046448,
+    0.5654999613761902
+   ],
+   "size": [
+    0.8999999761581421,
+    0.30000001192092896,
+    1.1309999227523804
+   ]
+  },
+  {
+   "part": "drawer",
+   "center": [
+    0.0,
+    -0.1725544035434723,
+    0.05000000260770321
+   ],
+   "size": [
+    0.4000000059604645,
+    0.2851088047027588,
+    0.07500000670552254
+   ]
+  }
+ ],
+ "parts": {
+  "drawer": {
+   "pivot": [
+    0,
+    -0.27,
+    0.05
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    -0.22,
+    0
+   ]
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "drawer slides 0.22 m towards the customer (part drawer)",
+ "collider": "box"
+}

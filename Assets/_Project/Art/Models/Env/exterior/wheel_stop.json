@@ -1,0 +1,48 @@
+{
+ "id": "wheel_stop",
+ "name": "Rubber parking wheel stop with reflective inlays",
+ "category": "exterior",
+ "dims": [
+  1.7999999523162842,
+  0.15000008046627045,
+  0.10300000011920929
+ ],
+ "lo": [
+  -0.8999999761581421,
+  -0.07500004023313522,
+  0.0
+ ],
+ "hi": [
+  0.8999999761581421,
+  0.07500004023313522,
+  0.10300000011920929
+ ],
+ "tris": 2140,
+ "lod1": 1070,
+ "materials": [
+  "ExteriorReflexYellow",
+  "Rubber",
+  "ScreenOff",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.051500000059604645
+   ],
+   "size": [
+    1.7999999523162842,
+    0.15000008046627045,
+    0.10300000011920929
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

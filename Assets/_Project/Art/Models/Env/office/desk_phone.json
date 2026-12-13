@@ -1,0 +1,50 @@
+{
+ "id": "desk_phone",
+ "name": "Desk telephone with handset, coiled cord and keypad",
+ "category": "office",
+ "dims": [
+  0.24142341315746307,
+  0.24053040891885757,
+  0.10119234025478363
+ ],
+ "lo": [
+  -0.14142340421676636,
+  -0.13053040206432343,
+  0.0
+ ],
+ "hi": [
+  0.10000000894069672,
+  0.11000000685453415,
+  0.10119234025478363
+ ],
+ "tris": 3906,
+ "lod1": 1952,
+ "materials": [
+  "Atlas_Office0",
+  "LedRed",
+  "OfficePhoneGrey",
+  "PlasticBlack",
+  "PlasticGrey",
+  "PlasticLight"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    -0.02071169763803482,
+    -0.010265197604894638,
+    0.050596170127391815
+   ],
+   "size": [
+    0.24142341315746307,
+    0.24053040891885757,
+    0.10119234025478363
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "rings / can be answered (story)",
+ "collider": "box"
+}

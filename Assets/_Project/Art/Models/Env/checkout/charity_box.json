@@ -1,0 +1,51 @@
+{
+ "id": "charity_box",
+ "name": "Charity collection box of an invented mountain-rescue charity",
+ "category": "checkout",
+ "dims": [
+  0.12200000137090683,
+  0.09000000357627869,
+  0.1875
+ ],
+ "lo": [
+  -0.054999999701976776,
+  -0.04500000178813934,
+  0.0
+ ],
+ "hi": [
+  0.06700000166893005,
+  0.04500000178813934,
+  0.1875
+ ],
+ "tris": 3024,
+ "lod1": 1512,
+ "materials": [
+  "Atlas_Checkout0",
+  "Atlas_Signs0",
+  "Brass",
+  "Chrome",
+  "ClearPlastic",
+  "PaintRed",
+  "ScreenOff"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.006000000983476639,
+    0.0,
+    0.09375
+   ],
+   "size": [
+    0.12200000137090683,
+    0.09000000357627869,
+    0.1875
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

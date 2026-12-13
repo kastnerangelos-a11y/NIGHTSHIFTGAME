@@ -1,0 +1,147 @@
+{
+ "id": "chest_of_drawers",
+ "name": "Pine chest of three drawers, a sock caught in the middle drawer",
+ "category": "apt_bedroom",
+ "dims": [
+  0.800000011920929,
+  0.4490000009536743,
+  0.9539999961853027
+ ],
+ "lo": [
+  -0.4000000059604645,
+  -0.23399999737739563,
+  0.0
+ ],
+ "hi": [
+  0.4000000059604645,
+  0.2150000035762787,
+  0.9539999961853027
+ ],
+ "tris": 6048,
+ "lod1": 2174,
+ "materials": [
+  "AptRoomsSockRed",
+  "AptRoomsTeeGrey",
+  "AptRoomsWalletBrown",
+  "Atlas_Drinks0",
+  "FabricDark",
+  "LaminateBeech",
+  "LaminateWhite",
+  "WoodPine",
+  "WoodWalnut"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.47699999809265137
+   ],
+   "size": [
+    0.800000011920929,
+    0.4300000071525574,
+    0.9539999961853027
+   ]
+  },
+  {
+   "part": "drawer1",
+   "center": [
+    0.0,
+    -0.031999990344047546,
+    0.20999998599290848
+   ],
+   "size": [
+    0.7559999823570251,
+    0.40400001406669617,
+    0.22199998795986176
+   ]
+  },
+  {
+   "part": "drawer2",
+   "center": [
+    0.0,
+    -0.031999990344047546,
+    0.447102889418602
+   ],
+   "size": [
+    0.7559999823570251,
+    0.40400001406669617,
+    0.23220577836036682
+   ]
+  },
+  {
+   "part": "drawer3",
+   "center": [
+    0.0,
+    -0.031999990344047546,
+    0.6740000247955322
+   ],
+   "size": [
+    0.7559999823570251,
+    0.40400001406669617,
+    0.22200000286102295
+   ]
+  }
+ ],
+ "parts": {
+  "drawer1": {
+   "pivot": [
+    0,
+    -0.199,
+    0.21
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    -0.28,
+    0
+   ]
+  },
+  "drawer2": {
+   "pivot": [
+    0,
+    -0.199,
+    0.442
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    -0.28,
+    0
+   ]
+  },
+  "drawer3": {
+   "pivot": [
+    0,
+    -0.199,
+    0.674
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    -0.28,
+    0
+   ]
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "drawers slide (parts drawer1..3, 0.28 m)",
+ "collider": "box"
+}

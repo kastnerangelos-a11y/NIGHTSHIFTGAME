@@ -1,0 +1,37 @@
+{
+ "id": "picture_mountain_framed",
+ "name": "Framed mountain-and-lake print, hanging slightly crooked",
+ "category": "apt_bedroom",
+ "dims": [
+  0.515750527381897,
+  0.023000000044703484,
+  0.4010990262031555
+ ],
+ "lo": [
+  -0.2578752636909485,
+  -0.023000000044703484,
+  0.0
+ ],
+ "hi": [
+  0.2578752636909485,
+  0.0,
+  0.4010990262031555
+ ],
+ "tris": 1162,
+ "lod1": 0,
+ "materials": [
+  "Atlas_AptRooms0",
+  "Cardboard",
+  "GlassClear",
+  "PaintWhite",
+  "Paper",
+  "SteelDark",
+  "WoodWalnut"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

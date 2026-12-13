@@ -1,0 +1,52 @@
+{
+ "id": "alarm_clock_radio",
+ "name": "Clock radio with red LED digits",
+ "category": "apt_bedroom",
+ "dims": [
+  0.17599999904632568,
+  0.1174888014793396,
+  0.07450000196695328
+ ],
+ "lo": [
+  -0.08500000089406967,
+  -0.04829999804496765,
+  0.0
+ ],
+ "hi": [
+  0.09099999815225601,
+  0.06918880343437195,
+  0.07450000196695328
+ ],
+ "tris": 2020,
+ "lod1": 1010,
+ "materials": [
+  "Atlas_AptRooms0",
+  "LedRed",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticGlossBlack",
+  "PlasticGrey",
+  "Rubber",
+  "RubberGrey"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.00299999862909317,
+    0.010444402694702148,
+    0.03725000098347664
+   ],
+   "size": [
+    0.17599999904632568,
+    0.1174888014793396,
+    0.07450000196695328
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "ClockInteractable target (shows the time)",
+ "collider": "box"
+}

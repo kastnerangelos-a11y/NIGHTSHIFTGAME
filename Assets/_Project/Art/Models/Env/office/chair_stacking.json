@@ -1,0 +1,60 @@
+{
+ "id": "chair_stacking",
+ "name": "Stacking chair: moulded plastic shell on a steel tube frame",
+ "category": "office",
+ "dims": [
+  0.4659999907016754,
+  0.47791624069213867,
+  0.8133455514907837
+ ],
+ "lo": [
+  -0.2329999953508377,
+  -0.22299998998641968,
+  0.0
+ ],
+ "hi": [
+  0.2329999953508377,
+  0.254916250705719,
+  0.8133455514907837
+ ],
+ "tris": 2256,
+ "lod1": 1128,
+ "materials": [
+  "OfficeShellGreen",
+  "PaintGrey",
+  "PlasticBlack"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.23
+   ],
+   "size": [
+    0.48,
+    0.48,
+    0.46
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0.24,
+    0.63
+   ],
+   "size": [
+    0.44,
+    0.08,
+    0.34
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "compound"
+}

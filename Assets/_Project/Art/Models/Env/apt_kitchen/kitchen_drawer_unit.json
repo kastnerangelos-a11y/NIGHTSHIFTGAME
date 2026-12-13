@@ -1,0 +1,154 @@
+{
+ "id": "kitchen_drawer_unit",
+ "name": "Kitchen drawer base unit 0.3 m, three drawers",
+ "category": "apt_kitchen",
+ "dims": [
+  0.30000001192092896,
+  0.6310000121593475,
+  0.949999988079071
+ ],
+ "lo": [
+  -0.15000000596046448,
+  -0.3310000002384186,
+  0.0
+ ],
+ "hi": [
+  0.15000000596046448,
+  0.30000001192092896,
+  0.949999988079071
+ ],
+ "tris": 9648,
+ "lod1": 3468,
+ "materials": [
+  "Aluminium",
+  "AptWetBagWhite",
+  "AptWetFrontWhite",
+  "AptWetTeaTowel",
+  "Cardboard",
+  "FabricRed",
+  "LaminateWhite",
+  "PaintBlue",
+  "PaintRed",
+  "PaintYellow",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticGrey",
+  "SteelBrushed",
+  "WorktopStone",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.009999990463256836,
+    0.4749999940395355
+   ],
+   "size": [
+    0.30000001192092896,
+    0.6200000047683716,
+    0.949999988079071
+   ]
+  },
+  {
+   "part": "drawer1",
+   "center": [
+    0.0,
+    -0.060499995946884155,
+    0.7900000214576721
+   ],
+   "size": [
+    0.29600000381469727,
+    0.5410000085830688,
+    0.13600003719329834
+   ]
+  },
+  {
+   "part": "drawer2",
+   "center": [
+    0.0,
+    -0.060499995946884155,
+    0.5950000435113907
+   ],
+   "size": [
+    0.29600000381469727,
+    0.5410000085830688,
+    0.2460000216960907
+   ]
+  },
+  {
+   "part": "drawer3",
+   "center": [
+    0.0,
+    -0.060499995946884155,
+    0.3099999949336052
+   ],
+   "size": [
+    0.29600000381469727,
+    0.5410000085830688,
+    0.31599999964237213
+   ]
+  }
+ ],
+ "parts": {
+  "drawer1": {
+   "pivot": [
+    0,
+    -0.289,
+    0.79
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    -0.4,
+    0
+   ]
+  },
+  "drawer2": {
+   "pivot": [
+    0,
+    -0.289,
+    0.595
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    -0.4,
+    0
+   ]
+  },
+  "drawer3": {
+   "pivot": [
+    0,
+    -0.289,
+    0.31
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    -0.4,
+    0
+   ]
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "drawers slide 0.40 m (parts drawer1 top .. drawer3 bottom); cutlery tray in drawer1",
+ "collider": "box"
+}

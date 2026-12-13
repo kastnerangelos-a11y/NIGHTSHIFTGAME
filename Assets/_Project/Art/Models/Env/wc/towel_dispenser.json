@@ -1,0 +1,84 @@
+{
+ "id": "towel_dispenser",
+ "name": "Paper towel dispenser with a towel hanging out",
+ "category": "wc",
+ "dims": [
+  0.2800000011920929,
+  0.13249999284744263,
+  0.4108557775616646
+ ],
+ "lo": [
+  -0.14000000059604645,
+  -0.13249999284744263,
+  0.00414421409368515
+ ],
+ "hi": [
+  0.14000000059604645,
+  0.0,
+  0.41499999165534973
+ ],
+ "tris": 1490,
+ "lod1": 0,
+ "materials": [
+  "Atlas_WC0",
+  "Chrome",
+  "ClearSmoke",
+  "Paper",
+  "PlasticGrey",
+  "PlasticWhite",
+  "ScreenOff",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.06624999642372131,
+    0.23999999463558197
+   ],
+   "size": [
+    0.2800000011920929,
+    0.13249999284744263,
+    0.3499999940395355
+   ]
+  },
+  {
+   "part": "towel",
+   "center": [
+    5.758553743362427e-05,
+    -0.08350000157952309,
+    0.05506459251046181
+   ],
+   "size": [
+    0.19011516869068146,
+    0.01900000125169754,
+    0.10184075683355331
+   ]
+  }
+ ],
+ "parts": {
+  "towel": {
+   "pivot": [
+    0,
+    -0.07,
+    0.07
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    0,
+    -0.1
+   ]
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "pull a towel (part towel slides down 0.10 m)",
+ "collider": "box"
+}

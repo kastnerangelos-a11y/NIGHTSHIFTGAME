@@ -1,0 +1,57 @@
+{
+ "id": "gondola_endcap_promo",
+ "name": "Gondola end-cap promo display, stocked (cola, crisps, energy drinks)",
+ "category": "shelves",
+ "dims": [
+  0.8804338574409485,
+  0.4683447480201721,
+  1.7599999904632568
+ ],
+ "lo": [
+  -0.44021692872047424,
+  -0.25034475326538086,
+  0.0
+ ],
+ "hi": [
+  0.44021692872047424,
+  0.21799999475479126,
+  1.7599999904632568
+ ],
+ "tris": 14170,
+ "lod1": 5092,
+ "materials": [
+  "Atlas_Drinks0",
+  "Atlas_Food0",
+  "Atlas_Shop0",
+  "Atlas_Signs0",
+  "ClearPlastic",
+  "PaintGrey",
+  "PaintRed",
+  "PaintWhite",
+  "PlasticBlack",
+  "PlasticLight",
+  "PlasticWhite",
+  "SteelDark",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.0161723792552948,
+    0.8799999952316284
+   ],
+   "size": [
+    0.8804338574409485,
+    0.4683447480201721,
+    1.7599999904632568
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

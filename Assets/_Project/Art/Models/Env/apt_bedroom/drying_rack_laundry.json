@@ -1,0 +1,66 @@
+{
+ "id": "drying_rack_laundry",
+ "name": "Winged clothes drying rack with laundry",
+ "category": "apt_bedroom",
+ "dims": [
+  1.7175487279891968,
+  0.5900000333786011,
+  1.0789999961853027
+ ],
+ "lo": [
+  -0.8587743639945984,
+  -0.29500001668930054,
+  0.0
+ ],
+ "hi": [
+  0.8587743639945984,
+  0.29500001668930054,
+  1.0789999961853027
+ ],
+ "tris": 7520,
+ "lod1": 2706,
+ "materials": [
+  "AptRoomsDenim",
+  "AptRoomsRigiFleece",
+  "AptRoomsTeeGrey",
+  "AptRoomsTeeRed",
+  "FabricDark",
+  "FabricWhite",
+  "PaintWhite",
+  "PlasticGrey",
+  "Towel"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.93
+   ],
+   "size": [
+    1.72,
+    0.57,
+    0.3
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.4
+   ],
+   "size": [
+    0.7,
+    0.57,
+    0.8
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "compound"
+}

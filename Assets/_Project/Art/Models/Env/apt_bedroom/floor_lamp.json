@@ -1,0 +1,79 @@
+{
+ "id": "floor_lamp",
+ "name": "Floor lamp with a crooked drum shade and foot switch",
+ "category": "apt_bedroom",
+ "dims": [
+  0.39198172092437744,
+  0.3872423321008682,
+  1.5789672178216279
+ ],
+ "lo": [
+  -0.18429669737815857,
+  -0.18622565269470215,
+  -0.00046432437375187874
+ ],
+ "hi": [
+  0.20768502354621887,
+  0.20101667940616608,
+  1.578502893447876
+ ],
+ "tris": 2298,
+ "lod1": 1148,
+ "materials": [
+  "AptRoomsLampShade",
+  "Brass",
+  "Chrome",
+  "LightWarm",
+  "PaintBlack",
+  "PlasticBlack",
+  "PlasticRed",
+  "PlasticWhite",
+  "Rubber"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.02
+   ],
+   "size": [
+    0.29,
+    0.29,
+    0.04
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.66
+   ],
+   "size": [
+    0.05,
+    0.05,
+    1.26
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    1.42
+   ],
+   "size": [
+    0.38,
+    0.38,
+    0.28
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "light source inside the shade (z = 1.38)",
+ "collider": "compound"
+}

@@ -1,0 +1,59 @@
+{
+ "id": "chair_kitchen_wood",
+ "name": "Wooden kitchen chair with slatted back and tied seat pad",
+ "category": "apt_kitchen",
+ "dims": [
+  0.40786436200141907,
+  0.4562896341085434,
+  0.8596944212913513
+ ],
+ "lo": [
+  -0.20393218100070953,
+  -0.2199999988079071,
+  0.0
+ ],
+ "hi": [
+  0.20393218100070953,
+  0.2362896353006363,
+  0.8596944212913513
+ ],
+ "tris": 2760,
+ "lod1": 1380,
+ "materials": [
+  "AptWetPadCheck",
+  "WoodPine"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    -0.02,
+    0.24
+   ],
+   "size": [
+    0.4,
+    0.42,
+    0.48
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0.2,
+    0.67
+   ],
+   "size": [
+    0.4,
+    0.07,
+    0.38
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "sit",
+ "collider": "compound"
+}

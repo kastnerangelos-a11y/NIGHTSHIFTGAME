@@ -1,0 +1,36 @@
+{
+ "id": "tape_dispenser",
+ "name": "Weighted tape dispenser with a roll of clear tape",
+ "category": "checkout",
+ "dims": [
+  0.1899999976158142,
+  0.06200000271201134,
+  0.08400000631809235
+ ],
+ "lo": [
+  -0.0949999988079071,
+  -0.03100000135600567,
+  0.0
+ ],
+ "hi": [
+  0.0949999988079071,
+  0.03100000135600567,
+  0.08400000631809235
+ ],
+ "tris": 1120,
+ "lod1": 0,
+ "materials": [
+  "CheckoutTape",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticRed",
+  "Rubber",
+  "SteelBrushed"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

@@ -1,0 +1,59 @@
+{
+ "id": "spice_rack",
+ "name": "Wooden wall spice rack with nine jars",
+ "category": "apt_kitchen",
+ "dims": [
+  0.35999998450279236,
+  0.07059808075428009,
+  0.30000001192092896
+ ],
+ "lo": [
+  -0.17999999225139618,
+  -0.07059808075428009,
+  0.0
+ ],
+ "hi": [
+  0.17999999225139618,
+  0.0,
+  0.30000001192092896
+ ],
+ "tris": 4270,
+ "lod1": 2134,
+ "materials": [
+  "AptWetSpiceBasilikum",
+  "AptWetSpiceChili",
+  "AptWetSpiceCurry",
+  "AptWetSpiceMuskat",
+  "AptWetSpiceOregano",
+  "AptWetSpicePaprika",
+  "AptWetSpicePfeffer",
+  "AptWetSpiceSalz",
+  "AptWetSpiceZimt",
+  "Atlas_AptWet0",
+  "Chrome",
+  "GlassClear",
+  "PlasticBlack",
+  "PlasticRed",
+  "WoodPine"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.035299040377140045,
+    0.15000000596046448
+   ],
+   "size": [
+    0.35999998450279236,
+    0.07059808075428009,
+    0.30000001192092896
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

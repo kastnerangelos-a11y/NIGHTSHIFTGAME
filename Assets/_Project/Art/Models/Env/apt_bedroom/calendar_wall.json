@@ -1,0 +1,34 @@
+{
+ "id": "calendar_wall",
+ "name": "Wall calendar (bin collection calendar, December) on a nail",
+ "category": "apt_bedroom",
+ "dims": [
+  0.30000001192092896,
+  0.013400000054389238,
+  0.4650000035762787
+ ],
+ "lo": [
+  -0.15000000596046448,
+  -0.012000000104308128,
+  0.0
+ ],
+ "hi": [
+  0.15000000596046448,
+  0.00139999995008111,
+  0.4650000035762787
+ ],
+ "tris": 1322,
+ "lod1": 0,
+ "materials": [
+  "Atlas_AptRooms0",
+  "Paper",
+  "SteelBrushed",
+  "SteelDark"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "ExamineInteractable target (the 'Abfuhrkalender')",
+ "collider": "none"
+}
