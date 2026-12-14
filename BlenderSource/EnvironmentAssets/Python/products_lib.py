@@ -825,6 +825,7 @@ SHAPES = {
     "carton05": (_carton(0.058, 0.058, 0.175), (0.058, 0.058, 0.175)),
     "brick025": (_carton(0.063, 0.04, 0.105, gable=False), (0.063, 0.04, 0.105)),
     "wedge": (_wedge(0.165, 0.075, 0.075), (0.165, 0.075, 0.075)),
+    "tin_pet": (_tin(0.0365, 0.054), (0.073, 0.073, 0.054)),       # 200 g pet-food tin with ring pull
 }
 
 
@@ -1713,6 +1714,15 @@ def product(pid, shape, lid, name=None, **opts):
     for col, sm in PAL.values():
         LP.swatch(col, sm, atlas)
     return pid
+
+
+ALIASES = {}        # alias id -> original id (ids the Unity shelf code asks for; same model, built as its own asset)
+
+
+def alias(new, old):
+    PRODUCTS[new] = PRODUCTS[old]
+    ALIASES[new] = old
+    return new
 
 
 def size(pid):

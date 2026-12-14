@@ -419,3 +419,13 @@ product("beer_crate", "crate20", L, "Hopfenhans crate (Harass) with 20 bottles",
 L = pack("l_bagbox", "Rebhang", "Dôle  3 Liter", (0.38, 0.06, 0.13), GOLD, CREAM, "leaf", "dark", "times", px=(300, 355), weight="3 L", atlas="Drinks", smooth=0.35, side=0.55,
          text="Schweizer Rotwein. Nach Anbruch 6 Wochen haltbar.")
 product("wine_bagbox", "bagbox3l", L, "Rebhang Dôle red wine, 3 l bag-in-box", side=0.55)
+L = wrap("l_miauz_tin", "MIAUZ", "Pastete Lachs", PURPLE, PINK, WHITE, "heart", "badge", "round", px=(520, 150), weight="200 g", atlas="Kiosk", smooth=0.4)
+product("cat_food_tin", "tin_pet", L, "Miauz cat food pâté, 200 g ring-pull tin", ringpull=True)
+
+# ids the Unity shelf code asks for: same model as an existing product (kept as separate assets, not counted as distinct)
+from products_lib import alias
+for _new, _old in (("wine_box", "wine_bagbox"), ("salami_pack", "salami_sliced"), ("instant_soup_sachet", "soup_sachet"),
+                   ("cough_drops_bag", "cough_drops"), ("screenwash_can", "screenwash_5l"), ("adblue_can", "exhaust_fluid_10l"),
+                   ("batteries_blister", "batteries_aa"), ("phone_cable_blister", "phone_cable"), ("toilet_paper_pack", "toilet_paper_4"),
+                   ("kitchen_roll", "kitchen_roll_2"), ("tissues_pack", "tissues_pocket"), ("ketchup_bottle", "ketchup")):
+    alias(_new, _old)

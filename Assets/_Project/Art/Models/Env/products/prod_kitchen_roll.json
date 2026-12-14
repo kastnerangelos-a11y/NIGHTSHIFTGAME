@@ -1,0 +1,45 @@
+{
+ "id": "prod_kitchen_roll",
+ "name": "W\u00fcsch & Weg kitchen roll, pack of two",
+ "category": "products",
+ "dims": [
+  0.22599999606609344,
+  0.11400000751018524,
+  0.23000000417232513
+ ],
+ "lo": [
+  -0.11299999803304672,
+  -0.05700000375509262,
+  0.0
+ ],
+ "hi": [
+  0.11299999803304672,
+  0.05700000375509262,
+  0.23000000417232513
+ ],
+ "tris": 924,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Kiosk1"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.11500000208616257
+   ],
+   "size": [
+    0.22599999606609344,
+    0.11400000751018524,
+    0.23000000417232513
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "pick up / scan / restock",
+ "collider": "box"
+}
