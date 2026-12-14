@@ -1049,3 +1049,48 @@ def pedal_bin_staff():
     T.lathe([(0, 0.0), (0.144, 0.0), (0.155, 0.0), (0.157, 0.006), (0.152, 0.018), (0.10, 0.034), (0, 0.04)], (0, 0, 0.407), steel, seg=28, part="lid")
     T.cyl(0.146, 0.006, (0, 0, 0.405), M("PlasticBlack"), seg=24, bevel=0.002, part="lid")
     T.box((0.05, 0.02, 0.012), (0, 0.15, 0.414), M("PlasticBlack"), bevel=0.003, part="lid")
+
+
+@asset("tobacco_wall_cabinet", "checkout", "Wall-mounted tobacco cabinet with sliding glass doors and lock", dims=(1.00, 0.23, 0.82), tol=0.1, wall=True,
+       collider="box", budget=16000, maxmats=16,
+       interact="sliding glass doors (parts door_l slides +X 0.46 m, door_r slides -X 0.46 m); lock on the right door",
+       notes="mount with the bottom edge at 1.20 m above the floor behind the till; back on y = 0, front -Y")
+def tobacco_wall_cabinet():
+    body, alu, glass = M("PaintAnthracite"), M("Aluminium"), M("GlassClear")
+    W, D, H = 1.00, 0.22, 0.82
+    T.box((W, 0.012, H), (0, -0.006, H / 2), body, bevel=0.002)                                        # back panel
+    for sx in (-1, 1):
+        T.box((0.018, D, H), (sx * (W / 2 - 0.009), -D / 2, H / 2), body, bevel=0.003)
+    T.box((W, D, 0.02), (0, -D / 2, 0.01), body, bevel=0.003)                                           # bottom
+    T.box((W, D, 0.12), (0, -D / 2, H - 0.06), body, bevel=0.004)                                       # header box
+    m, r = LP.use("co_tobacco")
+    T.quad(0.94, 0.1149, (0, -D - 0.0015, H - 0.06), m, r)
+    T.box((W - 0.04, 0.012, 0.006), (0, -D + 0.02, H - 0.124), M("LightWarm"), bevel=0.002)              # LED strip under the header
+    # door tracks (bottom and top), aluminium
+    for z in (0.024, H - 0.124):
+        T.box((W - 0.03, 0.03, 0.01), (0, -D + 0.012, z), alu, bevel=0.002)
+        for y in (-D + 0.002, -D + 0.013, -D + 0.024):
+            T.box((W - 0.03, 0.002, 0.008), (0, y, z + (0.008 if z < 0.1 else -0.008)), alu, bevel=0)
+    # shelves stocked with invented cigarette packs
+    ids = ["smokes_red", "smokes_blue", "smokes_gold"]
+    for i in range(4):
+        z = 0.03 + i * 0.165
+        if i:
+            T.box((W - 0.04, 0.17, 0.01), (0, -0.095, z - 0.005), M("SteelBrushed"), bevel=0.002)
+        T.box((W - 0.04, 0.004, 0.026), (0, -0.182, z + 0.004), M("PlasticLight"), bevel=0.001)        # price rail
+        mm, rr = LP.use(("price_a", "price_b", "price_c")[i % 3])
+        T.quad(W - 0.06, 0.022, (0, -0.1845, z + 0.004), mm, rr)
+        PL.row(ids[i % 3:] + ids[:i % 3], -0.47, 0.47, -0.175, z + 0.018, depth=0.15, seg=8, max_deep=2, seed=50 + i, fill=0.88, jitter=0.001)
+    # two sliding glass doors with aluminium edge profiles
+    zc, dh = (0.03 + H - 0.13) / 2, H - 0.13 - 0.03
+    for p, x, y, s in (("door_l", -0.245, -D + 0.013, 0.46), ("door_r", 0.245, -D + 0.002, -0.46)):
+        T.part(p, (x, y, zc), slide=(s, 0, 0))
+        T.box((0.49, 0.005, dh), (x, y, zc), glass, bevel=0.001, part=p)
+        for ex in (-0.243, 0.243):
+            T.box((0.012, 0.012, dh + 0.004), (x + ex, y, zc), alu, bevel=0.002, part=p)
+        T.box((0.49, 0.012, 0.014), (x, y, 0.033), alu, bevel=0.002, part=p)
+        g = 0.20 if s > 0 else -0.20                                                                     # finger grip near the meeting edge
+        T.box((0.02, 0.008, 0.12), (x + g, y - 0.006, zc), M("PlasticBlack"), bevel=0.003, part=p)
+    T.box((0.03, 0.012, 0.05), (0.03, -D - 0.008, 0.10), alu, bevel=0.004, part="door_r")                # lock housing
+    T.cyl(0.009, 0.008, (0.03, -D - 0.016, 0.10), M("Chrome"), seg=12, axis='y', bevel=0.001, part="door_r")
+    T.box((0.002, 0.002, 0.008), (0.03, -D - 0.0205, 0.10), M("PlasticBlack"), bevel=0, part="door_r")

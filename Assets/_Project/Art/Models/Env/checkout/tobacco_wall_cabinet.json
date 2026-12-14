@@ -1,0 +1,118 @@
+{
+ "id": "tobacco_wall_cabinet",
+ "name": "Wall-mounted tobacco cabinet with sliding glass doors and lock",
+ "category": "checkout",
+ "dims": [
+  1.0,
+  0.24150000512599945,
+  0.8199999928474426
+ ],
+ "lo": [
+  -0.5,
+  -0.24150000512599945,
+  0.0
+ ],
+ "hi": [
+  0.5,
+  0.0,
+  0.8199999928474426
+ ],
+ "tris": 7662,
+ "lod1": 2756,
+ "materials": [
+  "Aluminium",
+  "Atlas_Checkout0",
+  "Atlas_Food1",
+  "Atlas_Signs0",
+  "Chrome",
+  "GlassClear",
+  "LightWarm",
+  "PaintAnthracite",
+  "PlasticBlack",
+  "PlasticLight",
+  "SteelBrushed"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.11150000244379044,
+    0.4099999964237213
+   ],
+   "size": [
+    1.0,
+    0.22300000488758087,
+    0.8199999928474426
+   ]
+  },
+  {
+   "part": "door_l",
+   "center": [
+    -0.24500001221895218,
+    -0.20899999886751175,
+    0.3590000122785568
+   ],
+   "size": [
+    0.49800001084804535,
+    0.015999987721443176,
+    0.6660000383853912
+   ]
+  },
+  {
+   "part": "door_r",
+   "center": [
+    0.24500001221895218,
+    -0.22675000131130219,
+    0.3590000122785568
+   ],
+   "size": [
+    0.49800001084804535,
+    0.02950000762939453,
+    0.6660000383853912
+   ]
+  }
+ ],
+ "parts": {
+  "door_l": {
+   "pivot": [
+    -0.245,
+    -0.207,
+    0.36
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0.46,
+    0,
+    0
+   ]
+  },
+  "door_r": {
+   "pivot": [
+    0.245,
+    -0.218,
+    0.36
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    -0.46,
+    0,
+    0
+   ]
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "sliding glass doors (parts door_l slides +X 0.46 m, door_r slides -X 0.46 m); lock on the right door",
+ "collider": "box"
+}

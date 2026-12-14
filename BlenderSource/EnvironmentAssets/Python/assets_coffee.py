@@ -92,6 +92,14 @@ L("cf_spray", 320, 160, [("fill", (0.15, 0.40, 0.75)), ("poly", [(0.26, 0), (0.7
 L("cf_drip", 420, 44, [("fill", (0.03, 0.03, 0.035)), ("text", "BARISTO   ·   Rigiblick Kafi-Egge   ·   BARISTO", 0.5, 0.5, 0.42, (0.6, 0.6, 0.62), "cond", "c", 0.94)], 0.3)
 L("cf_chute", 180, 180, [("fill", WH), ("circle", 0.5, 0.5, 0.48, (0.14, 0.32, 0.18)), ("circle", 0.5, 0.5, 0.42, WH), ("text", "Becher", 0.5, 0.70, 0.12, INK, "black", "c", 0.6),
                          ("text", "& Deckel", 0.5, 0.52, 0.12, INK, "black", "c", 0.6), ("icon", "arrow", 0.5, 0.28, 0.12, (0.14, 0.32, 0.18))], 0.5)
+for _i, (_n, _c, _a, _s) in enumerate((("Crema", (0.62, 0.42, 0.22), CR, 2), ("Espresso", (0.10, 0.07, 0.05), (0.85, 0.65, 0.3), 4))):
+    L("cf_beans%d" % _i, 220, 400, [("fill", _c), ("rect", 0, 0.88, 1, 0.12, _a), ("text", "BERGRÖSTI", 0.5, 0.94, 0.06, _c, "black", "c", 0.9),
+                                    ("icon", "mountain", 0.5, 0.74, 0.12, _a, _c), ("text", "Rigi", 0.5, 0.58, 0.09, _a, "script", "c", 0.8),
+                                    ("text", _n, 0.5, 0.47, 0.075, _a, "serif", "c", 0.86), ("icon", "bean", 0.5, 0.33, 0.08, _a, _c),
+                                    ("text", "Röststärke %d / 5" % _s, 0.5, 0.21, 0.032, _a, "bold", "c", 0.9),
+                                    ("text", "ganze Bohnen · 1 kg", 0.5, 0.12, 0.034, _a, "bold", "c", 0.9),
+                                    ("text", "Geröstet in Küssnacht", 0.5, 0.06, 0.026, _a, "regular", "c", 0.9)], 0.4)
+L("cf_crate", 400, 60, [("fill", (0.55, 0.38, 0.22)), ("text", "FRISCH GERÖSTET  ·  1 kg  19.80", 0.5, 0.5, 0.46, (0.18, 0.10, 0.05), "cond", "c", 0.94)], 0.3)
 
 
 # ================================================================================================ cups
@@ -749,3 +757,46 @@ def cleaning_spray_cloth():
     T.box((0.14, 0.12, 0.004), (0.05, 0.0, 0.002), M("TowelBlue"), bevel=0.001)
     T.soft((0.15, 0.13, 0.022), (0.05, 0.0, 0.016), M("TowelBlue"), puff=0.45, wrinkle=0.004, seed=3, res=10, pinch=0.4)
     T.soft((0.15, 0.065, 0.02), (0.05, -0.028, 0.03), M("TowelBlue"), puff=0.5, wrinkle=0.004, seed=5, res=10, pinch=0.4, rot=(4, 0, 3))
+
+
+@asset("coffee_bean_bags", "coffee", "Wooden crate with 1 kg bags of whole coffee beans (refill for the machine hopper)", dims=(0.42, 0.21, 0.255), tol=0.12,
+       collider="box", budget=8000, maxmats=10, interact="take a bag of beans (refill the coffee machine)",
+       notes="stands on the coffee counter beside the machine or on the shelf above it")
+def coffee_bean_bags():
+    wood = M("WoodPine")
+    W, D = 0.42, 0.20
+    for i in range(4):                                                                                    # bottom slats
+        T.box((W - 0.02, 0.044, 0.01), (0, -D / 2 + 0.026 + i * 0.049, 0.005), wood, bevel=0.002)
+    for sx in (-1, 1):                                                                                    # end boards with hand hole
+        end = T.box((0.012, D, 0.115), (sx * (W / 2 - 0.006), 0, 0.0575), wood, bevel=0.002, name="end")
+        T.cut(end,T.cutter_box((0.05, 0.08, 0.022), (sx * (W / 2 - 0.006), 0, 0.088)))
+    for y in (-D / 2 + 0.006, D / 2 - 0.006):                                                           # front / back planks with a gap
+        T.box((W - 0.024, 0.01, 0.04), (0, y, 0.03), wood, bevel=0.002)
+        T.box((W - 0.024, 0.01, 0.03), (0, y, 0.077), wood, bevel=0.002)
+    m, r = LP.use("cf_crate")
+    T.quad(0.24, 0.036, (0, -D / 2 - 0.0012, 0.03), m, r)
+    for sx in (-1, 1):                                                                                    # nails
+        for z in (0.03, 0.077):
+            T.cyl(0.0025, 0.002, (sx * 0.20, -D / 2 - 0.0005, z), M("SteelDark"), seg=6, axis='y', bevel=0)
+    gold = M("Brass")
+    rng = np.random.default_rng(11)
+    for row, y in enumerate((-0.048, 0.048)):
+        for i in range(3):
+            x = -0.135 + i * 0.135 + rng.uniform(-0.004, 0.004)
+            k = (i + row) % 2
+            m, r = LP.use("cf_beans%d" % k)
+            foil = M("PaperBrown") if k == 0 else M("PlasticBlack")
+            tilt = rng.uniform(-3, 3) + (4 if row else 0)
+            at = (x, y, 0.012 + 0.1025)
+            rot = (90 + tilt, 0, rng.uniform(-4, 4))
+            T.soft((0.115, 0.205, 0.072), at, m, puff=0.35, pinch=0.5, wrinkle=0.0025, seed=20 + row * 3 + i, res=9, uvrect=r, rot=rot)
+            top = offset(at, rot, (0, 0.105, 0))
+            T.box((0.11, 0.018, 0.012), top, foil, bevel=0.002, seg=1, rot=rot)                           # crimped seal
+            fold = offset(at, rot, (0, 0.098, 0.022))
+            T.box((0.108, 0.026, 0.006), fold, foil, bevel=0.002, seg=1, rot=(rot[0] + 12, 0, rot[2]))    # rolled-down top
+            tie = [offset(at, rot, (dx, 0.10, 0.026)) for dx in (-0.06, -0.05, 0.05, 0.06)]
+            tie[0] = offset(at, rot, (-0.062, 0.086, 0.029))
+            tie[3] = offset(at, rot, (0.062, 0.086, 0.029))
+            T.tube(tie, 0.0022, (0, 0, 0), gold, seg=5, smooth=0)                                         # tin tie folded over
+            if row:
+                T.cyl(0.009, 0.004, offset(at, rot, (0.03, 0.05, -0.037)), M("PlasticLight"), seg=12, bevel=0.001, rot=rot)   # aroma valve (back)

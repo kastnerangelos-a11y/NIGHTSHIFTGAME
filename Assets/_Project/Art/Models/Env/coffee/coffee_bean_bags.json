@@ -1,0 +1,51 @@
+{
+ "id": "coffee_bean_bags",
+ "name": "Wooden crate with 1 kg bags of whole coffee beans (refill for the machine hopper)",
+ "category": "coffee",
+ "dims": [
+  0.41999998688697815,
+  0.20150000602006912,
+  0.22856995463371277
+ ],
+ "lo": [
+  -0.20999999344348907,
+  -0.101500004529953,
+  0.0
+ ],
+ "hi": [
+  0.20999999344348907,
+  0.10000000149011612,
+  0.22856995463371277
+ ],
+ "tris": 6422,
+ "lod1": 2310,
+ "materials": [
+  "Atlas_Coffee0",
+  "Brass",
+  "PaperBrown",
+  "PlasticBlack",
+  "PlasticLight",
+  "SteelDark",
+  "WoodPine"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.0007500015199184418,
+    0.11428497731685638
+   ],
+   "size": [
+    0.41999998688697815,
+    0.20150000602006912,
+    0.22856995463371277
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "take a bag of beans (refill the coffee machine)",
+ "collider": "box"
+}
