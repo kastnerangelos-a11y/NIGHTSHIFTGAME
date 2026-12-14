@@ -1,0 +1,53 @@
+{
+ "id": "key_bowl",
+ "name": "Hand-thrown pottery bowl with coins, lip balm, hair tie and a receipt (the keys go in here)",
+ "category": "apt_entrance",
+ "dims": [
+  0.18118131160736084,
+  0.1740165799856186,
+  0.0618351474404335
+ ],
+ "lo": [
+  -0.09059065580368042,
+  -0.0870082899928093,
+  0.0
+ ],
+ "hi": [
+  0.09059065580368042,
+  0.0870082899928093,
+  0.0618351474404335
+ ],
+ "tris": 2156,
+ "lod1": 1078,
+ "materials": [
+  "AptRoomsBalmBlue",
+  "AptRoomsBowlRust",
+  "AptRoomsClayRaw",
+  "AptRoomsPick",
+  "Brass",
+  "Chrome",
+  "Paper",
+  "PlasticBlack",
+  "PlasticWhite"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.03091757372021675
+   ],
+   "size": [
+    0.18118131160736084,
+    0.1740165799856186,
+    0.0618351474404335
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

@@ -1,0 +1,81 @@
+{
+ "id": "wall_clock",
+ "name": "Round quartz wall clock, black plastic case, domed glass, cream dial; hands are separate parts",
+ "category": "apt_living",
+ "dims": [
+  0.30000001192092896,
+  0.04700001187342684,
+  0.30000001192092896
+ ],
+ "lo": [
+  -0.15000000596046448,
+  -0.04700000584125519,
+  0.0
+ ],
+ "hi": [
+  0.15000000596046448,
+  6.032171651071394e-09,
+  0.30000001192092896
+ ],
+ "tris": 2504,
+ "lod1": 1184,
+ "materials": [
+  "AptRoomsClockCase",
+  "Atlas_AptRooms0",
+  "Cardboard",
+  "Chrome",
+  "GlassClear",
+  "PaintBlack",
+  "PlasticRed",
+  "SteelDark"
+ ],
+ "colliders": [],
+ "parts": {
+  "hand_hour": {
+   "pivot": [
+    0,
+    -0.0195,
+    0.15
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": 360,
+   "slide": null
+  },
+  "hand_minute": {
+   "pivot": [
+    0,
+    -0.0215,
+    0.15
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": 360,
+   "slide": null
+  },
+  "hand_second": {
+   "pivot": [
+    0,
+    -0.0235,
+    0.15
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": 360,
+   "slide": null
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "Clock component: parts hand_hour, hand_minute, hand_second rotate about the dial axis (Blender +Y = into the wall); pivot = dial centre. Built showing 04:37:05 - zero the hands in Unity by subtracting those angles (138.5 / 222 / 30 deg)",
+ "collider": "none"
+}

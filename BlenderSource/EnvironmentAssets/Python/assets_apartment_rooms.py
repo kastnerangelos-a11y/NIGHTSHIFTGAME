@@ -1137,7 +1137,7 @@ def game_controller():
     T.no_collider()
 
 
-@asset("wifi_router", "apt_living", "Home internet router with three antennas, status LEDs and cables", dims=(0.25, 0.22, 0.20), tol=0.15, collider="box",
+@asset("wifi_router", "apt_living", "Home internet router with three antennas, status LEDs and cables", dims=(0.24, 0.22, 0.16), tol=0.15, collider="box",
        interact="LED row on the front (5 green + 1 amber boxes) may blink", notes="new; on the bookshelf or on the floor by the TV bench")
 def wifi_router():
     wh = M("PlasticWhite")
@@ -1151,9 +1151,10 @@ def wifi_router():
     m, r = LP.use("apt_router_brand")
     T.quad(0.06, 0.015, (0.035, 0.03, 0.0362), m, r, rot=(-90, 0, 0))
     T.grille(0.18, 0.05, 9, (0, -0.02, 0.0358), M("PlasticLight"), depth=0.002, rot=(90, 0, 0), tilt=0)
-    for x, an in ((-0.085, 18), (0.0, -4), (0.085, -24)):
+    for x, an, tl in ((-0.085, -7, -8), (0.0, 2, 4), (0.085, 10, -12)):
         T.cyl(0.008, 0.02, (x, 0.074, 0.024), M("PlasticBlack"), seg=10, axis='y', bevel=0.002)
-        T.box((0.013, 0.007, 0.16), offset((x, 0.082, 0.024), (0, an, 0), (0, 0, 0.08)), M("PlasticBlack"), bevel=0.003, rot=(0, an, 0))
+        T.cyl(0.0095, 0.012, (x, 0.082, 0.026), M("PlasticBlack"), seg=10, bevel=0.002)                    # swivel joint
+        T.box((0.014, 0.008, 0.13), offset((x, 0.082, 0.026), (tl, an, 0), (0, 0, 0.068)), M("PlasticBlack"), bevel=0.0035, rot=(tl, an, 0))
     yel = M.plastic("AptRoomsLanYellow", (0.85, 0.72, 0.10))
     T.box((0.014, 0.012, 0.012), (-0.04, 0.074, 0.02), M("ClearPlastic"), bevel=0.002)
     cable([(-0.04, 0.08, 0.02), (-0.045, 0.11, 0.008), (-0.07, 0.135, 0.004), (-0.115, 0.13, 0.004)], 0.003, yel)
@@ -1756,8 +1757,8 @@ def key(at, seed=1, mat=None, cap=None, rot=(0, 0, 0), L=0.034, part="main"):
     mk = T.mark()
     T.extrude(pts, 0.0022, (0, 0, 0), mat, bevel=0, part=part, name="key")
     T.box((0.0012, 0.0026, L - 0.008), (-0.0008, 0, -0.013 - L / 2), mat, bevel=0, part=part)        # milled groove ridge
-    if cap:
-        T.rbox((0.026, 0.006, 0.022), (0, 0, 0.001), cap, radius=0.007, bevel=0.0015, part=part)
+    if cap:                                       # small rounded plastic head (rbox degenerates at this scale)
+        T.extrude(T.rounded_rect(0.026, 0.022, 0.007), 0.006, (0, 0, 0.001), cap, bevel=0.001, part=part)
     T.cyl(0.0032, 0.0062 if cap else 0.0024, (0, 0, 0.0055), M("PlasticBlack"), seg=8, axis='y', bevel=0, part=part)   # the hole
     obs = T.since(mk)
     T.move(obs, rot=rot)
@@ -1778,7 +1779,7 @@ def apartment_keys():
     T.torus(0.006, 0.0009, (0.004, 0.028, 0.004), M("Chrome"), seg=12, rseg=5, rot=(50, 0, 30))
     fr = (0, 0, -18)
     fp = (0.016, 0.052, 0.0035)
-    T.rbox((0.03, 0.006, 0.046), fp, M("PlasticGreen"), radius=0.006, bevel=0.0015, rot=(-90, 0, fr[2]))
+    T.extrude(T.rounded_rect(0.03, 0.046, 0.007, n=3), 0.006, fp, M("PlasticGreen"), bevel=0.0007, rot=(-90, 0, fr[2]))
     m, r = LP.use("apt_fob")
     T.quad(0.024, 0.034, (fp[0] + 0.001, fp[1] + 0.002, fp[2] + 0.0032), m, r, rot=(-90, 0, fr[2]))
     on_floor(T.CUR.objs)
@@ -1808,7 +1809,7 @@ def key_hook_board():
     lo = wall_bottom()
 
 
-@asset("coat_rack_jackets", "apt_entrance", "Wall coat rack: quilted winter jacket with hood, rain jacket, scarf and beanie", dims=(1.05, 0.19, 0.82), tol=0.12, wall=True,
+@asset("coat_rack_jackets", "apt_entrance", "Wall coat rack: quilted winter jacket with hood, rain jacket, scarf and beanie", dims=(1.05, 0.17, 0.82), tol=0.12, wall=True,
        collider="box", budget=16000, maxmats=14, notes="wall; z = 0 is the hem of the longest jacket, the rail sits at z = 0.86: mount at 0.85 m so the rail is at 1.71 m; "
                                                       "replaces CoatHookRail, Hook x4 and both PropKit.Jacket")
 def coat_rack_jackets():
@@ -2162,6 +2163,88 @@ def work_uniform_hanger():
     T.box((0.012, 0.004, 0.012), (0.0, yc - 0.045, zt - 0.402), M("Chrome"), bevel=0.002)
     wall_bottom()
     T.no_collider()
+
+
+# ================================================================================================ additions: wall clock, key bowl
+
+_DIAL = [("fill", (0.94, 0.93, 0.88)), ("circle", 0.5, 0.5, 0.49, (0.94, 0.93, 0.88)), ("ellipse", 0.62, 0.30, 0.20, 0.14, (0.90, 0.88, 0.80))]
+for _k in range(60):
+    _a = math.radians(_k * 6)
+    _r0 = 0.40 if _k % 5 == 0 else 0.435
+    _DIAL.append(("line", 0.5 + _r0 * math.sin(_a), 0.5 + _r0 * math.cos(_a), 0.5 + 0.465 * math.sin(_a), 0.5 + 0.465 * math.cos(_a),
+                  0.016 if _k % 5 == 0 else 0.005, INK))
+for _h in range(1, 13):
+    _a = math.radians(_h * 30)
+    _DIAL.append(("text", str(_h), 0.5 + 0.33 * math.sin(_a), 0.5 + 0.33 * math.cos(_a), 0.085, INK, "bold", "c", 0.2))
+_DIAL += [("text", "HORAX", 0.5, 0.68, 0.045, INK, "serif"), ("text", "QUARZ", 0.5, 0.31, 0.03, (0.45, 0.45, 0.47), "bold")]
+lab("apt_clock_dial", 320, 320, _DIAL, 0.35)
+
+
+def hand(name, outline, y, zc, ang, mat, th=0.0012):
+    """Clock hand in the XZ plane, rotated clockwise (seen from the front) by `ang` degrees about the dial centre."""
+    T.part(name, (0, y, zc), (0, 1, 0), angle=360)
+    T.extrude(outline, th, (0, y, zc), mat, bevel=0.0003, seg=1, rot=(0, ang, 0), part=name, name=name)
+
+
+@asset("wall_clock", "apt_living", "Round quartz wall clock, black plastic case, domed glass, cream dial; hands are separate parts", dims=(0.30, 0.045, 0.30),
+       tol=0.08, wall=True, collider="none", budget=4000,
+       interact="Clock component: parts hand_hour, hand_minute, hand_second rotate about the dial axis (Blender +Y = into the wall); "
+                "pivot = dial centre. Built showing 04:37:05 - zero the hands in Unity by subtracting those angles (138.5 / 222 / 30 deg)",
+       notes="wall; z = 0 bottom edge, dial centre z = 0.15; mount bottom at 1.80 m (centre 1.95 m) above the desk or the kitchen door; replaces the code-built wall clock",
+       story="a few minutes fast, nobody ever corrects it")
+def wall_clock():
+    zc = 0.15
+    case = M.plastic("AptRoomsClockCase", (0.05, 0.05, 0.055), rough=0.45)
+    T.lathe([(0, 0.0), (0.138, 0.0), (0.146, 0.004), (0.150, 0.014), (0.150, 0.036), (0.147, 0.043), (0.141, 0.045), (0.137, 0.043), (0.136, 0.038),
+             (0.135, 0.016), (0.0, 0.016)], (0, 0, zc), case, seg=48, rot=(90, 0, 0))
+    T.torus(0.143, 0.0025, (0, -0.0445, zc), M("Chrome"), seg=48, rseg=6, rot=(90, 0, 0))                       # thin chrome bezel ring
+    m, r = LP.use("apt_clock_dial")
+    d = T.cyl(0.1345, 0.002, (0, -0.0170, zc), m, seg=48, axis='y', bevel=0)
+    map_xz(d, r)
+    T.lathe([(0.1365, 0.039), (0.11, 0.0415), (0.06, 0.0428), (0.0, 0.0432)], (0, 0, zc), M("GlassClear"), seg=48, rot=(90, 0, 0))
+    blk = M("PaintBlack")
+    hand("hand_hour", [(0.0045, -0.022), (0.006, 0.040), (0.0075, 0.050), (0.0, 0.074), (-0.0075, 0.050), (-0.006, 0.040), (-0.0045, -0.022)],
+         -0.0195, zc, 138.5, blk)
+    hand("hand_minute", [(0.004, -0.026), (0.0045, 0.080), (0.0, 0.112), (-0.0045, 0.080), (-0.004, -0.026)], -0.0215, zc, 222.0, blk)
+    sec = [(0.0012, 0.118), (-0.0012, 0.118), (-0.0012, -0.012), (-0.0045, -0.016), (-0.0045, -0.036), (0.0045, -0.036), (0.0045, -0.016), (0.0012, -0.012)]
+    hand("hand_second", sec[::-1], -0.0235, zc, 30.0, M("PlasticRed"), th=0.0008)
+    T.cyl(0.0055, 0.0016, (0, -0.0245, zc), M("PlasticRed"), seg=14, axis='y', bevel=0.0004, part="hand_second")
+    T.cyl(0.0075, 0.006, (0, -0.0185, zc), M("SteelDark"), seg=14, axis='y', bevel=0.001)                    # hand spindle
+    for a in (40, 140, 220, 320):                                                                                # dust specks caught under the glass rim
+        T.cyl(0.002, 0.0006, (0.128 * math.sin(math.radians(a)), -0.0185, zc + 0.128 * math.cos(math.radians(a))), M("Cardboard"), seg=6, axis='y', bevel=0)
+    T.no_collider()
+
+
+@asset("key_bowl", "apt_entrance", "Hand-thrown pottery bowl with coins, lip balm, hair tie and a receipt (the keys go in here)", dims=(0.18, 0.18, 0.058),
+       tol=0.12, collider="box", budget=3000,
+       notes="stand-alone version of the bowl in console_shelf_mail, for the desk, the shoe cabinet or the kitchen counter; inside floor z = 0.012: "
+             "place apartment_keys at (0.0, -0.02, 0.013) with a small yaw",
+       story="a souvenir from a pottery course in Luzern")
+def key_bowl():
+    glaze = M.gloss("AptRoomsBowlRust", (0.52, 0.24, 0.12), rough=0.22)
+    clay = M.paint("AptRoomsClayRaw", (0.70, 0.58, 0.46))
+    T.lathe([(0, 0.0), (0.034, 0.0), (0.038, 0.003), (0.039, 0.008)], (0, 0, 0), clay, seg=30)                   # unglazed foot ring
+    b = T.lathe([(0.039, 0.008), (0.060, 0.018), (0.078, 0.034), (0.087, 0.050), (0.089, 0.055), (0.086, 0.057), (0.083, 0.053),
+                 (0.074, 0.036), (0.056, 0.020), (0.032, 0.0125), (0.0, 0.012)], (0, 0, 0), glaze, seg=30)
+    a = _co(b)                                                                                                   # slightly wobbly hand-made rim
+    ang = np.arctan2(a[:, 1], a[:, 0])
+    w = np.clip((a[:, 2] - 0.02) / 0.037, 0, 1)
+    a[:, 2] += w * 0.0025 * np.sin(ang * 3 + 0.7)
+    a[:, :2] *= (1 + w * 0.025 * np.sin(ang * 2 + 1.9))[:, None]
+    _set(b, a)
+    rng = np.random.default_rng(11)
+    for k in range(7):
+        an, rr = rng.uniform(0, 6.28), rng.uniform(0.005, 0.035)
+        z = 0.0135 + k * 0.0009 + rr * 0.12
+        T.cyl(float(rng.choice([0.0095, 0.0105, 0.0115, 0.0135])), 0.0018, (rr * math.cos(an), rr * math.sin(an), z),
+              M("Brass") if k % 3 == 0 else M("Chrome"), seg=12, bevel=0.0003, bseg=1, rot=(rng.uniform(-14, 14), rng.uniform(-14, 14), 0))
+    lb = (0.028, 0.012, 0.024)                                                                                   # lip balm stick
+    T.cyl(0.0085, 0.045, lb, M("PlasticWhite"), seg=14, axis='x', bevel=0.0015, rot=(0, -12, 35))
+    T.cyl(0.0088, 0.018, offset(lb, (0, -12, 35), (0.031, 0, 0)), M.plastic("AptRoomsBalmBlue", (0.25, 0.45, 0.70), rough=0.4), seg=14, axis='x', bevel=0.0015, rot=(0, -12, 35))
+    T.torus(0.015, 0.0022, (-0.035, 0.018, 0.021), M("PlasticBlack"), seg=18, rseg=5, rot=(18, -10, 0))          # hair tie
+    psheet(lambda u, v: (u * 0.024, v * 0.036, 0.006 * u * u + 0.010 * (v + 1) ** 2), M("Paper"), res=(4, 8), thickness=0.0005,
+           at=(-0.012, -0.012, 0.0155), rot=(0, 0, 62))                                                          # curled receipt
+    T.box((0.022, 0.0012, 0.026), (0.026, -0.024, 0.0185), M.plastic("AptRoomsPick", (0.85, 0.55, 0.10), rough=0.3), bevel=0.0005, rot=(-78, 0, 20))  # plastic token
 
 
 # === END ===
