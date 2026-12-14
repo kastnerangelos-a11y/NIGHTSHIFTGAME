@@ -1,0 +1,51 @@
+{
+ "id": "office_desk_lamp",
+ "name": "Articulated desk lamp with weighted base",
+ "category": "office",
+ "dims": [
+  0.17000000178813934,
+  0.48057176172733307,
+  0.4475182294845581
+ ],
+ "lo": [
+  -0.08500000089406967,
+  -0.25962504744529724,
+  0.0
+ ],
+ "hi": [
+  0.08500000089406967,
+  0.22094671428203583,
+  0.4475182294845581
+ ],
+ "tris": 1770,
+ "lod1": 0,
+ "materials": [
+  "Chrome",
+  "LightWarm",
+  "PaintBlack",
+  "PlasticDark",
+  "PlasticRed",
+  "Rubber",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.019339166581630707,
+    0.22375911474227905
+   ],
+   "size": [
+    0.17000000178813934,
+    0.48057176172733307,
+    0.4475182294845581
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "switch on/off (emissive bulb inside the shade; place a spot light at (0, -0.20, 0.36) pointing down)",
+ "collider": "box"
+}

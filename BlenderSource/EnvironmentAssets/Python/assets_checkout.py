@@ -778,7 +778,7 @@ def cashier_stool():
     T.collider((0, 0.235, 0.90), (0.38, 0.08, 0.28))
 
 
-@asset("desk_phone", "checkout", "Desk telephone with handset, coiled cord and keypad", dims=(0.27, 0.27, 0.10), tol=0.2, collider="box", budget=7000,
+@asset("counter_phone", "checkout", "Desk telephone with handset, coiled cord and keypad", dims=(0.27, 0.27, 0.10), tol=0.2, collider="box", budget=7000,
        interact="handset lifts (part handset); used for story calls", notes="faces -Y (the cashier turns it as needed)")
 def desk_phone():
     body = M.plastic("CheckoutPhoneGrey", (0.16, 0.165, 0.175))
@@ -980,7 +980,7 @@ def key(at, tag, rz=0.0, part="main"):
     T.move(T.since(mk), by=at)
 
 
-@asset("key_hook_board", "checkout", "Key board with tagged keys on hooks", dims=(0.36, 0.03, 0.22), tol=0.15, wall=True, collider="none", budget=6000,
+@asset("shop_key_board", "checkout", "Key board with tagged keys on hooks", dims=(0.36, 0.03, 0.22), tol=0.15, wall=True, collider="none", budget=6000,
        interact="take / return a key (WC, store room, pumps, car wash, office, yard gate)", notes="z = 0 is the bottom edge; mount at 1.4 m on the staff side",
        story="the yard-gate hook is empty")
 def key_hook_board():

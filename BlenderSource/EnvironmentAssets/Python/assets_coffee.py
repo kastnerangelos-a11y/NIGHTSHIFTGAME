@@ -454,7 +454,7 @@ def hot_water_urn():
 
 # ================================================================================================ hot food
 
-@asset("microwave_oven", "coffee", "Microwave oven with glass turntable", dims=(0.48, 0.40, 0.285), tol=0.1, collider="box", budget=6000, maxmats=14,
+@asset("coffee_microwave", "coffee", "Microwave oven with glass turntable", dims=(0.48, 0.40, 0.285), tol=0.1, collider="box", budget=6000, maxmats=14,
        interact="door opens (part door, hinge on the left, 100 deg); heats a snack", notes="for customers' sandwiches; stands on the coffee counter")
 def microwave_oven():
     steel, black, liner = M("SteelBrushed"), M("PlasticBlack"), M("EnamelWhite")

@@ -33,6 +33,14 @@ namespace NightShift.EditorTools
             {
                 EditorSceneManager.OpenScene(scene, OpenSceneMode.Single);
                 Physics.SyncTransforms();
+                // the navmesh is loaded at runtime by NavMeshHolder: load it the same way here
+                NavMesh.RemoveAllNavMeshData();
+                foreach (var holder in Object.FindObjectsByType<NavMeshHolder>(FindObjectsSortMode.None))
+                {
+                    var arr = new SerializedObject(holder).FindProperty("data");
+                    for (int i = 0; i < arr.arraySize; i++)
+                        if (arr.GetArrayElementAtIndex(i).objectReferenceValue is NavMeshData d) NavMesh.AddNavMeshData(d);
+                }
                 problems += CheckScene(Path.GetFileNameWithoutExtension(scene), sb);
             }
             string outPath = Path.GetFullPath(Path.Combine(Application.dataPath, "../BlenderSource/EnvironmentAssets/Documentation/PLACEMENT_REPORT.md"));
@@ -41,6 +49,15 @@ namespace NightShift.EditorTools
         }
 
         static bool Own(Collider c, Transform root) => c.transform == root || c.transform.IsChildOf(root);
+
+        /// <summary>Contact with the container an object was put in on purpose (EnvInside) does not count.</summary>
+        static bool Expected(Collider other, Transform root)
+        {
+            var ins = root.GetComponent<EnvInside>();
+            if (ins != null && ins.container != null && Own(other, ins.container)) return true;
+            var oi = other.GetComponentInParent<EnvInside>();
+            return oi != null && oi.container != null && Own(other, oi.transform) && root == oi.container;
+        }
 
         static int CheckScene(string name, StringBuilder sb)
         {
@@ -72,6 +89,8 @@ namespace NightShift.EditorTools
                         var origin = new Vector3(b.center.x + o.x, b.min.y + 0.06f, b.center.z + o.z);
                         foreach (var h in Physics.RaycastAll(origin, Vector3.down, 1.5f, ~0, QueryTriggerInteraction.Ignore))
                             if (!Own(h.collider, p.transform)) best = Mathf.Min(best, h.distance - 0.06f);
+                        // standing inside a container (e.g. fridge shelf): the ray starts inside its collider
+                        if (p.GetComponent<EnvInside>() != null) best = Mathf.Min(best, 0f);
                     }
                     if (best > FloatTolerance) floating.Add($"{where}: {(best > 1.4f ? "nothing within 1.4 m" : $"{best * 100:0.0} cm of air")} below");
                 }
@@ -83,7 +102,7 @@ namespace NightShift.EditorTools
                     if (c is MeshCollider mc && !mc.convex) continue;
                     foreach (var other in Physics.OverlapBox(c.bounds.center, c.bounds.extents, Quaternion.identity, ~0, QueryTriggerInteraction.Ignore))
                     {
-                        if (Own(other, p.transform) || other is TerrainCollider) continue;
+                        if (Own(other, p.transform) || other is TerrainCollider || Expected(other, p.transform)) continue;
                         if (other is MeshCollider om && !om.convex && c is MeshCollider) continue;
                         if (Physics.ComputePenetration(c, c.transform.position, c.transform.rotation, other, other.transform.position, other.transform.rotation, out _, out float d) && d > worst)
                         { worst = d; with = other; }

@@ -21,7 +21,9 @@
  "lod1": 1560,
  "materials": [
   "Atlas_Drinks0",
+  "Atlas_Drinks1",
   "Atlas_Food1",
+  "Atlas_Food2",
   "Atlas_Office0",
   "EnamelWhite",
   "GlassClear",

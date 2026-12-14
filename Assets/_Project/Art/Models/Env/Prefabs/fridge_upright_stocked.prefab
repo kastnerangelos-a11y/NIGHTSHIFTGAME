@@ -296,7 +296,7 @@ MeshRenderer:
   - {fileID: 2100000, guid: f7236b3f089945047ae827da1b736b75, type: 2}
   - {fileID: 2100000, guid: a77836780d8fa4b48907673ac385e432, type: 2}
   - {fileID: 2100000, guid: 33cae363bd268bd4dafc2825cd7c7c22, type: 2}
-  - {fileID: 2100000, guid: 35e4702202359f842aad80f03437bcb6, type: 2}
+  - {fileID: 2100000, guid: 45cb4f5c6d87e3a4eb6fb1ccbdab449e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -393,7 +393,7 @@ MeshRenderer:
   - {fileID: 2100000, guid: f7236b3f089945047ae827da1b736b75, type: 2}
   - {fileID: 2100000, guid: a77836780d8fa4b48907673ac385e432, type: 2}
   - {fileID: 2100000, guid: 33cae363bd268bd4dafc2825cd7c7c22, type: 2}
-  - {fileID: 2100000, guid: 35e4702202359f842aad80f03437bcb6, type: 2}
+  - {fileID: 2100000, guid: 45cb4f5c6d87e3a4eb6fb1ccbdab449e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -506,7 +506,7 @@ LODGroup:
     renderers:
     - renderer: {fileID: 2786117908231327510}
     - renderer: {fileID: 453935100856233607}
-  - screenRelativeHeight: 0.012
+  - screenRelativeHeight: 0.006
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 4736147251872029563}

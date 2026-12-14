@@ -65,6 +65,9 @@ namespace NightShift.EditorTools
         public int FillRow(IList<string> ids, Vector3 a, Vector3 along, Vector3 back, float length, float depth, System.Random rng,
             int maxDeep = 3, float holeChance = 0.06f, int minFacings = 2, int maxFacings = 4, float clearHeight = 10f)
         {
+            // two rows deep: the front row plus the one you see through gaps. Deeper rows cost ~half the shop's
+            // triangles and are hidden behind the front (measured: gondolas 0.94M tris at 3 deep).
+            maxDeep = Mathf.Min(maxDeep, 2);
             var usable = ids.Where(i => Has(i) && Size(i).y <= clearHeight).ToList();
             if (usable.Count == 0) return 0;
             float yaw = Mathf.Atan2(-back.x, -back.z) * Mathf.Rad2Deg;

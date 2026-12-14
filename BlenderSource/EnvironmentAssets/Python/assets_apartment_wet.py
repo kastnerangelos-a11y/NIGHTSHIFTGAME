@@ -522,7 +522,7 @@ def extractor_hood():
 # ================================================================================================ fridge
 
 @asset("fridge_freezer_flat", "apt_kitchen", "Fridge with freezer compartment (old, white), magnets, menu and shopping list on the door",
-       dims=(0.55, 0.625, 1.45), collider="box", budget=30000, maxmats=24,
+       dims=(0.55, 0.625, 1.45), collider="box", budget=30000, maxmats=28,
        interact="fridge door (part door, +110 deg, hinge on the right edge), freezer door (part door_freezer, +110 deg); food sits on the shelves",
        notes="shelf tops: floor 0.192, glass shelves 0.453 / 0.663 / 0.863, freezer floor 1.102. Interior light: top right at (0.20, 0.0, 1.03). "
              "Door racks at z = 0.25, 0.56, 0.84 (inside of the door)")

@@ -1,0 +1,83 @@
+{
+ "id": "coffee_microwave",
+ "name": "Microwave oven with glass turntable",
+ "category": "coffee",
+ "dims": [
+  0.48319531977176666,
+  0.41879332065582275,
+  0.2850000262260437
+ ],
+ "lo": [
+  -0.24000000953674316,
+  -0.2199999988079071,
+  0.0
+ ],
+ "hi": [
+  0.2431953102350235,
+  0.19879332184791565,
+  0.2850000262260437
+ ],
+ "tris": 5294,
+ "lod1": 1904,
+ "materials": [
+  "Atlas_Coffee0",
+  "Chrome",
+  "EnamelWhite",
+  "GlassClear",
+  "GlassDark",
+  "LightWarm",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticLight",
+  "Rubber",
+  "SteelBrushed"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0015976577997207642,
+    -0.0001033395528793335,
+    0.14250001311302185
+   ],
+   "size": [
+    0.48319530487060547,
+    0.39779332280158997,
+    0.2850000262260437
+   ]
+  },
+  {
+   "part": "door",
+   "center": [
+    -0.06000000238418579,
+    -0.19499999284744263,
+    0.14800000935792923
+   ],
+   "size": [
+    0.36000001430511475,
+    0.050000011920928955,
+    0.2620000094175339
+   ]
+  }
+ ],
+ "parts": {
+  "door": {
+   "pivot": [
+    -0.238,
+    -0.17,
+    0.0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -100,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "door opens (part door, hinge on the left, 100 deg); heats a snack",
+ "collider": "box"
+}

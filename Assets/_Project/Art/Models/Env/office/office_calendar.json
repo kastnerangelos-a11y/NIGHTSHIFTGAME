@@ -1,0 +1,35 @@
+{
+ "id": "office_calendar",
+ "name": "Wall calendar (December) with a mountain photo",
+ "category": "office",
+ "dims": [
+  0.30000001192092896,
+  0.011385640129446983,
+  0.4650000035762787
+ ],
+ "lo": [
+  -0.15000000596046448,
+  -0.010692819952964783,
+  0.0
+ ],
+ "hi": [
+  0.15000000596046448,
+  0.0006928201764822006,
+  0.4650000035762787
+ ],
+ "tris": 1012,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Office0",
+  "Chrome",
+  "Paper",
+  "PlasticWhite",
+  "SteelDark"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

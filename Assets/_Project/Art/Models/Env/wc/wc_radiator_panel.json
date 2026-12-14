@@ -1,0 +1,77 @@
+{
+ "id": "wc_radiator_panel",
+ "name": "Panel radiator with thermostatic valve",
+ "category": "wc",
+ "dims": [
+  0.8599999845027924,
+  0.13500000536441803,
+  0.590999960899353
+ ],
+ "lo": [
+  -0.4039999842643738,
+  -0.13500000536441803,
+  0.0
+ ],
+ "hi": [
+  0.4560000002384186,
+  0.0,
+  0.590999960899353
+ ],
+ "tris": 6564,
+ "lod1": 2362,
+ "materials": [
+  "Chrome",
+  "EnamelWhite",
+  "PaintWhite",
+  "PlasticLight",
+  "PlasticWhite"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.020500004291534424,
+    -0.05174999684095383,
+    0.2954999804496765
+   ],
+   "size": [
+    0.8489999771118164,
+    0.10349999368190765,
+    0.590999960899353
+   ]
+  },
+  {
+   "part": "valve",
+   "center": [
+    0.431999996304512,
+    -0.10999999940395355,
+    0.5199999809265137
+   ],
+   "size": [
+    0.04800000786781311,
+    0.050000011920928955,
+    0.04799997806549072
+   ]
+  }
+ ],
+ "parts": {
+  "valve": {
+   "pivot": [
+    0.432,
+    -0.07,
+    0.52
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": 120,
+   "slide": null
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "thermostat head turns (part valve, about X)",
+ "collider": "box"
+}

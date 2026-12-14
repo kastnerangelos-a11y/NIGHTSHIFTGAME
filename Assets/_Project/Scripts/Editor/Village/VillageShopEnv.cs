@@ -48,6 +48,11 @@ namespace NightShift.EditorTools.Village
         {
             var mesh = st.ToMesh(name, out var mats);
             if (mesh == null) return null;
+            // only the channels the product materials use (no lightmap UVs: the stock is lit by probes); compressed on disk
+            mesh.uv2 = null; mesh.colors32 = null;
+            MeshUtility.SetMeshCompression(mesh, ModelImporterMeshCompression.High);
+            MeshUtility.Optimize(mesh);
+            Debug.Log($"[Night Shift] Stock mesh {name}: {mesh.vertexCount} verts, {mesh.triangles.Length / 3} tris, {mats.Length} materials");
             AssetDatabase.CreateAsset(mesh, $"{ModelDir}/{name}.asset");
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);

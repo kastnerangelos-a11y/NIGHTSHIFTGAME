@@ -393,7 +393,7 @@ def chair_stacking():
 
 # ================================================================================================ desk things
 
-@asset("desk_lamp", "office", "Articulated desk lamp with weighted base", dims=(0.17, 0.44, 0.47), tol=0.12, collider="box", budget=5000,
+@asset("office_desk_lamp", "office", "Articulated desk lamp with weighted base", dims=(0.17, 0.44, 0.47), tol=0.12, collider="box", budget=5000,
        interact="switch on/off (emissive bulb inside the shade; place a spot light at (0, -0.20, 0.36) pointing down)")
 def desk_lamp():
     blk, chrome = M("PaintBlack"), M("Chrome")
@@ -959,7 +959,7 @@ def first_aid_cabinet():
         T.cyl(0.005, 0.045, (-0.159, -0.116, z), M("Chrome"), seg=8, bevel=0.001, part=p)
 
 
-@asset("fuse_box", "office", "Electrical distribution board with breakers behind a smoked door", dims=(0.42, 0.125, 0.62), tol=0.1, wall=True, collider="box", budget=9000,
+@asset("office_fuse_box", "office", "Electrical distribution board with breakers behind a smoked door", dims=(0.42, 0.125, 0.62), tol=0.1, wall=True, collider="box", budget=9000,
        interact="door opens on the right hinge (part door, 120 deg); breakers are levers (story: power cut)",
        notes="z = 0 is the bottom edge of the box (conduits rise above), mount at 1.20 m")
 def fuse_box():
@@ -1045,7 +1045,7 @@ def whiteboard():
     sheet_wall("off_printout", 0.148, 0.21, (0.45, -0.0135, 0.21), roll=2)
 
 
-@asset("calendar_wall", "office", "Wall calendar (December) with a mountain photo", dims=(0.30, 0.012, 0.465), tol=0.15, wall=True, collider="none", budget=1500,
+@asset("office_calendar", "office", "Wall calendar (December) with a mountain photo", dims=(0.30, 0.012, 0.465), tol=0.15, wall=True, collider="none", budget=1500,
        notes="z = 0 is the bottom edge, mount at 1.30 m; the 8th is circled")
 def calendar_wall():
     T.box((0.30, 0.004, 0.45), (0, -0.002, 0.225), M("Paper"), bevel=0.0005)
@@ -1145,7 +1145,7 @@ def network_router_switch():
     T.tube([(0.02, 0.09, 0.062), (0.05, 0.105, 0.03), (0.10, 0.10, 0.005)], 0.003, (0, 0, 0), M("Rubber"), seg=5)
 
 
-@asset("fridge_mini", "office", "Staff mini fridge with a pink post-it", dims=(0.48, 0.54, 0.845), tol=0.08, collider="box", budget=6000,
+@asset("fridge_mini", "office", "Staff mini fridge with a pink post-it", dims=(0.48, 0.54, 0.845), tol=0.08, collider="box", budget=6000, maxmats=16,
        interact="door opens on the right hinge (part door, 110 deg); shelves with staff food inside",
        notes="the top is a worktop for kettle_mug_set / microwave_staff")
 def fridge_mini():

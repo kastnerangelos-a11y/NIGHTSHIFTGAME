@@ -19,6 +19,8 @@ namespace NightShift.Shift
         [SerializeField] private TextMesh staffScreen;
         [SerializeField] private TextMesh customerScreen;
         [SerializeField] private Transform drawer;
+        [Tooltip("How far and where the drawer moves when it opens (its parent's local space).")]
+        [SerializeField] private Vector3 drawerSlide = new Vector3(0, 0, -0.28f);
 
         public Customer Current { get; private set; }
         public bool Busy => Current != null;
@@ -104,7 +106,7 @@ namespace NightShift.Shift
         private IEnumerator Drawer()
         {
             var closed = drawer.localPosition;
-            var open = closed + new Vector3(0, 0, -0.28f);
+            var open = closed + drawerSlide;
             for (float t = 0; t < 0.15f; t += Time.deltaTime) { drawer.localPosition = Vector3.Lerp(closed, open, t / 0.15f); yield return null; }
             yield return new WaitForSeconds(2.2f);
             for (float t = 0; t < 0.3f; t += Time.deltaTime) { drawer.localPosition = Vector3.Lerp(open, closed, t / 0.3f); yield return null; }

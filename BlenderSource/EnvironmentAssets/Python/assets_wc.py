@@ -226,7 +226,7 @@ def _roll(at, axis='x', r=0.055, w=0.098, part="main", core=True):
                 part=part, name="core")
 
 
-@asset("toilet_roll_holder", "wc", "Toilet roll holder with cover flap and roll", dims=(0.15, 0.13, 0.17), tol=0.12, wall=True, collider="box", budget=2500,
+@asset("wc_toilet_roll_holder", "wc", "Toilet roll holder with cover flap and roll", dims=(0.15, 0.13, 0.17), tol=0.12, wall=True, collider="box", budget=2500,
        notes="z = 0 is the end of the hanging sheet; mount with z0 = 0.62 m beside the toilet")
 def toilet_roll_holder():
     chrome = M("Chrome")
@@ -281,7 +281,7 @@ def sanitary_bin():
     T.box((0.02, 0.04, 0.01), (0, -0.125, 0.012), M("SteelDark"), bevel=0.002)
 
 
-@asset("pedal_bin", "wc", "Round pedal bin, brushed steel, with liner", dims=(0.27, 0.32, 0.37), tol=0.1, collider="box", budget=4000,
+@asset("wc_pedal_bin", "wc", "Round pedal bin, brushed steel, with liner", dims=(0.27, 0.32, 0.37), tol=0.1, collider="box", budget=4000,
        interact="lid opens (part lid, hinge at the back about X, 70 deg)", notes="pedal towards -Y; replaces the WCBin lathe")
 def pedal_bin():
     steel = M("SteelBrushed")
@@ -381,7 +381,7 @@ def wc_notice_sign():
 
 # ================================================================================================ heating, air, small fittings
 
-@asset("radiator_panel", "wc", "Panel radiator with thermostatic valve", dims=(0.86, 0.135, 0.60), tol=0.08, wall=True, collider="box", budget=8000,
+@asset("wc_radiator_panel", "wc", "Panel radiator with thermostatic valve", dims=(0.86, 0.135, 0.60), tol=0.08, wall=True, collider="box", budget=8000,
        interact="thermostat head turns (part valve, about X)", notes="z = 0 is the bottom edge of the panel; mount 0.15 m above the floor; valve on the right")
 def radiator_panel():
     white = M("EnamelWhite")

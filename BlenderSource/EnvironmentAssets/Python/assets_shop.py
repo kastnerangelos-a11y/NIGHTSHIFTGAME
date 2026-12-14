@@ -1108,7 +1108,7 @@ def smoke_detector():
     T.cyl(0.0025, 0.003, (0.026, 0, -0.0475), M("LedRed"), seg=8, bevel=0)
 
 
-@asset("wall_clock", "shop", "Round wall clock, black rim, quartz", dims=(0.314, 0.043, 0.314), tol=0.08, wall=True, collider="none", budget=3000,
+@asset("shop_wall_clock", "shop", "Round wall clock, black rim, quartz", dims=(0.314, 0.043, 0.314), tol=0.08, wall=True, collider="none", budget=3000,
        interact="hands are parts (hand_h, hand_m, hand_s turn about Y through the centre, clockwise positive); modelled at 11:47",
        notes="z = 0 is the lower edge of the rim: mount about 2.2 m above the floor")
 def wall_clock():
