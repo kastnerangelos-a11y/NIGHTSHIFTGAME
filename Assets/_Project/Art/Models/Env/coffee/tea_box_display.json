@@ -1,0 +1,47 @@
+{
+ "id": "tea_box_display",
+ "name": "Wooden tea display with boxes of herbal tea",
+ "category": "coffee",
+ "dims": [
+  0.4399999976158142,
+  0.20000000298023224,
+  0.30000001192092896
+ ],
+ "lo": [
+  -0.2199999988079071,
+  -0.10000000149011612,
+  0.0
+ ],
+ "hi": [
+  0.2199999988079071,
+  0.10000000149011612,
+  0.30000001192092896
+ ],
+ "tris": 1122,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Coffee0",
+  "Atlas_Food2",
+  "WoodOak"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.15000000596046448
+   ],
+   "size": [
+    0.4399999976158142,
+    0.20000000298023224,
+    0.30000001192092896
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "take a tea box / tea bag",
+ "collider": "box"
+}

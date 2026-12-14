@@ -1,0 +1,45 @@
+{
+ "id": "prod_icecoffee_cup",
+ "name": "Kafi Chalt cappuccino, chilled cup with dome lid and straw",
+ "category": "beverages",
+ "dims": [
+  0.08699999749660492,
+  0.08699999749660492,
+  0.16971006989479065
+ ],
+ "lo": [
+  -0.04349999874830246,
+  -0.04349999874830246,
+  0.0
+ ],
+ "hi": [
+  0.04349999874830246,
+  0.04349999874830246,
+  0.16971006989479065
+ ],
+ "tris": 472,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Drinks1"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.08485503494739532
+   ],
+   "size": [
+    0.08699999749660492,
+    0.08699999749660492,
+    0.16971006989479065
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "pick up / scan / restock",
+ "collider": "box"
+}

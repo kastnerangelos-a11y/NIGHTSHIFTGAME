@@ -1,0 +1,33 @@
+{
+ "id": "doormat_text",
+ "name": "Coir doormat with rubber edge, printed GR\u00dcEZI",
+ "category": "apt_entrance",
+ "dims": [
+  0.6000000238418579,
+  0.4000000059604645,
+  0.015800006687641144
+ ],
+ "lo": [
+  -0.30000001192092896,
+  -0.20000000298023224,
+  0.0
+ ],
+ "hi": [
+  0.30000001192092896,
+  0.20000000298023224,
+  0.015800006687641144
+ ],
+ "tris": 1010,
+ "lod1": 0,
+ "materials": [
+  "Atlas_AptRooms0",
+  "Carpet",
+  "Rubber"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

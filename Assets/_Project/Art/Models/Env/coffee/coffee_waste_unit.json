@@ -1,0 +1,110 @@
+{
+ "id": "coffee_waste_unit",
+ "name": "Waste unit for the coffee corner: push flap, cup hole in the top, service door",
+ "category": "coffee",
+ "dims": [
+  0.5199999809265137,
+  0.6399999856948853,
+  0.9459702372550964
+ ],
+ "lo": [
+  -0.25999999046325684,
+  -0.32999998331069946,
+  0.0
+ ],
+ "hi": [
+  0.25999999046325684,
+  0.3100000023841858,
+  0.9459702372550964
+ ],
+ "tris": 3898,
+ "lod1": 1948,
+ "materials": [
+  "Aluminium",
+  "Atlas_Coffee0",
+  "Chrome",
+  "CoffeeBinBag",
+  "CoffeeCabinetBrown",
+  "LaminateBeech",
+  "LaminateGrey",
+  "PlasticBlack",
+  "PlasticGrey",
+  "SteelBrushed",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.009999990463256836,
+    0.4729851186275482
+   ],
+   "size": [
+    0.5199999809265137,
+    0.6399999856948853,
+    0.9459702372550964
+   ]
+  },
+  {
+   "part": "flap",
+   "center": [
+    0.0,
+    -0.2919999957084656,
+    0.7129999697208405
+   ],
+   "size": [
+    0.3179999887943268,
+    0.01,
+    0.18000000715255737
+   ]
+  },
+  {
+   "part": "door",
+   "center": [
+    0.0,
+    -0.3010000139474869,
+    0.3449999913573265
+   ],
+   "size": [
+    0.5,
+    0.042000025510787964,
+    0.4699999839067459
+   ]
+  }
+ ],
+ "parts": {
+  "flap": {
+   "pivot": [
+    0,
+    -0.292,
+    0.798
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "angle": 45,
+   "slide": null
+  },
+  "door": {
+   "pivot": [
+    -0.25,
+    -0.28,
+    0.0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -100,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "flap swings in (part flap, 45 deg); service door opens (part door, hinge on the left, 100 deg) to change the bag (task: empty bins)",
+ "collider": "box"
+}

@@ -1,0 +1,80 @@
+{
+ "id": "aircon_wall_unit",
+ "name": "Air-conditioning wall unit (split indoor unit) with outlet flap and pipe trunking",
+ "category": "shop",
+ "dims": [
+  0.8629999756813049,
+  0.20350002124365574,
+  0.5538080707192421
+ ],
+ "lo": [
+  -0.43149998784065247,
+  -0.20350000262260437,
+  -0.003808058798313141
+ ],
+ "hi": [
+  0.43149998784065247,
+  1.8621051367517794e-08,
+  0.550000011920929
+ ],
+ "tris": 1190,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Shop1",
+  "LedAmber",
+  "LedGreen",
+  "PlasticBlack",
+  "PlasticGlossWhite",
+  "PlasticLight",
+  "PlasticWhite",
+  "ScreenOff"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.1017499920007765,
+    0.2737091835588217
+   ],
+   "size": [
+    0.8629999756813049,
+    0.20350002124365574,
+    0.5525816567242146
+   ]
+  },
+  {
+   "part": "flap",
+   "center": [
+    0.0,
+    -0.16599999368190765,
+    0.01250000111758709
+   ],
+   "size": [
+    0.75,
+    0.0425715446472168,
+    0.03261611983180046
+   ]
+  }
+ ],
+ "parts": {
+  "flap": {
+   "pivot": [
+    0,
+    -0.185,
+    0.04
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "angle": 40,
+   "slide": null
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "outlet flap tilts (part flap, about X, 40 deg)",
+ "collider": "box"
+}

@@ -1,0 +1,48 @@
+{
+ "id": "lid_dispenser",
+ "name": "Lid organiser with three stacks of cup lids and a straw bin",
+ "category": "coffee",
+ "dims": [
+  0.36000001430511475,
+  0.12550000101327896,
+  0.1579979509115219
+ ],
+ "lo": [
+  -0.18000000715255737,
+  -0.0625,
+  0.0
+ ],
+ "hi": [
+  0.18000000715255737,
+  0.06300000101327896,
+  0.1579979509115219
+ ],
+ "tris": 5104,
+ "lod1": 1836,
+ "materials": [
+  "Atlas_Coffee0",
+  "Chrome",
+  "PlasticBlack",
+  "WoodPine"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0002500005066394806,
+    0.07899897545576096
+   ],
+   "size": [
+    0.36000001430511475,
+    0.12550000101327896,
+    0.1579979509115219
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "take a lid for the cup",
+ "collider": "box"
+}

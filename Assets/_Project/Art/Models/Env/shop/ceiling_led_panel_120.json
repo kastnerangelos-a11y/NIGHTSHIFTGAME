@@ -1,0 +1,33 @@
+{
+ "id": "ceiling_led_panel_120",
+ "name": "Ceiling LED light panel 1.2 x 0.6 m, surface mounted",
+ "category": "shop",
+ "dims": [
+  1.2400000095367432,
+  0.6200000047683716,
+  0.046500010415911674
+ ],
+ "lo": [
+  -0.6200000047683716,
+  -0.3100000023841858,
+  -0.04649999737739563
+ ],
+ "hi": [
+  0.6200000047683716,
+  0.3100000023841858,
+  1.30385160446167e-08
+ ],
+ "tris": 1124,
+ "lod1": 0,
+ "materials": [
+  "Chrome",
+  "LightCool",
+  "PaintWhite"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": true,
+ "interact": "",
+ "collider": "none"
+}

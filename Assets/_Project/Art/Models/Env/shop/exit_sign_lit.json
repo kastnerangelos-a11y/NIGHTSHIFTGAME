@@ -1,0 +1,36 @@
+{
+ "id": "exit_sign_lit",
+ "name": "Illuminated emergency exit sign, ceiling mounted, double sided",
+ "category": "shop",
+ "dims": [
+  0.42399999499320984,
+  0.05250001512467861,
+  0.28200000524520874
+ ],
+ "lo": [
+  -0.20999999344348907,
+  -0.026999998837709427,
+  -0.28200000524520874
+ ],
+ "hi": [
+  0.21400000154972076,
+  0.025500016286969185,
+  0.0
+ ],
+ "tris": 664,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Shop1Glow",
+  "Chrome",
+  "LedGreen",
+  "LightCool",
+  "PlasticDark",
+  "PlasticWhite"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": true,
+ "interact": "",
+ "collider": "none"
+}

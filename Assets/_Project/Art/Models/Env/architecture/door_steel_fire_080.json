@@ -1,0 +1,108 @@
+{
+ "id": "door_steel_fire_080",
+ "name": "Steel fire door 0.80 x 2.10 m",
+ "category": "architecture",
+ "dims": [
+  0.9200000166893005,
+  0.24799863249063492,
+  2.1600000858306885
+ ],
+ "lo": [
+  -0.46000000834465027,
+  -0.14999863505363464,
+  0.0
+ ],
+ "hi": [
+  0.46000000834465027,
+  0.09799999743700027,
+  2.1600000858306885
+ ],
+ "tris": 4074,
+ "lod1": 2036,
+ "materials": [
+  "Aluminium",
+  "ArchSteelDoor",
+  "ArchSteelFrame",
+  "Atlas_Arch0",
+  "Brass",
+  "Chrome",
+  "PaintWhite",
+  "Rubber",
+  "SteelBrushed",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    -0.42250000000000004,
+    0,
+    1.05
+   ],
+   "size": [
+    0.045,
+    0.18,
+    2.1
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0.42250000000000004,
+    0,
+    1.05
+   ],
+   "size": [
+    0.045,
+    0.18,
+    2.1
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    2.1225
+   ],
+   "size": [
+    0.89,
+    0.18,
+    0.045
+   ]
+  },
+  {
+   "part": "leaf",
+   "center": [
+    -0.0054807960987091064,
+    -0.04846525192260742,
+    1.0509999990463257
+   ],
+   "size": [
+    0.8059616684913635,
+    0.20306676626205444,
+    2.0880000591278076
+   ]
+  }
+ ],
+ "parts": {
+  "leaf": {
+   "pivot": [
+    -0.398,
+    -0.09,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -100,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "leaf swings 100 deg (part leaf)",
+ "collider": "compound"
+}

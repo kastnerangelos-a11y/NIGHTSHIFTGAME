@@ -1,0 +1,50 @@
+{
+ "id": "radiator_panel_140",
+ "name": "Panel radiator 1.4 m (under the flat's window)",
+ "category": "architecture",
+ "dims": [
+  1.5624985694885254,
+  0.10749999433755875,
+  0.6259999871253967
+ ],
+ "lo": [
+  -0.7494986057281494,
+  -0.10749999433755875,
+  0.0
+ ],
+ "hi": [
+  0.812999963760376,
+  0.0,
+  0.6259999871253967
+ ],
+ "tris": 7872,
+ "lod1": 2832,
+ "materials": [
+  "ArchPipeWhite",
+  "ArchRadiatorFins",
+  "Chrome",
+  "EnamelWhite",
+  "PlasticWhite",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.03175067901611328,
+    -0.05374999716877937,
+    0.31299999356269836
+   ],
+   "size": [
+    1.5624985694885254,
+    0.10749999433755875,
+    0.6259999871253967
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

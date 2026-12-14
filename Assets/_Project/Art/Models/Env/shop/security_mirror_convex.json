@@ -1,0 +1,34 @@
+{
+ "id": "security_mirror_convex",
+ "name": "Convex security mirror on a ceiling arm",
+ "category": "shop",
+ "dims": [
+  0.45721691846847534,
+  0.1723608821630478,
+  0.4751916527748108
+ ],
+ "lo": [
+  -0.22860845923423767,
+  -0.11777722090482712,
+  -0.4751916527748108
+ ],
+ "hi": [
+  0.22860845923423767,
+  0.05458366125822067,
+  0.0
+ ],
+ "tris": 1400,
+ "lod1": 0,
+ "materials": [
+  "Chrome",
+  "PlasticBlack",
+  "Rubber",
+  "SteelDark"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": true,
+ "interact": "",
+ "collider": "none"
+}

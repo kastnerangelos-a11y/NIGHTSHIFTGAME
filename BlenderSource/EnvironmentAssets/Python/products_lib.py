@@ -1322,7 +1322,7 @@ SHAPES["lolly"] = (_wrapfn(lambda c, side=0.3, **kw: _flowwrap(c, 0.17, 0.056, 0
 
 
 @shape("tub500", (0.118, 0.118, 0.092))
-def _tub(c, lidc=(0.93, 0.93, 0.92), **kw):
+def _tub(c, lidc="white", **kw):
     """Ice-cream tub: tapered printed cup, snap-on lid with a rim and a tamper tab."""
     r0, r1, hb, h = 0.047, 0.0555, 0.078, 0.092
     c.lathe([(0, 0.004), (r0 * 0.85, 0.004), (r0 * 0.9, 0.0), (r0, 0.0), (r1, hb), (0, hb)], "white", [(0.0, hb, c.r)])
@@ -1334,7 +1334,7 @@ def _tub(c, lidc=(0.93, 0.93, 0.92), **kw):
 
 
 @shape("cone_wrap", (0.175, 0.064, 0.064))
-def _cone(c, lidc=(0.93, 0.93, 0.92), **kw):
+def _cone(c, lidc="white", **kw):
     """Ice-cream cone in its printed paper sleeve with a round card lid, lying on its side (tip to the left)."""
     L, r = 0.175, 0.032
     prof = [(0, 0), (0.004, 0.002), (r - 0.001, L - 0.022), (r, L - 0.020), (r, L - 0.006), (r - 0.002, L - 0.004), (r * 0.5, L), (0, L)]
@@ -1361,7 +1361,6 @@ def _bread(c, side=0.25, **kw):
     if c.hero:
         for k in range(3):       # scoring
             c.box((0.008, 0.07, 0.004), (0.072 + k * 0.022, 0, 0.0985 - k * 0.0035 - (0.006 if k == 2 else 0)), "crumb", bevel=0.0015, rot=(0, 8 + k * 8, 22))
-        c.paint(T.torus(0.058, 0.0022, (0.056, 0, 0.056), c.m, seg=14, rseg=4, rot=(0, 90, 0), part=c.part), "kraft")   # rolled bag mouth
 
 
 def _crescent(c, R, a0, a1, radii, col, n=5, seg=8, z=None, flat=0.8):
@@ -1389,7 +1388,7 @@ def _roll(c, **kw):
     mk = T.mark()
     for sx in (-1, 1):
         ob = c.lathe([(0, 0), (0.022, 0), (0.030, 0.005), (0.033, 0.018), (0.030, 0.036), (0.020, 0.050), (0.008, 0.057), (0, 0.058)], "crust",
-                     at=(sx * 0.016, sx * 0.006, 0), seg=12 if c.hero else 7, scale=(1.0, 1.32, 1.0), rot=(0, 0, sx * 14))
+                     at=(sx * 0.016, sx * 0.006, 0), seg=18 if c.hero else 7, scale=(1.0, 1.32, 1.0), rot=(0, 0, sx * 14))
         c.proj(ob, c.r, None, "crust", axis="z", thr=-0.3, ext=((-0.05, -0.048, 0), (0.05, 0.048, 0.058)))
     if c.hero:
         c.box((0.010, 0.066, 0.016), (0, 0, 0.040), "crumb", bevel=0.004, rot=(0, 0, 10))      # torn seam between the halves
@@ -1419,7 +1418,7 @@ def _apple(c, **kw):
     r = 0.038
     prof = [(0, 0.007), (r * 0.25, 0.003), (r * 0.5, 0.0), (r * 0.78, 0.006), (r * 0.95, 0.022), (r, 0.038), (r * 0.95, 0.052), (r * 0.78, 0.063),
             (r * 0.5, 0.068), (r * 0.25, 0.066), (r * 0.08, 0.060), (0, 0.059)]
-    c.lathe(prof if c.hero else prof[::2] + [prof[-1]], "red", [(-1, 1, c.r)], scale=(1, 1, 1))
+    c.lathe(prof if c.hero else prof[::2] + [prof[-1]], "red", [(0.0, 0.07, c.r)])
     c.tube([(0, 0, 0.058), (0.001, 0, 0.066), (0.004, 0.001, 0.074)], 0.0012, "stem", seg=5, smooth=2)
 
 
@@ -1555,7 +1554,7 @@ def _paper_bag(c, side=0.6, body=(0.93, 0.91, 0.85), **kw):
 
 
 @shape("squeeze", (0.066, 0.05, 0.205))
-def _squeeze(c, liquid=(0.72, 0.07, 0.05), cap=(0.93, 0.93, 0.92), **kw):
+def _squeeze(c, liquid="red", cap="white", **kw):
     """Squeeze bottle (ketchup): oval body, shoulders, wide flip cap it can stand on."""
     r, h = 0.033, 0.205
     prof = [(0, 0.004), (r * 0.6, 0.003), (r * 0.88, 0.0), (r, 0.006), (r, 0.11), (r * 0.97, 0.135), (r * 0.80, 0.158), (r * 0.62, 0.170), (0.0205, 0.174),
@@ -1569,7 +1568,7 @@ def _squeeze(c, liquid=(0.72, 0.07, 0.05), cap=(0.93, 0.93, 0.92), **kw):
 
 
 @shape("tube", (0.05, 0.036, 0.168))
-def _tube(c, side=0.25, cap=(0.93, 0.93, 0.92), **kw):
+def _tube(c, side=0.25, cap="white", **kw):
     """Aluminium tube (mustard, mayonnaise) standing on its cap, crimped flat at the top."""
     f, b, s = parts_of(c.lid, side)
     c.lathe([(0, 0), (0.0135, 0), (0.0145, 0.0015), (0.0145, 0.020), (0.013, 0.022), (0.0075, 0.022), (0.0075, 0.026), (0.0165, 0.033), (0, 0.033)], cap,
@@ -1683,21 +1682,21 @@ def _crate(c, side=0.25, col=(0.85, 0.68, 0.10), glass=(0.20, 0.09, 0.02), cap=(
             c.lathe(prof, glass, [(0.2265, 1, cap)], at=((i - 2) * 0.076, (j - 1.5) * 0.07, 0.012), seg=10 if c.hero else 5)
 
 
-@shape("bagbox3l", (0.19, 0.105, 0.225))
+@shape("bagbox3l", (0.19, 0.125, 0.225))
 def _bagbox(c, side=0.5, **kw):
     """Bag-in-box wine, 3 l: printed carton with a carry slot and a push-button tap in its punched-out opening."""
     f, b, s = parts_of(c.lid, side)
     w, d, h = 0.19, 0.105, 0.225
     e = LP.sub(s, 0.03, 0.03, 0.1, 0.07)
-    T.mapped_box((w, d, h), (0, 0, h / 2), c.m, dict(front=f, back=b, left=s, right=s, top=e, bottom=e), bevel=0.002, part=c.part, name="box")
+    T.mapped_box((w, d, h), (0, 0.01, h / 2), c.m, dict(front=f, back=b, left=s, right=s, top=e, bottom=e), bevel=0.002, part=c.part, name="box")
     seg = 14 if c.hero else 8
-    c.cyl(0.024, 0.002, (0.045, -d / 2 - 0.0006, 0.04), "card", seg=seg, axis='y', bevel=0)
-    c.cyl(0.015, 0.016, (0.045, -d / 2 - 0.008, 0.04), "black", seg=seg, axis='y', bevel=0.002)
-    c.box((0.012, 0.022, 0.012), (0.045, -d / 2 - 0.02, 0.034), "black", bevel=0.003)
-    c.box((0.02, 0.008, 0.008), (0.045, -d / 2 - 0.017, 0.046), "red", bevel=0.002)
+    c.cyl(0.024, 0.002, (0.045, -d / 2 + 0.0094, 0.04), "card", seg=seg, axis='y', bevel=0)
+    c.cyl(0.015, 0.012, (0.045, -d / 2 + 0.004, 0.04), "black", seg=seg, axis='y', bevel=0.002)
+    c.box((0.012, 0.012, 0.012), (0.045, -d / 2 - 0.004, 0.034), "black", bevel=0.003)
+    c.box((0.02, 0.008, 0.008), (0.045, -d / 2 - 0.002, 0.047), "red", bevel=0.002)
     if c.hero:
-        c.box((0.07, 0.022, 0.0008), (0, 0, h + 0.0002), "black", bevel=0)                    # carry slot
-        c.box((w * 0.9, 0.0006, 0.0012), (0, -d / 2 - 0.0002, h - 0.002), "card", bevel=0)
+        c.box((0.07, 0.022, 0.0008), (0, 0.01, h + 0.0002), "black", bevel=0)                    # carry slot
+        c.box((w * 0.9, 0.0006, 0.0012), (0, -d / 2 + 0.0098, h - 0.002), "card", bevel=0)
 
 
 # ------------------------------------------------------------------------------------------------ products

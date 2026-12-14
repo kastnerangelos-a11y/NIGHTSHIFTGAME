@@ -1,0 +1,32 @@
+{
+ "id": "ceiling_vent_diffuser",
+ "name": "Ceiling ventilation diffuser 0.6 m, four-way louvres",
+ "category": "shop",
+ "dims": [
+  0.5950000286102295,
+  0.5950000286102295,
+  0.050000024959445
+ ],
+ "lo": [
+  -0.29750001430511475,
+  -0.29750001430511475,
+  -0.050000011920928955
+ ],
+ "hi": [
+  0.29750001430511475,
+  0.29750001430511475,
+  1.30385160446167e-08
+ ],
+ "tris": 2928,
+ "lod1": 1464,
+ "materials": [
+  "PaintWhite",
+  "PlasticBlack"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": true,
+ "interact": "",
+ "collider": "none"
+}

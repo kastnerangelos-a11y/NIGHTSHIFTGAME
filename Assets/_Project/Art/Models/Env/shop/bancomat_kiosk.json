@@ -1,0 +1,59 @@
+{
+ "id": "bancomat_kiosk",
+ "name": "Bancomat cash machine kiosk (Bergkasse): screen, keypad, card and cash slots, lit top sign",
+ "category": "shop",
+ "dims": [
+  0.563483864068985,
+  0.6299999952316284,
+  1.8000000715255737
+ ],
+ "lo": [
+  -0.2800000011920929,
+  -0.3199999928474426,
+  0.0
+ ],
+ "hi": [
+  0.2834838628768921,
+  0.3100000023841858,
+  1.8000000715255737
+ ],
+ "tris": 3728,
+ "lod1": 1864,
+ "materials": [
+  "Aluminium",
+  "Atlas_Shop1",
+  "Atlas_Shop1Glow",
+  "Chrome",
+  "LedGreen",
+  "Paper",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticGreen",
+  "PlasticLight",
+  "PlasticRed",
+  "PlasticYellow",
+  "ScreenOff",
+  "ShopAtmGrey",
+  "ShopBankBlue"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0017419308423995972,
+    -0.004999995231628418,
+    0.9000000357627869
+   ],
+   "size": [
+    0.563483864068985,
+    0.6299999952316284,
+    1.8000000715255737
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "examine / use: screen is the interaction target",
+ "collider": "box"
+}

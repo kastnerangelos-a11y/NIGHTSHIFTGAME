@@ -1,0 +1,36 @@
+{
+ "id": "cctv_dome",
+ "name": "CCTV dome camera, ceiling mounted",
+ "category": "shop",
+ "dims": [
+  0.13199999928474426,
+  0.13199999928474426,
+  0.08900000154972076
+ ],
+ "lo": [
+  -0.06599999964237213,
+  -0.06599999964237213,
+  -0.08900000154972076
+ ],
+ "hi": [
+  0.06599999964237213,
+  0.06599999964237213,
+  0.0
+ ],
+ "tris": 1472,
+ "lod1": 0,
+ "materials": [
+  "Chrome",
+  "GlassDark",
+  "LedRed",
+  "PlasticBlack",
+  "PlasticWhite",
+  "ScreenOff"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": true,
+ "interact": "",
+ "collider": "none"
+}

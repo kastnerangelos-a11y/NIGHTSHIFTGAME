@@ -1,0 +1,32 @@
+{
+ "id": "drip_mat",
+ "name": "Rubber bar mat with nub field for the cup hand-over",
+ "category": "coffee",
+ "dims": [
+  0.4206596910953522,
+  0.14066019654273987,
+  0.011000002967193723
+ ],
+ "lo": [
+  -0.2103298455476761,
+  -0.07033009827136993,
+  -3.026798367500305e-09
+ ],
+ "hi": [
+  0.2103298455476761,
+  0.07033009827136993,
+  0.010999999940395355
+ ],
+ "tris": 2792,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Coffee0",
+  "Rubber"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

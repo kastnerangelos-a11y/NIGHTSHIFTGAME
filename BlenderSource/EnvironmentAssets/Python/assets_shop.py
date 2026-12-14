@@ -315,7 +315,7 @@ def pegboard_bay():
         x = sx * (W / 2 - 0.015)
         T.box((0.03, 0.06, H), (x, yb - 0.03, H / 2), zinc, bevel=0.003)
         T.box((0.008, 0.002, H - 0.30), (x, yb - 0.0605, H / 2 + 0.06), M("SteelDark"), bevel=0)
-    T.box((W - 0.06, 0.275, 0.15), (0, 0.0, 0.075), M("PaintGrey"), bevel=0.003)                                    # plinth
+    T.box((W - 0.06, 0.275, 0.15), (0, 0.0, 0.075), zinc, bevel=0.003)                                              # plinth
     T.box((W - 0.06, 0.285, 0.022), (0, -0.003, 0.161), white, bevel=0.003)
     price_rail(-W / 2 + 0.03, W / 2 - 0.03, -0.1455, 0.172, "price_c")
     PL.row(["tea_box", "biscuits_box", "gum_pack"], -0.44, 0.44, -0.125, 0.173, depth=0.19, seg=8, max_deep=2, seed=77, fill=0.9)
@@ -733,7 +733,7 @@ def ice_box(lid, c, yaw=0.0):
 
 def freezer_stock(seed=21):
     rng = np.random.default_rng(seed)
-    for sy, n in ((-0.145, 8), (0.145, 5)):
+    for sy, n in ((-0.145, 12), (0.145, 10)):
         for k in range(n):
             lay_box("frozen_pizza", (-0.585 + rng.uniform(-0.008, 0.008), sy + rng.uniform(-0.006, 0.006), 0.328 + k * 0.0356), rng.uniform(-4, 4))
     lids = ("shop_ice_van", "shop_ice_choc", "shop_ice_erd")
@@ -741,7 +741,7 @@ def freezer_stock(seed=21):
     for ci, (x, yaw) in enumerate(cols):
         ys = (-0.20, 0.0, 0.20) if yaw else (-0.21, -0.07, 0.07, 0.21)
         for y in ys:
-            for k in range(int(rng.integers(3, 8))):
+            for k in range(int(rng.integers(5, 9))):
                 ice_box(lids[(ci + (k // 3)) % 3], (x + rng.uniform(-0.006, 0.006), y + rng.uniform(-0.004, 0.004), 0.328 + k * 0.059), yaw + rng.uniform(-3, 3))
 
 
@@ -782,6 +782,566 @@ def countertop_cooler():
     glass_door(W, 0, 1, "door", z0=0.10, z1=0.62, y=-0.185, handle=0.22, bar=0.036)
     for z, pids, s in ((0.101, ["energy_can", "energy_blue_can"], 1), (0.279, ["icecoffee_can", "energy_can"], 2), (0.449, ["cola_can", "soda_orange_can", "cola_zero_can"], 3)):
         PL.row(pids, -0.17, 0.17, -0.125, z, depth=0.30, seg=8, max_deep=3, seed=90 + s, fill=0.9)
+
+
+# ================================================================================================ artwork: shop details
+
+EXT_RED = (0.74, 0.06, 0.05)
+LP.swatch(EXT_RED, 0.7, "Shop")
+L("shop_mat_logo", 600, 200, [("fill", (0.07, 0.07, 0.08)), ("icon", "mountain", 0.13, 0.5, 0.26, (0.50, 0.51, 0.50), (0.30, 0.31, 0.30)),
+                              ("text", "RIGIBLICK", 0.60, 0.60, 0.34, (0.56, 0.57, 0.56), "black", "c", 0.68),
+                              ("text", "Tankstelle & Shop  ·  24 h", 0.60, 0.20, 0.12, (0.45, 0.46, 0.45), "bold", "c", 0.66)], 0.08)
+L("shop_wet", 300, 600, [("fill", YEL), ("poly", [(0.5, 0.93), (0.10, 0.58), (0.90, 0.58)], INK), ("poly", [(0.5, 0.875), (0.19, 0.605), (0.81, 0.605)], YEL),
+                         ("circle", 0.585, 0.80, 0.018, INK), ("line", 0.56, 0.775, 0.47, 0.70, 0.024, INK), ("line", 0.47, 0.70, 0.60, 0.665, 0.02, INK),
+                         ("line", 0.60, 0.665, 0.64, 0.69, 0.016, INK), ("line", 0.47, 0.70, 0.38, 0.655, 0.02, INK), ("line", 0.38, 0.655, 0.33, 0.69, 0.016, INK),
+                         ("line", 0.54, 0.755, 0.40, 0.775, 0.016, INK), ("line", 0.55, 0.75, 0.66, 0.73, 0.016, INK), ("line", 0.28, 0.635, 0.72, 0.635, 0.008, INK),
+                         ("text", "ACHTUNG", 0.5, 0.47, 0.075, INK, "impact", "c", 0.86), ("text", "RUTSCHGEFAHR", 0.5, 0.385, 0.046, INK, "black", "c", 0.86),
+                         ("rect", 0.1, 0.33, 0.8, 0.006, INK), ("text", "Nasser Boden", 0.5, 0.275, 0.04, INK, "bold", "c", 0.86),
+                         ("text", "Sol mouillé", 0.5, 0.21, 0.034, INK, "bold", "c", 0.86), ("text", "Pavimento bagnato", 0.5, 0.155, 0.03, INK, "bold", "c", 0.86),
+                         ("rect", 0, 0, 1, 0.07, INK)], 0.45)
+L("shop_bin_lbl", 240, 140, [("fill", WHITE), ("rect", 0, 0, 1, 0.14, G), ("text", "ABFALL", 0.5, 0.66, 0.30, INK, "black", "c", 0.86),
+                             ("text", "Déchets  ·  Rifiuti", 0.5, 0.32, 0.13, INK, "bold", "c", 0.86)])
+L("shop_ext_lbl", 520, 250, [("fill", EXT_RED), ("view", 0.36, 0, 0.64, 1), ("rect", 0.04, 0.06, 0.92, 0.88, (0.95, 0.94, 0.90), 0.04),
+                             ("text", "FEUERLÖSCHER", 0.5, 0.84, 0.10, EXT_RED, "black", "c", 0.84), ("text", "6 kg ABC-Pulver  ·  Brandklassen A B C", 0.5, 0.72, 0.045, INK, "bold", "c", 0.84)]
+  + [("rect", 0.10 + k * 0.28, 0.40, 0.24, 0.24, EXT_RED, 0.02) for k in range(3)]
+  + [("icon", ic, 0.22 + k * 0.28, 0.52, 0.08, WHITE, YEL) for k, ic in enumerate(("ring", "arrow", "flame"))]
+  + [("text", t, 0.22 + k * 0.28, 0.34, 0.036, INK, "bold", "c", 0.26) for k, t in enumerate(("1. Stift ziehen", "2. Zielen", "3. Drücken"))]
+  + [("text", "Nur aufrecht verwenden. Mindestabstand 1 m.", 0.5, 0.24, 0.034, INK, "regular", "c", 0.84), ("rect", 0.10, 0.09, 0.36, 0.10, (0.30, 0.62, 0.30), 0.02),
+     ("text", "geprüft 03/24", 0.28, 0.14, 0.04, WHITE, "bold", "c", 0.32), ("text", "FLAMMEX AG", 0.72, 0.14, 0.05, INK, "black", "c", 0.36)], 0.6)
+L("shop_ext_sign", 200, 200, [("fill", (0.80, 0.06, 0.05)), ("rect", 0.36, 0.14, 0.24, 0.46, WHITE, 0.04), ("rect", 0.44, 0.60, 0.08, 0.10, WHITE),
+                              ("line", 0.38, 0.74, 0.62, 0.77, 0.045, WHITE), ("line", 0.38, 0.68, 0.56, 0.68, 0.035, WHITE), ("line", 0.52, 0.66, 0.70, 0.56, 0.03, WHITE),
+                              ("line", 0.70, 0.56, 0.70, 0.38, 0.03, WHITE), ("icon", "flame", 0.80, 0.22, 0.11, WHITE, (0.80, 0.06, 0.05))], 0.4)
+L("shop_exit", 400, 200, [("fill", EXITG), ("rect", 0.66, 0.10, 0.22, 0.80, WHITE), ("circle", 0.435, 0.80, 0.07, WHITE),
+                          ("line", 0.42, 0.70, 0.35, 0.44, 0.10, WHITE), ("line", 0.40, 0.66, 0.50, 0.54, 0.055, WHITE), ("line", 0.50, 0.54, 0.57, 0.58, 0.05, WHITE),
+                          ("line", 0.39, 0.66, 0.30, 0.60, 0.055, WHITE), ("line", 0.30, 0.60, 0.27, 0.46, 0.05, WHITE),
+                          ("line", 0.35, 0.44, 0.45, 0.32, 0.065, WHITE), ("line", 0.45, 0.32, 0.45, 0.12, 0.06, WHITE), ("line", 0.45, 0.12, 0.51, 0.12, 0.05, WHITE),
+                          ("line", 0.35, 0.44, 0.26, 0.28, 0.065, WHITE), ("line", 0.26, 0.28, 0.16, 0.24, 0.06, WHITE),
+                          ("icon", "arrow", 0.12, 0.74, 0.09, WHITE)], 0.7)
+L("shop_clock", 400, 400, [("fill", (0.95, 0.95, 0.93))]
+  + [("line", 0.5 + (0.38 if k % 5 == 0 else 0.435) * math.sin(math.radians(k * 6)), 0.5 + (0.38 if k % 5 == 0 else 0.435) * math.cos(math.radians(k * 6)),
+      0.5 + 0.465 * math.sin(math.radians(k * 6)), 0.5 + 0.465 * math.cos(math.radians(k * 6)), 0.016 if k % 5 == 0 else 0.005, INK) for k in range(60)]
+  + [("text", str(h or 12), 0.5 + 0.30 * math.sin(math.radians(h * 30)), 0.5 + 0.30 * math.cos(math.radians(h * 30)), 0.085, INK, "bold", "c", 0.2) for h in (0, 3, 6, 9)]
+  + [("text", "RIGI QUARZ", 0.5, 0.36, 0.028, GREY, "bold", "c", 0.3)], 0.5)
+
+
+def _poster_art(lid, el):
+    L(lid, 420, 594, el + [("rect", 0, 0, 1, 0.075, G), ("text", "RIGIBLICK  Tankstelle & Shop", 0.5, 0.037, 0.026, WHITE, "black", "c", 0.9)], 0.5)
+
+
+_poster_art("shop_poster_a", [("grad", (0.20, 0.11, 0.06), (0.50, 0.30, 0.15)), ("icon", "cup", 0.36, 0.50, 0.17, CREAM, (0.80, 0.62, 0.40)),
+                              ("ellipse", 0.36, 0.72, 0.03, 0.05, (0.80, 0.70, 0.60)), ("ellipse", 0.44, 0.76, 0.025, 0.04, (0.80, 0.70, 0.60)),
+                              ("text", "KAFI +", 0.5, 0.92, 0.075, CREAM, "impact", "c", 0.86), ("text", "GIPFELI", 0.5, 0.835, 0.075, YEL, "impact", "c", 0.86),
+                              ("circle", 0.74, 0.34, 0.13, RED), ("text", "4.50", 0.74, 0.35, 0.07, WHITE, "impact", "c", 0.3), ("text", "CHF", 0.74, 0.27, 0.025, WHITE, "bold", "c", 0.2),
+                              ("text", "jeden Morgen 5 bis 10 Uhr", 0.5, 0.13, 0.034, CREAM, "bold", "c", 0.86)])
+_poster_art("shop_poster_b", [("fill", (0.93, 0.88, 0.70)), ("rect", 0.06, 0.10, 0.88, 0.84, (0.10, 0.36, 0.18), 0.03), ("icon", "wheat", 0.5, 0.56, 0.15, GOLD),
+                              ("text", "HOPFENHANS", 0.5, 0.86, 0.066, CREAM, "serif", "c", 0.8), ("text", "Lager hell  ·  6 × 50 cl", 0.5, 0.775, 0.032, GOLD, "bold", "c", 0.8),
+                              ("rect", 0.18, 0.15, 0.64, 0.17, YEL, 0.03), ("text", "9.90", 0.56, 0.235, 0.10, RED, "impact", "c", 0.4), ("text", "nur", 0.28, 0.235, 0.04, INK, "black", "c", 0.2),
+                              ("text", "Kein Verkauf an unter 16-Jährige", 0.5, 0.115, 0.02, CREAM, "bold", "c", 0.8)])
+_poster_art("shop_poster_c", [("grad", (0.20, 0.06, 0.30), (0.46, 0.16, 0.56))] + [("icon", "star", 0.12 + 0.19 * k, 0.90 - 0.05 * (k % 2), 0.03, YEL) for k in range(5)]
+              + [("text", "GLÜCKSLOS", 0.5, 0.76, 0.085, YEL, "impact", "c", 0.88), ("text", "JACKPOT", 0.5, 0.60, 0.06, WHITE, "black", "c", 0.8),
+                 ("text", "2,4 Mio.", 0.5, 0.47, 0.12, WHITE, "impact", "c", 0.86), ("rect", 0.12, 0.20, 0.76, 0.14, YEL, 0.03),
+                 ("text", "Hier an der Kasse!", 0.5, 0.27, 0.05, PURPLE, "black", "c", 0.7), ("text", "Teilnahme ab 18 Jahren", 0.5, 0.125, 0.024, WHITE, "bold", "c", 0.8)])
+_poster_art("shop_aboard", [("fill", YEL), ("poly", [(0, 1), (1, 1), (1, 0.62), (0, 0.72)], RED), ("text", "HEISSI", 0.5, 0.90, 0.08, YEL, "impact", "c", 0.86),
+                            ("text", "WURSCHT", 0.5, 0.79, 0.09, WHITE, "impact", "c", 0.86), ("icon", "flame", 0.24, 0.47, 0.11, RED, YEL),
+                            ("text", "+ Brot", 0.62, 0.54, 0.05, INK, "black", "c", 0.5), ("text", "+ Getränk", 0.62, 0.45, 0.05, INK, "black", "c", 0.5),
+                            ("circle", 0.5, 0.23, 0.12, RED), ("text", "6.50", 0.5, 0.235, 0.075, WHITE, "impact", "c", 0.3), ("text", "Tag und Nacht", 0.5, 0.105, 0.03, INK, "bold", "c", 0.8)])
+L("shop_24h", 400, 400, [("fill", G), ("circle", 0.5, 0.5, 0.47, WHITE), ("circle", 0.5, 0.5, 0.44, G), ("text", "24h", 0.5, 0.56, 0.30, WHITE, "impact", "c", 0.66),
+                         ("text", "OFFEN  ·  OUVERT", 0.5, 0.30, 0.06, YEL, "black", "c", 0.6), ("text", "APERTO", 0.5, 0.21, 0.05, YEL, "black", "c", 0.4),
+                         ("icon", "mountain", 0.5, 0.81, 0.08, WHITE, G)], 0.7)
+L("shop_hours", 400, 260, [("fill", (0.96, 0.96, 0.94)), ("rect", 0, 0.80, 1, 0.20, G), ("text", "ÖFFNUNGSZEITEN", 0.5, 0.90, 0.10, WHITE, "black", "c", 0.9)]
+  + [e for k, (a, b) in enumerate((("Shop", "täglich 0 – 24 Uhr"), ("Tankstelle", "täglich 0 – 24 Uhr"), ("Waschanlage", "7 – 20 Uhr"), ("Nachtschalter", "23 – 5 Uhr")))
+     for e in (("text", a, 0.07, 0.68 - k * 0.16, 0.07, INK, "bold", "l", 0.4), ("text", b, 0.93, 0.68 - k * 0.16, 0.07, INK, "regular", "r", 0.45),
+               ("rect", 0.07, 0.605 - k * 0.16, 0.86, 0.004, GREY))], 0.6)
+L("shop_sani", 210, 280, [("fill", WHITE), ("rect", 0, 0.74, 1, 0.26, (0.10, 0.40, 0.72)), ("text", "Bitte Hände", 0.5, 0.91, 0.065, WHITE, "black", "c", 0.86),
+                          ("text", "desinfizieren", 0.5, 0.81, 0.065, WHITE, "black", "c", 0.86), ("icon", "drop", 0.5, 0.48, 0.13, (0.10, 0.40, 0.72)),
+                          ("icon", "plus", 0.5, 0.44, 0.05, WHITE), ("text", "Merci!  Grazie!", 0.5, 0.14, 0.06, INK, "bold", "c", 0.86)], 0.5)
+L("shop_atm_screen", 400, 300, [("grad", (0.02, 0.10, 0.22), BANK), ("rect", 0, 0.86, 1, 0.14, (0.02, 0.08, 0.18)), ("icon", "mountain", 0.07, 0.93, 0.045, WHITE, SKY),
+                                ("text", "BERGKASSE", 0.14, 0.93, 0.06, WHITE, "black", "l", 0.4), ("text", "23:47", 0.96, 0.93, 0.05, WHITE, "ui", "r", 0.2),
+                                ("text", "Willkommen", 0.5, 0.70, 0.11, WHITE, "uib", "c", 0.8), ("text", "Bienvenue  ·  Benvenuti  ·  Welcome", 0.5, 0.58, 0.04, (0.75, 0.86, 0.96), "ui", "c", 0.8),
+                                ("rect", 0.36, 0.26, 0.28, 0.20, (0.90, 0.92, 0.95), 0.03), ("rect", 0.36, 0.38, 0.28, 0.04, (0.25, 0.27, 0.30)),
+                                ("rect", 0.40, 0.29, 0.07, 0.05, GOLD, 0.01), ("text", "Bitte Karte einführen", 0.5, 0.15, 0.06, WHITE, "uib", "c", 0.8),
+                                ("icon", "arrow", 0.80, 0.36, 0.05, YEL)], 0.9)
+L("shop_atm_top", 560, 160, [("fill", BANK), ("rect", 0, 0, 1, 0.08, YEL), ("icon", "mountain", 0.10, 0.54, 0.22, WHITE, SKY),
+                             ("text", "BANCOMAT", 0.58, 0.62, 0.36, WHITE, "impact", "c", 0.70), ("text", "BERGKASSE  ·  Geld rund um die Uhr", 0.58, 0.24, 0.12, (0.80, 0.90, 1.0), "bold", "c", 0.70)], 0.8)
+L("shop_atm_logo", 300, 100, [("fill", (0.62, 0.64, 0.66)), ("icon", "mountain", 0.13, 0.52, 0.26, BANK, WHITE), ("text", "BERGKASSE", 0.62, 0.62, 0.30, BANK, "black", "c", 0.66),
+                              ("text", "Genossenschaftsbank seit 1891", 0.62, 0.24, 0.11, INK, "bold", "c", 0.66)], 0.4)
+L("shop_atm_cards", 240, 70, [("fill", WHITE), ("circle", 0.11, 0.5, 0.30, TEAL), ("circle", 0.20, 0.5, 0.30, ORANGE), ("rect", 0.37, 0.18, 0.26, 0.64, NAVY, 0.1),
+                              ("text", "KARTA", 0.50, 0.5, 0.26, WHITE, "black", "c", 0.22), ("rect", 0.70, 0.18, 0.26, 0.64, YEL, 0.1), ("text", "GIRA", 0.83, 0.5, 0.28, INK, "black", "c", 0.2)], 0.6)
+L("shop_ac_badge", 160, 40, [("fill", (0.88, 0.88, 0.86)), ("text", "FRIGORA  inverter", 0.5, 0.5, 0.42, GREY, "cond", "c", 0.9)], 0.5)
+L("shop_height", 80, 800, [("fill", WHITE)]
+  + [("rect", 0, k / 6, 1, 1 / 6, c) for k, c in enumerate(((0.80, 0.12, 0.10), ORANGE, YEL, (0.30, 0.62, 0.30), (0.20, 0.45, 0.75), PURPLE))]
+  + [e for k in range(6) for e in (("rect", 0, (k + 0.5) / 6 - 0.0015, 0.34, 0.003, WHITE), ("rect", 0, k / 6 - 0.001, 0.18, 0.002, WHITE),
+                                   ("text", str(150 + 10 * k), 0.66, (k + 0.5) / 6, 0.026, WHITE if k != 2 else INK, "black", "c", 0.56))], 0.5)
+L("shop_basket_sign", 300, 130, [("fill", G), ("text", "KÖRBE  ·  PANIERS", 0.5, 0.66, 0.24, WHITE, "black", "c", 0.9),
+                                 ("text", "Bitte nach dem Einkauf zurückstellen", 0.5, 0.26, 0.11, YEL, "bold", "c", 0.9)])
+
+
+# ================================================================================================ shop details
+
+def basket(at, col, handles="down", part="main"):
+    """Plastic lattice shopping basket 0.44 x 0.30 x 0.22 with two steel wire handles. `at` = middle of its underside."""
+    x0, y0, z0 = at
+    wt, dt, wb, db, h = 0.44, 0.30, 0.37, 0.235, 0.22
+    T.box((wb, db, 0.006), (x0, y0, z0 + 0.003), col, bevel=0.002, seg=1, part=part)
+    T.frame((wt, dt), 0.016, 0.018, (x0, y0, z0 + h - 0.009), col, bevel=0.004, rot=(90, 0, 0), part=part)
+
+    def P(u, v, t):
+        return (x0 + u * (wb / 2 + (wt - 0.016 - wb) / 2 * t), y0 + v * (db / 2 + (dt - 0.016 - db) / 2 * t), z0 + 0.004 + (h - 0.014) * t)
+    uv = [(u, s) for s in (-1, 1) for u in np.linspace(-1, 1, 10)] + [(s, v) for s in (-1, 1) for v in np.linspace(-1, 1, 6)[1:-1]]
+    for u, v in uv:
+        T.tube([P(u, v, 0), P(u, v, 1)], 0.0035, (0, 0, 0), col, seg=4, smooth=0, caps=False, part=part)
+    for t in (0.36, 0.70):
+        T.tube([P(-1, -1, t), P(1, -1, t), P(1, 1, t), P(-1, 1, t)], 0.003, (0, 0, 0), col, seg=4, closed=True, smooth=0, part=part)
+    zr = z0 + h - 0.008
+    steel = M("Chrome")
+    for s, hp in ((-1, "handle_a"), (1, "handle_b")):
+        p = part
+        if handles == "up":
+            p = hp
+            T.part(p, (x0, y0, zr), (1, 0, 0), angle=-86 * s)
+            pts = [(x0 - 0.214, y0 + s * 0.006, zr), (x0 - 0.200, y0 + s * 0.006, zr + 0.15), (x0 + 0.200, y0 + s * 0.006, zr + 0.15), (x0 + 0.214, y0 + s * 0.006, zr)]
+            T.cyl(0.009, 0.13, (x0, y0 + s * 0.006, zr + 0.15), M("PlasticBlack"), seg=10, axis='x', bevel=0.003, part=p)
+        else:
+            pts = [(x0 - 0.214, y0, zr), (x0 - 0.212, y0 + s * 0.156, zr - 0.012), (x0 + 0.212, y0 + s * 0.156, zr - 0.012), (x0 + 0.214, y0, zr)]
+            T.cyl(0.009, 0.13, (x0, y0 + s * 0.156, zr - 0.012), M("PlasticBlack"), seg=8, axis='x', bevel=0.003, part=p)
+        T.tube(pts, 0.003, (0, 0, 0), steel, seg=5, smooth=0, part=p)
+
+
+@asset("shopping_basket", "shop", "Shopping basket, plastic lattice with two folding wire handles", dims=(0.44, 0.30, 0.37), tol=0.06, collider="box", budget=4000,
+       interact="carryable; handles fold down (parts handle_a / handle_b turn about X, 86 deg to the front / rear)")
+def shopping_basket():
+    basket((0, 0, 0), M("PlasticGreen"), "up")
+
+
+@asset("basket_stack_stand", "shop", "Stack of shopping baskets on a wheeled stand with sign", dims=(0.44, 0.36, 0.99), tol=0.06, collider="box", budget=16000, maxmats=10,
+       interact="take a basket", notes="stands beside the entrance")
+def basket_stack_stand():
+    steel = M("Chrome")
+    T.tube([(-0.19, -0.12, 0.09), (0.19, -0.12, 0.09), (0.19, 0.12, 0.09), (-0.19, 0.12, 0.09)], 0.009, (0, 0, 0), steel, seg=6, closed=True, smooth=0)
+    T.box((0.38, 0.24, 0.006), (0, 0, 0.101), M("PaintAnthracite"), bevel=0.002)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            T.cyl(0.028, 0.02, (sx * 0.17, sy * 0.11, 0.028), M("RubberGrey"), seg=12, axis='x', bevel=0.004)
+            T.box((0.03, 0.04, 0.03), (sx * 0.17, sy * 0.11, 0.068), M("SteelDark"), bevel=0.003)
+    T.tube([(-0.17, 0.12, 0.09), (-0.17, 0.17, 0.16), (-0.17, 0.17, 0.95), (-0.14, 0.17, 0.98), (0.14, 0.17, 0.98), (0.17, 0.17, 0.95), (0.17, 0.17, 0.16), (0.17, 0.12, 0.09)],
+           0.009, (0, 0, 0), steel, seg=6, smooth=0)
+    T.box((0.31, 0.008, 0.135), (0, 0.158, 0.88), M("PaintGreen"), bevel=0.002)
+    quad(0.30, 0.13, (0, 0.1538, 0.88), "shop_basket_sign")
+    for k in range(7):
+        basket((0.003 * ((k * 5) % 3 - 1), 0.002 * ((k * 3) % 3 - 1), 0.105 + k * 0.05), M("PlasticRed" if k == 4 else "PlasticGreen"))
+
+
+@asset("floor_mat_entrance", "shop", "Entrance floor mat, ribbed rubber and aluminium with logo plate", dims=(1.8, 1.0, 0.016), collider="none", budget=4000, tol=0.05,
+       notes="lies inside the sliding door; walkable (no collider)")
+def floor_mat_entrance():
+    rub = M("Rubber")
+    pile = M.fabric("ShopMatPile", (0.09, 0.09, 0.10))
+    T.box((1.8, 1.0, 0.006), (0, 0, 0.003), rub, bevel=0.002, seg=1)
+    T.frame((1.8, 1.0), 0.06, 0.010, (0, 0, 0.008), rub, bevel=0.004, rot=(90, 0, 0))
+    for i in range(27):
+        y = -0.42 + i * 0.84 / 26
+        T.box((1.66, 0.021 if i % 2 else 0.012, 0.008), (0, y, 0.010), pile if i % 2 else M("Aluminium"), bevel=0.002, seg=1)
+    T.box((0.76, 0.27, 0.010), (0, 0, 0.0105), rub, bevel=0.003)
+    quad(0.72, 0.24, (0, 0, 0.0157), "shop_mat_logo", rot=(-90, 0, 0))
+
+
+@asset("wet_floor_sign", "shop", "Wet-floor A-sign, yellow folding plastic (Achtung Rutschgefahr)", dims=(0.30, 0.30, 0.64), tol=0.06, collider="box", budget=3000,
+       interact="carryable: put it next to a spill")
+def wet_floor_sign():
+    yel = M("PlasticYellow")
+    drop = 0.0157
+    for s in (-1, 1):
+        mk = T.mark()
+        T.extrude(T.rounded_rect(0.30, 0.64, 0.035), 0.006, (0, 0, 0.32), yel, bevel=0.0015, holes=[T.cutter_box((0.11, 0.05, 0.032), (0, 0, 0.585))])
+        quad(0.26, 0.52, (0, -0.0032, 0.285), "shop_wet")
+        for sx in (-1, 1):
+            T.box((0.05, 0.012, 0.012), (sx * 0.11, 0, 0.004), M("Rubber"), bevel=0.003)
+        obs = T.since(mk)
+        if s > 0:
+            T.move(obs, rot=(0, 0, 180))
+        T.move(obs, rot=(13 * s, 0, 0), about=(0, 0, 0.64))
+        T.move(obs, by=(0, 0, -drop))
+    for sx in (-1, 1):
+        T.cyl(0.011, 0.05, (sx * 0.09, 0, 0.64 - drop), yel, seg=10, axis='x', bevel=0.003)
+        T.box((0.004, 0.19, 0.014), (sx * 0.152, 0, 0.26), M("PlasticBlack"), bevel=0.001)
+
+
+@asset("waste_bin_swing", "shop", "Shop waste bin with swing flap, brushed steel", dims=(0.346, 0.346, 0.774), tol=0.06, collider="box", budget=4000,
+       interact="flap swings inwards (part flap, hinge along X at its top edge, 55 deg)")
+def waste_bin_swing():
+    steel = M("SteelBrushed")
+    T.box((0.32, 0.32, 0.03), (0, 0, 0.015), M("PlasticBlack"), bevel=0.004)
+    T.box((0.34, 0.34, 0.53), (0, 0, 0.295), steel, bevel=0.012, seg=3)
+    T.box((0.346, 0.346, 0.014), (0, 0, 0.567), M("PlasticBlack"), bevel=0.003)                                    # edge of the liner bag
+    hood = T.box((0.34, 0.34, 0.20), (0, 0, 0.674), M("PaintAnthracite"), bevel=0.03, seg=3)
+    T.cut(hood, T.cutter_box((0.25, 0.22, 0.13), (0, -0.10, 0.665)))
+    T.part("flap", (0, -0.163, 0.728), (1, 0, 0), angle=55)
+    T.box((0.244, 0.006, 0.126), (0, -0.163, 0.666), steel, bevel=0.002, part="flap")
+    T.cyl(0.005, 0.25, (0, -0.163, 0.728), M("SteelDark"), seg=8, axis='x', bevel=0.001, part="flap")
+    quad(0.13, 0.076, (0, -0.1662, 0.662), "shop_bin_lbl", part="flap")
+    T.box((0.10, 0.004, 0.012), (0, -0.172, 0.50), M("PlasticBlack"), bevel=0.002)                                 # door pull of the body
+    T.box((0.002, 0.003, 0.50), (0.12, -0.1705, 0.30), M("SteelDark"), bevel=0)
+
+
+@asset("fire_extinguisher_wall", "shop", "Fire extinguisher 6 kg on a wall bracket with location sign", dims=(0.205, 0.178, 0.90), tol=0.08, wall=True, collider="box",
+       budget=5000, notes="z = 0 is the underside of the extinguisher: mount 0.75 m above the floor (sign then at 1.45 - 1.65 m)")
+def fire_extinguisher_wall():
+    m, r = LP.use("shop_ext_lbl")                     # swatches sit at the same place on every atlas page
+    pt = LP.flat(EXT_RED, 0.7, "Shop")[1]
+    cy = -0.098
+    black, dark, chrome = M("PlasticBlack"), M("SteelDark"), M("Chrome")
+    T.lathe([(0, 0.012), (0.068, 0.012), (0.075, 0.02), (0.075, 0.13), (0.075, 0.37), (0.075, 0.40), (0.070, 0.435), (0.050, 0.47), (0.024, 0.488), (0.024, 0.50), (0, 0.50)],
+            (0, cy, 0), m, seg=24, flat=pt, bands=[(0.13, 0.37, r)])
+    T.cyl(0.078, 0.022, (0, cy, 0.011), black, seg=24, bevel=0.004)
+    T.cyl(0.02, 0.05, (0, cy, 0.522), chrome, seg=12, bevel=0.003)
+    T.box((0.115, 0.022, 0.008), (0.04, cy, 0.532), black, bevel=0.003, rot=(0, 6, 0))
+    T.box((0.125, 0.022, 0.008), (0.045, cy, 0.562), M("PaintRed"), bevel=0.003, rot=(0, -14, 0))
+    T.torus(0.012, 0.002, (-0.028, cy - 0.013, 0.548), chrome, seg=12, rseg=4, rot=(90, 0, 0))
+    T.cyl(0.015, 0.012, (0, cy - 0.024, 0.52), chrome, seg=14, axis='y', bevel=0.002)
+    T.cyl(0.012, 0.002, (0, cy - 0.031, 0.52), M("PlasticWhite"), seg=14, axis='y', bevel=0)
+    T.box((0.008, 0.002, 0.004), (0.003, cy - 0.0325, 0.526), M("LedGreen"), bevel=0)
+    T.tube([(-0.018, cy, 0.52), (-0.07, cy - 0.01, 0.50), (-0.094, cy - 0.02, 0.40), (-0.092, cy - 0.03, 0.26), (-0.088, cy - 0.035, 0.16)], 0.008, (0, 0, 0),
+           M("Rubber"), seg=8)
+    T.cyl(0.016, 0.055, (-0.088, cy - 0.036, 0.135), black, seg=12, r2=0.010, bevel=0.002)
+    T.box((0.022, 0.03, 0.012), (-0.082, cy - 0.022, 0.21), black, bevel=0.003)
+    T.box((0.045, 0.004, 0.40), (0, -0.002, 0.31), dark, bevel=0.001)
+    T.torus(0.077, 0.004, (0, cy, 0.30), dark, seg=24, rseg=4)
+    T.box((0.03, 0.03, 0.006), (0, -0.017, 0.506), dark, bevel=0.001)
+    T.box((0.07, 0.035, 0.006), (0, -0.019, 0.004), dark, bevel=0.001)
+    T.box((0.20, 0.003, 0.20), (0, -0.0015, 0.80), M("PlasticWhite"), bevel=0.001)
+    quad(0.19, 0.19, (0, -0.0032, 0.80), "shop_ext_sign")
+
+
+@asset("exit_sign_lit", "shop", "Illuminated emergency exit sign, ceiling mounted, double sided", dims=(0.42, 0.052, 0.282), tol=0.08, hang=True, collider="none",
+       budget=2500, notes="self-lit faces (material Atlas_Shop0Glow); stays on in a power cut")
+def exit_sign_lit():
+    white = M("PlasticWhite")
+    T.box((0.30, 0.05, 0.012), (0, 0, -0.006), white, bevel=0.003)
+    for x in (-0.12, 0.12):
+        T.cyl(0.006, 0.052, (x, 0, -0.037), M("Chrome"), seg=10, bevel=0.001)
+    T.box((0.42, 0.05, 0.215), (0, 0, -0.1695), white, bevel=0.006)
+    quad(0.39, 0.195, (0, -0.0255, -0.166), "shop_exit", glow=True)
+    quad(0.39, 0.195, (0, 0.0255, -0.166), "shop_exit", rot=(0, 0, 180), glow=True)
+    T.box((0.36, 0.03, 0.006), (0, 0, -0.279), M("LightCool"), bevel=0.002)
+    T.box((0.005, 0.003, 0.005), (0.197, -0.0255, -0.268), M("LedGreen"), bevel=0)
+    T.cyl(0.004, 0.004, (0.212, 0, -0.25), M("PlasticDark"), seg=8, axis='x', bevel=0.001)
+
+
+@asset("cctv_dome", "shop", "CCTV dome camera, ceiling mounted", dims=(0.132, 0.132, 0.09), tol=0.1, hang=True, collider="none", budget=2500,
+       story="the red LED shows that the camera records")
+def cctv_dome():
+    T.cyl(0.066, 0.03, (0, 0, -0.015), M("PlasticWhite"), seg=24, bevel=0.004)
+    T.cyl(0.058, 0.008, (0, 0, -0.033), M("PlasticBlack"), seg=24, bevel=0.002)
+    c, rot = (0, -0.006, -0.056), (125, 0, 20)
+    T.cyl(0.027, 0.034, c, M("PlasticBlack"), seg=14, bevel=0.004, rot=rot)
+    T.cyl(0.014, 0.01, offset(c, rot, (0, 0, 0.02)), M("Chrome"), seg=12, bevel=0.002, rot=rot)
+    T.cyl(0.010, 0.004, offset(c, rot, (0, 0, 0.0245)), M("ScreenOff"), seg=12, bevel=0.001, rot=rot)
+    R = 0.054
+    T.lathe([(0, 0)] + [(R * math.cos(math.radians(a)), -R * math.sin(math.radians(a))) for a in range(0, 90, 10)] + [(0, -R)], (0, 0, -0.035), M("GlassDark"), seg=24)
+    T.cyl(0.003, 0.003, (0.03, -0.0585, -0.02), M("LedRed"), seg=8, axis='y', bevel=0)
+
+
+def led_panel(w, d):
+    white = M("PaintWhite")
+    T.frame((w, d), 0.022, 0.045, (0, 0, -0.0225), white, bevel=0.003, rot=(90, 0, 0))
+    T.box((w - 0.04, d - 0.04, 0.03), (0, 0, -0.016), white, bevel=0.002)
+    T.box((w - 0.044, d - 0.044, 0.004), (0, 0, -0.040), M("LightCool"), bevel=0.001)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            T.cyl(0.004, 0.002, (sx * (w / 2 - 0.011), sy * (d / 2 - 0.011), -0.0455), M("Chrome"), seg=8, bevel=0.0005)
+    for k in range(1, int(round(w / 0.62))):
+        T.box((0.012, d - 0.044, 0.006), (-w / 2 + k * w / round(w / 0.62), 0, -0.042), white, bevel=0.001)
+
+
+@asset("ceiling_led_panel", "shop", "Ceiling LED light panel 0.6 x 0.6 m, surface mounted", dims=(0.62, 0.62, 0.046), tol=0.08, hang=True, collider="none", budget=1500,
+       notes="diffuser uses the emissive material LightCool; add the Unity light below it")
+def ceiling_led_panel():
+    led_panel(0.62, 0.62)
+
+
+@asset("ceiling_led_panel_120", "shop", "Ceiling LED light panel 1.2 x 0.6 m, surface mounted", dims=(1.24, 0.62, 0.046), tol=0.08, hang=True, collider="none", budget=1500,
+       notes="variant of ceiling_led_panel in the size of the existing shop lights")
+def ceiling_led_panel_120():
+    led_panel(1.24, 0.62)
+
+
+@asset("fluorescent_batten", "shop", "Twin fluorescent batten light 1.2 m with reflector", dims=(1.29, 0.15, 0.082), tol=0.08, hang=True, collider="none", budget=3000,
+       notes="tubes use the emissive material LightCool (flicker candidates: storage, corridor)")
+def fluorescent_batten():
+    white = M("PaintWhite")
+    T.box((1.25, 0.07, 0.04), (0, 0, -0.02), white, bevel=0.004)
+    for s in (-1, 1):
+        T.box((1.25, 0.05, 0.003), (0, s * 0.052, -0.046), white, bevel=0.001, rot=(-25 * s, 0, 0))
+        T.cyl(0.013, 1.18, (0, s * 0.035, -0.068), M("LightCool"), seg=12, axis='x', bevel=0.001)
+        for sx in (-1, 1):
+            T.box((0.018, 0.03, 0.04), (sx * 0.612, s * 0.035, -0.056), M("PlasticWhite"), bevel=0.003)
+            T.cyl(0.0135, 0.014, (sx * 0.596, s * 0.035, -0.068), M("Aluminium"), seg=12, axis='x', bevel=0.001)
+    for sx in (-1, 1):
+        T.box((0.02, 0.15, 0.06), (sx * 0.635, 0, -0.03), M("PlasticWhite"), bevel=0.004)
+    T.box((0.10, 0.04, 0.004), (0, 0, -0.042), M("PlasticWhite"), bevel=0.001)                                     # starter cover
+
+
+@asset("ceiling_vent_diffuser", "shop", "Ceiling ventilation diffuser 0.6 m, four-way louvres", dims=(0.595, 0.595, 0.05), tol=0.08, hang=True, collider="none",
+       budget=3000)
+def ceiling_vent_diffuser():
+    white = M("PaintWhite")
+    T.frame((0.56, 0.56), 0.012, 0.044, (0, 0, -0.022), white, bevel=0.002, rot=(90, 0, 0))
+    T.frame((0.595, 0.595), 0.035, 0.008, (0, 0, -0.046), white, bevel=0.003, rot=(90, 0, 0))
+    T.box((0.54, 0.54, 0.004), (0, 0, -0.004), M("PlasticBlack"), bevel=0)
+    for k, s in enumerate((0.47, 0.36, 0.25, 0.14)):
+        T.frame((s, s), 0.034, 0.005, (0, 0, -0.041 + k * 0.008), white, bevel=0.002, rot=(90, 0, 0))
+    T.box((0.07, 0.07, 0.005), (0, 0, -0.011), white, bevel=0.002)
+    for a in (45, -45):
+        T.box((0.70, 0.008, 0.004), (0, 0, -0.008), white, bevel=0.001, rot=(0, 0, a))
+
+
+@asset("smoke_detector", "shop", "Ceiling smoke detector with test button and LED", dims=(0.112, 0.112, 0.052), tol=0.1, hang=True, collider="none", budget=2000)
+def smoke_detector():
+    white = M("PlasticWhite")
+    T.cyl(0.056, 0.012, (0, 0, -0.006), white, seg=24, bevel=0.003)
+    T.lathe([(0, -0.012), (0.050, -0.012), (0.050, -0.030), (0.044, -0.037), (0.030, -0.046), (0, -0.050)], (0, 0, 0), white, seg=24)
+    for k in range(12):
+        a = math.radians(k * 30)
+        for dz in (0.0, 0.006):
+            T.box((0.016, 0.002, 0.003), (0.0502 * math.cos(a), 0.0502 * math.sin(a), -0.019 - dz), M("PlasticDark"), bevel=0, rot=(0, 0, k * 30 + 90))
+    T.cyl(0.009, 0.004, (0, 0, -0.050), M("PlasticLight"), seg=12, bevel=0.001)
+    T.cyl(0.0025, 0.003, (0.026, 0, -0.0475), M("LedRed"), seg=8, bevel=0)
+
+
+@asset("wall_clock", "shop", "Round wall clock, black rim, quartz", dims=(0.314, 0.043, 0.314), tol=0.08, wall=True, collider="none", budget=3000,
+       interact="hands are parts (hand_h, hand_m, hand_s turn about Y through the centre, clockwise positive); modelled at 11:47",
+       notes="z = 0 is the lower edge of the rim: mount about 2.2 m above the floor")
+def wall_clock():
+    c = 0.157
+    black = M("PlasticBlack")
+    T.cyl(0.15, 0.03, (0, -0.015, c), black, seg=32, axis='y', bevel=0.004)
+    T.torus(0.146, 0.011, (0, -0.032, c), black, seg=32, rseg=6, rot=(90, 0, 0))
+    disc(0.138, (0, -0.0305, c), "shop_clock")
+    for part, size, y, off, ang, mat in (("hand_h", (0.012, 0.002, 0.085), -0.033, 0.028, 353.5, black), ("hand_m", (0.008, 0.002, 0.125), -0.0355, 0.048, 282.0, black),
+                                         ("hand_s", (0.003, 0.0015, 0.135), -0.0375, 0.045, 96.0, M("PlasticRed"))):
+        T.part(part, (0, y, c), (0, 1, 0), angle=360)
+        ob = T.box(size, (0, y, c + off), mat, bevel=0.0005, seg=1, part=part)
+        hub = T.cyl(0.009 if part != "hand_s" else 0.005, 0.002, (0, y, c), mat, seg=12, axis='y', bevel=0, part=part)
+        T.move([ob, hub], rot=(0, ang, 0), about=(0, y, c))
+    T.cyl(0.139, 0.002, (0, -0.041, c), M("GlassClear"), seg=32, axis='y', bevel=0)
+
+
+def _poster(letter, lid, what, extra):
+    @asset(f"poster_promo_{letter}", "shop", f"Framed promo poster A2 in an aluminium snap frame: {what}", dims=(0.46, 0.017, 0.634), tol=0.08, wall=True, collider="none",
+           budget=1500, notes=extra + "z = 0 is the lower edge of the frame: mount about 1.2 m above the floor")
+    def fn():
+        alu = M("Aluminium")
+        T.frame((0.46, 0.634), 0.024, 0.016, (0, -0.008, 0.317), alu, bevel=0.004)
+        T.box((0.42, 0.004, 0.60), (0, -0.002, 0.317), M("PlasticGrey"), bevel=0.001)
+        quad(0.415, 0.587, (0, -0.0045, 0.317), lid)
+        T.box((0.414, 0.0012, 0.588), (0, -0.0058, 0.317), M.clear("ShopPosterCover", (1, 1, 1), alpha=0.05), bevel=0)
+        for sx in (-1, 1):
+            for sz in (-1, 1):
+                T.box((0.034, 0.001, 0.002), (sx * 0.212, -0.0162, 0.317 + sz * 0.299), M("SteelDark"), bevel=0, rot=(0, 45 * sx * sz, 0))      # mitre joints
+    return fn
+
+
+_poster("a", "shop_poster_a", "coffee and croissant offer", "")
+_poster("b", "shop_poster_b", "beer six-pack offer", "variant of poster_promo_a; ")
+_poster("c", "shop_poster_c", "lottery jackpot", "variant of poster_promo_a; ")
+
+
+@asset("sign_open_24h", "shop", "Illuminated round 24 h sign with opening-hours plate", dims=(0.42, 0.066, 0.72), tol=0.08, wall=True, collider="none", budget=3000,
+       notes="z = 0 is the lower edge of the hours plate: mount about 1.3 m above the floor, beside the entrance; the round face is self-lit")
+def sign_open_24h():
+    T.cyl(0.21, 0.06, (0, -0.03, 0.51), M("PlasticWhite"), seg=36, axis='y', bevel=0.006)
+    T.torus(0.205, 0.008, (0, -0.058, 0.51), M("Aluminium"), seg=36, rseg=5, rot=(90, 0, 0))
+    disc(0.198, (0, -0.0605, 0.51), "shop_24h", glow=True)
+    disc(0.198, (0, -0.0300, 0.51), "shop_24h", rot=(0, 0, 180), glow=True)        # inner face of the light box (closes the printed surface)
+    T.box((0.40, 0.006, 0.26), (0, -0.018, 0.13), M("PlasticGlossWhite"), bevel=0.002)
+    quad(0.39, 0.2535, (0, -0.0212, 0.13), "shop_hours")
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            T.cyl(0.006, 0.016, (sx * 0.18, -0.008, 0.13 + sz * 0.11), M("Chrome"), seg=10, axis='y', bevel=0.001)
+            T.cyl(0.009, 0.005, (sx * 0.18, -0.0235, 0.13 + sz * 0.11), M("Chrome"), seg=12, axis='y', bevel=0.0015)
+
+
+@asset("aboard_promo", "shop", "Pavement A-board, two aluminium snap frames with promo posters", dims=(0.64, 0.73, 1.09), tol=0.06, collider="box", budget=5000,
+       notes="two-sided; stands at the shop door or on the forecourt")
+def aboard_promo():
+    alu = M("Aluminium")
+    drop = 0.0488
+    for s, lid in ((-1, "shop_aboard"), (1, "shop_poster_a")):
+        mk = T.mark()
+        T.frame((0.62, 0.86), 0.035, 0.028, (0, 0, 0.70), alu, bevel=0.006)
+        T.box((0.56, 0.008, 0.80), (0, 0.004, 0.70), M("PlasticGrey"), bevel=0.001)
+        quad(0.55, 0.778, (0, -0.0005, 0.70), lid)
+        T.box((0.55, 0.0015, 0.78), (0, -0.002, 0.70), M.clear("ShopPosterCover", (1, 1, 1), alpha=0.05), bevel=0)
+        for sx in (-1, 1):
+            T.box((0.035, 0.026, 0.28), (sx * 0.2925, 0, 0.135), alu, bevel=0.004)
+            T.box((0.045, 0.036, 0.02), (sx * 0.2925, 0, 0.01), M("Rubber"), bevel=0.004)
+        obs = T.since(mk)
+        T.move(obs, by=(0, -0.016, 0))
+        if s > 0:
+            T.move(obs, rot=(0, 0, 180))
+        T.move(obs, rot=(17 * s, 0, 0), about=(0, 0, 1.13))
+        T.move(obs, by=(0, 0, -drop))
+    T.cyl(0.008, 0.52, (0, 0, 1.13 - drop - 0.004), M("SteelDark"), seg=10, axis='x', bevel=0.002)
+    for sx in (-1, 1):
+        T.box((0.004, 0.40, 0.016), (sx * 0.315, 0, 0.50), M("SteelDark"), bevel=0.001)
+
+
+@asset("sanitiser_stand", "shop", "Hand-sanitiser dispenser on a floor stand with sign and drip tray", dims=(0.32, 0.32, 1.535), tol=0.06, collider="box", budget=4000)
+def sanitiser_stand():
+    dark = M("PaintAnthracite")
+    T.box((0.32, 0.32, 0.012), (0, 0, 0.006), dark, bevel=0.004)
+    T.box((0.05, 0.03, 1.38), (0, 0.05, 0.70), dark, bevel=0.004)
+    T.box((0.12, 0.10, 0.24), (0, -0.015, 1.13), M("PlasticWhite"), bevel=0.015, seg=3)
+    T.box((0.044, 0.002, 0.07), (0, -0.0652, 1.135), M("PlasticBlue"), bevel=0)
+    T.box((0.052, 0.004, 0.11), (0, -0.0665, 1.15), M("ClearPlastic"), bevel=0.001)
+    T.box((0.04, 0.02, 0.006), (0, -0.04, 1.008), M("ScreenOff"), bevel=0.001)
+    T.cyl(0.006, 0.016, (0, -0.02, 1.003), M("PlasticGrey"), seg=8, bevel=0.001)
+    T.box((0.02, 0.10, 0.008), (0, 0.0, 0.862), dark, bevel=0.002)
+    T.box((0.14, 0.12, 0.010), (0, -0.03, 0.871), M("PlasticBlack"), bevel=0.003)
+    T.frame((0.14, 0.12), 0.006, 0.014, (0, -0.03, 0.881), M("PlasticBlack"), bevel=0.002, rot=(90, 0, 0))
+    T.box((0.22, 0.006, 0.29), (0, 0.032, 1.39), M("PlasticWhite"), bevel=0.002)
+    quad(0.21, 0.28, (0, 0.0288, 1.39), "shop_sani")
+
+
+@asset("bancomat_kiosk", "shop", "Bancomat cash machine kiosk (Bergkasse): screen, keypad, card and cash slots, lit top sign", dims=(0.56, 0.63, 1.80), tol=0.05,
+       collider="box", budget=8000, maxmats=16, interact="examine / use: screen is the interaction target",
+       notes="self-lit screen and top sign (material Atlas_Shop0Glow)", story="the screen clock shows 23:47")
+def bancomat_kiosk():
+    body, blue = M.paint("ShopAtmGrey", (0.62, 0.64, 0.66)), M.paint("ShopBankBlue", BANK)
+    black, alu = M("PlasticBlack"), M("Aluminium")
+    T.box((0.54, 0.52, 0.06), (0, 0.03, 0.03), black, bevel=0.003)
+    T.box((0.56, 0.56, 0.92), (0, 0.03, 0.52), body, bevel=0.006)
+    T.box((0.46, 0.004, 0.74), (0, -0.252, 0.50), body, bevel=0.002)
+    T.cyl(0.012, 0.008, (0.18, -0.256, 0.62), M("Chrome"), seg=12, axis='y', bevel=0.002)
+    quad(0.30, 0.10, (0, -0.2545, 0.72), "shop_atm_logo")
+    T.extrude([(-0.31, 0.98), (0.0, 0.98), (0.0, 1.12), (-0.09, 1.12), (-0.31, 1.02)], 0.56, (0, 0, 0), body, bevel=0.004, rot=(0, 0, 90))
+    c, rot = (0, -0.20, 1.0705), (24.4, 0, 0)
+    T.box((0.16, 0.14, 0.004), offset(c, rot, (0.13, 0, 0.002)), alu, bevel=0.001, rot=rot)
+    keycol = {(3, 0): "PlasticRed", (3, 1): "PlasticYellow", (3, 3): "PlasticGreen"}
+    for i in range(4):
+        for j in range(4):
+            T.box((0.026, 0.022, 0.007), offset(c, rot, (0.13 + (i - 1.5) * 0.034, (1.5 - j) * 0.029, 0.0065)), M(keycol.get((i, j), "PlasticLight")), bevel=0.002, seg=1, rot=rot)
+    for sx in (-1, 1):
+        T.box((0.004, 0.15, 0.05), offset(c, rot, (0.13 + sx * 0.086, 0.0, 0.025)), black, bevel=0.001, rot=rot)                 # keypad privacy shield
+    T.box((0.17, 0.004, 0.05), offset(c, rot, (0.13, 0.075, 0.025)), black, bevel=0.001, rot=rot)
+    T.box((0.24, 0.08, 0.006), offset(c, rot, (-0.13, 0.0, 0.003)), black, bevel=0.002, rot=rot)                                 # cash dispenser
+    T.box((0.21, 0.035, 0.005), offset(c, rot, (-0.13, 0.0, 0.007)), alu, bevel=0.001, rot=rot)
+    T.box((0.56, 0.40, 0.52), (0, 0.11, 1.38), body, bevel=0.006)
+    T.box((0.50, 0.008, 0.44), (0, -0.093, 1.38), black, bevel=0.002)
+    T.box((0.33, 0.012, 0.26), (-0.07, -0.098, 1.42), M("PlasticDark"), bevel=0.004)
+    quad(0.30, 0.225, (-0.07, -0.1045, 1.42), "shop_atm_screen", glow=True)
+    for k in range(4):
+        T.box((0.022, 0.008, 0.014), (0.112, -0.099, 1.345 + k * 0.05), alu, bevel=0.002)
+    T.box((0.09, 0.02, 0.05), (0.195, -0.103, 1.50), M("PlasticDark"), bevel=0.004)                                              # card reader
+    T.box((0.06, 0.004, 0.005), (0.195, -0.1135, 1.495), M("ScreenOff"), bevel=0)
+    T.box((0.06, 0.003, 0.004), (0.195, -0.1135, 1.512), M("LedGreen"), bevel=0)
+    T.box((0.09, 0.012, 0.03), (0.195, -0.099, 1.40), M("PlasticDark"), bevel=0.003)                                             # receipt printer
+    T.box((0.07, 0.003, 0.004), (0.195, -0.1055, 1.40), M("ScreenOff"), bevel=0)
+    T.box((0.058, 0.0008, 0.024), (0.195, -0.109, 1.39), M("Paper"), bevel=0, rot=(-18, 0, 0))
+    quad(0.12, 0.035, (0.195, -0.0975, 1.31), "shop_atm_cards")
+    T.cyl(0.008, 0.004, (-0.07, -0.098, 1.58), M("ScreenOff"), seg=10, axis='y', bevel=0.001)                                    # camera
+    for sx in (-1, 1):
+        T.box((0.014, 0.24, 0.56), (sx * 0.273, -0.20, 1.40), blue, bevel=0.004)                                                 # privacy wings
+    T.box((0.56, 0.44, 0.16), (0, 0.09, 1.72), blue, bevel=0.006)
+    quad(0.52, 0.1486, (0, -0.1305, 1.72), "shop_atm_top", glow=True)
+    T.grille(0.30, 0.10, 7, (0.2805, 0.12, 0.30), black, depth=0.004, rot=(0, 0, 90))
+
+
+@asset("aircon_wall_unit", "shop", "Air-conditioning wall unit (split indoor unit) with outlet flap and pipe trunking", dims=(0.86, 0.204, 0.55), tol=0.08, wall=True,
+       collider="box", budget=4000, interact="outlet flap tilts (part flap, about X, 40 deg)",
+       notes="z = 0 is the underside of the unit: mount about 2.3 m above the floor; the trunking runs 0.26 m up to the ceiling")
+def aircon_wall_unit():
+    white = M("PlasticWhite")
+    T.extrude([(0, 0), (-0.13, 0.0), (-0.185, 0.04), (-0.20, 0.10), (-0.195, 0.25), (-0.165, 0.29), (0, 0.29)], 0.86, (0, 0, 0), white, bevel=0.004, rot=(0, 0, 90))
+    T.box((0.80, 0.004, 0.13), (0, -0.1985, 0.175), M("PlasticGlossWhite"), bevel=0.002, rot=(1.9, 0, 0))
+    T.box((0.76, 0.058, 0.012), (0, -0.160, 0.0185), M("PlasticBlack"), bevel=0.002, rot=(-36, 0, 0))
+    T.part("flap", (0, -0.185, 0.04), (1, 0, 0), angle=40)
+    T.box((0.75, 0.05, 0.005), (0, -0.166, 0.0125), white, bevel=0.001, rot=(-36, 0, 0), part="flap")
+    T.box((0.76, 0.11, 0.002), (0, -0.085, 0.2905), M("PlasticBlack"), bevel=0)
+    T.grille(0.76, 0.11, 9, (0, -0.085, 0.2925), M("PlasticLight"), depth=0.004, rot=(90, 0, 0), tilt=0)
+    T.box((0.07, 0.003, 0.022), (0.33, -0.2005, 0.125), M("ScreenOff"), bevel=0.001)
+    T.box((0.005, 0.002, 0.005), (0.31, -0.2025, 0.125), M("LedGreen"), bevel=0)
+    T.box((0.005, 0.002, 0.005), (0.33, -0.2025, 0.125), M("LedAmber"), bevel=0)
+    quad(0.07, 0.0175, (-0.33, -0.2012, 0.125), "shop_ac_badge")
+    T.box((0.07, 0.05, 0.262), (0.36, -0.025, 0.419), white, bevel=0.004)
+    for sx in (-1, 1):
+        T.box((0.002, 0.17, 0.25), (sx * 0.4305, -0.09, 0.15), M("PlasticLight"), bevel=0)
+
+
+@asset("security_mirror_convex", "shop", "Convex security mirror on a ceiling arm", dims=(0.47, 0.172, 0.49), tol=0.1, hang=True, collider="none", budget=4000,
+       notes="faces -Y and 20 deg downwards; hang it in a ceiling corner that the till cannot see")
+def security_mirror_convex():
+    dark = M("SteelDark")
+    T.cyl(0.04, 0.008, (0, 0, -0.004), dark, seg=16, bevel=0.002)
+    T.cyl(0.008, 0.235, (0, 0, -0.1255), dark, seg=10, bevel=0.001)
+    T.lathe([(0, -0.018), (0.012, -0.013), (0.018, 0), (0.012, 0.013), (0, 0.018)], (0, 0, -0.245), dark, seg=12)
+    at, rot = (0, -0.014, -0.252), (110, 0, 0)
+    T.lathe([(0, 0), (0.20, 0), (0.228, 0.010), (0.228, 0.022), (0, 0.022)], at, M("PlasticBlack"), seg=32, rot=rot)
+    Rs, hh, R = 0.4475, 0.055, 0.215
+    a0 = math.asin(R / Rs)
+    prof = [(0, 0.020)] + [(Rs * math.sin(a), 0.022 + hh - Rs * (1 - math.cos(a))) for a in np.linspace(a0, 0.0, 9)[:-1]] + [(0, 0.022 + hh)]
+    T.lathe(prof, at, M("Chrome"), seg=32, rot=rot)
+    T.torus(0.221, 0.008, offset(at, rot, (0, 0, 0.022)), M("Rubber"), seg=32, rseg=5, rot=rot)
+
+
+@asset("height_strip_door", "shop", "Height strip at the door (150 - 200 cm scale on an aluminium plate)", dims=(0.10, 0.004, 0.66), tol=0.08, wall=True, collider="none",
+       budget=600, lod=False, notes="z = 0 is 1.42 m above the floor (the scale then reads true); fix to the door frame on the inside",
+       story="lets the till camera estimate how tall someone leaving the shop is")
+def height_strip_door():
+    T.box((0.10, 0.003, 0.66), (0, -0.0015, 0.33), M("Aluminium"), bevel=0.001)
+    quad(0.06, 0.60, (0, -0.0032, 0.33), "shop_height")
+    for z in (0.012, 0.648):
+        T.cyl(0.004, 0.002, (0, -0.0035, z), M("Chrome"), seg=8, axis='y', bevel=0.0005)
+
+
+L("shop_pfs_hdr", 600, 320, [("fill", RED), ("stripes", -0.02, 0.0, 1.04, 0.22, 10, (0.66, 0.05, 0.05), 0.05), ("rect", 0, 0.20, 1, 0.025, YEL),
+                             ("text", "CHNUSPERLI", 0.44, 0.66, 0.26, YEL, "impact", "c", 0.80), ("text", "Paprika  ·  Nature  ·  Flips", 0.44, 0.38, 0.09, WHITE, "bold", "c", 0.78),
+                             ("circle", 0.89, 0.80, 0.15, YEL), ("text", "NEU", 0.89, 0.81, 0.09, RED, "impact", "c", 0.2),
+                             ("text", "knusprig wie vom Berg", 0.5, 0.08, 0.08, WHITE, "script", "c", 0.9)])
+L("shop_pfs_lip", 900, 100, [("fill", YEL), ("rect", 0, 0, 1, 0.12, RED), ("text", "CHNUSPERLI", 0.24, 0.56, 0.52, RED, "impact", "c", 0.40),
+                             ("text", "2 für 5.–", 0.76, 0.56, 0.52, INK, "black", "c", 0.36)])
+L("shop_pfs_side", 380, 260, [("fill", RED), ("poly", [(0, 0.0), (1, 0.0), (1, 0.30), (0.5, 0.42), (0, 0.32)], YEL), ("icon", "mountain", 0.5, 0.66, 0.22, YEL, WHITE),
+                              ("text", "CHNUSPERLI", 0.5, 0.16, 0.14, RED, "impact", "c", 0.86)])
+L("shop_pfs_base", 600, 250, [("fill", YEL), ("rect", 0.03, 0.06, 0.94, 0.88, RED, 0.04), ("text", "AKTION", 0.30, 0.62, 0.26, YEL, "impact", "c", 0.46),
+                              ("text", "2 für", 0.30, 0.28, 0.16, WHITE, "black", "c", 0.40), ("circle", 0.74, 0.50, 0.34, YEL),
+                              ("text", "5.–", 0.74, 0.47, 0.30, RED, "impact", "c", 0.30), ("text", "statt 7.90", 0.74, 0.22, 0.07, INK, "bold", "c", 0.3)])
+
+
+@asset("promo_floor_stand", "shop", "Cardboard promo floor display (Chnusperli crisps), three stepped trays and header board", dims=(0.60, 0.40, 1.46), tol=0.06,
+       collider="box", budget=26000, maxmats=14, notes="free-standing, e.g. beside the till or at a gondola end; front faces -Y",
+       story="a printed carton display, the header slightly bent back from being bumped by the mop bucket")
+def promo_floor_stand():
+    red, card = M.paint("ShopCartonRed", (0.74, 0.08, 0.07)), M("Cardboard")
+    side = [(-0.20, 0.0), (0.20, 0.0), (0.20, 1.16), (0.07, 1.16), (-0.20, 0.30)]
+    for sx in (-1, 1):
+        T.extrude(side, 0.008, (sx * 0.296, 0, 0), red, bevel=0.0015, rot=(0, 0, 90))
+        quad(0.38, 0.26, (sx * 0.3006, 0, 0.14), "shop_pfs_side", rot=(0, 0, 90 * sx))
+        T.box((0.006, 0.40, 0.012), (sx * 0.288, 0, 0.006), card, bevel=0.001)                                         # raw carton foot fold
+    T.box((0.584, 0.008, 1.16), (0, 0.196, 0.58), red, bevel=0.0015)                                                   # back
+    T.box((0.584, 0.008, 0.24), (0, -0.196, 0.12), red, bevel=0.0015)                                                  # base front
+    quad(0.57, 0.225, (0, -0.2005, 0.12), "shop_pfs_base")
+    trays = ((0.24, -0.19), (0.54, -0.095), (0.84, 0.0))
+    for k, (z, yf) in enumerate(trays):
+        d = 0.192 - yf
+        T.box((0.584, d, 0.008), (0, yf + d / 2, z - 0.004), card, bevel=0.001)                                        # tray floor
+        T.box((0.584, 0.006, 0.075), (0, yf - 0.003, z + 0.0275), red, bevel=0.001)                                   # front lip
+        T.box((0.584, 0.02, 0.006), (0, yf + 0.004, z + 0.065), red, bevel=0.001)                                     # folded lip edge
+        quad(0.574, 0.064, (0, yf - 0.0065, z + 0.0275), "shop_pfs_lip")
+        if k:
+            T.box((0.584, 0.006, 0.30), (0, yf + 0.003, z - 0.15), red, bevel=0.001)                                  # riser under the tray
+        ids = (["chips_paprika", "chips_nature", "chips_paprika"], ["peanut_flips", "chips_paprika", "chips_nature"], ["chips_nature", "peanut_flips", "peanut_flips"])[k]
+        n = min(3, int((d - 0.02) / 0.082))
+        for c, x in enumerate((-0.194, 0.0, 0.194)):
+            for j in range(n):
+                if (k, c, j) in ((0, 1, 0), (1, 2, 0), (2, 0, 0)):
+                    continue                                                                                            # sold from the front
+                PL.put(ids[c], (x + 0.004 * ((j + c) % 2), yf + 0.05 + j * 0.082, z), (-5, 0, 2 * ((c + j + k) % 3 - 1)), seg=8)
+    mk = T.mark()
+    T.box((0.60, 0.006, 0.30), (0, 0.19, 1.31), red, bevel=0.0015)                                                    # header board
+    quad(0.59, 0.29, (0, 0.1865, 1.31), "shop_pfs_hdr")
+    for sx in (-0.2, 0.2):
+        T.box((0.05, 0.016, 0.06), (sx, 0.19, 1.17), card, bevel=0.001)                                               # slot clips
+    T.move(T.since(mk), rot=(-4, 0, 0), about=(0, 0.19, 1.16))
 
 
 # ---- end of module (marker for edits) ----

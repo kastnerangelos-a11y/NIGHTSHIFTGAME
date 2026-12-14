@@ -1,0 +1,81 @@
+{
+ "id": "jar_teabags",
+ "name": "Square clip-top glass jar with tea bags",
+ "category": "coffee",
+ "dims": [
+  0.12200000137090683,
+  0.14490026235580444,
+  0.17759688198566437
+ ],
+ "lo": [
+  -0.061000000685453415,
+  -0.0735570564866066,
+  0.0
+ ],
+ "hi": [
+  0.061000000685453415,
+  0.07134320586919785,
+  0.17759688198566437
+ ],
+ "tris": 2082,
+ "lod1": 1040,
+ "materials": [
+  "Atlas_Coffee0",
+  "Chrome",
+  "GlassClear",
+  "Paper",
+  "PlasticGreen",
+  "PlasticOrange",
+  "PlasticRed",
+  "PlasticYellow",
+  "RubberGrey"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0004978775978088379,
+    0.005737721920013428,
+    0.08100000768899918
+   ],
+   "size": [
+    0.12079523503780365,
+    0.13121096789836884,
+    0.16200001537799835
+   ]
+  },
+  {
+   "part": "lid",
+   "center": [
+    0.0,
+    -0.005728626623749733,
+    0.1632709801197052
+   ],
+   "size": [
+    0.12200000137090683,
+    0.13565685972571373,
+    0.028651803731918335
+   ]
+  }
+ ],
+ "parts": {
+  "lid": {
+   "pivot": [
+    0,
+    0.062,
+    0.164
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "angle": 100,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "lid flips back (part lid, hinge at the rear, 100 deg); take a tea bag",
+ "collider": "box"
+}

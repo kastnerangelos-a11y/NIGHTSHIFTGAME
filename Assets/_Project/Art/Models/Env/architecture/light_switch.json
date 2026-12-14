@@ -1,0 +1,75 @@
+{
+ "id": "light_switch",
+ "name": "Rocker light switch",
+ "category": "architecture",
+ "dims": [
+  0.0860000029206276,
+  0.02039758861064911,
+  0.0860000029206276
+ ],
+ "lo": [
+  -0.0430000014603138,
+  -0.02039758861064911,
+  0.0
+ ],
+ "hi": [
+  0.0430000014603138,
+  0.0,
+  0.0860000029206276
+ ],
+ "tris": 1116,
+ "lod1": 0,
+ "materials": [
+  "ArchSwitchGlow",
+  "PlasticLight",
+  "PlasticWhite"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.007000000216066837,
+    0.0430000014603138
+   ],
+   "size": [
+    0.0860000029206276,
+    0.014000000432133675,
+    0.0860000029206276
+   ]
+  },
+  {
+   "part": "rocker",
+   "center": [
+    0.0,
+    -0.015500000212341547,
+    0.043000003322958946
+   ],
+   "size": [
+    0.052000001072883606,
+    0.01,
+    0.051964063197374344
+   ]
+  }
+ ],
+ "parts": {
+  "rocker": {
+   "pivot": [
+    0,
+    -0.012,
+    0.043
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "angle": 7,
+   "slide": null
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "rocker tilts 7 deg (part rocker); LightSwitch target",
+ "collider": "box"
+}

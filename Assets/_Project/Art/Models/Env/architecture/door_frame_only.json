@@ -1,0 +1,72 @@
+{
+ "id": "door_frame_only",
+ "name": "Lined door frame 0.80 x 2.00 m without a leaf (open passage)",
+ "category": "architecture",
+ "dims": [
+  0.949999988079071,
+  0.17800000309944153,
+  2.075000047683716
+ ],
+ "lo": [
+  -0.4749999940395355,
+  -0.08900000154972076,
+  0.0
+ ],
+ "hi": [
+  0.4749999940395355,
+  0.08900000154972076,
+  2.075000047683716
+ ],
+ "tris": 1728,
+ "lod1": 0,
+ "materials": [
+  "ArchFrameWhite",
+  "Brass"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    -0.42500000000000004,
+    0,
+    1.0
+   ],
+   "size": [
+    0.05,
+    0.15,
+    2.0
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0.42500000000000004,
+    0,
+    1.0
+   ],
+   "size": [
+    0.05,
+    0.15,
+    2.0
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    2.025
+   ],
+   "size": [
+    0.9,
+    0.15,
+    0.05
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "compound"
+}

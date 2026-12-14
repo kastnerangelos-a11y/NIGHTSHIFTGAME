@@ -1,0 +1,36 @@
+{
+ "id": "pendant_lamp",
+ "name": "Pendant ceiling lamp: cord, metal shade, bulb",
+ "category": "architecture",
+ "dims": [
+  0.37963831424713135,
+  0.3799999952316284,
+  0.709445059299469
+ ],
+ "lo": [
+  -0.22035272419452667,
+  -0.1899999976158142,
+  -0.709445059299469
+ ],
+ "hi": [
+  0.15928559005260468,
+  0.1899999976158142,
+  0.0
+ ],
+ "tris": 1548,
+ "lod1": 0,
+ "materials": [
+  "ArchShadeGreen",
+  "Brass",
+  "EnamelWhite",
+  "LightWarm",
+  "PlasticLight",
+  "PlasticWhite"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": true,
+ "interact": "",
+ "collider": "none"
+}

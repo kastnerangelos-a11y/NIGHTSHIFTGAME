@@ -1,0 +1,48 @@
+{
+ "id": "cup_dispenser",
+ "name": "Cup dispenser: three clear tubes with stacks of small, medium and large cups",
+ "category": "coffee",
+ "dims": [
+  0.3700000047683716,
+  0.14570000022649765,
+  0.43299999833106995
+ ],
+ "lo": [
+  -0.1850000023841858,
+  -0.07320000231266022,
+  0.0
+ ],
+ "hi": [
+  0.1850000023841858,
+  0.07249999791383743,
+  0.43299999833106995
+ ],
+ "tris": 9914,
+ "lod1": 3569,
+ "materials": [
+  "Atlas_Coffee0",
+  "ClearPlastic",
+  "PlasticBlack",
+  "Rubber"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.0003500021994113922,
+    0.21649999916553497
+   ],
+   "size": [
+    0.3700000047683716,
+    0.14570000022649765,
+    0.43299999833106995
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "take a cup from the top of a stack (S / M / L)",
+ "collider": "box"
+}

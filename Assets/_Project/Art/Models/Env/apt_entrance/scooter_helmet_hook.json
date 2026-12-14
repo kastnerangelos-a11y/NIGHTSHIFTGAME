@@ -1,0 +1,53 @@
+{
+ "id": "scooter_helmet_hook",
+ "name": "Open-face scooter helmet with visor on a wall holder, gloves below",
+ "category": "apt_entrance",
+ "dims": [
+  0.2640000283718109,
+  0.33565163239836693,
+  0.41061002016067505
+ ],
+ "lo": [
+  -0.13200001418590546,
+  -0.33294954895973206,
+  0.0
+ ],
+ "hi": [
+  0.13200001418590546,
+  0.0027020834386348724,
+  0.41061002016067505
+ ],
+ "tris": 6754,
+ "lod1": 2430,
+ "materials": [
+  "AptRoomsGlove",
+  "AptRoomsHelmet",
+  "AptRoomsRibDark",
+  "Chrome",
+  "ClearSmoke",
+  "FabricDark",
+  "PaintRed",
+  "PlasticBlack",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.1651237327605486,
+    0.20530501008033752
+   ],
+   "size": [
+    0.2640000283718109,
+    0.33565163239836693,
+    0.41061002016067505
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

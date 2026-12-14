@@ -17,10 +17,10 @@
   0.06799999624490738,
   0.29079940915107727
  ],
- "tris": 3144,
- "lod1": 1572,
+ "tris": 3116,
+ "lod1": 1558,
  "materials": [
-  "LeatherBlack",
+  "FabricDark",
   "PlasticBlack",
   "PlasticRed",
   "Rubber",

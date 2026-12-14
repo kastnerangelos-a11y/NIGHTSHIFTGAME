@@ -1,0 +1,53 @@
+{
+ "id": "condiment_caddy",
+ "name": "Condiment caddy: sugar sticks, creamer pots, stirrers and napkins",
+ "category": "coffee",
+ "dims": [
+  0.30000001192092896,
+  0.20000000298023224,
+  0.15699005126953125
+ ],
+ "lo": [
+  -0.15000000596046448,
+  -0.10000000149011612,
+  0.0
+ ],
+ "hi": [
+  0.15000000596046448,
+  0.10000000149011612,
+  0.15699005126953125
+ ],
+ "tris": 5240,
+ "lod1": 1886,
+ "materials": [
+  "Aluminium",
+  "CoffeeSachetBrown",
+  "FabricWhite",
+  "Paper",
+  "PaperBrown",
+  "PlasticBlack",
+  "PlasticWhite",
+  "SteelBrushed",
+  "WoodPine"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.07849502563476562
+   ],
+   "size": [
+    0.30000001192092896,
+    0.20000000298023224,
+    0.15699005126953125
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "customers help themselves; refill target",
+ "collider": "box"
+}

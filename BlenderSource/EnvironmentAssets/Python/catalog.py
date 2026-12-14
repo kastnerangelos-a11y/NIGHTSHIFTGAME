@@ -5,6 +5,7 @@ listed in VARIANTS - they fill shelves but are not counted as separate assets.
 """
 from products_lib import wrap, pack, art, product, dark, light, mix, MAKER
 from label_painter import WHITE, BLACK, CREAM
+import label_painter as LP
 
 RED = (0.72, 0.07, 0.08); NAVY = (0.06, 0.12, 0.30); SKY = (0.36, 0.66, 0.86); ICE = (0.80, 0.91, 0.96)
 ORANGE = (0.93, 0.47, 0.06); YELLOW = (0.96, 0.78, 0.10); LIME = (0.55, 0.80, 0.12); GREEN = (0.10, 0.42, 0.20)
@@ -332,3 +333,89 @@ product("cat_food_pouch", "pouch", L, "Miauz cat food pouch, 85 g")
 L = kiosk("l_waudi", "WAUDI", "Kaustängeli Poulet", (0.75, 0.16, 0.12), YELLOW, WHITE, "heart", "diag", "black", px=(270, 400), weight="200 g", smooth=0.75,
           text="Ergänzungsfuttermittel für Hunde.|Bâtonnets à mâcher pour chiens.|Wiederverschliessbar.")
 product("dog_treats", "pouch_big", L, "Waudi dog chew sticks, 200 g zip pouch")
+
+# ---------------------------------------------------------------------------------------------- fresh, frozen, pantry
+L = wrap("l_glace", "Schlecki", "Vanille Rahmglace", (0.98, 0.92, 0.70), BLUE, NAVY, "snow", "window", "script", px=(520, 150), weight="500 ml", atlas="Food", smooth=0.6)
+product("icecream_tub", "tub500", L, "Schlecki vanilla ice cream, 500 ml tub", lidc=(0.20, 0.36, 0.70))
+L = wrap("l_glace_s", "Schlecki", "Schoggi Rahmglace", (0.42, 0.25, 0.14), GOLD, CREAM, "snow", "badge", "script", px=(520, 150), weight="500 ml", atlas="Food", smooth=0.6)
+var("icecream_tub_choco", "tub500", L, lidc=(0.30, 0.17, 0.09))
+L = wrap("l_glace_e", "Schlecki", "Erdbeer Rahmglace", PINK, WHITE, WHITE, "cherry", "badge", "script", px=(520, 150), weight="500 ml", atlas="Food", smooth=0.6)
+var("icecream_tub_strawberry", "tub500", L, lidc=(0.80, 0.20, 0.36))
+L = wrap("l_cornet", "Schlecki", "Cornet Vanille-Schoggi", BLUE, YELLOW, WHITE, "star", "diag", "script", px=(420, 300), weight="120 ml", atlas="Food", smooth=0.5)
+product("icecream_cone", "cone_wrap", L, "Schlecki Cornet ice-cream cone in wrapper", lidc=(0.96, 0.82, 0.20))
+L = pack("l_lolly", "RAKETE", "Wasserglace Orange", ORANGE, BLUE, WHITE, "bolt", "diag", "impact", px=(340, 112), weight="70 ml", smooth=0.75, side=0.3)
+product("ice_lolly", "lolly", L, "Rakete orange ice lolly in flow wrap", side=0.3)
+L = pack("l_frites", "OFEFRISCH", "Pommes Frites", YELLOW, RED, dark(RED, 0.75), "snow", "band", "black", px=(300, 410), weight="750 g", smooth=0.7,
+         text="Tiefgekühlt. Bei -18 °C lagern. Im Ofen 20 Min. bei 220 °C.")
+product("frozen_fries", "bag_frozen", L, "Ofefrisch frozen oven fries, 750 g bag")
+KRAFT = (0.72, 0.56, 0.38)
+L = pack("l_brot", "Rigi-Beck", "Ruchbrot  500 g", KRAFT, dark(BROWN, 0.9), dark(BROWN, 0.6), "wheat", "kraft", "serif", px=(410, 260), weight="500 g", smooth=0.12,
+         text="Täglich frisch aus Küssnacht. Weizenmehl, Wasser, Hefe, Salz.")
+product("bread_loaf", "bread_bag", L, "Rigi-Beck loaf of bread in a paper bag")
+LP.label("l_gipfeli", 96, 48, [("fill", (0.84, 0.58, 0.24)), ("stripes", -0.05, 0, 1.1, 1, 11, (0.66, 0.38, 0.12), 0.03),
+                               ("rect", 0, 0, 1, 0.22, (0.90, 0.70, 0.36)), ("rect", 0, 0.82, 1, 0.18, (0.90, 0.70, 0.36))], 0.45, "Food")
+product("gipfeli", "croissant", "l_gipfeli", "Gipfeli (butter croissant), unwrapped")
+LP.label("l_buerli", 64, 64, [("fill", (0.50, 0.29, 0.12)), ("ellipse", 0.30, 0.55, 0.20, 0.30, (0.74, 0.62, 0.46)), ("ellipse", 0.70, 0.45, 0.20, 0.30, (0.74, 0.62, 0.46)),
+                              ("ellipse", 0.30, 0.55, 0.12, 0.20, (0.88, 0.82, 0.70)), ("ellipse", 0.70, 0.45, 0.12, 0.20, (0.88, 0.82, 0.70)),
+                              ("ellipse", 0.5, 0.5, 0.05, 0.42, (0.36, 0.19, 0.07))], 0.15, "Food")
+product("buerli", "bread_roll", "l_buerli", "Bürli (rustic bread roll), unwrapped")
+product("pretzel", "pretzel", "l_buerli", "Laugenbrezel (lye pretzel) with coarse salt, unwrapped")
+LP.label("l_apple", 128, 64, [("grad", (0.80, 0.62, 0.20), (0.66, 0.07, 0.08)), ("rect", -0.02, 0.45, 1.04, 0.6, (0.70, 0.08, 0.08)), ("ellipse", 0.42, 0.40, 0.10, 0.22, (0.84, 0.50, 0.18))], 0.75, "Food")
+product("apple", "apple", "l_apple", "Apple (single fruit)")
+LP.label("l_apple_g", 128, 64, [("grad", (0.70, 0.82, 0.30), (0.46, 0.68, 0.16)), ("ellipse", 0.5, 0.5, 0.14, 0.3, (0.80, 0.84, 0.36))], 0.75, "Food")
+var("apple_green", "apple", "l_apple_g")
+LP.label("l_banana", 48, 48, [("fill", BLUE), ("ellipse", 0.5, 0.5, 0.42, 0.30, YELLOW), ("text", "RIGI", 0.5, 0.5, 0.26, BLUE, "black", "c", 0.7)], 0.7, "Food")
+product("banana", "banana", "l_banana", "Banana (single fruit) with a sticker")
+L = pack("l_eier", "Hofglück", "6 Freilandeier", (0.96, 0.88, 0.60), GREEN, dark(GREEN, 0.6), "sun", "window", "serif", px=(200, 270), weight="6 Stk", smooth=0.2,
+         text="Schweizer Eier aus Freilandhaltung. Kühl lagern.")
+product("eggs_6", "eggbox", L, "Hofglück free-range eggs, carton of six")
+L = pack("l_kaese", "Rigi Bergkäse", "rezent  45% F.i.T.", (0.96, 0.84, 0.40), RED, dark(RED, 0.7), "mountain", "window", "serif", px=(240, 140), weight="200 g", smooth=0.8,
+         text="Schweizer Halbhartkäse aus Rohmilch.")
+product("cheese_wedge", "cheese_wedge", L, "Rigi Bergkäse cheese wedge, 200 g")
+L = pack("l_salami", "Bergmetzg", "Salami geschnitten", (0.70, 0.10, 0.10), GOLD, CREAM, "mountain", "dark", "serif", px=(240, 340), weight="100 g", smooth=0.6, side=0.06,
+         text="Rohwurst aus Schweine- und Rindfleisch. Bei max. 5 °C lagern.")
+product("salami_sliced", "sliced_pack", L, "Bergmetzg sliced salami, 100 g pack", side=0.06, meat="salami")
+L = pack("l_schinken", "Bergmetzg", "Hinterschinken", (0.86, 0.50, 0.52), WHITE, WHITE, "mountain", "band", "serif", px=(240, 340), weight="120 g", smooth=0.6, side=0.06,
+         text="Gekochter Schinken. Bei max. 5 °C lagern.")
+var("ham_sliced", "sliced_pack", L, side=0.06, meat="ham")
+L = pack("l_butter", "Alpgold", "Butter", (0.96, 0.86, 0.46), BLUE, NAVY, "cow", "window", "serif", px=(270, 200), weight="250 g", smooth=0.8, text="Schweizer Butter aus pasteurisiertem Rahm.")
+product("butter_block", "butter", L, "Alpgold butter, 250 g block")
+for _pid, _b, _s, _c, _a, _i, _nm, _v in (
+        ("sugar_bag", "Chrischtall", "Feinzucker", (0.95, 0.95, 0.93), BLUE, "snow", "Chrischtall sugar, 1 kg paper bag", False),
+        ("flour_bag", "Müllerli", "Weissmehl", (0.94, 0.90, 0.80), RED, "wheat", "Müllerli white flour, 1 kg paper bag", True),
+        ("rice_bag", "Körnli", "Langkornreis", (0.90, 0.92, 0.80), GREEN, "leaf", "Körnli long-grain rice, 1 kg paper bag", True)):
+    L = pack("l_" + _pid, _b, _s, _c, _a, dark(_a, 0.6), _i, "kraft", "serif", px=(230, 400), weight="1 kg", smooth=0.12, side=0.6)
+    (var if _v else product)(_pid, "paper_bag1kg", L, _nm, side=0.6, body=_c)
+L = pack("l_spaghetti", "Hörnli", "Spaghetti", BLUE, YELLOW, WHITE, "wheat", "band", "round", px=(110, 430), weight="500 g", smooth=0.7)
+product("spaghetti", "bag_spaghetti", L, "Hörnli spaghetti, 500 g")
+L = wrap("l_ketchup", "TOMATLI", "Tomaten Ketchup", (0.80, 0.10, 0.08), GREEN, WHITE, "sun", "badge", "round", px=(420, 220), weight="500 ml", atlas="Food", smooth=0.6)
+product("ketchup", "squeeze", L, "Tomatli ketchup, squeeze bottle", liquid=(0.70, 0.07, 0.05), cap=(0.93, 0.93, 0.92))
+L = pack("l_senf", "SENFLI", "mild", YELLOW, BLUE, NAVY, "sun", "band", "black", px=(150, 380), weight="200 g", smooth=0.8)
+product("mustard_tube", "tube", L, "Senfli mild mustard, 200 g tube", cap=BLUE)
+L = pack("l_mayo", "MAYOLI", "Mayonnaise", (0.96, 0.94, 0.80), RED, dark(RED, 0.7), "sun", "band", "black", px=(150, 380), weight="265 g", smooth=0.8)
+var("mayonnaise_tube", "tube", L, cap=RED)
+L = pack("l_suppe_beutel", "SUPPEHANS", "Buchstabensuppe", (0.95, 0.60, 0.15), RED, WHITE, "noodle", "badge", "round", px=(250, 320), weight="4 Teller", smooth=0.7)
+product("soup_sachet", "sachet", L, "Suppehans alphabet soup, instant sachet")
+L = pack("l_husten", "Alpkraft", "Kräuterbonbons", (0.20, 0.46, 0.28), YELLOW, CREAM, "leaf", "badge", "serif", px=(240, 380), weight="125 g", smooth=0.7)
+product("cough_drops", "bag_sweets", L, "Alpkraft herbal cough drops, 125 g bag")
+L = pack("l_protein", "KRAFTWERK", "Protein Schoko", CHAR, NEON, WHITE, "bolt", "diag", "impact", px=(330, 100), weight="55 g", smooth=0.75, side=0.3)
+product("protein_bar", "flowwrap", L, "Kraftwerk chocolate protein bar, 55 g", side=0.3)
+# drinks that are more than a bottle
+L = wrap("l_kafi_becher", "Kafi Chalt", "Cappuccino", (0.90, 0.82, 0.70), BROWN, BROWN, "bean", "window", "serif", px=(420, 220), weight="230 ml", smooth=0.5)
+product("icecoffee_cup", "cup_straw", L, "Kafi Chalt cappuccino, chilled cup with dome lid and straw")
+L = wrap("l_iso", "ISOFIT", "Sport  Blue Ice", (0.10, 0.34, 0.78), WHITE, WHITE, "bolt", "diag", "impact", px=(420, 110), weight="50 cl")
+product("sports_drink", "pet_sport", L, "Isofit sports drink, 50 cl sport-cap bottle", liquid=(0.20, 0.62, 0.92), cap=CHAR)
+L = wrap("l_iso_o", "ISOFIT", "Sport  Orange", ORANGE, WHITE, WHITE, "bolt", "diag", "impact", px=(420, 110), weight="50 cl")
+var("sports_drink_orange", "pet_sport", L, liquid=(0.96, 0.56, 0.10), cap=CHAR)
+L = pack("l_sixpack", "KOLA NOX", "6 x 33 cl", RED, dark(RED, 0.45), WHITE, "star", "band", "impact", px=(360, 170), weight="6 x 33 cl", atlas="Drinks", smooth=0.85, side=0.67)
+product("cola_sixpack", "sixpack", L, "Kola Nox cola, six-pack of cans in shrink film", side=0.67)
+L = pack("l_sixpack_b", "HOPFENHANS", "Lager hell  6 x 33 cl", (0.90, 0.84, 0.66), GREEN, dark(GREEN, 0.6), "wheat", "badge", "serif", px=(360, 170), weight="6 x 33 cl", atlas="Drinks",
+         smooth=0.85, side=0.67)
+var("beer_sixpack", "sixpack", L, side=0.67)
+CRATE = (0.86, 0.66, 0.08)
+L = pack("l_crate", "HOPFENHANS", "Lager hell", CRATE, dark(GREEN, 0.8), dark(GREEN, 0.6), "wheat", "plain", "serif", px=(480, 150), weight="20 x 33 cl", atlas="Drinks", smooth=0.5,
+         side=0.75, food=False, text="Mehrwegflaschen. Harass Depot CHF 10.–|Bitte leer zurückbringen.")
+product("beer_crate", "crate20", L, "Hopfenhans crate (Harass) with 20 bottles", side=0.75, col=CRATE, glass=(0.20, 0.09, 0.02), cap=GOLD)
+L = pack("l_bagbox", "Rebhang", "Dôle  3 Liter", (0.38, 0.06, 0.13), GOLD, CREAM, "leaf", "dark", "times", px=(300, 355), weight="3 L", atlas="Drinks", smooth=0.35, side=0.55,
+         text="Schweizer Rotwein. Nach Anbruch 6 Wochen haltbar.")
+product("wine_bagbox", "bagbox3l", L, "Rebhang Dôle red wine, 3 l bag-in-box", side=0.55)

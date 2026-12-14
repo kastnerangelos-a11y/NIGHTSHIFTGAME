@@ -1,0 +1,48 @@
+{
+ "id": "wet_floor_sign",
+ "name": "Wet-floor A-sign, yellow folding plastic (Achtung Rutschgefahr)",
+ "category": "shop",
+ "dims": [
+  0.30799999833106995,
+  0.29917989671230316,
+  0.6366820875555277
+ ],
+ "lo": [
+  -0.15399999916553497,
+  -0.14958994090557098,
+  -0.0019204560667276382
+ ],
+ "hi": [
+  0.15399999916553497,
+  0.14958995580673218,
+  0.6347616314888
+ ],
+ "tris": 2260,
+ "lod1": 1130,
+ "materials": [
+  "Atlas_Shop0",
+  "PlasticBlack",
+  "PlasticYellow",
+  "Rubber"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    7.450580596923828e-09,
+    0.3164205877110362
+   ],
+   "size": [
+    0.30799999833106995,
+    0.29917989671230316,
+    0.6366820875555277
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "carryable: put it next to a spill",
+ "collider": "box"
+}

@@ -1,0 +1,37 @@
+{
+ "id": "coffee_menu_board",
+ "name": "Chalk-style coffee menu and price board in a wooden frame",
+ "category": "coffee",
+ "dims": [
+  0.7000000476837158,
+  0.04700000211596489,
+  0.979999978095293
+ ],
+ "lo": [
+  -0.3500000238418579,
+  -0.04700000211596489,
+  -1.862645149230957e-08
+ ],
+ "hi": [
+  0.3500000238418579,
+  0.0,
+  0.9799999594688416
+ ],
+ "tris": 1462,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Coffee0",
+  "Brass",
+  "Ceramic",
+  "FabricGrey",
+  "PaintBlack",
+  "PlasticYellow",
+  "WoodWalnut"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

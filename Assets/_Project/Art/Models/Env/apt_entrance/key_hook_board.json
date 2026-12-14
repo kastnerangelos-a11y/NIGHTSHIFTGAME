@@ -1,0 +1,53 @@
+{
+ "id": "key_hook_board",
+ "name": "Wooden key board with four brass hooks, a ledge with letters and a spare key",
+ "category": "apt_entrance",
+ "dims": [
+  0.30000001192092896,
+  0.05000000074505806,
+  0.2706882357597351
+ ],
+ "lo": [
+  -0.15000000596046448,
+  -0.05000000074505806,
+  0.0
+ ],
+ "hi": [
+  0.15000000596046448,
+  0.0,
+  0.2706882357597351
+ ],
+ "tris": 2968,
+ "lod1": 1484,
+ "materials": [
+  "Atlas_AptRooms0",
+  "Brass",
+  "Chrome",
+  "Paper",
+  "PlasticBlack",
+  "PlasticRed",
+  "SteelBrushed",
+  "SteelDark",
+  "WoodOak"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.02500000037252903,
+    0.13534411787986755
+   ],
+   "size": [
+    0.30000001192092896,
+    0.05000000074505806,
+    0.2706882357597351
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

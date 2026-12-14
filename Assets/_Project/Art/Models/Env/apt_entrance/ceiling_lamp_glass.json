@@ -1,0 +1,34 @@
+{
+ "id": "ceiling_lamp_glass",
+ "name": "Ceiling pendant: cord, brass gallery and a frosted glass shade with a bulb",
+ "category": "apt_entrance",
+ "dims": [
+  0.34570634365081787,
+  0.3440000116825104,
+  0.40842702984809875
+ ],
+ "lo": [
+  -0.17285317182540894,
+  -0.1720000058412552,
+  -0.40842702984809875
+ ],
+ "hi": [
+  0.17285317182540894,
+  0.1720000058412552,
+  0.0
+ ],
+ "tris": 1852,
+ "lod1": 926,
+ "materials": [
+  "AptRoomsShadeGlass",
+  "Brass",
+  "LightWarm",
+  "PlasticWhite"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": true,
+ "interact": "light source at z = -0.33 (Light_Main)",
+ "collider": "none"
+}

@@ -1,0 +1,49 @@
+{
+ "id": "fire_alarm_call_point",
+ "name": "Manual fire alarm call point",
+ "category": "architecture",
+ "dims": [
+  0.0949999988079071,
+  0.048499997705221176,
+  0.0949999988079071
+ ],
+ "lo": [
+  -0.04749999940395355,
+  -0.048499997705221176,
+  0.0
+ ],
+ "hi": [
+  0.04749999940395355,
+  0.0,
+  0.0949999988079071
+ ],
+ "tris": 1038,
+ "lod1": 0,
+ "materials": [
+  "ArchCallRed",
+  "Atlas_Arch0",
+  "ClearPlastic",
+  "LedRed",
+  "ScreenOff"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.024249998852610588,
+    0.04749999940395355
+   ],
+   "size": [
+    0.0949999988079071,
+    0.048499997705221176,
+    0.0949999988079071
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "examine / press (story trigger)",
+ "collider": "box"
+}

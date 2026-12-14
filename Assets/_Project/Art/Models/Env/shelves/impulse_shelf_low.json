@@ -17,12 +17,12 @@
   0.20000000298023224,
   1.0499999523162842
  ],
- "tris": 7828,
- "lod1": 2818,
+ "tris": 9424,
+ "lod1": 3392,
  "materials": [
-  "Atlas_Food0",
   "Atlas_Food1",
-  "Atlas_Shop0",
+  "Atlas_Food2",
+  "Atlas_Shop1",
   "Atlas_Signs0",
   "ClearPlastic",
   "PaintGreen",

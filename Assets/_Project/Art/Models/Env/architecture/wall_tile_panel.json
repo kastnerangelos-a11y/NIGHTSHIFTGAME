@@ -1,0 +1,33 @@
+{
+ "id": "wall_tile_panel",
+ "name": "Ceramic wall tiles, 1 x 1 m panel of 15 cm tiles with grout",
+ "category": "architecture",
+ "dims": [
+  1.0,
+  0.010999999940395355,
+  1.0
+ ],
+ "lo": [
+  -0.5,
+  -0.010999999940395355,
+  0.0
+ ],
+ "hi": [
+  0.5,
+  0.0,
+  1.0
+ ],
+ "tris": 1608,
+ "lod1": 0,
+ "materials": [
+  "ArchGrout",
+  "ArchTileOther",
+  "Ceramic"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

@@ -1,0 +1,55 @@
+{
+ "id": "coat_rack_jackets",
+ "name": "Wall coat rack: quilted winter jacket with hood, rain jacket, scarf and beanie",
+ "category": "apt_entrance",
+ "dims": [
+  1.0532312393188477,
+  0.16622505336999893,
+  0.8200000524520874
+ ],
+ "lo": [
+  -0.6511654853820801,
+  -0.16254344582557678,
+  0.0
+ ],
+ "hi": [
+  0.4020657539367676,
+  0.0036816075444221497,
+  0.8200000524520874
+ ],
+ "tris": 13066,
+ "lod1": 4702,
+ "materials": [
+  "AptRoomsBeanieGreen",
+  "AptRoomsJacketNavy",
+  "AptRoomsJacketNavyDark",
+  "AptRoomsRainRust",
+  "AptRoomsRibDark",
+  "AptRoomsScarfGrey",
+  "AptRoomsScarfStripe",
+  "Chrome",
+  "FabricWhite",
+  "PlasticBlack",
+  "WoodWalnut"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    -0.12454986572265625,
+    -0.07943091914057732,
+    0.4100000262260437
+   ],
+   "size": [
+    1.0532312393188477,
+    0.16622505336999893,
+    0.8200000524520874
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

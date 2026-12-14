@@ -1,0 +1,82 @@
+{
+ "id": "hot_water_urn",
+ "name": "Hot-water urn 10 l with tap, sight gauge and warning label",
+ "category": "coffee",
+ "dims": [
+  0.35371989011764526,
+  0.37640465795993805,
+  0.4754999876022339
+ ],
+ "lo": [
+  -0.17685994505882263,
+  -0.21250000596046448,
+  0.0
+ ],
+ "hi": [
+  0.17685994505882263,
+  0.16390465199947357,
+  0.4754999876022339
+ ],
+ "tris": 3240,
+ "lod1": 1620,
+ "materials": [
+  "Atlas_Coffee0",
+  "Chrome",
+  "ClearPlastic",
+  "LedGreen",
+  "LedRed",
+  "PlasticBlack",
+  "PlasticRed",
+  "Rubber",
+  "SteelBrushed",
+  "Water"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.012047678232192993,
+    0.23774999380111694
+   ],
+   "size": [
+    0.35371989011764526,
+    0.35190466046333313,
+    0.4754999876022339
+   ]
+  },
+  {
+   "part": "tap",
+   "center": [
+    0.0,
+    -0.18925000727176666,
+    0.16949999332427979
+   ],
+   "size": [
+    0.026000000536441803,
+    0.04649999737739563,
+    0.05300000309944153
+   ]
+  }
+ ],
+ "parts": {
+  "tap": {
+   "pivot": [
+    0,
+    -0.172,
+    0.146
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "angle": -55,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "tap lever (part tap, 55 deg) dispenses hot water for tea",
+ "collider": "box"
+}

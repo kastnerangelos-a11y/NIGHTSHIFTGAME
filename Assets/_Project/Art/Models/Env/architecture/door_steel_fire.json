@@ -1,0 +1,108 @@
+{
+ "id": "door_steel_fire",
+ "name": "Steel fire door 1.00 x 2.10 m with steel frame, closer and kick plates",
+ "category": "architecture",
+ "dims": [
+  1.1200000047683716,
+  0.24799863249063492,
+  2.1600000858306885
+ ],
+ "lo": [
+  -0.5600000023841858,
+  -0.14999863505363464,
+  0.0
+ ],
+ "hi": [
+  0.5600000023841858,
+  0.09799999743700027,
+  2.1600000858306885
+ ],
+ "tris": 4074,
+ "lod1": 2036,
+ "materials": [
+  "Aluminium",
+  "ArchSteelDoor",
+  "ArchSteelFrame",
+  "Atlas_Arch0",
+  "Brass",
+  "Chrome",
+  "PaintWhite",
+  "Rubber",
+  "SteelBrushed",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    -0.5225,
+    0,
+    1.05
+   ],
+   "size": [
+    0.045,
+    0.18,
+    2.1
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0.5225,
+    0,
+    1.05
+   ],
+   "size": [
+    0.045,
+    0.18,
+    2.1
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    2.1225
+   ],
+   "size": [
+    1.09,
+    0.18,
+    0.045
+   ]
+  },
+  {
+   "part": "leaf",
+   "center": [
+    -0.0054808109998703,
+    -0.04846525192260742,
+    1.0509999990463257
+   ],
+   "size": [
+    1.0059615671634674,
+    0.20306676626205444,
+    2.0880000591278076
+   ]
+  }
+ ],
+ "parts": {
+  "leaf": {
+   "pivot": [
+    -0.498,
+    -0.09,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -100,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "leaf swings 100 deg about the left hinge (part leaf)",
+ "collider": "compound"
+}

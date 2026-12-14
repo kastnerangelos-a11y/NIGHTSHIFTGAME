@@ -1,0 +1,33 @@
+{
+ "id": "height_strip_door",
+ "name": "Height strip at the door (150 - 200 cm scale on an aluminium plate)",
+ "category": "shop",
+ "dims": [
+  0.10000000149011612,
+  0.004500000271946192,
+  0.6600000262260437
+ ],
+ "lo": [
+  -0.05000000074505806,
+  -0.004500000271946192,
+  0.0
+ ],
+ "hi": [
+  0.05000000074505806,
+  0.0,
+  0.6600000262260437
+ ],
+ "tris": 294,
+ "lod1": 0,
+ "materials": [
+  "Aluminium",
+  "Atlas_Shop0",
+  "Chrome"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

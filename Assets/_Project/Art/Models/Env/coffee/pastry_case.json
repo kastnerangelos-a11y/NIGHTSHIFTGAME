@@ -1,0 +1,88 @@
+{
+ "id": "pastry_case",
+ "name": "Counter-top pastry display case with Gipfeli and Mutschli",
+ "category": "coffee",
+ "dims": [
+  0.6000000238418579,
+  0.403999999165535,
+  0.40800002217292786
+ ],
+ "lo": [
+  -0.30000001192092896,
+  -0.20000000298023224,
+  0.0
+ ],
+ "hi": [
+  0.30000001192092896,
+  0.20399999618530273,
+  0.40800002217292786
+ ],
+ "tris": 5732,
+ "lod1": 2060,
+ "materials": [
+  "Aluminium",
+  "Atlas_Coffee0",
+  "CoffeeBun",
+  "CoffeeBunCut",
+  "CoffeeGipfeli",
+  "GlassFridge",
+  "LightWarm",
+  "Paper",
+  "PlasticBlack",
+  "PlasticWhite",
+  "SteelBrushed",
+  "WoodOak"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.20400001108646393
+   ],
+   "size": [
+    0.6000000238418579,
+    0.4000000059604645,
+    0.40800002217292786
+   ]
+  },
+  {
+   "part": "door",
+   "center": [
+    -0.1420000046491623,
+    0.19749999791383743,
+    0.23200000077486038
+   ],
+   "size": [
+    0.28999999165534973,
+    0.012999996542930603,
+    0.33000002801418304
+   ]
+  }
+ ],
+ "parts": {
+  "door": {
+   "pivot": [
+    -0.142,
+    0.193,
+    0.068
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0.27,
+    0,
+    0
+   ]
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "rear sliding door (part door, slides 0.27 m) - take a pastry with tongs",
+ "collider": "box"
+}

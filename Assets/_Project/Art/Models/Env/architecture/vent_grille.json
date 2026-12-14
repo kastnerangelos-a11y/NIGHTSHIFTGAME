@@ -1,0 +1,34 @@
+{
+ "id": "vent_grille",
+ "name": "Ventilation grille with louvres and dust",
+ "category": "architecture",
+ "dims": [
+  0.25999999046325684,
+  0.022100042551755905,
+  0.2599999960511923
+ ],
+ "lo": [
+  -0.12999999523162842,
+  -0.022100042551755905,
+  -5.587935447692871e-09
+ ],
+ "hi": [
+  0.12999999523162842,
+  0.0,
+  0.25999999046325684
+ ],
+ "tris": 1492,
+ "lod1": 0,
+ "materials": [
+  "ArchDust",
+  "ArchVentWhite",
+  "ScreenOff",
+  "SteelDark"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

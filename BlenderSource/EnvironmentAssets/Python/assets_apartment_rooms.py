@@ -314,7 +314,7 @@ def hanger(at, w=0.40, mat=None, yaw=0, part="main"):
 
 
 def garment(at, mat, w=0.46, h=0.62, t=0.07, sleeve=0.55, so=0.035, hood=False, collar=None, zipm=None, hem=None, yaw=0, seed=1, part="main", lean=0,
-            swing=7, res=12):
+            swing=7, res=12, hood_off=None):
     """Hanging jacket / shirt: body, sleeves, optional hood, collar, zip and ribbed hem. `at` = shoulder line centre."""
     mk = T.mark()
     T.soft((w, h, t), (0, 0, -h / 2), mat, puff=0.45, wrinkle=0.007, seed=seed, res=res, pinch=0.55, rot=(90, 0, 0), part=part)
@@ -328,7 +328,7 @@ def garment(at, mat, w=0.46, h=0.62, t=0.07, sleeve=0.55, so=0.035, hood=False, 
                 squash(c, (1, t * 6, 1), (sx * (w / 2 + so), 0, 0))
                 T.move(c, rot=(0, -sx * swing, 0), about=(sx * w / 2, 0, -0.02))
     if hood:
-        T.soft((0.27, 0.32, 0.09), (0, t / 2 + 0.025, -0.13), mat, puff=0.8, wrinkle=0.008, seed=seed + 5, res=max(6, res - 4), pinch=0.85, rot=(97, 0, 0), part=part)
+        T.soft((0.27, 0.32, 0.09), (0, (t / 2 + 0.025) if hood_off is None else hood_off, -0.13), mat, puff=0.8, wrinkle=0.008, seed=seed + 5, res=max(6, res - 4), pinch=0.85, rot=(97, 0, 0), part=part)
     if collar:
         T.tube([(-0.075, 0, 0.0), (-0.05, -t * 0.45, -0.035), (0.05, -t * 0.45, -0.035), (0.075, 0, 0.0), (0.05, t * 0.4, 0.012), (-0.05, t * 0.4, 0.012)], 0.016,
                (0, 0, 0), collar, seg=6, closed=True, part=part)
@@ -1265,7 +1265,7 @@ def pot_plant(at, s=1.0, healthy=True, potm=None, seed=1, n=None, part="main"):
             leaf((x + rr * math.cos(a), y + rr * math.sin(a), (z0 + 0.004) if k == 0 else z + 0.004), rng.uniform(0, 360), 0, 0.13 * s, 0.065 * s, dry, droop=0.03, part=part)
 
 
-@asset("pot_plant_healthy", "apt_living", "Large-leaved pot plant in a terracotta pot (the one thing that gets looked after)", dims=(0.80, 0.80, 0.95), tol=0.2, collider="compound",
+@asset("pot_plant_healthy", "apt_living", "Large-leaved pot plant in a terracotta pot (the one thing that gets looked after)", dims=(1.05, 0.96, 0.95), tol=0.2, collider="compound",
        notes="new; floor by the window (leaves are thin two-sided sheets, material Leaf)")
 def pot_plant_healthy():
     pot_plant((0, 0, 0), 1.25, True, seed=4, n=17)
@@ -1723,10 +1723,445 @@ def waste_paper_basket():
     pos = [(0.0, 0.0, 0.12), (-0.04, 0.03, 0.20), (0.05, -0.03, 0.22), (-0.03, -0.05, 0.27), (0.04, 0.05, 0.29), (0.0, 0.0, 0.325), (0.215, -0.07, 0.05)]
     for i, p in enumerate(pos):
         s = rng.uniform(0.075, 0.095)
-        T.soft((s, s * 0.95, s * 0.85), p, M("Paper"), puff=0.95, wrinkle=0.012, seed=10 + i, res=7, pinch=0.97, rot=(rng.uniform(0, 90), rng.uniform(0, 90), 0))
+        b = T.soft((s, s * 0.95, s * 0.85), p, M("Paper"), puff=0.95, wrinkle=0.012, seed=10 + i, res=7, pinch=0.97, rot=(rng.uniform(0, 90), rng.uniform(0, 90), 0))
+    on_floor(b)
     w, d, h = PL.size("energy_can")
     PL.put("energy_can", (-0.06, -0.01, 0.30), rot=(70, 20, 40), seg=10)
     T.collider((0, 0, 0.155), (0.28, 0.28, 0.31))
+
+
+# ================================================================================================ entrance / hallway
+
+def wall_bottom():
+    """Wall assets: shift everything so the lowest point is z = 0 (the stated mounting reference)."""
+    lo = min(float(_co(o)[:, 2].min()) for o in T.CUR.objs)
+    T.move(T.CUR.objs, by=(0, 0, -lo))
+    for pv in T.CUR.pivots.values():
+        pv["pivot"] = (pv["pivot"][0], pv["pivot"][1], pv["pivot"][2] - lo)
+    return -lo
+
+
+def key(at, seed=1, mat=None, cap=None, rot=(0, 0, 0), L=0.034, part="main"):
+    """Door key hanging from its bow (bow centre = `at`, blade down, flat in XZ). Each seed has its own bitting."""
+    rng = np.random.default_rng(seed)
+    mat = mat or M("SteelBrushed")
+    pts = [(0.0105 * math.cos(math.radians(a)), 0.0105 * math.sin(math.radians(a))) for a in range(-65, 246, 31)]
+    pts += [(-0.0036, -0.012), (-0.0036, -0.010 - L), (-0.001, -0.014 - L)]
+    n = 6
+    for k in range(n):
+        z = -0.012 - L + (k + 0.5) * (L - 0.006) / n
+        cut = rng.uniform(0.0004, 0.0026)
+        pts += [(0.0036 - cut, z - 0.0012), (0.0036 - cut, z + 0.0012)]
+    pts += [(0.0036, -0.016), (0.0036, -0.012)]
+    mk = T.mark()
+    T.extrude(pts, 0.0022, (0, 0, 0), mat, bevel=0, part=part, name="key")
+    T.box((0.0012, 0.0026, L - 0.008), (-0.0008, 0, -0.013 - L / 2), mat, bevel=0, part=part)        # milled groove ridge
+    if cap:
+        T.rbox((0.026, 0.006, 0.022), (0, 0, 0.001), cap, radius=0.007, bevel=0.0015, part=part)
+    T.cyl(0.0032, 0.0062 if cap else 0.0024, (0, 0, 0.0055), M("PlasticBlack"), seg=8, axis='y', bevel=0, part=part)   # the hole
+    obs = T.since(mk)
+    T.move(obs, rot=rot)
+    T.move(obs, by=at)
+    return obs
+
+
+@asset("apartment_keys", "apt_entrance", "Key ring: flat key, building key, scooter key and a green Rigiblick fob", dims=(0.09, 0.125, 0.012), tol=0.25, collider="box",
+       budget=3000, interact="THE pickup item (BelongingPickup Belongings.Keys); add a generous trigger collider in Unity",
+       notes="replaces PropModels.Keyring; lies flat (in the coin bowl of console_shelf_mail, bowl centre x=-0.17 y=-0.01 z=0.925) or hangs on key_hook_board")
+def apartment_keys():
+    ring = (0, 0.012, 0.0035)
+    T.torus(0.0125, 0.0011, ring, M("Chrome"), seg=22, rseg=6, rot=(6, 4, 0))
+    specs = [(-28, 1, M("Brass"), None, 0.036), (4, 2, M("SteelBrushed"), None, 0.032), (38, 3, M("SteelBrushed"), M("PlasticBlack"), 0.028)]
+    for i, (yaw, seed, m, cap, L) in enumerate(specs):
+        k = key((0, -0.019, 0.0018 + i * 0.0024), seed, m, cap, rot=(-90, 0, 0), L=L)
+        T.move(k, rot=(0, (i - 1) * 3, yaw), about=(ring[0], ring[1], 0.002))
+    T.torus(0.006, 0.0009, (0.004, 0.028, 0.004), M("Chrome"), seg=12, rseg=5, rot=(50, 0, 30))
+    fr = (0, 0, -18)
+    fp = (0.016, 0.052, 0.0035)
+    T.rbox((0.03, 0.006, 0.046), fp, M("PlasticGreen"), radius=0.006, bevel=0.0015, rot=(-90, 0, fr[2]))
+    m, r = LP.use("apt_fob")
+    T.quad(0.024, 0.034, (fp[0] + 0.001, fp[1] + 0.002, fp[2] + 0.0032), m, r, rot=(-90, 0, fr[2]))
+    on_floor(T.CUR.objs)
+
+
+@asset("key_hook_board", "apt_entrance", "Wooden key board with four brass hooks, a ledge with letters and a spare key", dims=(0.30, 0.052, 0.27), tol=0.15, wall=True,
+       collider="box", notes="wall; z = 0 bottom edge, mount at 1.40 m beside the front door; free hooks at x = -0.105 / -0.035 / 0.035 (hook tip y = -0.03, z = 0.03): "
+                             "apartment_keys can hang there (rotate 90 deg about X) as an alternative to the bowl", story="the spare key with the red tag is for the cellar")
+def key_hook_board():
+    T.box((0.30, 0.016, 0.115), (0, -0.008, 0.0575), M("WoodOak"), bevel=0.004)
+    T.box((0.30, 0.05, 0.012), (0, -0.025, 0.119), M("WoodOak"), bevel=0.003)
+    T.box((0.30, 0.006, 0.02), (0, -0.047, 0.133), M("WoodOak"), bevel=0.002)
+    for i in range(4):
+        x = -0.105 + i * 0.07
+        T.cyl(0.007, 0.003, (x, -0.0175, 0.05), M("Brass"), seg=10, axis='y', bevel=0.001)
+        T.tube([(x, -0.016, 0.05), (x, -0.026, 0.04), (x, -0.032, 0.028), (x, -0.036, 0.034), (x, -0.036, 0.044)], 0.0018, (0, 0, 0), M("Brass"), seg=6)
+    for sx in (-0.13, 0.13):
+        T.cyl(0.004, 0.002, (sx, -0.0165, 0.10), M("SteelDark"), seg=8, axis='y', bevel=0.0005)
+    T.torus(0.008, 0.0008, (0.105, -0.034, 0.022), M("Chrome"), seg=12, rseg=4, rot=(90, 0, 80))
+    key((0.105, -0.034, 0.004), 7, M("SteelBrushed"), None, rot=(0, 0, 12))
+    T.rbox((0.018, 0.003, 0.034), (0.112, -0.036, 0.0), M("PlasticRed"), radius=0.004, bevel=0.001, rot=(0, 14, -20))
+    for i, (lid, x, an) in enumerate((("apt_envelope", -0.03, -7), ("apt_envelope_red", 0.035, -13))):
+        m, r = LP.use(lid)
+        c = (x, -0.022 - i * 0.008, 0.125 + 0.052)
+        T.box((0.20, 0.002, 0.10), c, M("Paper"), bevel=0.0005, seg=1, rot=(an, 0, 2 - i * 5))
+        T.quad(0.196, 0.097, offset(c, (an, 0, 2 - i * 5), (0, -0.0012, 0)), m, r, rot=(an, 0, 2 - i * 5))
+    lo = wall_bottom()
+
+
+@asset("coat_rack_jackets", "apt_entrance", "Wall coat rack: quilted winter jacket with hood, rain jacket, scarf and beanie", dims=(1.05, 0.19, 0.82), tol=0.12, wall=True,
+       collider="box", budget=16000, maxmats=14, notes="wall; z = 0 is the hem of the longest jacket, the rail sits at z = 0.86: mount at 0.85 m so the rail is at 1.71 m; "
+                                                      "replaces CoatHookRail, Hook x4 and both PropKit.Jacket")
+def coat_rack_jackets():
+    zr = 0.86
+    T.box((0.74, 0.02, 0.09), (0, -0.01, zr), M("WoodWalnut"), bevel=0.004)
+    hooks = (-0.27, -0.09, 0.09, 0.27)
+    for x in hooks:
+        T.cyl(0.012, 0.004, (x, -0.022, zr), M("Chrome"), seg=12, axis='y', bevel=0.001)
+        T.tube([(x, -0.02, zr), (x, -0.045, zr - 0.012), (x, -0.062, zr - 0.006), (x, -0.066, zr + 0.016)], 0.004, (0, 0, 0), M("Chrome"), seg=7)
+        T.cyl(0.007, 0.007, (x, -0.066, zr + 0.02), M("Chrome"), seg=10, bevel=0.002)
+    navy = fab("JacketNavy", (0.10, 0.13, 0.20))
+    g = garment((hooks[0], -0.095, zr - 0.03), navy, w=0.46, h=0.74, t=0.11, sleeve=0.62, hood=True, zipm=M("Chrome"), hem=fab("RibDark", (0.20, 0.20, 0.22)), seed=31, swing=5, hood_off=0.045)
+    for i in range(6):                                                                    # quilting seams
+        T.box((0.43, 0.108, 0.005), (hooks[0], -0.095, zr - 0.13 - i * 0.105), fab("JacketNavyDark", (0.07, 0.09, 0.15)), bevel=0.002)
+    rain = fab("RainRust", (0.50, 0.20, 0.10), rough=0.55)
+    garment((hooks[1] + 0.02, -0.085, zr - 0.03), rain, w=0.40, h=0.64, t=0.06, sleeve=0.56, so=0.02, hood=True, zipm=M("PlasticBlack"), seed=37, swing=3, lean=0, hood_off=0.02)
+    for sx in (-1, 1):
+        T.tube([(hooks[1] + 0.02 + sx * 0.035, -0.118, zr - 0.06), (hooks[1] + 0.02 + sx * 0.045, -0.122, zr - 0.20)], 0.0025, (0, 0, 0), M("FabricWhite"), seg=4, smooth=0)
+    # scarf looped over hook 3
+    sc = fab("ScarfGrey", (0.50, 0.50, 0.48))
+    x = hooks[2] + 0.03
+    T.torus(0.05, 0.03, (x, -0.075, zr - 0.035), sc, seg=12, rseg=7, arc=200, rot=(90, 0, -10))
+    for sx, ln in ((-1, 0.52), (1, 0.38)):
+        a = T.soft((0.13, ln, 0.035), (x + sx * 0.055, -0.08, zr - 0.05 - ln / 2), sc, puff=0.6, wrinkle=0.004, seed=5 + sx, res=7, pinch=0.6, rot=(90, 0, 0))
+        for k in range(7):
+            T.tube([(x + sx * 0.055 - 0.05 + k * 0.0165, -0.08, zr - 0.05 - ln + 0.005), (x + sx * 0.055 - 0.05 + k * 0.0165 + 0.003, -0.082, zr - 0.05 - ln - 0.035)], 0.0025,
+                   (0, 0, 0), sc, seg=4, smooth=0)
+    for z in (0.15, 0.20):
+        T.box((0.134, 0.037, 0.012), (x - 0.055, -0.08, zr - 0.05 - 0.52 + z), fab("ScarfStripe", (0.55, 0.14, 0.12)), bevel=0.003)
+    # beanie on the last hook
+    be = fab("BeanieGreen", (0.13, 0.26, 0.20))
+    T.lathe([(0, -0.20), (0.03, -0.196), (0.07, -0.17), (0.09, -0.12), (0.095, -0.06), (0.09, 0.0), (0.0, 0.0)], (hooks[3], -0.075, zr + 0.01), be, seg=16, scale=(1, 0.5, 1), rot=(0, 8, 0))
+    T.torus(0.094, 0.014, (hooks[3] + 0.026, -0.075, zr - 0.17), fab("RibDark", (0.20, 0.20, 0.22)), seg=16, rseg=6, rot=(0, 8, 0))
+    squash(T.CUR.objs[-1], (1, 0.5, 1), (0, -0.075, 0))
+    wall_bottom()
+
+
+@asset("shoe_rack_shoes", "apt_entrance", "Two-tier metal shoe rack with trainers, work boots and slippers", dims=(0.66, 0.32, 0.50), tol=0.12, collider="box", budget=30000,
+       maxmats=16, notes="replaces the first PropKit.Shoes at the entrance; stands against the west wall under the coat rack")
+def shoe_rack_shoes():
+    blk = M("PaintBlack")
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            T.tube([(sx * 0.31, sy * 0.13, 0.006), (sx * 0.31, sy * 0.13, 0.40)], 0.008, (0, 0, 0), blk, seg=7, smooth=0)
+            T.cyl(0.011, 0.012, (sx * 0.31, sy * 0.13, 0.006), M("PlasticBlack"), seg=8, bevel=0.002)
+            T.cyl(0.010, 0.01, (sx * 0.31, sy * 0.13, 0.402), M("PlasticBlack"), seg=8, bevel=0.003)
+        for z in (0.11, 0.33):
+            T.tube([(sx * 0.31, -0.13, z), (sx * 0.31, 0.13, z + 0.03)], 0.006, (0, 0, 0), blk, seg=6, smooth=0)
+    for z in (0.11, 0.33):
+        for k in range(4):
+            y = -0.115 + k * 0.077
+            T.tube([(-0.31, y, z + 0.008 + (y + 0.13) * 0.115), (0.31, y, z + 0.008 + (y + 0.13) * 0.115)], 0.0045, (0, 0, 0), M("Chrome"), seg=6, smooth=0)
+
+    def put(x, z, kind, up, yaw=0, acc=None):
+        s = shoe((0, 0, 0), yaw=yaw, kind=kind, upper=up, accent=acc)
+        T.move(s, rot=(6.5, 0, 0))
+        on_floor(s)
+        T.move(s, by=(x, 0.0, z + 0.012))
+    lea = M.paint("AptRoomsBootLeather", (0.035, 0.032, 0.03), rough=0.42, nstr=0.15)
+    put(-0.20, 0.11, "boot", lea, 3)
+    put(-0.08, 0.11, "boot", lea, -4)
+    red = fab("CanvasRed", (0.55, 0.13, 0.10))
+    put(0.10, 0.33, "sneaker", red, 5)
+    put(0.22, 0.33, "sneaker", red, -3)
+    sl = fab("SlipperGrey", (0.36, 0.36, 0.38))
+    put(-0.22, 0.33, "slipper", sl, 8)
+    put(-0.10, 0.33, "slipper", sl, -14)
+    T.soft((0.16, 0.20, 0.05), (0.17, 0.0, 0.16), fab("TeeGrey", (0.45, 0.45, 0.46)), puff=0.8, wrinkle=0.005, seed=4, res=8, pinch=0.9, rot=(6, 0, 20))   # shoe-cleaning rag
+    T.cyl(0.035, 0.02, (0.24, -0.06, 0.150), M("PaintBlack"), seg=16, bevel=0.003, rot=(6, 0, 0))                                                     # tin of polish
+    T.cyl(0.03, 0.002, (0.24, -0.061, 0.161), M("Brass"), seg=16, bevel=0, rot=(6, 0, 0))
+
+
+@asset("doormat_text", "apt_entrance", "Coir doormat with rubber edge, printed GRÜEZI", dims=(0.60, 0.40, 0.016), tol=0.1, collider="none",
+       notes="replaces DoorMat (inside the front door, text reads when coming in: rotate so that -Y faces the door)")
+def doormat_text():
+    T.box((0.60, 0.40, 0.008), (0, 0, 0.004), M("Rubber"), bevel=0.003)
+    T.box((0.565, 0.365, 0.01), (0, 0, 0.0105), M("Carpet"), bevel=0.003)
+    flat_print("apt_doormat", 0.555, 0.355, (0, 0, 0.0158))
+    for sx in (-1, 1):
+        for i in range(9):
+            T.box((0.012, 0.03, 0.002), (sx * 0.291, -0.16 + i * 0.04, 0.0085), M("Rubber"), bevel=0.0005, seg=1)
+    T.no_collider()
+
+
+@asset("umbrella_stand", "apt_entrance", "Metal umbrella stand with two umbrellas", dims=(0.30, 0.30, 0.98), tol=0.15, collider="compound",
+       notes="replaces the Umbrella cylinder by the front door")
+def umbrella_stand():
+    T.lathe([(0, 0), (0.10, 0), (0.105, 0.006), (0.105, 0.44), (0.11, 0.445), (0.11, 0.455), (0.098, 0.455), (0.098, 0.014), (0, 0.012)], (0, 0, 0), M("PaintAnthracite"), seg=26)
+    T.torus(0.106, 0.004, (0, 0, 0.15), M("Chrome"), seg=26, rseg=5)
+    T.torus(0.106, 0.004, (0, 0, 0.32), M("Chrome"), seg=26, rseg=5)
+
+    def umbrella(base, rot, fabm, handle, crook=True):
+        mk = T.mark()
+        T.cyl(0.004, 0.06, (0, 0, 0.03), M("Chrome"), seg=8, bevel=0.001)
+        T.lathe([(0, 0.055), (0.012, 0.06), (0.026, 0.18), (0.036, 0.42), (0.034, 0.56), (0.022, 0.68), (0.01, 0.70), (0, 0.70)], (0, 0, 0), fabm, seg=8)
+        T.torus(0.035, 0.004, (0, 0, 0.48), fabm, seg=8, rseg=5)
+        T.cyl(0.004, 0.006, (0.036, 0, 0.48), M("Chrome"), seg=8, axis='x', bevel=0.001)
+        T.cyl(0.006, 0.10, (0, 0, 0.74), M("SteelDark"), seg=8, bevel=0.001)
+        if crook:
+            T.tube([(0, 0, 0.78), (0, 0, 0.86), (0.012, 0, 0.895), (0.045, 0, 0.90), (0.072, 0, 0.875), (0.075, 0, 0.84)], 0.011, (0, 0, 0), handle, seg=8)
+        else:
+            T.cyl(0.014, 0.11, (0, 0, 0.83), handle, seg=10, bevel=0.005)
+            T.torus(0.02, 0.002, (0, 0.0, 0.905), M("FabricDark"), seg=10, rseg=4, rot=(90, 0, 0))
+        obs = T.since(mk)
+        T.move(obs, rot=rot)
+        T.move(obs, by=base)
+    umbrella((0.03, 0.02, 0.016), (-7, 6, 20), M("FabricDark"), M("WoodWalnut"))
+    umbrella((-0.04, -0.02, 0.016), (6, -8, 200), fab("UmbrellaGreen", (0.10, 0.28, 0.20)), M("PlasticBlack"), crook=False)
+    T.collider((0, 0, 0.23), (0.22, 0.22, 0.46))
+    T.collider((0, 0, 0.70), (0.24, 0.24, 0.50))
+
+
+@asset("hallway_mirror", "apt_entrance", "Round hallway mirror in a brass frame with a reminder note stuck to it", dims=(0.52, 0.03, 0.56), tol=0.1, wall=True, collider="none",
+       notes="wall; z = 0 bottom edge, mount at 1.25 m above console_shelf_mail; mirror face is material Chrome", story="the note: Schlüssel! Herd aus? 2x abschliessen")
+def hallway_mirror():
+    T.cyl(0.25, 0.008, (0, -0.004, 0.26), M("Cardboard"), seg=40, axis='y', bevel=0.001)
+    T.cyl(0.245, 0.004, (0, -0.010, 0.26), M("Chrome"), seg=40, axis='y', bevel=0.0005)
+    T.torus(0.25, 0.01, (0, -0.011, 0.26), M("Brass"), seg=40, rseg=8, rot=(90, 0, 0))
+    T.tube([(-0.12, -0.006, 0.48), (0, -0.006, 0.55), (0.12, -0.006, 0.48)], 0.0025, (0, 0, 0), M("FabricDark"), seg=5, smooth=0)
+    T.cyl(0.006, 0.014, (0, -0.007, 0.552), M("Brass"), seg=10, axis='y', bevel=0.002)
+    m, r = LP.use("apt_postit")
+    T.quad(0.075, 0.075, (0.10, -0.0125, 0.13), m, r, rot=(0, 7, 0))
+    m, r = LP.use("apt_photo_b")
+    T.quad(0.07, 0.052, (-0.15, -0.0125, 0.20), m, r, rot=(0, -9, 0))
+    T.no_collider()
+
+
+@asset("console_shelf_mail", "apt_entrance", "Slim hallway shoe cabinet / console with a coin bowl, mail and a pen", dims=(0.60, 0.326, 0.955), tol=0.08, collider="box",
+       maxmats=14, interact="two tilt-out flaps (parts flap1, flap2: 38 deg about X at the bottom edge); the keys lie in the bowl",
+       notes="replaces ShoeCabinet, KeyBowl, Mail, PaperSheets; bowl centre x = -0.17, y = -0.01, rim z = 0.945, inside floor z = 0.915 -> put apartment_keys at (-0.17, -0.01, 0.917)")
+def console_shelf_mail():
+    wd = M("WoodWalnut")
+    for sx in (-1, 1):
+        T.box((0.018, 0.27, 0.88), (sx * 0.291, 0.01, 0.44), wd, bevel=0.002)
+    T.box((0.60, 0.29, 0.022), (0, 0.0, 0.889), wd, bevel=0.004)
+    T.box((0.564, 0.26, 0.018), (0, 0.015, 0.029), wd, bevel=0.002)
+    T.box((0.564, 0.26, 0.018), (0, 0.015, 0.455), wd, bevel=0.002)
+    T.box((0.564, 0.005, 0.85), (0, 0.1425, 0.45), M("LaminateBeech"), bevel=0.001)
+    for i, z in enumerate((0.04, 0.466)):
+        n = f"flap{i + 1}"
+        T.part(n, (0, -0.126, z), (1, 0, 0), angle=38)
+        T.box((0.56, 0.018, 0.405), (0, -0.126, z + 0.2025), wd, bevel=0.003, part=n)
+        T.box((0.16, 0.012, 0.012), (0, -0.14, z + 0.36), M("SteelBrushed"), bevel=0.004, part=n)
+        for sx in (-1, 1):
+            T.cyl(0.004, 0.022, (sx * 0.07, -0.133, z + 0.36), M("SteelBrushed"), seg=8, axis='y', bevel=0.001, part=n)
+            T.extrude([(0, 0), (0.20, 0.0), (0.0, 0.36)], 0.006, (sx * 0.272, -0.117, z + 0.01), M("PlasticBlack"), bevel=0.001, rot=(0, 0, 90), part=n)   # side cheeks of the tray
+        T.box((0.54, 0.20, 0.006), (0, -0.017, z + 0.013), M("PlasticBlack"), bevel=0.001, part=n)
+    zt = 0.90
+    glaze = M.gloss("AptRoomsBowlBlue", (0.20, 0.33, 0.50), rough=0.15)
+    T.lathe([(0, 0), (0.04, 0), (0.045, 0.004), (0.085, 0.04), (0.09, 0.045), (0.086, 0.047), (0.044, 0.016), (0, 0.014)], (-0.17, -0.01, zt), glaze, seg=26)
+    rng = np.random.default_rng(6)
+    for k in range(9):
+        a, rr = rng.uniform(0, 6.28), rng.uniform(0.0, 0.032)
+        T.cyl(rng.choice([0.0095, 0.0105, 0.0115, 0.0135]), 0.0018, (-0.17 + rr * math.cos(a) + 0.02, -0.01 + rr * math.sin(a) + 0.01, zt + 0.017 + k * 0.0012),
+              M("Brass") if k % 3 == 0 else M("Chrome"), seg=10, bevel=0.0003, bseg=1, rot=(rng.uniform(-12, 12), rng.uniform(-12, 12), 0))
+    magazine("apt_newspaper", (0.12, 0.0, zt + 0.006), -8, th=0.012)
+    envelope("apt_envelope", (0.10, -0.03, zt + 0.0135), 6)
+    envelope("apt_envelope_red", (0.15, 0.04, zt + 0.0167), -15)
+    envelope("apt_envelope", (0.02, 0.07, zt + 0.0137), 31)
+    pr_ = (0, 90, 25)
+    T.cyl(0.0045, 0.13, (-0.02, -0.09, zt + 0.0045), M("PlasticBlue"), seg=8, bevel=0.001, rot=pr_)
+    T.cyl(0.0045, 0.012, offset((-0.02, -0.09, zt + 0.0045), pr_, (0, 0, 0.07)), M("Chrome"), seg=8, r2=0.001, bevel=0, rot=pr_)
+    preview_open("flap1", 1.0)
+
+
+@asset("intercom_handset", "apt_entrance", "Yellowed door intercom with handset, coiled cord and door-opener button", dims=(0.10, 0.065, 0.36), tol=0.15, wall=True, collider="box",
+       interact="ExamineInteractable target; part handset lifts off (slide 0.06 out, 0.03 up)", budget=8000,
+       notes="wall; z = 0 is the lowest loop of the cord, the body spans z = 0.14..0.36: mount at 1.21 m (body centre about 1.46 m); replaces Intercom + Intercom_Handset")
+def intercom_handset():
+    yel = M.plastic("AptRoomsYellowed", (0.82, 0.79, 0.68), rough=0.45)
+    T.rbox((0.095, 0.022, 0.22), (0, -0.011, 0.11), yel, radius=0.012, bevel=0.003)
+    T.box((0.036, 0.018, 0.15), (0.024, -0.03, 0.115), yel, bevel=0.006, seg=2)                              # raised key panel
+    T.grille(0.028, 0.03, 5, (0.024, -0.0395, 0.165), M("PlasticDark"), depth=0.002)
+    T.cyl(0.011, 0.006, (0.024, -0.041, 0.115), M("PlasticGrey"), seg=14, axis='y', bevel=0.002)             # door opener
+    T.box((0.004, 0.002, 0.009), (0.024, -0.0445, 0.115), M("PlasticBlack"), bevel=0)
+    T.cyl(0.007, 0.005, (0.024, -0.0405, 0.086), M("PlasticRed"), seg=12, axis='y', bevel=0.0015)
+    m, r = LP.use("apt_intercom_name")
+    T.quad(0.03, 0.011, (0.024, -0.0393, 0.058), m, r)
+    for z in (0.045, 0.19):                                                                                  # cradle
+        T.box((0.04, 0.022, 0.012), (-0.022, -0.03, z), yel, bevel=0.004)
+    T.part("handset", (-0.022, -0.05, 0.11), slide=(0, -0.06, 0.03))
+    T.box((0.036, 0.022, 0.21), (-0.022, -0.052, 0.117), yel, bevel=0.01, seg=3, part="handset")
+    for z in (0.20, 0.035):
+        T.cyl(0.023, 0.03, (-0.022, -0.048, z), yel, seg=16, axis='y', bevel=0.007, part="handset")
+        for k in range(3):
+            T.box((0.016 - abs(k - 1) * 0.005, 0.002, 0.002), (-0.022, -0.032, z - 0.006 + k * 0.006), M("PlasticDark"), bevel=0, part="handset")
+    # coiled cord from the handset down in a loop and back up to the body
+    pts = []
+    n, turns = 110, 22
+    for i in range(n + 1):
+        t = i / n
+        a = math.pi * t
+        cx, cz = -0.022 + 0.023 * (1 - math.cos(a)), 0.012 - 0.11 * math.sin(a) - 0.02 * t
+        cy = -0.048 + 0.026 * t
+        ph = 2 * math.pi * turns * t
+        pts.append((cx + 0.0055 * math.cos(ph), cy + 0.0055 * math.sin(ph), cz))
+    T.tube(pts, 0.0014, (0, 0, 0), M("PlasticLight"), seg=4, smooth=0)
+    wall_bottom()
+
+
+@asset("fuse_box", "apt_entrance", "Old fuse box: grey steel cabinet with six screw fuses, main switch and a hand-written circuit list", dims=(0.30, 0.105, 0.47), tol=0.1,
+       wall=True, collider="box", maxmats=14, interact="door swings open (part door, -110 deg, hinge left); ExamineInteractable target",
+       notes="wall; z = 0 bottom edge of the cabinet, mount at 1.60 m (old FuseBox centre 1.8 m); replaces FuseBox")
+def fuse_box():
+    st = M("PaintGrey")
+    W, H, D = 0.30, 0.40, 0.085
+    T.box((W, 0.004, H), (0, -0.002, H / 2), st, bevel=0.001)
+    for sx in (-1, 1):
+        T.box((0.004, D, H), (sx * (W / 2 - 0.002), -D / 2, H / 2), st, bevel=0.001)
+    for z in (0.002, H - 0.002):
+        T.box((W - 0.008, D, 0.004), (0, -D / 2, z), st, bevel=0.001)
+    T.box((W - 0.03, 0.006, H - 0.04), (0, -0.012, H / 2), M("PaintCream"), bevel=0.001)                     # mounting board
+    T.cyl(0.011, 0.07, (0.07, -0.04, H + 0.033), M("PlasticGrey"), seg=12, bevel=0.002)                      # conduit going up
+    T.cyl(0.014, 0.012, (0.07, -0.04, H + 0.005), M("PlasticGrey"), seg=12, bevel=0.002)
+    cols = ("PlasticRed", "PlasticRed", "PlasticGrey", "PlasticGrey", "PlasticGreen", "PlasticRed")
+    for i in range(6):
+        x, z = -0.085 + (i % 3) * 0.075, 0.26 - (i // 3) * 0.12
+        T.cyl(0.027, 0.014, (x, -0.022, z), M("Ceramic"), seg=18, axis='y', bevel=0.003)
+        T.cyl(0.021, 0.03, (x, -0.042, z), M("Ceramic"), seg=18, axis='y', bevel=0.005)
+        T.cyl(0.011, 0.003, (x, -0.0575, z), M("GlassDark"), seg=12, axis='y', bevel=0.0005)
+        T.cyl(0.004, 0.002, (x, -0.0585, z), M(cols[i]), seg=8, axis='y', bevel=0)
+        T.box((0.03, 0.001, 0.01), (x, -0.0155, z - 0.04), M("Paper"), bevel=0)
+    T.box((0.05, 0.03, 0.07), (-0.085, -0.03, 0.345), M("PlasticBlack"), bevel=0.004)                        # main switch
+    T.box((0.016, 0.02, 0.03), (-0.085, -0.052, 0.355), M("PlasticRed"), bevel=0.004, rot=(-20, 0, 0))
+    T.box((0.10, 0.03, 0.05), (0.05, -0.03, 0.345), M("PlasticDark"), bevel=0.003)                           # old meter relay
+    T.box((0.06, 0.002, 0.02), (0.05, -0.046, 0.35), M("GlassDark"), bevel=0)
+    for k in range(3):
+        cable([(-0.085 + k * 0.075, -0.02, 0.215), (-0.085 + k * 0.075, -0.024, 0.19), (-0.085 + k * 0.075, -0.02, 0.17)], 0.003, M("PlasticDark"))
+    T.part("door", (-W / 2, -D - 0.006, 0), (0, 0, 1), angle=-110)
+    T.box((W + 0.006, 0.012, H + 0.006), (0.0, -D - 0.006, H / 2), st, bevel=0.003, part="door")
+    T.cyl(0.012, 0.008, (W / 2 - 0.03, -D - 0.015, H / 2), M("Chrome"), seg=14, axis='y', bevel=0.002, part="door")
+    T.box((0.004, 0.003, 0.012), (W / 2 - 0.03, -D - 0.0195, H / 2), M("SteelDark"), bevel=0, part="door")
+    for z in (0.06, H - 0.06):
+        T.cyl(0.006, 0.04, (-W / 2 - 0.002, -D - 0.006, z), M("SteelDark"), seg=8, bevel=0.001, part="door")
+    T.grille(0.12, 0.03, 5, (0, -D - 0.0125, 0.05), M("PaintGrey"), depth=0.003, part="door")
+    m, r = LP.use("apt_fuse_warn")
+    T.quad(0.055, 0.055, (-0.08, -D - 0.0125, 0.31), m, r, rot=(0, 3, 0), part="door")
+    m, r = LP.use("apt_fuse_sheet")
+    T.quad(0.17, 0.238, (0.01, -D + 0.0005, 0.21), m, r, rot=(0, 0, 180), part="door")
+    preview_open("door", 0.95)
+
+
+@asset("ceiling_lamp_glass", "apt_entrance", "Ceiling pendant: cord, brass gallery and a frosted glass shade with a bulb", dims=(0.35, 0.35, 0.41), tol=0.1, hang=True,
+       collider="none", interact="light source at z = -0.33 (Light_Main)", notes="hang; replaces Bulb_Main + PropKit.CeilingCord in the main room")
+def ceiling_lamp_glass():
+    T.lathe([(0, 0), (0.05, 0), (0.05, -0.008), (0.03, -0.03), (0.008, -0.04), (0, -0.04)], (0, 0, 0), M("PlasticWhite"), seg=20)
+    T.tube([(0, 0, -0.035), (0.004, 0, -0.10), (-0.003, 0.002, -0.17), (0, 0, -0.225)], 0.003, (0, 0, 0), M("PlasticWhite"), seg=6)
+    T.cyl(0.02, 0.05, (0, 0, -0.245), M("Brass"), seg=14, bevel=0.004)
+    T.torus(0.033, 0.005, (0, 0, -0.262), M("Brass"), seg=18, rseg=6)
+    for a in (0, 120, 240):
+        T.cyl(0.003, 0.012, (0.038 * math.cos(math.radians(a)), 0.038 * math.sin(math.radians(a)), -0.262), M("Brass"), seg=6, axis='x', bevel=0.0005, rot=(0, 0, a))
+    glass = M.clear("AptRoomsShadeGlass", (0.95, 0.90, 0.78), alpha=0.6, rough=0.5)
+    T.lathe([(0.031, -0.25), (0.06, -0.268), (0.13, -0.335), (0.172, -0.405), (0.168, -0.407), (0.126, -0.34), (0.058, -0.274), (0.031, -0.256), (0.031, -0.25)], (0, 0, 0), glass, seg=30)
+    T.torus(0.17, 0.003, (0, 0, -0.406), glass, seg=30, rseg=5)
+    T.lathe([(0, -0.27), (0.013, -0.27), (0.016, -0.295), (0.03, -0.325), (0.031, -0.35), (0.02, -0.372), (0, -0.378)], (0, 0, 0), M("LightWarm"), seg=14)
+    T.no_collider()
+
+
+@asset("ceiling_bulb_bare", "apt_entrance", "Bare bulb on a short cord, paint-spattered lamp holder", dims=(0.10, 0.10, 0.235), tol=0.12, hang=True, collider="none",
+       interact="light source at z = -0.19 (Light_Hall)", notes="hang; replaces Bulb_Hall + Socket_Hall")
+def ceiling_bulb_bare():
+    T.lathe([(0, 0), (0.048, 0), (0.048, -0.006), (0.028, -0.028), (0.007, -0.036), (0, -0.036)], (0, 0, 0), M("PlasticWhite"), seg=18)
+    T.tube([(0, 0, -0.03), (0.005, 0.002, -0.06), (-0.002, 0, -0.09), (0, 0, -0.115)], 0.0028, (0, 0, 0), M("PlasticDark"), seg=6)
+    T.lathe([(0, -0.11), (0.012, -0.112), (0.019, -0.125), (0.019, -0.155), (0.0, -0.155)], (0, 0, 0), M("PlasticWhite"), seg=14)
+    for a, z in ((20, -0.13), (150, -0.145), (260, -0.12)):                                # paint splashes from the last time the ceiling was done
+        T.cyl(0.004, 0.0015, (0.0192 * math.cos(math.radians(a)), 0.0192 * math.sin(math.radians(a)), z), M("PaintCream"), seg=7, axis='x', bevel=0, rot=(0, 0, a))
+    T.cyl(0.013, 0.014, (0, 0, -0.16), M("Brass"), seg=12, bevel=0.002)
+    T.lathe([(0, -0.165), (0.013, -0.166), (0.016, -0.178), (0.029, -0.198), (0.03, -0.212), (0.022, -0.228), (0, -0.235)], (0, 0, 0), M("LightWarm"), seg=16)
+    T.no_collider()
+
+
+@asset("scooter_helmet_hook", "apt_entrance", "Open-face scooter helmet with visor on a wall holder, gloves below", dims=(0.28, 0.33, 0.44), tol=0.15, wall=True, collider="box",
+       budget=9000, maxmats=14, notes="wall; z = 0 is the tip of the gloves, holder plate centre z = 0.27: mount at 1.15 m; new (the player rides a scooter to work)")
+def scooter_helmet_hook():
+    T.box((0.07, 0.008, 0.12), (0, -0.004, 0.27), M("SteelDark"), bevel=0.002)
+    for z in (0.225, 0.315):
+        T.cyl(0.005, 0.003, (0, -0.009, z), M("Chrome"), seg=8, axis='y', bevel=0.001)
+    T.tube([(0, -0.008, 0.25), (0, -0.09, 0.25), (0, -0.16, 0.30)], 0.009, (0, 0, 0), M("SteelDark"), seg=8)
+    C = (0.0, -0.165, 0.30)
+    R = (0.128, 0.15, 0.125)
+    shell = M.gloss("AptRoomsHelmet", (0.78, 0.74, 0.62), rough=0.18)
+
+    def dome(scale, th_side, th_front, phi_lim=180.0):
+        def fn(u, v):
+            phi = math.radians(u * phi_lim)
+            tmax = th_side - (th_side - th_front) * _sm(1 - abs(u * phi_lim) / 62)
+            th = math.radians((v + 1) / 2 * tmax + 0.5)
+            return (C[0] + R[0] * scale * math.sin(th) * math.sin(phi), C[1] - R[1] * scale * math.sin(th) * math.cos(phi), C[2] + R[2] * scale * math.cos(th))
+        return fn
+    psheet(dome(1.0, 128, 74), shell, res=(36, 14), thickness=0.012)
+    psheet(dome(0.93, 126, 80), M("FabricDark"), res=(28, 10), thickness=0.004)                        # liner
+    T.lathe([(0, -0.07), (0.10, -0.07), (0.112, -0.03), (0.112, 0.02), (0.09, 0.08), (0, 0.105)], C, M("FabricDark"), seg=16, scale=(1, 1.15, 1))   # dark inside
+    T.torus(0.139, 0.012, C, M("PaintRed"), seg=20, rseg=5, arc=196, rot=(90, 0, 90))                  # stripe front to back
+    squash(T.CUR.objs[-1], (1, 1.12, 0.93), C)
+    T.move(T.CUR.objs[-1], rot=(-8, 0, 0), about=C)
+
+    def visor(u, v):
+        phi = math.radians(u * 66)
+        th = math.radians(70 + (v + 1) / 2 * 44)
+        k = 1.045
+        return (C[0] + R[0] * k * math.sin(th) * math.sin(phi), C[1] - R[1] * k * math.sin(th) * math.cos(phi) - 0.004, C[2] + R[2] * k * math.cos(th))
+    psheet(visor, M("ClearSmoke"), res=(16, 6), thickness=0.002)
+    for sx in (-1, 1):
+        T.cyl(0.012, 0.008, (C[0] + sx * 0.128, C[1] - 0.045, C[2] + 0.035), M("Chrome"), seg=12, axis='x', bevel=0.002)
+        T.tube([(C[0] + sx * 0.105, C[1] + 0.0, C[2] - 0.07), (C[0] + sx * 0.085, C[1] - 0.02, C[2] - 0.13), (C[0] + sx * 0.02, C[1] - 0.03, C[2] - 0.155)], 0.005,
+               (0, 0, 0), M("FabricDark"), seg=5)
+    T.box((0.03, 0.012, 0.02), (C[0], C[1] - 0.03, C[2] - 0.157), M("PlasticBlack"), bevel=0.004)      # buckle
+    # gloves pushed over a peg below the holder
+    T.cyl(0.005, 0.05, (0, -0.025, 0.215), M("SteelDark"), seg=8, axis='y', bevel=0.001)
+    gl = M.paint("AptRoomsGlove", (0.05, 0.05, 0.055), rough=0.6, nstr=0.2)
+    for sx in (-1, 1):
+        T.soft((0.095, 0.15, 0.035), (sx * 0.035, -0.03 - (sx + 1) * 0.012, 0.14), gl, puff=0.7, wrinkle=0.002, seed=3 + sx, res=8, pinch=0.8, rot=(90, 0, sx * 6))
+        for k in range(4):
+            T.tube([(sx * 0.035 - 0.033 + k * 0.022, -0.03 - (sx + 1) * 0.012, 0.085), (sx * 0.035 - 0.036 + k * 0.024, -0.03 - (sx + 1) * 0.012, 0.03 + (0.01 if k in (0, 3) else 0))],
+                   0.0095, (0, 0, 0), gl, seg=6, smooth=0)
+        T.box((0.10, 0.04, 0.03), (sx * 0.035, -0.03 - (sx + 1) * 0.012, 0.205), fab("RibDark", (0.20, 0.20, 0.22)), bevel=0.008, rot=(0, 0, sx * 6))
+    wall_bottom()
+
+
+@asset("work_uniform_hanger", "apt_entrance", "Rigiblick work polo on a hanger, name badge and lanyard, ready for the shift", dims=(0.80, 0.12, 0.86), tol=0.15, wall=True,
+       collider="none", budget=8000, interact="ExamineInteractable target ('work vest')",
+       notes="wall; z = 0 hem of the polo, hook at z = 0.84: mount at 0.95 m; replaces WorkVest on the coat hooks (and can stand in for SpareFleece)",
+       story="the name tag's letters have worn off")
+def work_uniform_hanger():
+    zt = 0.78
+    green = fab("RigiPolo", (0.07, 0.29, 0.18))
+    dk = fab("RigiPoloDark", (0.04, 0.17, 0.11))
+    T.cyl(0.014, 0.006, (0, -0.003, zt + 0.07), M("Chrome"), seg=12, axis='y', bevel=0.002)
+    T.tube([(0, -0.006, zt + 0.07), (0, -0.05, zt + 0.066), (0, -0.06, zt + 0.08)], 0.004, (0, 0, 0), M("Chrome"), seg=6)
+    hanger((0, -0.055, zt - 0.012), 0.42, M("WoodPine"))
+    yc = -0.06
+    garment((0, yc, zt), green, w=0.48, h=0.68, t=0.07, sleeve=0.25, so=0.03, collar=dk, seed=41, swing=18, res=14)
+    for sx in (-1, 1):
+        c = T.box((0.135, 0.062, 0.03), (sx * 0.27, yc, zt - 0.275), dk, bevel=0.01, seg=2)                 # sleeve cuffs
+        T.move(c, rot=(0, -sx * 18, 0), about=(sx * 0.24, 0, zt - 0.02))
+        T.box((0.07, 0.006, 0.09), (sx * 0.045, yc - 0.036, zt - 0.045), dk, bevel=0.002, rot=(0, sx * 28, 0))   # collar points
+    T.box((0.035, 0.004, 0.17), (0, yc - 0.0355, zt - 0.115), dk, bevel=0.001)                              # button placket
+    for k in range(3):
+        T.cyl(0.005, 0.003, (0, yc - 0.038, zt - 0.05 - k * 0.055), M("PlasticWhite"), seg=8, axis='y', bevel=0.001)
+    m, r = LP.use("apt_rigi_patch")
+    T.quad(0.10, 0.0375, (0.115, yc - 0.0362, zt - 0.17), m, r, rot=(2, 0, 0))
+    m, r = LP.use("apt_name_tag")
+    T.box((0.066, 0.004, 0.024), (-0.115, yc - 0.037, zt - 0.17), M("PlasticWhite"), bevel=0.001, rot=(0, 4, 0))
+    T.quad(0.064, 0.022, (-0.115, yc - 0.0392, zt - 0.17), m, r, rot=(0, 4, 0))
+    lan = fab("Lanyard", (0.75, 0.62, 0.12))
+    T.tube([(-0.04, yc - 0.02, zt + 0.0), (-0.035, yc - 0.042, zt - 0.20), (0.0, yc - 0.044, zt - 0.40), (0.035, yc - 0.042, zt - 0.20), (0.04, yc - 0.02, zt + 0.0)], 0.004,
+           (0, 0, 0), lan, seg=5)
+    T.box((0.056, 0.003, 0.086), (0.0, yc - 0.046, zt - 0.45), M("ClearPlastic"), bevel=0.001)
+    T.box((0.05, 0.001, 0.078), (0.0, yc - 0.0455, zt - 0.45), M("PlasticWhite"), bevel=0)
+    T.box((0.05, 0.0012, 0.02), (0.0, yc - 0.0462, zt - 0.42), M("PaintGreen"), bevel=0)
+    T.box((0.012, 0.004, 0.012), (0.0, yc - 0.045, zt - 0.402), M("Chrome"), bevel=0.002)
+    wall_bottom()
+    T.no_collider()
 
 
 # === END ===

@@ -1,0 +1,48 @@
+{
+ "id": "napkin_dispenser",
+ "name": "Table-top napkin dispenser, steel, with a napkin pulled half out",
+ "category": "coffee",
+ "dims": [
+  0.12999999523162842,
+  0.1445959284901619,
+  0.17800000309944153
+ ],
+ "lo": [
+  -0.06499999761581421,
+  -0.08959592878818512,
+  0.0
+ ],
+ "hi": [
+  0.06499999761581421,
+  0.054999999701976776,
+  0.17800000309944153
+ ],
+ "tris": 2496,
+ "lod1": 1248,
+ "materials": [
+  "FabricWhite",
+  "PlasticBlack",
+  "Rubber",
+  "SteelBrushed"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.017297964543104172,
+    0.08900000154972076
+   ],
+   "size": [
+    0.12999999523162842,
+    0.1445959284901619,
+    0.17800000309944153
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "take a napkin",
+ "collider": "box"
+}

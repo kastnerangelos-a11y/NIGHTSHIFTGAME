@@ -1,0 +1,50 @@
+{
+ "id": "radiator_panel",
+ "name": "Panel radiator 1.0 m with thermostatic valve and pipes",
+ "category": "architecture",
+ "dims": [
+  1.1624985337257385,
+  0.10749999433755875,
+  0.6259999871253967
+ ],
+ "lo": [
+  -0.5494985580444336,
+  -0.10749999433755875,
+  0.0
+ ],
+ "hi": [
+  0.6129999756813049,
+  0.0,
+  0.6259999871253967
+ ],
+ "tris": 6552,
+ "lod1": 2358,
+ "materials": [
+  "ArchPipeWhite",
+  "ArchRadiatorFins",
+  "Chrome",
+  "EnamelWhite",
+  "PlasticWhite",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.03175070881843567,
+    -0.05374999716877937,
+    0.31299999356269836
+   ],
+   "size": [
+    1.1624985337257385,
+    0.10749999433755875,
+    0.6259999871253967
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

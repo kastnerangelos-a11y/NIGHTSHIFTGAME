@@ -1,0 +1,109 @@
+{
+ "id": "console_shelf_mail",
+ "name": "Slim hallway shoe cabinet / console with a coin bowl, mail and a pen",
+ "category": "apt_entrance",
+ "dims": [
+  0.6000000238418579,
+  0.3264978975057602,
+  0.9469999670982361
+ ],
+ "lo": [
+  -0.30000001192092896,
+  -0.153111532330513,
+  0.0
+ ],
+ "hi": [
+  0.30000001192092896,
+  0.1733863651752472,
+  0.9469999670982361
+ ],
+ "tris": 3282,
+ "lod1": 1640,
+ "materials": [
+  "AptRoomsBowlBlue",
+  "Atlas_AptRooms0",
+  "Brass",
+  "Chrome",
+  "LaminateBeech",
+  "Paper",
+  "PlasticBlack",
+  "PlasticBlue",
+  "SteelBrushed",
+  "WoodWalnut"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.010137416422367096,
+    0.47349998354911804
+   ],
+   "size": [
+    0.6000000238418579,
+    0.3264978975057602,
+    0.9469999670982361
+   ]
+  },
+  {
+   "part": "flap1",
+   "center": [
+    0.0,
+    -0.03149999678134918,
+    0.24249999970197678
+   ],
+   "size": [
+    0.5600000023841858,
+    0.2290000021457672,
+    0.4049999862909317
+   ]
+  },
+  {
+   "part": "flap2",
+   "center": [
+    0.0,
+    -0.03149999678134918,
+    0.6685000061988831
+   ],
+   "size": [
+    0.5600000023841858,
+    0.2290000021457672,
+    0.4049999713897705
+   ]
+  }
+ ],
+ "parts": {
+  "flap1": {
+   "pivot": [
+    0,
+    -0.126,
+    0.04
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "angle": 38,
+   "slide": null
+  },
+  "flap2": {
+   "pivot": [
+    0,
+    -0.126,
+    0.466
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "angle": 38,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "two tilt-out flaps (parts flap1, flap2: 38 deg about X at the bottom edge); the keys lie in the bowl",
+ "collider": "box"
+}

@@ -1,0 +1,85 @@
+{
+ "id": "fuse_box",
+ "name": "Old fuse box: grey steel cabinet with six screw fuses, main switch and a hand-written circuit list",
+ "category": "apt_entrance",
+ "dims": [
+  0.3109999895095825,
+  0.10600000619888306,
+  0.47099998593330383
+ ],
+ "lo": [
+  -0.15799999237060547,
+  -0.10600000619888306,
+  -0.0029999911785125732
+ ],
+ "hi": [
+  0.15299999713897705,
+  0.0,
+  0.46799999475479126
+ ],
+ "tris": 5898,
+ "lod1": 2122,
+ "materials": [
+  "Atlas_AptRooms0",
+  "Ceramic",
+  "Chrome",
+  "GlassDark",
+  "PaintCream",
+  "PaintGrey",
+  "Paper",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticGreen",
+  "PlasticGrey",
+  "PlasticRed",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.042500000447034836,
+    0.23399999737739563
+   ],
+   "size": [
+    0.30000001192092896,
+    0.08500000089406967,
+    0.46799999475479126
+   ]
+  },
+  {
+   "part": "door",
+   "center": [
+    -0.002499997615814209,
+    -0.09524999931454659,
+    0.20000000298023224
+   ],
+   "size": [
+    0.3109999895095825,
+    0.021500013768672943,
+    0.4059999883174896
+   ]
+  }
+ ],
+ "parts": {
+  "door": {
+   "pivot": [
+    -0.15,
+    -0.09100000000000001,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -110,
+   "slide": null
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "door swings open (part door, -110 deg, hinge left); ExamineInteractable target",
+ "collider": "box"
+}

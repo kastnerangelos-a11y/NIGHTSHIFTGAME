@@ -1,0 +1,32 @@
+{
+ "id": "cable_trunking_corner",
+ "name": "PVC cable trunking, flat 90 degree corner",
+ "category": "architecture",
+ "dims": [
+  0.14400000125169754,
+  0.026000000536441803,
+  0.1439999993890524
+ ],
+ "lo": [
+  -0.07000000029802322,
+  -0.026000000536441803,
+  -0.003999998793005943
+ ],
+ "hi": [
+  0.07400000095367432,
+  0.0,
+  0.14000000059604645
+ ],
+ "tris": 540,
+ "lod1": 0,
+ "materials": [
+  "PlasticGlossWhite",
+  "PlasticWhite"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

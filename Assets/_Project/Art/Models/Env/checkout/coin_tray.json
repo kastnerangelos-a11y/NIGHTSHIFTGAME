@@ -17,13 +17,12 @@
   0.07799963653087616,
   0.017999999225139618
  ],
- "tris": 3088,
- "lod1": 1544,
+ "tris": 2420,
+ "lod1": 1210,
  "materials": [
   "Atlas_Checkout0",
   "Brass",
   "Chrome",
-  "ClearPlastic",
   "PlasticBlack",
   "PlasticGlossBlack",
   "RubberGrey"

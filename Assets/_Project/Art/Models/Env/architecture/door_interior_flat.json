@@ -1,0 +1,104 @@
+{
+ "id": "door_interior_flat",
+ "name": "Interior flush door 0.80 x 2.00 m with lined frame and lever handle",
+ "category": "architecture",
+ "dims": [
+  0.949999988079071,
+  0.22499863803386688,
+  2.075000047683716
+ ],
+ "lo": [
+  -0.4749999940395355,
+  -0.13599863648414612,
+  0.0
+ ],
+ "hi": [
+  0.4749999940395355,
+  0.08900000154972076,
+  2.075000047683716
+ ],
+ "tris": 3360,
+ "lod1": 1680,
+ "materials": [
+  "Aluminium",
+  "ArchDoorWhite",
+  "ArchFrameWhite",
+  "Chrome",
+  "ScreenOff",
+  "SteelBrushed"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    -0.42500000000000004,
+    0,
+    1.0
+   ],
+   "size": [
+    0.05,
+    0.15,
+    2.0
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0.42500000000000004,
+    0,
+    1.0
+   ],
+   "size": [
+    0.05,
+    0.15,
+    2.0
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    2.025
+   ],
+   "size": [
+    0.9,
+    0.15,
+    0.05
+   ]
+  },
+  {
+   "part": "leaf",
+   "center": [
+    -0.004304215312004089,
+    -0.054999999701976776,
+    1.001000076532364
+   ],
+   "size": [
+    0.802608460187912,
+    0.16199727356433868,
+    1.9880000948905945
+   ]
+  }
+ ],
+ "parts": {
+  "leaf": {
+   "pivot": [
+    -0.398,
+    -0.075,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -100,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "leaf swings 100 deg about the left hinge (part leaf)",
+ "collider": "compound"
+}

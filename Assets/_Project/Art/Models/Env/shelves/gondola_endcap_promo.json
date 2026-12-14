@@ -21,8 +21,9 @@
  "lod1": 5092,
  "materials": [
   "Atlas_Drinks0",
+  "Atlas_Drinks1",
   "Atlas_Food0",
-  "Atlas_Shop0",
+  "Atlas_Shop1",
   "Atlas_Signs0",
   "ClearPlastic",
   "PaintGrey",

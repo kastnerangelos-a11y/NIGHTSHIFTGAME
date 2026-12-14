@@ -1,0 +1,50 @@
+{
+ "id": "apartment_keys",
+ "name": "Key ring: flat key, building key, scooter key and a green Rigiblick fob",
+ "category": "apt_entrance",
+ "dims": [
+  0.08529217541217804,
+  0.14174529910087585,
+  0.011682175099849701
+ ],
+ "lo": [
+  -0.03936515375971794,
+  -0.06488219648599625,
+  0.0
+ ],
+ "hi": [
+  0.0459270216524601,
+  0.07686310261487961,
+  0.011682175099849701
+ ],
+ "tris": 2166,
+ "lod1": 1082,
+ "materials": [
+  "Atlas_AptRooms0",
+  "Brass",
+  "Chrome",
+  "PlasticBlack",
+  "PlasticGreen",
+  "SteelBrushed"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0032809339463710785,
+    0.005990453064441681,
+    0.0058410875499248505
+   ],
+   "size": [
+    0.08529217541217804,
+    0.14174529910087585,
+    0.011682175099849701
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "THE pickup item (BelongingPickup Belongings.Keys); add a generous trigger collider in Unity",
+ "collider": "box"
+}

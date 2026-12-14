@@ -1,0 +1,52 @@
+{
+ "id": "sanitiser_stand",
+ "name": "Hand-sanitiser dispenser on a floor stand with sign and drip tray",
+ "category": "shop",
+ "dims": [
+  0.3199999928474426,
+  0.3199999928474426,
+  1.534999966621399
+ ],
+ "lo": [
+  -0.1599999964237213,
+  -0.1599999964237213,
+  0.0
+ ],
+ "hi": [
+  0.1599999964237213,
+  0.1599999964237213,
+  1.534999966621399
+ ],
+ "tris": 1482,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Shop1",
+  "ClearPlastic",
+  "PaintAnthracite",
+  "PlasticBlack",
+  "PlasticBlue",
+  "PlasticGrey",
+  "PlasticWhite",
+  "ScreenOff"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.7674999833106995
+   ],
+   "size": [
+    0.3199999928474426,
+    0.3199999928474426,
+    1.534999966621399
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

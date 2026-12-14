@@ -1,0 +1,77 @@
+{
+ "id": "wall_clock",
+ "name": "Round wall clock, black rim, quartz",
+ "category": "shop",
+ "dims": [
+  0.3110525608062744,
+  0.04300002008676529,
+  0.3110525608062744
+ ],
+ "lo": [
+  -0.1555262804031372,
+  -0.043000008910894394,
+  0.0014737248420715332
+ ],
+ "hi": [
+  0.1555262804031372,
+  1.1175870895385742e-08,
+  0.31252628564834595
+ ],
+ "tris": 1182,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Shop0",
+  "GlassClear",
+  "PlasticBlack",
+  "PlasticRed"
+ ],
+ "colliders": [],
+ "parts": {
+  "hand_h": {
+   "pivot": [
+    0,
+    -0.033,
+    0.157
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": 360,
+   "slide": null
+  },
+  "hand_m": {
+   "pivot": [
+    0,
+    -0.0355,
+    0.157
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": 360,
+   "slide": null
+  },
+  "hand_s": {
+   "pivot": [
+    0,
+    -0.0375,
+    0.157
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": 360,
+   "slide": null
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "hands are parts (hand_h, hand_m, hand_s turn about Y through the centre, clockwise positive); modelled at 11:47",
+ "collider": "none"
+}

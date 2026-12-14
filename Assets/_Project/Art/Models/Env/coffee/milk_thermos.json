@@ -1,0 +1,48 @@
+{
+ "id": "milk_thermos",
+ "name": "Insulated milk jug with push lid and label",
+ "category": "coffee",
+ "dims": [
+  0.17439912259578705,
+  0.12079999968409538,
+  0.2571169435977936
+ ],
+ "lo": [
+  -0.06727239489555359,
+  -0.06080000102519989,
+  0.0
+ ],
+ "hi": [
+  0.10712672770023346,
+  0.05999999865889549,
+  0.2571169435977936
+ ],
+ "tris": 1488,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Coffee0",
+  "PlasticBlack",
+  "PlasticGrey",
+  "SteelBrushed"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.019927166402339935,
+    -0.0004000011831521988,
+    0.1285584717988968
+   ],
+   "size": [
+    0.17439912259578705,
+    0.12079999968409538,
+    0.2571169435977936
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "pour milk",
+ "collider": "box"
+}

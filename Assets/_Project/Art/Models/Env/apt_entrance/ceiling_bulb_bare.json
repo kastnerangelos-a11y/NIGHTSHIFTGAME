@@ -1,0 +1,35 @@
+{
+ "id": "ceiling_bulb_bare",
+ "name": "Bare bulb on a short cord, paint-spattered lamp holder",
+ "category": "apt_entrance",
+ "dims": [
+  0.09454154223203659,
+  0.09600000083446503,
+  0.23499999940395355
+ ],
+ "lo": [
+  -0.047270771116018295,
+  -0.04800000041723251,
+  -0.23499999940395355
+ ],
+ "hi": [
+  0.047270771116018295,
+  0.04800000041723251,
+  0.0
+ ],
+ "tris": 788,
+ "lod1": 0,
+ "materials": [
+  "Brass",
+  "LightWarm",
+  "PaintCream",
+  "PlasticDark",
+  "PlasticWhite"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": true,
+ "interact": "light source at z = -0.19 (Light_Hall)",
+ "collider": "none"
+}

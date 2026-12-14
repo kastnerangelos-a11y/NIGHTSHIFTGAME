@@ -1,0 +1,53 @@
+{
+ "id": "basket_stack_stand",
+ "name": "Stack of shopping baskets on a wheeled stand with sign",
+ "category": "shop",
+ "dims": [
+  0.44600000977516174,
+  0.3460000157356262,
+  0.9877592921257019
+ ],
+ "lo": [
+  -0.22300000488758087,
+  -0.16700001060962677,
+  0.0
+ ],
+ "hi": [
+  0.22300000488758087,
+  0.17900000512599945,
+  0.9877592921257019
+ ],
+ "tris": 8490,
+ "lod1": 3056,
+ "materials": [
+  "Atlas_Shop1",
+  "Chrome",
+  "PaintAnthracite",
+  "PaintGreen",
+  "PlasticBlack",
+  "PlasticGreen",
+  "PlasticRed",
+  "RubberGrey",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.00599999725818634,
+    0.49387964606285095
+   ],
+   "size": [
+    0.44600000977516174,
+    0.3460000157356262,
+    0.9877592921257019
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "take a basket",
+ "collider": "box"
+}

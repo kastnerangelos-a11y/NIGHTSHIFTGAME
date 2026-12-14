@@ -1,0 +1,45 @@
+{
+ "id": "paper_cup_medium",
+ "name": "Paper coffee cup 3 dl with printed sleeve",
+ "category": "coffee",
+ "dims": [
+  0.08500000089406967,
+  0.08500000089406967,
+  0.0949999988079071
+ ],
+ "lo": [
+  -0.042500000447034836,
+  -0.042500000447034836,
+  0.0
+ ],
+ "hi": [
+  0.042500000447034836,
+  0.042500000447034836,
+  0.0949999988079071
+ ],
+ "tris": 520,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Coffee0"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.04749999940395355
+   ],
+   "size": [
+    0.08500000089406967,
+    0.08500000089406967,
+    0.0949999988079071
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "take a cup, put it under the machine",
+ "collider": "box"
+}

@@ -1,0 +1,54 @@
+{
+ "id": "roller_blind",
+ "name": "Roller blind, half lowered, with bead chain",
+ "category": "architecture",
+ "dims": [
+  1.3000000715255737,
+  0.07000000029802322,
+  0.8600000143051147
+ ],
+ "lo": [
+  -0.6500000357627869,
+  -0.07000000029802322,
+  0.0
+ ],
+ "hi": [
+  0.6500000357627869,
+  0.0,
+  0.8600000143051147
+ ],
+ "tris": 1426,
+ "lod1": 0,
+ "materials": [
+  "Aluminium",
+  "ArchBlind",
+  "ArchBlindStain",
+  "PlasticLight",
+  "PlasticWhite"
+ ],
+ "colliders": [],
+ "parts": {
+  "fabric": {
+   "pivot": [
+    0,
+    -0.064,
+    0.82
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    0,
+    0.7
+   ]
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "fabric part (pivot on the roller): scale Z to raise or lower",
+ "collider": "none"
+}

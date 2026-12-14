@@ -1,0 +1,114 @@
+{
+ "id": "coffee_counter_cabinet",
+ "name": "Coffee counter cabinet 1.2 m with two doors and a waste chute in the top",
+ "category": "coffee",
+ "dims": [
+  1.2200000286102295,
+  0.6420000195503235,
+  0.9040000438690186
+ ],
+ "lo": [
+  -0.6100000143051147,
+  -0.3320000171661377,
+  0.0
+ ],
+ "hi": [
+  0.6100000143051147,
+  0.3100000023841858,
+  0.9040000438690186
+ ],
+ "tris": 7882,
+ "lod1": 2830,
+ "materials": [
+  "Aluminium",
+  "Atlas_Coffee0",
+  "Atlas_Drinks0",
+  "Atlas_Food0",
+  "Cardboard",
+  "Chrome",
+  "CoffeeBinBag",
+  "CoffeeCabinetBrown",
+  "LaminateBeech",
+  "LaminateGrey",
+  "PaperBrown",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticGrey",
+  "SteelBrushed"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.009999990463256836,
+    0.4520000219345093
+   ],
+   "size": [
+    1.2200000286102295,
+    0.6399999856948853,
+    0.9040000438690186
+   ]
+  },
+  {
+   "part": "door_l",
+   "center": [
+    -0.2994999885559082,
+    -0.3110000044107437,
+    0.46700000762939453
+   ],
+   "size": [
+    0.593999981880188,
+    0.042000025510787964,
+    0.722000002861023
+   ]
+  },
+  {
+   "part": "door_r",
+   "center": [
+    0.2994999885559082,
+    -0.3110000044107437,
+    0.46700000762939453
+   ],
+   "size": [
+    0.593999981880188,
+    0.042000025510787964,
+    0.722000002861023
+   ]
+  }
+ ],
+ "parts": {
+  "door_l": {
+   "pivot": [
+    -0.597,
+    -0.29,
+    0.0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -100,
+   "slide": null
+  },
+  "door_r": {
+   "pivot": [
+    0.597,
+    -0.29,
+    0.0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": 100,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "doors open (parts door_l / door_r, 100 deg); used cups go down the chute (round cut-out on the right)",
+ "collider": "box"
+}

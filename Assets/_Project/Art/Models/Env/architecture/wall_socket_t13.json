@@ -1,0 +1,33 @@
+{
+ "id": "wall_socket_t13",
+ "name": "Swiss wall socket, type 13 style, three round pins",
+ "category": "architecture",
+ "dims": [
+  0.0860000029206276,
+  0.015500000678002834,
+  0.0860000029206276
+ ],
+ "lo": [
+  -0.0430000014603138,
+  -0.015500000678002834,
+  0.0
+ ],
+ "hi": [
+  0.0430000014603138,
+  0.0,
+  0.0860000029206276
+ ],
+ "tris": 1120,
+ "lod1": 0,
+ "materials": [
+  "PlasticLight",
+  "PlasticWhite",
+  "ScreenOff"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

@@ -1,0 +1,35 @@
+{
+ "id": "hallway_mirror",
+ "name": "Round hallway mirror in a brass frame with a reminder note stuck to it",
+ "category": "apt_entrance",
+ "dims": [
+  0.5199999809265137,
+  0.021000029519200325,
+  0.5579999685287476
+ ],
+ "lo": [
+  -0.25999999046325684,
+  -0.021000010892748833,
+  0.0
+ ],
+ "hi": [
+  0.25999999046325684,
+  1.862645149230957e-08,
+  0.5579999685287476
+ ],
+ "tris": 1738,
+ "lod1": 0,
+ "materials": [
+  "Atlas_AptRooms0",
+  "Brass",
+  "Cardboard",
+  "Chrome",
+  "FabricDark"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

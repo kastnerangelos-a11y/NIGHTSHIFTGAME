@@ -1,0 +1,59 @@
+{
+ "id": "shoe_rack_shoes",
+ "name": "Two-tier metal shoe rack with trainers, work boots and slippers",
+ "category": "apt_entrance",
+ "dims": [
+  0.6420000195503235,
+  0.2855716794729233,
+  0.5065937638282776
+ ],
+ "lo": [
+  -0.32100000977516174,
+  -0.1432899683713913,
+  0.0
+ ],
+ "hi": [
+  0.32100000977516174,
+  0.14228171110153198,
+  0.5065937638282776
+ ],
+ "tris": 21852,
+ "lod1": 5462,
+ "materials": [
+  "AptRoomsBootLeather",
+  "AptRoomsCanvasRed",
+  "AptRoomsLaceTan",
+  "AptRoomsSlipperGrey",
+  "AptRoomsTeeGrey",
+  "Brass",
+  "Chrome",
+  "FabricBeige",
+  "FabricDark",
+  "FabricWhite",
+  "PaintBlack",
+  "PlasticBlack",
+  "PlasticWhite",
+  "Rubber",
+  "RubberGrey"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.000504128634929657,
+    0.2532968819141388
+   ],
+   "size": [
+    0.6420000195503235,
+    0.2855716794729233,
+    0.5065937638282776
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

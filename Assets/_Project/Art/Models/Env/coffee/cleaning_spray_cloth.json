@@ -1,0 +1,50 @@
+{
+ "id": "cleaning_spray_cloth",
+ "name": "Trigger spray bottle of cleaner with a folded microfibre cloth",
+ "category": "coffee",
+ "dims": [
+  0.2481255829334259,
+  0.1339999958872795,
+  0.24000000953674316
+ ],
+ "lo": [
+  -0.12150000035762787,
+  -0.0689999982714653,
+  0.0
+ ],
+ "hi": [
+  0.12662558257579803,
+  0.06499999761581421,
+  0.24000000953674316
+ ],
+ "tris": 1784,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Coffee0",
+  "CoffeeSprayBlue",
+  "PlasticLight",
+  "PlasticRed",
+  "PlasticWhite",
+  "TowelBlue"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.002562791109085083,
+    -0.0020000003278255463,
+    0.12000000476837158
+   ],
+   "size": [
+    0.2481255829334259,
+    0.1339999958872795,
+    0.24000000953674316
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "wipe the coffee counter (cleaning task)",
+ "collider": "box"
+}

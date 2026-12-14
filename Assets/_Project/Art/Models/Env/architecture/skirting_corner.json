@@ -1,0 +1,32 @@
+{
+ "id": "skirting_corner",
+ "name": "Skirting board inner corner piece (two 0.25 m legs)",
+ "category": "architecture",
+ "dims": [
+  0.25,
+  0.25000000539835643,
+  0.08299999684095383
+ ],
+ "lo": [
+  -0.125,
+  -0.25,
+  0.0
+ ],
+ "hi": [
+  0.125,
+  5.3983564285431385e-09,
+  0.08299999684095383
+ ],
+ "tris": 352,
+ "lod1": 0,
+ "materials": [
+  "ArchCaulk",
+  "WoodOak"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

@@ -1,0 +1,47 @@
+{
+ "id": "cup_carrier_tray",
+ "name": "Moulded-pulp carrier for four cups, two cups to go in it",
+ "category": "coffee",
+ "dims": [
+  0.20999999344348907,
+  0.20999999344348907,
+  0.13720451015979052
+ ],
+ "lo": [
+  -0.10499999672174454,
+  -0.10499999672174454,
+  -0.0005045058205723763
+ ],
+ "hi": [
+  0.10499999672174454,
+  0.10499999672174454,
+  0.13670000433921814
+ ],
+ "tris": 5912,
+ "lod1": 2128,
+ "materials": [
+  "Atlas_Coffee0",
+  "CoffeePulp",
+  "ScreenOff"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.06809774925932288
+   ],
+   "size": [
+    0.20999999344348907,
+    0.20999999344348907,
+    0.13720451015979052
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "hand over several coffees at once",
+ "collider": "box"
+}

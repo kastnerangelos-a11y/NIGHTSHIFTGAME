@@ -1,0 +1,64 @@
+{
+ "id": "umbrella_stand",
+ "name": "Metal umbrella stand with two umbrellas",
+ "category": "apt_entrance",
+ "dims": [
+  0.2682601064443588,
+  0.29595576226711273,
+  0.928835391998291
+ ],
+ "lo": [
+  -0.10980422794818878,
+  -0.10999999940395355,
+  0.0
+ ],
+ "hi": [
+  0.15845587849617004,
+  0.18595576286315918,
+  0.928835391998291
+ ],
+ "tris": 2396,
+ "lod1": 1198,
+ "materials": [
+  "AptRoomsUmbrellaGreen",
+  "Chrome",
+  "FabricDark",
+  "PaintAnthracite",
+  "PlasticBlack",
+  "SteelDark",
+  "WoodWalnut"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.23
+   ],
+   "size": [
+    0.22,
+    0.22,
+    0.46
+   ]
+  },
+  {
+   "part": "main",
+   "center": [
+    0,
+    0,
+    0.7
+   ],
+   "size": [
+    0.24,
+    0.24,
+    0.5
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "compound"
+}

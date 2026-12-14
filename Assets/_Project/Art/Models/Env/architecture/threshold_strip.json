@@ -1,0 +1,33 @@
+{
+ "id": "threshold_strip",
+ "name": "Aluminium threshold / floor transition strip 0.9 m",
+ "category": "architecture",
+ "dims": [
+  0.8999999761581421,
+  0.039463382214307785,
+  0.006799999624490738
+ ],
+ "lo": [
+  -0.44999998807907104,
+  -0.019731691107153893,
+  0.0
+ ],
+ "hi": [
+  0.44999998807907104,
+  0.019731691107153893,
+  0.006799999624490738
+ ],
+ "tris": 244,
+ "lod1": 0,
+ "materials": [
+  "Aluminium",
+  "Brass",
+  "SteelDark"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

@@ -1,0 +1,102 @@
+{
+ "id": "shopping_basket",
+ "name": "Shopping basket, plastic lattice with two folding wire handles",
+ "category": "shop",
+ "dims": [
+  0.4399999976158142,
+  0.30000001192092896,
+  0.3705595135688782
+ ],
+ "lo": [
+  -0.2199999988079071,
+  -0.15000000596046448,
+  0.0
+ ],
+ "hi": [
+  0.2199999988079071,
+  0.15000000596046448,
+  0.3705595135688782
+ ],
+ "tris": 1068,
+ "lod1": 0,
+ "materials": [
+  "Chrome",
+  "PlasticBlack",
+  "PlasticGreen"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.10999999940395355
+   ],
+   "size": [
+    0.4399999976158142,
+    0.30000001192092896,
+    0.2199999988079071
+   ]
+  },
+  {
+   "part": "handle_a",
+   "center": [
+    0.0,
+    -0.006000000052154064,
+    0.2911403626203537
+   ],
+   "size": [
+    0.43283310532569885,
+    0.017999999225139618,
+    0.15883830189704895
+   ]
+  },
+  {
+   "part": "handle_b",
+   "center": [
+    0.0,
+    0.006000000052154064,
+    0.2911403626203537
+   ],
+   "size": [
+    0.43283310532569885,
+    0.017999999225139618,
+    0.15883830189704895
+   ]
+  }
+ ],
+ "parts": {
+  "handle_a": {
+   "pivot": [
+    0,
+    0,
+    0.212
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "angle": 86,
+   "slide": null
+  },
+  "handle_b": {
+   "pivot": [
+    0,
+    0,
+    0.212
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "angle": -86,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "carryable; handles fold down (parts handle_a / handle_b turn about X, 86 deg to the front / rear)",
+ "collider": "box"
+}

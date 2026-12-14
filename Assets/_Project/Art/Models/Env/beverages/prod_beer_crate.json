@@ -1,0 +1,45 @@
+{
+ "id": "prod_beer_crate",
+ "name": "Hopfenhans crate (Harass) with 20 bottles",
+ "category": "beverages",
+ "dims": [
+  0.4000000059604645,
+  0.30000001192092896,
+  0.2619999945163727
+ ],
+ "lo": [
+  -0.20000000298023224,
+  -0.15000000596046448,
+  0.0
+ ],
+ "hi": [
+  0.20000000298023224,
+  0.15000000596046448,
+  0.2619999945163727
+ ],
+ "tris": 6808,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Drinks1"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.13099999725818634
+   ],
+   "size": [
+    0.4000000059604645,
+    0.30000001192092896,
+    0.2619999945163727
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "pick up / scan / restock",
+ "collider": "box"
+}

@@ -1,0 +1,77 @@
+{
+ "id": "waste_bin_swing",
+ "name": "Shop waste bin with swing flap, brushed steel",
+ "category": "shop",
+ "dims": [
+  0.34599998593330383,
+  0.34700000286102295,
+  0.7740000486373901
+ ],
+ "lo": [
+  -0.17299999296665192,
+  -0.17400000989437103,
+  0.0
+ ],
+ "hi": [
+  0.17299999296665192,
+  0.17299999296665192,
+  0.7740000486373901
+ ],
+ "tris": 934,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Shop1",
+  "PaintAnthracite",
+  "PlasticBlack",
+  "SteelBrushed",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.0005000084638595581,
+    0.38700002431869507
+   ],
+   "size": [
+    0.34599998593330383,
+    0.34700000286102295,
+    0.7740000486373901
+   ]
+  },
+  {
+   "part": "flap",
+   "center": [
+    0.0,
+    -0.16300000250339508,
+    0.6679999828338623
+   ],
+   "size": [
+    0.25,
+    0.01,
+    0.12999999523162842
+   ]
+  }
+ ],
+ "parts": {
+  "flap": {
+   "pivot": [
+    0,
+    -0.163,
+    0.728
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "angle": 55,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "flap swings inwards (part flap, hinge along X at its top edge, 55 deg)",
+ "collider": "box"
+}

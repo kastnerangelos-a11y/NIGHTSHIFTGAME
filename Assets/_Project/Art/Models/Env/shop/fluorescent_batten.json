@@ -1,0 +1,34 @@
+{
+ "id": "fluorescent_batten",
+ "name": "Twin fluorescent batten light 1.2 m with reflector",
+ "category": "shop",
+ "dims": [
+  1.2899999618530273,
+  0.15000000596046448,
+  0.08150000125169754
+ ],
+ "lo": [
+  -0.6449999809265137,
+  -0.07500000298023224,
+  -0.08150000125169754
+ ],
+ "hi": [
+  0.6449999809265137,
+  0.07500000298023224,
+  0.0
+ ],
+ "tris": 1920,
+ "lod1": 960,
+ "materials": [
+  "Aluminium",
+  "LightCool",
+  "PaintWhite",
+  "PlasticWhite"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": true,
+ "interact": "",
+ "collider": "none"
+}

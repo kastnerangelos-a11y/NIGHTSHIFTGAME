@@ -1,0 +1,35 @@
+{
+ "id": "curtain_rail_curtains",
+ "name": "Curtain rail with a pair of drawn-back curtains",
+ "category": "architecture",
+ "dims": [
+  2.2200000286102295,
+  0.12408068776130676,
+  1.6552098393440247
+ ],
+ "lo": [
+  -1.1100000143051147,
+  -0.12408068776130676,
+  0.009790122509002686
+ ],
+ "hi": [
+  1.1100000143051147,
+  0.0,
+  1.6649999618530273
+ ],
+ "tris": 4896,
+ "lod1": 2448,
+ "materials": [
+  "Aluminium",
+  "ArchCurtain",
+  "PaintWhite",
+  "PlasticWhite",
+  "ScreenOff"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

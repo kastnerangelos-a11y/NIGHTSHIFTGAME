@@ -1,0 +1,83 @@
+{
+ "id": "intercom_handset",
+ "name": "Yellowed door intercom with handset, coiled cord and door-opener button",
+ "category": "apt_entrance",
+ "dims": [
+  0.0949999988079071,
+  0.06300000101327896,
+  0.3325837254524231
+ ],
+ "lo": [
+  -0.04749999940395355,
+  -0.06300000101327896,
+  0.0
+ ],
+ "hi": [
+  0.04749999940395355,
+  0.0,
+  0.3325837254524231
+ ],
+ "tris": 3050,
+ "lod1": 1524,
+ "materials": [
+  "AptRoomsYellowed",
+  "Atlas_AptRooms0",
+  "PlasticBlack",
+  "PlasticDark",
+  "PlasticGrey",
+  "PlasticLight",
+  "PlasticRed"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.026803717017173767,
+    0.16479185223579407
+   ],
+   "size": [
+    0.0949999988079071,
+    0.053607434034347534,
+    0.32958370447158813
+   ]
+  },
+  {
+   "part": "handset",
+   "center": [
+    -0.022000000812113285,
+    -0.047000001184642315,
+    0.227083720266819
+   ],
+   "size": [
+    0.046000001952052116,
+    0.03199999965727329,
+    0.2110000103712082
+   ]
+  }
+ ],
+ "parts": {
+  "handset": {
+   "pivot": [
+    -0.022,
+    -0.05,
+    0.2195837131142616
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": null,
+   "slide": [
+    0,
+    -0.06,
+    0.03
+   ]
+  }
+ },
+ "wall": true,
+ "hang": false,
+ "interact": "ExamineInteractable target; part handset lifts off (slide 0.06 out, 0.03 up)",
+ "collider": "box"
+}

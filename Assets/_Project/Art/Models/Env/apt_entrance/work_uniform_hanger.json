@@ -1,0 +1,39 @@
+{
+ "id": "work_uniform_hanger",
+ "name": "Rigiblick work polo on a hanger, name badge and lanyard, ready for the shift",
+ "category": "apt_entrance",
+ "dims": [
+  0.8261449337005615,
+  0.11051286850124598,
+  0.7640000581741333
+ ],
+ "lo": [
+  -0.41307246685028076,
+  -0.1105128675699234,
+  0.0
+ ],
+ "hi": [
+  0.41307246685028076,
+  9.313225746154785e-10,
+  0.7640000581741333
+ ],
+ "tris": 4952,
+ "lod1": 2476,
+ "materials": [
+  "AptRoomsLanyard",
+  "AptRoomsRigiPolo",
+  "AptRoomsRigiPoloDark",
+  "Atlas_AptRooms0",
+  "Chrome",
+  "ClearPlastic",
+  "PaintGreen",
+  "PlasticWhite",
+  "WoodPine"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "ExamineInteractable target ('work vest')",
+ "collider": "none"
+}

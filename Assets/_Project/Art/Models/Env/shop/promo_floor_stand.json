@@ -1,0 +1,49 @@
+{
+ "id": "promo_floor_stand",
+ "name": "Cardboard promo floor display (Chnusperli crisps), three stepped trays and header board",
+ "category": "shop",
+ "dims": [
+  0.6011999845504761,
+  0.41431500017642975,
+  1.4593735933303833
+ ],
+ "lo": [
+  -0.30059999227523804,
+  -0.2004999965429306,
+  0.0
+ ],
+ "hi": [
+  0.30059999227523804,
+  0.21381500363349915,
+  1.4593735933303833
+ ],
+ "tris": 5758,
+ "lod1": 2041,
+ "materials": [
+  "Atlas_Food0",
+  "Atlas_Shop0",
+  "Atlas_Shop1",
+  "Cardboard",
+  "ShopCartonRed"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.006657503545284271,
+    0.7296867966651917
+   ],
+   "size": [
+    0.6011999845504761,
+    0.41431500017642975,
+    1.4593735933303833
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

@@ -1,0 +1,50 @@
+{
+ "id": "aboard_promo",
+ "name": "Pavement A-board, two aluminium snap frames with promo posters",
+ "category": "shop",
+ "dims": [
+  0.6340000033378601,
+  0.7234498262405396,
+  1.090376291424036
+ ],
+ "lo": [
+  -0.31700000166893005,
+  -0.3617249131202698,
+  -0.0021593905985355377
+ ],
+ "hi": [
+  0.31700000166893005,
+  0.3617249131202698,
+  1.0882169008255005
+ ],
+ "tris": 2304,
+ "lod1": 1152,
+ "materials": [
+  "Aluminium",
+  "Atlas_Shop0",
+  "PlasticGrey",
+  "Rubber",
+  "ShopPosterCover",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.5430287551134825
+   ],
+   "size": [
+    0.6340000033378601,
+    0.7234498262405396,
+    1.090376291424036
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

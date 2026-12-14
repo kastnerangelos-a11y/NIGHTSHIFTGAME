@@ -1,0 +1,35 @@
+{
+ "id": "poster_promo_c",
+ "name": "Framed promo poster A2 in an aluminium snap frame: lottery jackpot",
+ "category": "shop",
+ "dims": [
+  0.4599999785423279,
+  0.016699999570846558,
+  0.6340000089257956
+ ],
+ "lo": [
+  -0.22999998927116394,
+  -0.016699999570846558,
+  -5.587935447692871e-09
+ ],
+ "hi": [
+  0.22999998927116394,
+  0.0,
+  0.6340000033378601
+ ],
+ "tris": 602,
+ "lod1": 0,
+ "materials": [
+  "Aluminium",
+  "Atlas_Shop0",
+  "PlasticGrey",
+  "ShopPosterCover",
+  "SteelDark"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

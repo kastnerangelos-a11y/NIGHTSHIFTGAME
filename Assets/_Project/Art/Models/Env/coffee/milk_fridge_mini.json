@@ -1,0 +1,85 @@
+{
+ "id": "milk_fridge_mini",
+ "name": "Counter-top milk cooler for the coffee machine, glass door, two milk cartons",
+ "category": "coffee",
+ "dims": [
+  0.2610596641898155,
+  0.40479519963264465,
+  0.425025999546051
+ ],
+ "lo": [
+  -0.14105966687202454,
+  -0.210999995470047,
+  0.0
+ ],
+ "hi": [
+  0.11999999731779099,
+  0.19379520416259766,
+  0.425025999546051
+ ],
+ "tris": 3634,
+ "lod1": 1816,
+ "materials": [
+  "Atlas_Drinks0",
+  "Atlas_Screens0",
+  "Chrome",
+  "GlassFridge",
+  "LedGreen",
+  "LightCool",
+  "PaintAnthracite",
+  "PlasticBlack",
+  "PlasticGlossBlack",
+  "PlasticLight",
+  "PlasticWhite",
+  "Rubber",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    -0.010529834777116776,
+    0.004897601902484894,
+    0.2125129997730255
+   ],
+   "size": [
+    0.2610596641898155,
+    0.3777952045202255,
+    0.425025999546051
+   ]
+  },
+  {
+   "part": "door",
+   "center": [
+    -3.725290298461914e-09,
+    -0.18774999678134918,
+    0.2150000035762787
+   ],
+   "size": [
+    0.24000000208616257,
+    0.04649999737739563,
+    0.3100000023841858
+   ]
+  }
+ ],
+ "parts": {
+  "door": {
+   "pivot": [
+    0.118,
+    -0.17,
+    0.0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": 100,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "door opens (part door, hinge on the right, 100 deg); swap the empty milk carton",
+ "collider": "box"
+}

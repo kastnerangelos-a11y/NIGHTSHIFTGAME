@@ -1,0 +1,36 @@
+{
+ "id": "sign_open_24h",
+ "name": "Illuminated round 24 h sign with opening-hours plate",
+ "category": "shop",
+ "dims": [
+  0.4252169132232666,
+  0.06600002199411392,
+  0.7226084470748901
+ ],
+ "lo": [
+  -0.2126084566116333,
+  -0.06600000709295273,
+  0.0
+ ],
+ "hi": [
+  0.2126084566116333,
+  1.4901161193847656e-08,
+  0.7226084470748901
+ ],
+ "tris": 1982,
+ "lod1": 990,
+ "materials": [
+  "Aluminium",
+  "Atlas_Shop0Glow",
+  "Atlas_Shop1",
+  "Chrome",
+  "PlasticGlossWhite",
+  "PlasticWhite"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

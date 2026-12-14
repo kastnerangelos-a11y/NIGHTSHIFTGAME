@@ -22,7 +22,7 @@
  "materials": [
   "Aluminium",
   "Atlas_Screens0",
-  "Atlas_Shop0Glow",
+  "Atlas_Shop1Glow",
   "Atlas_Signs0",
   "ClearPlastic",
   "GlassClear",
@@ -30,8 +30,6 @@
   "PaintAnthracite",
   "PaintWhite",
   "PlasticBlack",
-  "PlasticDark",
-  "PlasticGlossBlack",
   "PlasticGrey",
   "PlasticLight",
   "PlasticWhite",

@@ -1,0 +1,52 @@
+{
+ "id": "fire_extinguisher_wall",
+ "name": "Fire extinguisher 6 kg on a wall bracket with location sign",
+ "category": "shop",
+ "dims": [
+  0.20966842025518417,
+  0.17899999022483826,
+  0.9000000357627869
+ ],
+ "lo": [
+  -0.103783018887043,
+  -0.17899999022483826,
+  0.0
+ ],
+ "hi": [
+  0.10588540136814117,
+  0.0,
+  0.9000000357627869
+ ],
+ "tris": 2602,
+ "lod1": 1300,
+ "materials": [
+  "Atlas_Shop1",
+  "Chrome",
+  "LedGreen",
+  "PaintRed",
+  "PlasticBlack",
+  "PlasticWhite",
+  "Rubber",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0010511912405490875,
+    -0.08949999511241913,
+    0.45000001788139343
+   ],
+   "size": [
+    0.20966842025518417,
+    0.17899999022483826,
+    0.9000000357627869
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}
