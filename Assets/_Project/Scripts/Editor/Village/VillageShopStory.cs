@@ -69,7 +69,7 @@ namespace NightShift.EditorTools.Village
             Set(rpr, "storyFlag", "read_reinigungsplan"); Set(rpr, "journalId", "d_hygiene"); Set(rpr, "journalFromNight", 3);
 
             // --- delivery note on the desk paper stack
-            var ls = C("Lieferschein", new Vector3(4.98f, 0.825f, -17.45f), new Vector3(0.21f, 0.004f, 0.297f), Mat("PaperCarbonPink", new Color(0.88f, 0.8f, 0.82f), 0.12f, 0.05f, 0.3f), false);
+            var ls = C("Lieferschein", new Vector3(5.1f, 0.814f, -17.45f), new Vector3(0.21f, 0.004f, 0.297f), Mat("PaperCarbonPink", new Color(0.88f, 0.8f, 0.82f), 0.12f, 0.05f, 0.3f), false);
             ls.transform.localEulerAngles = new Vector3(0, -6f, 0);
             var lsc = ls.AddComponent<BoxCollider>(); lsc.size = new Vector3(1.2f, 10f, 1.2f);
             var lsr = ls.AddComponent<Readable>();
@@ -103,8 +103,8 @@ namespace NightShift.EditorTools.Village
                 "Sandra's cardigan. It smells of her perfume and of the forecourt. In the pocket: a folded receipt from this till - 2 coffees, 03:14. Sandra never works nights.", "d_receipt");
 
             // --- the mini fridge: a post-it and a yoghurt with a name on it
-            var pi = C("PostIt_Fridge", new Vector3(4.6f, 0.66f, -17.452f), new Vector3(0.08f, 0.08f, 0.003f), Mat("PostItPink", new Color(0.95f, 0.55f, 0.7f), 0.1f, 0.05f), false);
-            LocalText("Who ate\nmy yoghurt??\n-S.", new Vector3(4.6f, 0.66f, -17.449f), 180f, 0.008f, new Color(0.2f, 0.05f, 0.1f));
+            var pi = C("PostIt_Fridge", new Vector3(4.6f, 0.66f, -17.42f), new Vector3(0.08f, 0.08f, 0.003f), Mat("PostItPink", new Color(0.95f, 0.55f, 0.7f), 0.1f, 0.05f), false);
+            LocalText("Who ate\nmy yoghurt??\n-S.", new Vector3(4.6f, 0.66f, -17.417f), 180f, 0.008f, new Color(0.2f, 0.05f, 0.1f));
             var pic = pi.AddComponent<BoxCollider>(); pic.size = new Vector3(2f, 2f, 10f);
             pi.AddComponent<ExamineInteractable>().Configure("post-it", "Read", "\"Who ate my yoghurt?? -S.\" Not you. You haven't eaten anything here in weeks.");
 
@@ -122,7 +122,7 @@ namespace NightShift.EditorTools.Village
             Set(npr, "storyFlag", "read_newspaper"); Set(npr, "journalId", "d_newspaper");
 
             // --- things from your flat that are here on bad nights (FamiliarityProp: only on those nights)
-            var mug = new GameObject("YourMug_AtWork").transform; mug.SetParent(shop, false); mug.localPosition = new Vector3(5.62f, 0.79f, -17.36f);
+            var mug = new GameObject("YourMug_AtWork").transform; mug.SetParent(shop, false); mug.localPosition = new Vector3(5.62f, 0.81f, -17.36f);
             Cyl("Body", new Vector3(0, 0.05f, 0), new Vector3(0.085f, 0.05f, 0.085f), Mat("MugYellowRigi", new Color(0.85f, 0.7f, 0.2f), 0.2f, 0.6f), false, null, mug);
             C("Handle", new Vector3(0.052f, 0.05f, 0), new Vector3(0.015f, 0.05f, 0.012f), Mat("MugYellowRigi", Color.white), false, mug);
             var mc = mug.gameObject.AddComponent<BoxCollider>(); mc.center = new Vector3(0, 0.05f, 0); mc.size = new Vector3(0.12f, 0.11f, 0.12f);
@@ -130,7 +130,7 @@ namespace NightShift.EditorTools.Village
                 "\"Rigi - Königin der Berge\". Your mug. From your dish rack, at home. It's still warm. There is coffee in it, the way you take it.");
             var mf = mug.gameObject.AddComponent<FamiliarityProp>(); mf.changeKey = "mug_at_station"; mf.kind = FamiliarityProp.Kind.ShowOnlyWhenActive;
 
-            var frame = new GameObject("YourPhoto_AtWork").transform; frame.SetParent(shop, false); frame.localPosition = new Vector3(6.9f, 0.79f, -17.8f); frame.localEulerAngles = new Vector3(0, 90, 0);
+            var frame = new GameObject("YourPhoto_AtWork").transform; frame.SetParent(shop, false); frame.localPosition = new Vector3(6.74f, 0.81f, -17.3f); frame.localEulerAngles = new Vector3(0, 90, 0);
             C("Frame", new Vector3(0, 0.08f, 0), new Vector3(0.015f, 0.16f, 0.12f), PropKit.DarkWood, false, frame).transform.localEulerAngles = new Vector3(0, 0, 10);
             C("Photo", new Vector3(-0.009f, 0.08f, 0), new Vector3(0.002f, 0.13f, 0.095f), Mat("PhotoFaded", new Color(0.55f, 0.6f, 0.62f), 0.1f, 0.2f), false, frame).transform.localEulerAngles = new Vector3(0, 0, 10);
             var fc = frame.gameObject.AddComponent<BoxCollider>(); fc.center = new Vector3(0, 0.08f, 0); fc.size = new Vector3(0.1f, 0.2f, 0.16f);

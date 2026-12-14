@@ -112,6 +112,10 @@ namespace NightShift.EditorTools
                 A("apt_bed" + sfx, new Vector3(2.0f, 1.5f, 5.0f), new Vector3(0.6f, 0.4f, 6.3f));
                 A("apt_kitchen" + sfx, new Vector3(2.4f, 1.6f, 1.6f), new Vector3(1.6f, 0.9f, 0.2f));
                 A("apt_door" + sfx, new Vector3(1.4f, 1.6f, 2.4f), new Vector3(0.8f, 1.1f, 0f));
+                A("apt_room_tv" + sfx, new Vector3(3.0f, 1.55f, 6.3f), new Vector3(3.6f, 0.6f, 3.3f));
+                A("apt_room_window" + sfx, new Vector3(2.0f, 1.6f, 3.6f), new Vector3(3.2f, 0.9f, 6.9f));
+                A("apt_fridge_table" + sfx, new Vector3(2.9f, 1.55f, 1.1f), new Vector3(0.6f, 0.9f, 2.2f));
+                A("apt_bathroom" + sfx, new Vector3(3.8f, 1.6f, 0.6f), new Vector3(5.4f, 0.8f, 2.6f));
                 restore?.Invoke();
             }
             Debug.Log("[Night Shift] Shots written to " + outDir);
