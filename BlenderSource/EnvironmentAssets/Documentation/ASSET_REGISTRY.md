@@ -1,6 +1,6 @@
 # Environment asset registry
 
-530 assets built by `BlenderSource/EnvironmentAssets/Python` (generated file, do not edit).
+518 assets built by `BlenderSource/EnvironmentAssets/Python` (generated file, do not edit).
 
 ## GasStation/Refrigerators  (10)
 
@@ -377,7 +377,7 @@
 | `oil_spill_kit` | Oil spill kit: yellow absorbent bin with hinged lid, shovel and hand brush | 0.73 x 0.53 x 0.80 | 2854 (1426) | 6 | lid, shovel - lid opens 100 deg about its back hinge (part lid); shovel can be taken (part shovel) | box x3 | ok |
 | `gully_grate` | Square street gully with cast-iron grate, leaves and grit | 0.50 x 0.50 x 0.03 | 1216 (0) | 5 | - | none x0 | ok |
 
-## GasStation/Beverages  (42)
+## GasStation/Beverages  (41)
 
 | id | asset | size W x D x H (m) | tris (LOD1) | materials | parts / interaction | collider | status |
 |---|---|---|---|---|---|---|---|
@@ -422,9 +422,8 @@
 | `prod_beer_sixpack` | beer_sixpack | 0.21 x 0.14 x 0.12 | 2228 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
 | `prod_beer_crate` | Hopfenhans crate (Harass) with 20 bottles | 0.40 x 0.30 x 0.26 | 6808 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
 | `prod_wine_bagbox` | Rebhang Dôle red wine, 3 l bag-in-box | 0.19 x 0.12 x 0.23 | 316 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
-| `prod_wine_box` | Rebhang Dôle red wine, 3 l bag-in-box | 0.19 x 0.12 x 0.23 | 316 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
 
-## GasStation/Products  (105)
+## GasStation/Products  (94)
 
 | id | asset | size W x D x H (m) | tris (LOD1) | materials | parts / interaction | collider | status |
 |---|---|---|---|---|---|---|---|
@@ -522,17 +521,6 @@
 | `prod_cough_drops` | Alpkraft herbal cough drops, 125 g bag | 0.12 x 0.04 x 0.19 | 1152 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
 | `prod_protein_bar` | Kraftwerk chocolate protein bar, 55 g | 0.15 x 0.04 x 0.02 | 196 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
 | `prod_cat_food_tin` | Miauz cat food pâté, 200 g ring-pull tin | 0.08 x 0.08 x 0.05 | 900 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
-| `prod_salami_pack` | Bergmetzg sliced salami, 100 g pack | 0.13 x 0.02 x 0.19 | 992 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
-| `prod_instant_soup_sachet` | Suppehans alphabet soup, instant sachet | 0.11 x 0.02 x 0.14 | 1152 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
-| `prod_cough_drops_bag` | Alpkraft herbal cough drops, 125 g bag | 0.12 x 0.04 x 0.19 | 1152 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
-| `prod_screenwash_can` | Klarblick screen wash -20 °C, 5 l canister | 0.19 x 0.12 x 0.30 | 1698 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
-| `prod_adblue_can` | Noxab diesel exhaust fluid, 10 l canister | 0.23 x 0.21 x 0.32 | 2086 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
-| `prod_batteries_blister` | Voltan AA batteries, blister of four | 0.09 x 0.02 x 0.12 | 768 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
-| `prod_phone_cable_blister` | Stromli USB-C charging cable, blister card | 0.09 x 0.02 x 0.17 | 1276 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
-| `prod_toilet_paper_pack` | Wulche toilet paper, pack of four rolls | 0.21 x 0.11 x 0.21 | 1660 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
-| `prod_kitchen_roll` | Wüsch & Weg kitchen roll, pack of two | 0.23 x 0.11 x 0.23 | 924 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
-| `prod_tissues_pack` | Nastüechli pocket tissues | 0.11 x 0.05 x 0.03 | 256 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
-| `prod_ketchup_bottle` | Tomatli ketchup, squeeze bottle | 0.07 x 0.05 x 0.20 | 688 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
 
 ## GasStation/Shop  (25)
 

@@ -423,9 +423,4 @@ L = wrap("l_miauz_tin", "MIAUZ", "Pastete Lachs", PURPLE, PINK, WHITE, "heart", 
 product("cat_food_tin", "tin_pet", L, "Miauz cat food pâté, 200 g ring-pull tin", ringpull=True)
 
 # ids the Unity shelf code asks for: same model as an existing product (kept as separate assets, not counted as distinct)
-from products_lib import alias
-for _new, _old in (("wine_box", "wine_bagbox"), ("salami_pack", "salami_sliced"), ("instant_soup_sachet", "soup_sachet"),
-                   ("cough_drops_bag", "cough_drops"), ("screenwash_can", "screenwash_5l"), ("adblue_can", "exhaust_fluid_10l"),
-                   ("batteries_blister", "batteries_aa"), ("phone_cable_blister", "phone_cable"), ("toilet_paper_pack", "toilet_paper_4"),
-                   ("kitchen_roll", "kitchen_roll_2"), ("tissues_pack", "tissues_pocket"), ("ketchup_bottle", "ketchup")):
-    alias(_new, _old)
+# (no alias exports: the Unity shelf code uses the real product ids)

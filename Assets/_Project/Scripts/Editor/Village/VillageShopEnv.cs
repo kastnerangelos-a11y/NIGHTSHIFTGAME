@@ -84,7 +84,7 @@ namespace NightShift.EditorTools.Village
                 new[] { Stock("energy_can", "energy_blue_can"), Stock("energy_can"), Stock("energy_blue_can", "icecoffee_can"), Stock("icecoffee_can", "energy_can"), Stock("energy_blue_can", "energy_shot") },
                 new[] { Stock("smoothie_berry", "smoothie_mango"), Stock("juice_carton", "juice_apple_carton"), Stock("smoothie_mango", "choco_milk_brick"), Stock("icecoffee_can", "smoothie_berry"), Stock("choco_milk_brick") },
                 new[] { Stock("milk_carton"), Stock("yoghurt_cup", "choco_milk_brick"), Stock("milk_carton", "juice_carton"), Stock("yoghurt_cup"), Stock("butter_block", "cheese_wedge", "yoghurt_cup") },
-                new[] { Stock("sandwich_ham", "sandwich_cheese"), Stock("sandwich_cheese", "sandwich_ham"), Stock("salami_pack", "cheese_wedge", "sandwich_ham"), Stock("yoghurt_cup", "smoothie_berry"), Stock("sandwich_ham") },
+                new[] { Stock("sandwich_ham", "sandwich_cheese"), Stock("sandwich_cheese", "sandwich_ham"), Stock("salami_sliced", "cheese_wedge", "sandwich_ham"), Stock("yoghurt_cup", "smoothie_berry"), Stock("sandwich_ham") },
             };
             const float unitW = 0.70f, wallX = -7.99f;
             float z0 = -10.6f - unitW * plans.Length / 2f;
@@ -128,20 +128,20 @@ namespace NightShift.EditorTools.Village
         {
             stockRng = new System.Random(6402);
             var chips = Stock("chips_paprika", "chips_nature", "peanut_flips");
-            var nuts = Stock("peanuts_bag", "pasta_bag", "gummy_bears", "sour_sweets", "cough_drops_bag");
+            var nuts = Stock("peanuts_bag", "pasta_bag", "gummy_bears", "sour_sweets", "cough_drops");
             var sweets = Stock("gummy_bears", "sour_sweets", "mints_tin", "gum_pack");
             var choc = Stock("chocolate_bar", "chocolate_bar_dark");
             var bars = Stock("candy_bar", "candy_bar_nut", "protein_bar", "gum_pack");
-            var noodles = Stock("noodle_cup", "noodle_cup_hot", "instant_soup_sachet");
+            var noodles = Stock("noodle_cup", "noodle_cup_hot", "soup_sachet");
             var tins = Stock("ravioli_tin", "soup_tin", "tuna_tin", "cat_food_tin");
             var biscuits = Stock("biscuits_box", "tea_box", "cereal_box");
             var breakfast = Stock("cereal_box", "jam_jar", "instant_coffee_jar", "coffee_beans_bag", "tea_box");
             var bigDrinks = Stock("cola_pet15", "water_still_pet15", "icetea_pet15", "water_sparkling_pet15");
-            var wine = Stock("wine_red", "wine_white", "spirit_herb", "spirit_kirsch", "wine_box");
-            var oil = Stock("motor_oil", "screenwash_can", "adblue_can", "deicer_spray");
-            var car = Stock("deicer_spray", "air_freshener", "batteries_blister", "phone_cable_blister", "lighter", "road_map");
-            var house = Stock("toilet_paper_pack", "kitchen_roll", "tissues_pack", "dish_soap", "cat_food_tin", "dog_treats");
-            var pantry = Stock("pasta_bag", "sugar_bag", "flour_bag", "rice_bag", "ketchup_bottle", "mustard_tube");
+            var wine = Stock("wine_red", "wine_white", "spirit_herb", "spirit_kirsch", "wine_bagbox");
+            var oil = Stock("motor_oil", "screenwash_5l", "exhaust_fluid_10l", "deicer_spray");
+            var car = Stock("deicer_spray", "air_freshener", "batteries_aa", "phone_cable", "lighter", "road_map");
+            var house = Stock("toilet_paper_4", "kitchen_roll_2", "tissues_pocket", "dish_soap", "cat_food_tin", "dog_treats");
+            var pantry = Stock("pasta_bag", "sugar_bag", "flour_bag", "rice_bag", "ketchup", "mustard_tube");
             string[] Or(string[] a, string[] b) => a.Length > 0 ? a : b;
             oil = Or(oil, tins); car = Or(car, bars); house = Or(house, biscuits); pantry = Or(pantry, tins);
 
