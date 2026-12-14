@@ -1,0 +1,33 @@
+{
+ "id": "parapet_coping",
+ "name": "Flat-roof parapet coping, 1 m: sloped cap with drip edges on both sides",
+ "category": "architecture",
+ "dims": [
+  1.0,
+  0.3674343526363373,
+  0.065934240934439
+ ],
+ "lo": [
+  -0.5,
+  -0.18371717631816864,
+  6.575870793312788e-05
+ ],
+ "hi": [
+  0.5,
+  0.18371717631816864,
+  0.06599999964237213
+ ],
+ "tris": 460,
+ "lod1": 0,
+ "materials": [
+  "ArchFlashing",
+  "ArchStreak",
+  "ZincShelf"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

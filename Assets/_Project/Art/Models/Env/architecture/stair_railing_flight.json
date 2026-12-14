@@ -1,0 +1,47 @@
+{
+ "id": "stair_railing_flight",
+ "name": "Staircase railing for a flight: 1.2 m run, 0.70 m rise",
+ "category": "architecture",
+ "dims": [
+  1.2138502597808838,
+  0.10000000149011612,
+  1.6380000114440918
+ ],
+ "lo": [
+  -0.6069251298904419,
+  -0.05000000074505806,
+  0.0
+ ],
+ "hi": [
+  0.6069251298904419,
+  0.05000000074505806,
+  1.6380000114440918
+ ],
+ "tris": 2076,
+ "lod1": 1038,
+ "materials": [
+  "ArchRailSteel",
+  "SteelDark",
+  "WoodOak"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.8190000057220459
+   ],
+   "size": [
+    1.2138502597808838,
+    0.10000000149011612,
+    1.6380000114440918
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

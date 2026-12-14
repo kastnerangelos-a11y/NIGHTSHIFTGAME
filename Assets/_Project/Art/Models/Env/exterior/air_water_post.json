@@ -17,10 +17,11 @@
   0.17000000178813934,
   1.659999966621399
  ],
- "tris": 5088,
- "lod1": 1830,
+ "tris": 5040,
+ "lod1": 1814,
  "materials": [
   "Atlas_Exterior0",
+  "Atlas_Exterior1",
   "Brass",
   "Chrome",
   "ExteriorAirDigits",

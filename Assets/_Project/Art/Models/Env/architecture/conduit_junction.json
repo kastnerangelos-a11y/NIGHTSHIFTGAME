@@ -1,0 +1,35 @@
+{
+ "id": "conduit_junction",
+ "name": "Grey electrical conduit with junction box and riser, 1 m",
+ "category": "architecture",
+ "dims": [
+  1.0,
+  0.04800000041723251,
+  0.3020000122487545
+ ],
+ "lo": [
+  -0.5,
+  -0.04800000041723251,
+  -0.0020000003278255463
+ ],
+ "hi": [
+  0.5,
+  0.0,
+  0.30000001192092896
+ ],
+ "tris": 1768,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Arch0",
+  "PlasticGrey",
+  "PlasticLight",
+  "SteelBrushed",
+  "ZincShelf"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

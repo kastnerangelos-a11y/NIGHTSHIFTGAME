@@ -1,0 +1,105 @@
+{
+ "id": "oil_spill_kit",
+ "name": "Oil spill kit: yellow absorbent bin with hinged lid, shovel and hand brush",
+ "category": "exterior",
+ "dims": [
+  0.7273637056350708,
+  0.5269999802112579,
+  0.8025000095367432
+ ],
+ "lo": [
+  -0.3699999749660492,
+  -0.26999998092651367,
+  0.0
+ ],
+ "hi": [
+  0.3573637306690216,
+  0.25699999928474426,
+  0.8025000095367432
+ ],
+ "tris": 2854,
+ "lod1": 1426,
+ "materials": [
+  "Aluminium",
+  "Atlas_Exterior0",
+  "ExteriorBristle",
+  "ExteriorSpillYellow",
+  "PlasticBlack",
+  "WoodPine"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    -0.015000000596046448,
+    0.008500002324581146,
+    0.3557063341140747
+   ],
+   "size": [
+    0.7099999487400055,
+    0.49699999392032623,
+    0.7114126682281494
+   ]
+  },
+  {
+   "part": "lid",
+   "center": [
+    0.0,
+    -0.009999990463256836,
+    0.7050000131130219
+   ],
+   "size": [
+    0.6600000262260437,
+    0.5199999809265137,
+    0.06000000238418579
+   ]
+  },
+  {
+   "part": "shovel",
+   "center": [
+    0.3449999988079071,
+    0.0,
+    0.4362500011920929
+   ],
+   "size": [
+    0.024727463722229004,
+    0.20000000298023224,
+    0.7325000166893005
+   ]
+  }
+ ],
+ "parts": {
+  "lid": {
+   "pivot": [
+    0,
+    0.23,
+    0.7
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "angle": 100,
+   "slide": null
+  },
+  "shovel": {
+   "pivot": [
+    0.35,
+    0.0,
+    0.45
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": 0,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "lid opens 100 deg about its back hinge (part lid); shovel can be taken (part shovel)",
+ "collider": "box"
+}

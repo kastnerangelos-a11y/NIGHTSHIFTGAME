@@ -723,3 +723,191 @@ def letterbox_block():
                 T.quad(0.10, 0.13, (cx + 0.02, -D - 0.012, zb + 0.30), m, rr, rot=(-38, 0, 6), name="flyer")
                 T.box((0.10, 0.002, 0.13), (cx + 0.02, -D - 0.0105, zb + 0.299), M("Paper"), bevel=0, rot=(-38, 0, 6), name="flyer_paper")
     T.box((W + 0.02, 0.02, 0.02), (0, -D / 2, H + 0.006), anth, bevel=0.003, name="cap_strip")
+
+
+# ================================================================================================ pipes, conduit, railings, roof drainage
+
+def _ccw(pts):
+    a = sum(x0 * z1 - x1 * z0 for (x0, z0), (x1, z1) in zip(pts, pts[1:] + pts[:1]))
+    return pts if a > 0 else pts[::-1]
+
+
+def _profile_x(outline, length, at, mat, name, part="main"):
+    """Thin sheet-metal profile: outline given as [(y, z), ...], run along X."""
+    T.extrude(_ccw(outline), length, at, mat, bevel=0.0004, seg=1, rot=(0, 0, 90), part=part, name=name)
+
+
+@asset("heating_pipes", "architecture", "Exposed heating flow / return pipes, 1 m run with wall clips and a coupling", dims=(1.0, 0.058, 0.115), wall=True,
+       tol=0.15, collider="none", budget=3000,
+       notes="surface-run pipes along the flat's walls above the skirting (z = 0 at 0.10 m) and to the radiators; butt pieces, z = 0 is the lower clip edge",
+       story="painted over so often that the clips are half buried in paint")
+def heating_pipes():
+    paint = M.paint("ArchPipeCream", (0.88, 0.86, 0.78), rough=0.35)
+    rust = M.paint("ArchPipeRust", (0.40, 0.22, 0.10), rough=0.8)
+    for z in (0.03, 0.085):
+        T.cyl(0.0135, 1.0, (0, -0.042, z), paint, seg=14, axis='x', bevel=0, name="pipe")
+    for x in (-0.33, 0.37):
+        T.box((0.022, 0.006, 0.115), (x, -0.003, 0.0575), paint, bevel=0.002, name="clip_plate")
+        screw((x, -0.0065, 0.006), r=0.0035, mat="SteelDark")
+        screw((x, -0.0065, 0.109), r=0.0035, mat="SteelDark")
+        for z in (0.03, 0.085):
+            T.cyl(0.004, 0.026, (x, -0.019, z), paint, seg=8, axis='y', bevel=0.001, name="clip_stem")
+            T.torus(0.0155, 0.0028, (x, -0.042, z), paint, seg=16, rseg=5, rot=(0, 90, 0), name="clip_ring")
+            T.box((0.008, 0.008, 0.012), (x, -0.042, z + 0.019), paint, bevel=0.002, name="clip_lug")
+    T.cyl(0.0165, 0.042, (0.08, -0.042, 0.085), paint, seg=14, axis='x', bevel=0.002, name="coupling")
+    T.cyl(0.0165, 0.012, (-0.12, -0.042, 0.03), paint, seg=6, axis='x', bevel=0.001, name="union_nut")
+    T.box((0.03, 0.004, 0.01), (-0.06, -0.0555, 0.03), rust, bevel=0.001, name="paint_chip")
+    T.box((0.014, 0.004, 0.006), (0.25, -0.0555, 0.086), rust, bevel=0.001, name="paint_chip")
+
+
+@asset("conduit_junction", "architecture", "Grey electrical conduit with junction box and riser, 1 m", dims=(1.0, 0.046, 0.30), wall=True, tol=0.12,
+       collider="none", budget=2500, notes="surface wiring in the shop's storage room, the cellar and the flat's hall; z = 0 is the lower edge of the box "
+       "(conduit centre at z 0.04); the riser goes up to a switch or the ceiling")
+def conduit_junction():
+    grey = M("PlasticGrey")
+    zc, yc = 0.04, -0.024
+    T.cyl(0.010, 0.44, (-0.28, yc, zc), grey, seg=12, axis='x', bevel=0, name="conduit")
+    T.cyl(0.010, 0.40, (0.30, yc, zc), grey, seg=12, axis='x', bevel=0, name="conduit")
+    T.cyl(0.010, 0.22, (0.06, yc, 0.19), grey, seg=12, bevel=0, name="riser")
+    T.box((0.08, 0.040, 0.08), (0.06, -0.020, 0.04), grey, bevel=0.004, seg=2, name="junction_box")
+    T.box((0.084, 0.006, 0.084), (0.06, -0.043, 0.04), M("PlasticLight"), bevel=0.003, name="box_lid")
+    for dx in (-0.03, 0.03):
+        for dz in (-0.03, 0.03):
+            screw((0.06 + dx, -0.0465, 0.04 + dz), r=0.0035, mat="SteelBrushed")
+    for x, z, ax in ((0.0, zc, 'x'), (0.12, zc, 'x'), (0.06, 0.095, 'z')):
+        T.cyl(0.0125, 0.018, (x - (0.01 if x == 0.0 else -0.01 if x == 0.12 else 0), yc, z), grey, seg=12, axis=ax, bevel=0.002, name="gland")
+    for x, z, vert in ((-0.38, zc, False), (-0.12, zc, False), (0.30, zc, False), (0.45, zc, False), (0.06, 0.25, True)):
+        if vert:
+            pts = [(x - 0.016, -0.001, z), (x - 0.014, -0.02, z), (x, -0.036, z), (x + 0.014, -0.02, z), (x + 0.016, -0.001, z)]
+        else:
+            pts = [(x, -0.001, z - 0.016), (x, -0.02, z - 0.014), (x, -0.036, z), (x, -0.02, z + 0.014), (x, -0.001, z + 0.016)]
+        T.tube(pts, 0.0022, (0, 0, 0), M("ZincShelf"), seg=5, smooth=3, name="saddle")
+    lab("arch_conduit", 0.05, 0.02, (0.06, -0.0462, 0.068))
+
+
+L("arch_conduit", 200, 80, [("fill", (0.95, 0.80, 0.10)), ("icon", "bolt", 0.18, 0.5, 0.36, BLACK), ("text", "230 V", 0.62, 0.5, 0.42, BLACK, "black", "c", 0.6)])
+
+
+def _railing(L_, rise):
+    steel = M.paint("ArchRailSteel", (0.16, 0.17, 0.18), rough=0.45, metal=0.6)
+    oak = M("WoodOak")
+    ang = math.degrees(math.atan2(rise, L_))
+    slen = math.hypot(L_, rise)
+
+    def zb(x):
+        return rise * (x / L_ + 0.5)
+    for sx in (-1, 1):
+        x = sx * (L_ / 2 - 0.05)
+        z0 = zb(sx * L_ / 2) if rise else 0.0
+        T.box((0.10, 0.10, 0.008), (x, 0, z0 + 0.004), steel, bevel=0.002, name="base_plate")
+        for dx in (-0.035, 0.035):
+            screw((x + dx, -0.035, z0 + 0.009), axis='z', r=0.006, mat="SteelDark")
+            screw((x + dx, 0.035, z0 + 0.009), axis='z', r=0.006, mat="SteelDark")
+        T.box((0.04, 0.04, 0.93), (x, 0, z0 + 0.473), steel, bevel=0.003, name="newel")
+    rot = (0, -ang, 0)
+    for zo, h in ((0.10, 0.04), (0.86, 0.04)):
+        T.box((slen - 0.12, 0.012, h), (0, 0, rise / 2 + zo), steel, bevel=0.002, rot=rot, name="rail")
+    n = max(2, int((L_ - 0.10) / 0.11))
+    for i in range(n):
+        x = -L_ / 2 + 0.10 + (i + 0.5) * (L_ - 0.20) / n
+        T.box((0.014, 0.014, 0.74), (x, 0, zb(x) + 0.48), steel, bevel=0.0015, seg=1, name="baluster")
+    T.box((slen, 0.055, 0.045), (0, 0, rise / 2 + 0.915), oak, bevel=0.012, seg=3, rot=rot, name="handrail")
+    T.box((slen - 0.02, 0.02, 0.01), (0, 0, rise / 2 + 0.888), steel, bevel=0.002, rot=rot, name="handrail_flat")
+
+
+@asset("stair_railing", "architecture", "Staircase landing railing, 1 m: steel balusters, oak handrail", dims=(1.0, 0.10, 0.95), tol=0.08, collider="box",
+       budget=3000, notes="stairwell landing of the flat's house; long axis X; butt pieces end to end (newels double up, or scale X)")
+def stair_railing():
+    _railing(1.0, 0.0)
+
+
+@asset("stair_railing_flight", "architecture", "Staircase railing for a flight: 1.2 m run, 0.70 m rise", dims=(1.2, 0.10, 1.65), tol=0.08, collider="box",
+       budget=3500, notes="along a stair flight rising towards +X (about 30 deg, 4 steps of 17.5 cm); the lower newel stands at z 0, the upper one at z 0.70; "
+       "scale X/Z together for other flights")
+def stair_railing_flight():
+    _railing(1.2, 0.70)
+
+
+def _half_ring(r, t, yc, n=16):
+    outer = [(yc + r * math.cos(math.radians(180 + 180 * k / n)), r * math.sin(math.radians(180 + 180 * k / n))) for k in range(n + 1)]
+    inner = [(yc + (r - t) * math.cos(math.radians(360 - 180 * k / n)), (r - t) * math.sin(math.radians(360 - 180 * k / n))) for k in range(n + 1)]
+    return outer + inner
+
+
+@asset("gutter_section", "architecture", "Half-round titanium-zinc gutter, 1 m piece with hangers, joint and outlet", dims=(1.0, 0.174, 0.24), wall=True, tol=0.1,
+       collider="none", budget=3000,
+       notes="eaves of the shop and the flat's house: y = 0 is the fascia face, z = 0 the gutter rim (put it ~3 cm below the roof edge, under roof_drip_flashing); "
+             "outlet at x = +0.30 feeds downpipe_section (same y); butt pieces end to end")
+def gutter_section():
+    zinc = M.paint("ArchTitanZinc", (0.55, 0.57, 0.58), rough=0.45, metal=0.7)
+    steel = M("ZincShelf")
+    yc, r = -0.085, 0.075
+    _profile_x(_half_ring(r, 0.0025, yc), 1.0, (0, 0, 0), zinc, "gutter")
+    T.cyl(0.008, 1.0, (0, yc - r - 0.006, 0.004), zinc, seg=10, axis='x', bevel=0, name="bead")
+    _profile_x(_half_ring(r + 0.003, 0.003, yc), 0.05, (-0.475, 0, 0), zinc, "joint_sleeve")
+    for x in (-0.30, 0.20):
+        pts = [(x, yc + (r + 0.004) * math.cos(math.radians(a)), (r + 0.004) * math.sin(math.radians(a))) for a in range(0, -181, -20)]
+        T.tube(pts, 0.003, (0, 0, 0), steel, seg=5, smooth=0, name="hanger")
+        T.tube([(x, -0.006, 0.0), (x, -0.006, 0.075)], 0.003, (0, 0, 0), steel, seg=5, smooth=0, name="hanger_strap")
+        T.box((0.025, 0.004, 0.09), (x, -0.002, 0.035), steel, bevel=0.001, name="hanger_plate")
+        for z in (0.01, 0.06):
+            screw((x, -0.005, z), r=0.004, mat="SteelBrushed")
+    T.cyl(0.045, 0.085, (0.30, yc, -0.115), zinc, seg=16, bevel=0.002, name="outlet")
+    T.torus(0.05, 0.004, (0.30, yc, -0.075), zinc, seg=16, rseg=5, name="outlet_collar")
+    T.box((0.60, 0.02, 0.004), (-0.10, yc + 0.03, -0.072), M.paint("ArchGutterSilt", (0.22, 0.20, 0.15), rough=1.0), bevel=0.001, name="silt")
+
+
+@asset("downpipe_section", "architecture", "Rain downpipe 2 m with wall brackets, socket and cast-iron ground boot", dims=(0.13, 0.15, 2.0), wall=True,
+       tol=0.12, collider="box", budget=3000,
+       notes="y = 0 is the wall face, z = 0 the ground; pipe centre at y -0.085 to line up with gutter_section's outlet; stack a plain pipe (scale Z) above "
+             "for taller walls; the boot ends in the ground (no open outlet)")
+def downpipe_section():
+    zinc = M.paint("ArchTitanZinc", (0.55, 0.57, 0.58), rough=0.45, metal=0.7)
+    iron = M.paint("ArchBootIron", (0.12, 0.12, 0.12), rough=0.6, metal=0.4)
+    steel = M("ZincShelf")
+    yc = -0.085
+    T.cyl(0.05, 1.56, (0, yc, 1.22), zinc, seg=18, bevel=0, name="pipe")
+    T.cyl(0.0535, 0.07, (0, yc, 1.25), zinc, seg=18, bevel=0.003, name="socket")
+    T.cyl(0.062, 0.50, (0, yc, 0.25), iron, seg=18, bevel=0.004, name="ground_boot")
+    T.cyl(0.066, 0.05, (0, yc, 0.475), iron, seg=18, bevel=0.006, name="boot_collar")
+    T.box((0.05, 0.004, 0.10), (0, yc - 0.063, 0.30), iron, bevel=0.003, name="cleaning_hatch")
+    screw((0, yc - 0.066, 0.34), r=0.005, mat="SteelDark")
+    for z in (0.80, 1.75):
+        T.torus(0.053, 0.0045, (0, yc, z), steel, seg=20, rseg=5, name="bracket_ring")
+        T.cyl(0.007, 0.032, (0, -0.016, z), steel, seg=8, axis='y', bevel=0.001, name="bracket_pin")
+        T.box((0.022, 0.012, 0.014), (0, yc + 0.056, z), steel, bevel=0.002, name="bracket_lug")
+        T.cyl(0.004, 0.03, (0, yc + 0.056, z), M("SteelDark"), seg=6, axis='x', bevel=0.001, name="bracket_bolt")
+        T.cyl(0.02, 0.004, (0, -0.002, z), steel, seg=12, axis='y', bevel=0.001, name="pin_rosette")
+    T.cyl(0.051, 0.01, (0, yc, 1.995), zinc, seg=18, bevel=0.002, name="top_rim")
+
+
+@asset("roof_drip_flashing", "architecture", "Eaves drip flashing, 1 m: flange under the membrane, fascia face, kicked drip", dims=(1.0, 0.142, 0.107),
+       tol=0.12, collider="none", budget=800,
+       notes="roof edge of the shop / flat's house: y = 0 is the fascia face, the flange lies on the roof deck (+Y) at z 0.10, the drip kicks out "
+             "2 cm in front and ends at z 0; closed sheet geometry only (no openings) - the roof collider, not this piece, keeps rain out")
+def roof_drip_flashing():
+    alu = M.paint("ArchFlashing", (0.30, 0.31, 0.32), rough=0.4, metal=0.6)
+    prof = [(0.10, 0.1025), (-0.0045, 0.1025), (-0.0045, 0.022), (-0.022, 0.002), (-0.020, 0.0), (-0.002, 0.0195), (-0.002, 0.100), (0.10, 0.100)]
+    _profile_x(prof, 1.0, (0, 0, 0), alu, "flashing")
+    _profile_x([(0.10, 0.1055), (-0.0075, 0.1055), (-0.0075, 0.068), (-0.0045, 0.068), (-0.0045, 0.1025), (0.10, 0.1025)], 0.08, (-0.46, 0, 0), alu, "lap_strap")
+    T.box((1.0, 0.12, 0.0045), (0, 0.06, 0.1048), M.paint("ArchMembrane", (0.08, 0.08, 0.085), rough=0.85), bevel=0.001, name="membrane")
+    T.box((1.0, 0.014, 0.0035), (0, 0.003, 0.1045), M.paint("ArchMembrane", (0.08, 0.08, 0.085), rough=0.85), bevel=0.001, name="membrane_seal")
+    for x in (-0.30, 0.0, 0.30):
+        T.cyl(0.006, 0.003, (x, 0.04, 0.1085), M("SteelBrushed"), seg=8, bevel=0.0008, name="nail_head")
+    T.box((0.95, 0.002, 0.006), (0, -0.0052, 0.05), M.paint("ArchStreak", (0.22, 0.22, 0.21), rough=0.7), bevel=0, name="weather_streak")
+
+
+@asset("parapet_coping", "architecture", "Flat-roof parapet coping, 1 m: sloped cap with drip edges on both sides", dims=(1.0, 0.37, 0.07), tol=0.12,
+       collider="none", budget=1000,
+       notes="caps the shop's 0.30 m parapet wall: z = 0 is the drip edge (put it 4 cm below the parapet top), the cap falls towards +Y (roof side); "
+             "the -Y drip faces the street; closed sheet geometry, no gaps between pieces (joint strap at -X)")
+def parapet_coping():
+    alu = M.paint("ArchFlashing", (0.30, 0.31, 0.32), rough=0.4, metal=0.6)
+    prof = [(-0.184, 0.0), (-0.172, 0.012), (-0.172, 0.0625), (0.172, 0.0525), (0.172, 0.012), (0.184, 0.0),
+            (0.181, 0.0005), (0.1695, 0.0115), (0.1695, 0.0500), (-0.1695, 0.0600), (-0.1695, 0.0115), (-0.181, 0.0005)]
+    _profile_x(prof, 1.0, (0, 0, 0), alu, "coping")
+    _profile_x([(-0.175, 0.0125), (-0.175, 0.0655), (0.175, 0.0555), (0.175, 0.0125), (0.172, 0.0125), (0.172, 0.0525), (-0.172, 0.0625), (-0.172, 0.0125)],
+               0.10, (-0.45, 0, 0), alu, "joint_strap")
+    T.box((1.0, 0.003, 0.004), (0, -0.172, 0.064), M.paint("ArchStreak", (0.22, 0.22, 0.21), rough=0.7), bevel=0, name="dirt_line")
+    for x in (-0.25, 0.25):
+        T.box((0.04, 0.30, 0.004), (x, 0, 0.0475), M("ZincShelf"), bevel=0.001, name="fixing_clip")

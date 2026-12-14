@@ -1,0 +1,33 @@
+{
+ "id": "heating_pipes",
+ "name": "Exposed heating flow / return pipes, 1 m run with wall clips and a coupling",
+ "category": "architecture",
+ "dims": [
+  1.0,
+  0.06016295775771141,
+  0.11500000208616257
+ ],
+ "lo": [
+  -0.5,
+  -0.06016295775771141,
+  0.0
+ ],
+ "hi": [
+  0.5,
+  0.0,
+  0.11500000208616257
+ ],
+ "tris": 2576,
+ "lod1": 1288,
+ "materials": [
+  "ArchPipeCream",
+  "ArchPipeRust",
+  "SteelDark"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

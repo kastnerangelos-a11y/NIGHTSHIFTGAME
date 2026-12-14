@@ -1,0 +1,34 @@
+{
+ "id": "gutter_section",
+ "name": "Half-round titanium-zinc gutter, 1 m piece with hangers, joint and outlet",
+ "category": "architecture",
+ "dims": [
+  1.0,
+  0.17399999499320984,
+  0.23749999701976776
+ ],
+ "lo": [
+  -0.5,
+  -0.17399999499320984,
+  -0.1574999988079071
+ ],
+ "hi": [
+  0.5,
+  0.0,
+  0.07999999821186066
+ ],
+ "tris": 2108,
+ "lod1": 1054,
+ "materials": [
+  "ArchGutterSilt",
+  "ArchTitanZinc",
+  "SteelBrushed",
+  "ZincShelf"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

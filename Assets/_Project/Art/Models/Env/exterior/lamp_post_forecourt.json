@@ -1,0 +1,51 @@
+{
+ "id": "lamp_post_forecourt",
+ "name": "Car-park LED street light, 6 m tapered mast with arm",
+ "category": "exterior",
+ "dims": [
+  0.3199999928474426,
+  1.5599999725818634,
+  6.099999904632568
+ ],
+ "lo": [
+  -0.1599999964237213,
+  -1.399999976158142,
+  0.0
+ ],
+ "hi": [
+  0.1599999964237213,
+  0.1599999964237213,
+  6.099999904632568
+ ],
+ "tris": 4302,
+ "lod1": 2150,
+ "materials": [
+  "Atlas_Exterior1",
+  "ExteriorLampLed",
+  "ExteriorLampLens",
+  "ExteriorMastGrey",
+  "PaintWhite",
+  "SteelDark",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.6199999898672104,
+    3.049999952316284
+   ],
+   "size": [
+    0.3199999928474426,
+    1.5599999725818634,
+    6.099999904632568
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

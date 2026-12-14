@@ -1,0 +1,47 @@
+{
+ "id": "stair_railing",
+ "name": "Staircase landing railing, 1 m: steel balusters, oak handrail",
+ "category": "architecture",
+ "dims": [
+  1.0,
+  0.10000000149011612,
+  0.937999963760376
+ ],
+ "lo": [
+  -0.5,
+  -0.05000000074505806,
+  0.0
+ ],
+ "hi": [
+  0.5,
+  0.05000000074505806,
+  0.937999963760376
+ ],
+ "tris": 2032,
+ "lod1": 1016,
+ "materials": [
+  "ArchRailSteel",
+  "SteelDark",
+  "WoodOak"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.468999981880188
+   ],
+   "size": [
+    1.0,
+    0.10000000149011612,
+    0.937999963760376
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

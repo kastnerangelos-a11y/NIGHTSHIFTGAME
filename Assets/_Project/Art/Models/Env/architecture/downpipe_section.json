@@ -1,0 +1,48 @@
+{
+ "id": "downpipe_section",
+ "name": "Rain downpipe 2 m with wall brackets, socket and cast-iron ground boot",
+ "category": "architecture",
+ "dims": [
+  0.12999461591243744,
+  0.15249999007210135,
+  2.0
+ ],
+ "lo": [
+  -0.06499730795621872,
+  -0.1524999886751175,
+  0.0
+ ],
+ "hi": [
+  0.06499730795621872,
+  1.3969838619232178e-09,
+  2.0
+ ],
+ "tris": 2332,
+ "lod1": 1166,
+ "materials": [
+  "ArchBootIron",
+  "ArchTitanZinc",
+  "SteelDark",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.07624999363906682,
+    1.0
+   ],
+   "size": [
+    0.12999461591243744,
+    0.15249999007210135,
+    2.0
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

@@ -1,0 +1,52 @@
+{
+ "id": "carwash_sign",
+ "name": "Illuminated car-wash programme sign on two posts",
+ "category": "exterior",
+ "dims": [
+  0.9600000381469727,
+  0.1599999964237213,
+  2.2239999771118164
+ ],
+ "lo": [
+  -0.48000001907348633,
+  -0.07999999821186066,
+  0.0
+ ],
+ "hi": [
+  0.48000001907348633,
+  0.07999999821186066,
+  2.2239999771118164
+ ],
+ "tris": 2600,
+ "lod1": 1300,
+ "materials": [
+  "Atlas_Exterior0",
+  "Chrome",
+  "ExteriorSignLens",
+  "PaintAnthracite",
+  "PlasticBlack",
+  "Rubber",
+  "SteelDark",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    1.1119999885559082
+   ],
+   "size": [
+    0.9600000381469727,
+    0.1599999964237213,
+    2.2239999771118164
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

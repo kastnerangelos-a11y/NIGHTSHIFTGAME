@@ -17,10 +17,10 @@
   0.2199999988079071,
   1.5199999809265137
  ],
- "tris": 3912,
- "lod1": 1956,
+ "tris": 3900,
+ "lod1": 1950,
  "materials": [
-  "Atlas_Exterior0",
+  "Atlas_Exterior1",
   "Chrome",
   "ClearSmoke",
   "ExteriorBinBag",

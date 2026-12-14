@@ -1,0 +1,35 @@
+{
+ "id": "gully_grate",
+ "name": "Square street gully with cast-iron grate, leaves and grit",
+ "category": "exterior",
+ "dims": [
+  0.5,
+  0.5,
+  0.029999999329447746
+ ],
+ "lo": [
+  -0.25,
+  -0.25,
+  0.0
+ ],
+ "hi": [
+  0.25,
+  0.25,
+  0.029999999329447746
+ ],
+ "tris": 1216,
+ "lod1": 0,
+ "materials": [
+  "CastIron",
+  "ExteriorGrit",
+  "ExteriorIronRust",
+  "ExteriorLeafBrown",
+  "ScreenOff"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

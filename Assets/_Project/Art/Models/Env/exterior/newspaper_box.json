@@ -1,0 +1,82 @@
+{
+ "id": "newspaper_box",
+ "name": "Self-service newspaper box on a post, coin slot, flip-up lid",
+ "category": "exterior",
+ "dims": [
+  0.4399999976158142,
+  0.39249999821186066,
+  1.3850865364074707
+ ],
+ "lo": [
+  -0.2199999988079071,
+  -0.21449999511241913,
+  0.0
+ ],
+ "hi": [
+  0.2199999988079071,
+  0.17800000309944153,
+  1.3850865364074707
+ ],
+ "tris": 1658,
+ "lod1": 0,
+ "materials": [
+  "Atlas_Exterior0",
+  "Atlas_Exterior1",
+  "Chrome",
+  "ExteriorPaperGlass",
+  "ExteriorPaperRed",
+  "Paper",
+  "ScreenOff",
+  "SteelBrushed",
+  "SteelDark",
+  "ZincShelf"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.006999999284744263,
+    0.6843048334121704
+   ],
+   "size": [
+    0.41999998688697815,
+    0.3700000047683716,
+    1.3686096668243408
+   ]
+  },
+  {
+   "part": "lid",
+   "center": [
+    0.0,
+    -0.018271908164024353,
+    1.2575432658195496
+   ],
+   "size": [
+    0.4399999976158142,
+    0.39245617389678955,
+    0.2550865411758423
+   ]
+  }
+ ],
+ "parts": {
+  "lid": {
+   "pivot": [
+    0,
+    0.17,
+    1.37
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "angle": -70,
+   "slide": null
+  }
+ },
+ "wall": false,
+ "hang": false,
+ "interact": "lid tilts up 70 deg about its back hinge (part lid); coin slot examine",
+ "collider": "box"
+}

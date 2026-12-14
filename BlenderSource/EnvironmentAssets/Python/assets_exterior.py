@@ -1326,3 +1326,174 @@ def intercom_post():
     T.cyl(0.023, 0.02, offset(c, rot, (0, -0.07, -0.01)), steel, seg=18, axis='y', bevel=0.004, rot=rot, name="call_button")
     lab("ext_intercom", 0.15, 0.105, offset(c, rot, (0, -0.0645, -0.095)), rot)
     T.box((0.26, 0.15, 0.012), offset(c, rot, (0, -0.01, 0.178)), anth, bevel=0.004, rot=rot, name="rain_hood")
+
+
+# ================================================================================================ car wash, newspapers, lighting, spill kit, gully
+
+WASHBLUE = (0.05, 0.22, 0.62)
+L("ext_carwash", 400, 520, [
+    ("fill", WASHBLUE), ("rect", 0, 0.80, 1, 0.20, WHITE), ("text", "WASCHANLAGE", 0.5, 0.91, 0.085, WASHBLUE, "black", "c", 0.92),
+    ("text", "Lavage · Autolavaggio", 0.5, 0.835, 0.035, WASHBLUE, "bold", "c", 0.9),
+    ("icon", "drop", 0.5, 0.67, 0.10, WHITE, (0.55, 0.80, 1.0)),
+    ("text", "1  Basis", 0.08, 0.52, 0.042, WHITE, "bold", "l", 0.6), ("text", "CHF 9.–", 0.92, 0.52, 0.042, YEL, "black", "r", 0.32),
+    ("text", "2  Glanz + Wachs", 0.08, 0.43, 0.042, WHITE, "bold", "l", 0.6), ("text", "CHF 14.–", 0.92, 0.43, 0.042, YEL, "black", "r", 0.32),
+    ("text", "3  Rigi Premium", 0.08, 0.34, 0.042, WHITE, "bold", "l", 0.6), ("text", "CHF 19.–", 0.92, 0.34, 0.042, YEL, "black", "r", 0.32),
+    ("line", 0.08, 0.28, 0.92, 0.28, 0.004, (0.55, 0.70, 0.95)),
+    ("text", "Jeton an der Kasse · 06 – 22 Uhr", 0.5, 0.23, 0.032, (0.80, 0.88, 1.0), "regular", "c", 0.9),
+    ("rect", 0.05, 0.05, 0.90, 0.12, YEL, 0.03), ("text", "Einfahrt hinter dem Shop  →", 0.5, 0.11, 0.045, BLACK, "black", "c", 0.84)], 0.5)
+L("ext_paper_poster", 300, 380, [
+    ("fill", (0.96, 0.95, 0.90)), ("rect", 0, 0.82, 1, 0.18, RED), ("text", "Rigi-Anzeiger", 0.5, 0.91, 0.10, WHITE, "serif", "c", 0.9),
+    ("text", "NEBEL", 0.5, 0.68, 0.13, BLACK, "impact", "c", 0.92), ("text", "ÜBER DEM SEE", 0.5, 0.54, 0.10, BLACK, "impact", "c", 0.92),
+    ("text", "Wer hat Bruno gesehen?", 0.5, 0.40, 0.055, RED, "black", "c", 0.92),
+    ("rect", 0.08, 0.08, 0.84, 0.24, (0.70, 0.70, 0.68)), ("icon", "mountain", 0.5, 0.20, 0.10, (0.45, 0.45, 0.44), (0.85, 0.85, 0.83))], 0.4)
+L("ext_paper_coin", 200, 120, [("fill", (0.12, 0.12, 0.13)), ("text", "CHF 3.50", 0.5, 0.70, 0.24, WHITE, "black", "c", 0.9),
+                               ("text", "Münzen einwerfen · Danke", 0.5, 0.30, 0.10, GREY, "regular", "c", 0.92)], 0.5)
+L("ext_spill", 300, 200, [("fill", YEL), ("rect", 0.03, 0.05, 0.94, 0.90, BLACK, 0.05), ("rect", 0.05, 0.08, 0.90, 0.84, YEL, 0.04),
+                          ("text", "ÖLBINDER", 0.5, 0.72, 0.20, BLACK, "black", "c", 0.86), ("text", "Absorbant · Assorbente", 0.5, 0.50, 0.08, BLACK, "bold", "c", 0.86),
+                          ("icon", "drop", 0.20, 0.24, 0.12, BLACK), ("text", "Nur im Notfall", 0.60, 0.27, 0.075, BLACK, "bold", "c", 0.6),
+                          ("text", "Notruf 118", 0.60, 0.15, 0.065, RED, "black", "c", 0.6)], 0.5)
+
+
+@asset("carwash_sign", "exterior", "Illuminated car-wash programme sign on two posts", dims=(0.90, 0.16, 2.30), tol=0.08, collider="box", budget=4000,
+       notes="new: at the drive past the shop towards the (off-map) wash bay, about (9.5, 0, -8.5), facing the forecourt; double sided; "
+             "add a weak blue point light in the cabinet if lit")
+def carwash_sign():
+    zinc, frame = M("ZincShelf"), M("PaintAnthracite")
+    for sx in (-0.40, 0.40):
+        T.box((0.16, 0.16, 0.012), (sx, 0, 0.006), M("SteelDark"), bevel=0.003, name="foot")
+        for dx in (-0.055, 0.055):
+            bolt((sx + dx, -0.055, 0.014), 0.008)
+            bolt((sx + dx, 0.055, 0.014), 0.008)
+        T.box((0.07, 0.07, 2.20), (sx, 0, 1.112), zinc, bevel=0.005, name="post")
+        T.box((0.074, 0.074, 0.012), (sx, 0, 2.218), M("PlasticBlack"), bevel=0.004, name="post_cap")
+    T.box((0.74, 0.12, 1.00), (0, 0, 1.62), frame, bevel=0.012, seg=2, name="cabinet")
+    T.box((0.76, 0.14, 0.04), (0, 0, 2.14), frame, bevel=0.008, name="cap")
+    for sy in (-1, 1):
+        T.box((0.69, 0.006, 0.93), (0, sy * 0.061, 1.62), M.clear("ExteriorSignLens", (0.95, 0.95, 1.0), 0.25), bevel=0.001, name="lens")
+        m, r = LP.use("ext_carwash")
+        T.quad(0.68, 0.884, (0, sy * 0.0645, 1.62), m, r, rot=(0, 0, 0 if sy < 0 else 180), name="label")
+        for sx in (-0.33, 0.33):
+            for z in (1.17, 2.07):
+                T.cyl(0.007, 0.004, (sx, sy * 0.066, z), M("Chrome"), seg=8, axis='y', bevel=0.001, name="screw")
+    T.box((0.66, 0.10, 0.02), (0, 0, 1.11), frame, bevel=0.004, name="drip_edge")
+    T.tube([(0.40, 0.04, 0.30), (0.40, 0.06, 0.40), (0.33, 0.06, 1.10)], 0.008, (0, 0, 0), M("Rubber"), seg=6, name="cable")
+
+
+@asset("newspaper_box", "exterior", "Self-service newspaper box on a post, coin slot, flip-up lid", dims=(0.44, 0.39, 1.40), tol=0.08, collider="box",
+       budget=4000, interact="lid tilts up 70 deg about its back hinge (part lid); coin slot examine",
+       notes="new: beside the shop entrance or at the bus-stop side of the forecourt, about (-1.2, 0, -6.4), front faces the walkway")
+def newspaper_box():
+    red = M.paint("ExteriorPaperRed", (0.62, 0.07, 0.06), rough=0.45)
+    zinc = M("ZincShelf")
+    T.cyl(0.10, 0.012, (0, 0.03, 0.006), M("SteelDark"), seg=16, bevel=0.003, name="flange")
+    T.cyl(0.035, 0.86, (0, 0.03, 0.44), zinc, seg=14, bevel=0.003, name="post")
+    T.box((0.12, 0.06, 0.08), (0, 0.03, 0.84), zinc, bevel=0.006, name="saddle")
+    # box body: back slightly higher, sloped top
+    T.extrude([(-0.17, 0.0), (0.17, 0.0), (0.17, 0.44), (-0.17, 0.50)], 0.42, (0, 0.0, 0.87), red, bevel=0.008, rot=(0, 0, 90), name="body")
+    T.box((0.40, 0.006, 0.08), (0, -0.172, 0.92), M("SteelDark"), bevel=0.002, name="kick_plate")
+    T.box((0.15, 0.02, 0.09), (0.12, -0.176, 1.04), M("SteelBrushed"), bevel=0.005, name="coin_box")
+    T.box((0.004, 0.006, 0.03), (0.15, -0.187, 1.06), M("ScreenOff"), bevel=0, name="coin_slot")
+    T.cyl(0.011, 0.008, (0.09, -0.188, 1.035), M("Chrome"), seg=10, axis='y', bevel=0.002, name="return_button")
+    lab("ext_paper_coin", 0.10, 0.06, (-0.08, -0.172, 1.035))
+    # lid (part): framed window over a front page, hinge on the back of the top
+    T.part("lid", (0, 0.17, 1.37), (1, 0, 0), angle=-70)
+    from assets_benchmark import offset
+    rot = (-math.degrees(math.atan2(0.06, 0.34)), 0, 0)
+    c = (0, 0.0, 1.345)
+    T.box((0.44, 0.36, 0.02), c, red, bevel=0.006, rot=rot, part="lid", name="lid")
+    T.box((0.44, 0.03, 0.21), (0, -0.184, 1.235), red, bevel=0.006, part="lid", name="lid_front")
+    T.box((0.31, 0.002, 0.145), (0, -0.1998, 1.245), M("Paper"), bevel=0.0005, part="lid", name="paper_behind")
+    m, r = LP.use("ext_paper_poster")
+    T.quad(0.11, 0.139, (-0.08, -0.2011, 1.245), m, r, part="lid", name="label")
+    T.quad(0.11, 0.139, (0.08, -0.2011, 1.245), m, r, part="lid", name="label")
+    T.box((0.32, 0.003, 0.15), (0, -0.2035, 1.245), M.clear("ExteriorPaperGlass", (0.9, 0.92, 0.95), 0.15), bevel=0.001, part="lid", name="window")
+    T.box((0.12, 0.015, 0.02), (0, -0.207, 1.15), M("Chrome"), bevel=0.005, part="lid", name="handle")
+    T.cyl(0.008, 0.40, (0, 0.17, 1.36), zinc, seg=8, axis='x', bevel=0.002, name="hinge")
+    # stack of papers visible inside the window
+    T.box((0.30, 0.22, 0.08), (0, -0.02, 1.15), M("Paper"), bevel=0.004, name="papers")
+
+
+@asset("lamp_post_forecourt", "exterior", "Car-park LED street light, 6 m tapered mast with arm", dims=(0.32, 1.56, 6.12), tol=0.08, collider="box",
+       budget=5000, notes="new: along the street edge and the parking bays (every ~15 m); pivot = mast foot (not the bbox centre); the arm reaches to -Y; "
+       "add a downward spot light at (0, -1.12, 5.99)")
+def lamp_post_forecourt():
+    grey = M.paint("ExteriorMastGrey", (0.42, 0.44, 0.45), rough=0.45)
+    zinc = M("ZincShelf")
+    T.box((0.32, 0.32, 0.02), (0, 0, 0.01), M("SteelDark"), bevel=0.004, name="base_plate")
+    for sx in (-0.12, 0.12):
+        for sy in (-0.12, 0.12):
+            T.cyl(0.011, 0.07, (sx, sy, 0.045), zinc, seg=8, bevel=0.002, name="anchor")
+            T.cyl(0.02, 0.016, (sx, sy, 0.028), zinc, seg=6, bevel=0.002, name="nut")
+    for a in range(4):
+        T.box((0.006, 0.08, 0.10), (0, 0, 0.07), grey, bevel=0.001, rot=(0, 0, 45 + a * 90), name="gusset")
+    T.cyl(0.095, 0.52, (0, 0, 0.28), grey, seg=20, r2=0.082, bevel=0.004, name="sleeve")
+    T.box((0.07, 0.012, 0.24), (0, -0.088, 0.30), grey, bevel=0.003, rot=(-1.5, 0, 0), name="door")
+    T.cyl(0.006, 0.004, (0, -0.095, 0.40), M("SteelDark"), seg=6, axis='y', bevel=0.001, name="door_lock")
+    T.cyl(0.075, 5.40, (0, 0, 3.24), grey, seg=18, r2=0.050, bevel=0.003, name="mast")
+    T.box((0.14, 0.01, 0.10), (0, -0.066, 2.6), M("PaintWhite"), bevel=0.002, name="number_plate")
+    lab("ext_pump_num_3", 0.07, 0.07, (0, -0.0715, 2.6))
+    T.cyl(0.056, 0.06, (0, 0, 5.95), grey, seg=16, bevel=0.006, name="collar")
+    T.tube([(0, 0, 5.92), (0, -0.25, 6.02), (0, -0.60, 6.06), (0, -0.92, 6.06)], 0.032, (0, 0, 0), grey, seg=12, smooth=6, name="arm")
+    # LED head: flat die-cast housing with cooling fins and a glowing lens underneath
+    hc = (0, -1.12, 6.04)
+    T.rbox((0.30, 0.56, 0.07), hc, grey, radius=0.03, bevel=0.01, name="head")
+    T.box((0.10, 0.10, 0.05), (0, -0.88, 6.05), grey, bevel=0.01, name="spigot")
+    for i in range(7):
+        T.box((0.006, 0.40, 0.03), (-0.105 + i * 0.035, -1.14, 6.085), grey, bevel=0.002, name="fin")
+    T.box((0.22, 0.42, 0.01), (0, -1.14, 6.002), M.glow("ExteriorLampLed", (1.0, 0.92, 0.80)), bevel=0.002, name="led_panel")
+    T.box((0.24, 0.44, 0.008), (0, -1.14, 5.998), M.clear("ExteriorLampLens", (0.95, 0.95, 0.95), 0.25), bevel=0.002, name="lens")
+
+
+@asset("oil_spill_kit", "exterior", "Oil spill kit: yellow absorbent bin with hinged lid, shovel and hand brush", dims=(0.78, 0.50, 0.80), tol=0.1,
+       collider="box", budget=4500, interact="lid opens 100 deg about its back hinge (part lid); shovel can be taken (part shovel)",
+       notes="new: at the end of a pump island or against a canopy column, about (3.2, 0.2, 2.0); front faces the lane")
+def oil_spill_kit():
+    yel = M.plastic("ExteriorSpillYellow", (0.95, 0.72, 0.06), rough=0.4)
+    black = M("PlasticBlack")
+    T.rbox((0.62, 0.46, 0.66), (0, 0.0, 0.35), yel, radius=0.04, bevel=0.01, name="body")
+    T.box((0.64, 0.48, 0.03), (0, 0.0, 0.015), black, bevel=0.008, name="skid")
+    for sx in (-1, 1):
+        T.box((0.03, 0.18, 0.04), (sx * 0.32, 0, 0.56), black, bevel=0.01, name="handle_grip")
+        for z in (0.20, 0.42):
+            T.box((0.008, 0.40, 0.015), (sx * 0.311, 0, z), yel, bevel=0.003, name="rib")
+    T.box((0.56, 0.004, 0.10), (0, -0.231, 0.66), black, bevel=0.002, name="lid_gap_shadow")
+    lab("ext_spill", 0.36, 0.24, (0, -0.2315, 0.38))
+    # lid (part) with hinge at the back
+    T.part("lid", (0, 0.23, 0.70), (1, 0, 0), angle=100)
+    T.box((0.66, 0.50, 0.04), (0, 0.0, 0.70), yel, bevel=0.012, seg=2, part="lid", name="lid")
+    T.box((0.60, 0.44, 0.02), (0, 0.0, 0.725), yel, bevel=0.008, part="lid", name="lid_top")
+    T.box((0.20, 0.03, 0.03), (0, -0.255, 0.69), black, bevel=0.008, part="lid", name="lid_handle")
+    for sx in (-0.2, 0.2):
+        T.cyl(0.012, 0.08, (sx, 0.245, 0.70), black, seg=10, axis='x', bevel=0.003, name="hinge")
+    # shovel clipped to the right side (part)
+    T.part("shovel", (0.35, 0.0, 0.45), (0, 0, 1), angle=0)
+    T.box((0.006, 0.20, 0.22), (0.345, 0.0, 0.18), M("Aluminium"), bevel=0.002, part="shovel", name="blade")
+    T.cyl(0.013, 0.50, (0.345, 0.0, 0.53), M("WoodPine"), seg=10, bevel=0.003, part="shovel", name="shaft")
+    T.box((0.02, 0.09, 0.025), (0.345, 0.0, 0.79), black, bevel=0.008, part="shovel", name="shovel_grip")
+    T.box((0.03, 0.06, 0.03), (0.325, 0.0, 0.45), black, bevel=0.005, name="clip")
+    # hand brush hooked on the left
+    T.box((0.035, 0.22, 0.05), (-0.345, 0.0, 0.42), M("WoodPine"), bevel=0.006, name="brush_back")
+    T.box((0.03, 0.20, 0.035), (-0.355, 0.0, 0.38), M.fabric("ExteriorBristle", (0.15, 0.12, 0.10)), bevel=0.004, name="bristles")
+    T.box((0.03, 0.06, 0.03), (-0.325, 0.0, 0.47), black, bevel=0.005, name="hook")
+
+
+@asset("gully_grate", "exterior", "Square street gully with cast-iron grate, leaves and grit", dims=(0.50, 0.50, 0.03), tol=0.1, collider="none", budget=3000,
+       notes="point drain for puddles: at the low points of the forecourt slab (island ends, under the canopy edge, car-park corner); "
+             "sink so the frame top is flush with the slab")
+def gully_grate():
+    iron = M("CastIron")
+    rust = M.paint("ExteriorIronRust", (0.20, 0.17, 0.15), rough=0.8)
+    for sy in (-1, 1):
+        T.box((0.50, 0.04, 0.03), (0, sy * 0.23, 0.015), rust, bevel=0.004, name="frame")
+        T.box((0.04, 0.42, 0.03), (sy * 0.23, 0, 0.015), rust, bevel=0.004, name="frame")
+    T.box((0.42, 0.42, 0.004), (0, 0, 0.002), M("ScreenOff"), bevel=0, name="pit")
+    for sx in (-1, 1):
+        T.box((0.42, 0.024, 0.024), (0, sx * 0.197, 0.016), iron, bevel=0.003, seg=1, name="grate_edge")
+        T.box((0.024, 0.37, 0.024), (sx * 0.197, 0, 0.016), iron, bevel=0.003, seg=1, name="grate_edge")
+    for i in range(9):
+        T.box((0.016, 0.37, 0.022), (-0.16 + i * 0.04, 0, 0.016), iron, bevel=0.003, seg=1, name="bar")
+    T.box((0.39, 0.02, 0.02), (0, 0, 0.015), iron, bevel=0.003, seg=1, name="cross_rib")
+    leaf = M.paint("ExteriorLeafBrown", (0.35, 0.20, 0.07), rough=0.9)
+    for k, (x, y, a) in enumerate(((-0.12, 0.08, 20), (0.05, -0.12, 75), (0.16, 0.14, 140), (-0.03, 0.17, 210))):
+        T.extrude([(-0.03, 0.0), (0.0, -0.015), (0.035, 0.0), (0.0, 0.016)], 0.002, (x, y, 0.029), leaf, bevel=0, rot=(90, 0, a), name="leaf")
+    T.box((0.10, 0.05, 0.004), (0.08, 0.10, 0.005), M.paint("ExteriorGrit", (0.30, 0.28, 0.25), rough=1.0), bevel=0.002, name="grit")

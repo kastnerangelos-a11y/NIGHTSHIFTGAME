@@ -1,0 +1,34 @@
+{
+ "id": "roof_drip_flashing",
+ "name": "Eaves drip flashing, 1 m: flange under the membrane, fascia face, kicked drip",
+ "category": "architecture",
+ "dims": [
+  1.0,
+  0.1417366173118353,
+  0.10971715676714666
+ ],
+ "lo": [
+  -0.5,
+  -0.021736619994044304,
+  0.00028284263680689037
+ ],
+ "hi": [
+  0.5,
+  0.11999999731779099,
+  0.10999999940395355
+ ],
+ "tris": 664,
+ "lod1": 0,
+ "materials": [
+  "ArchFlashing",
+  "ArchMembrane",
+  "ArchStreak",
+  "SteelBrushed"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}
