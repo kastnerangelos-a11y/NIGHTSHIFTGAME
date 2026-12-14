@@ -10,7 +10,7 @@ Written by `EnvChecks.Run` (automated; no manual play test). Tolerances: gap und
 
 ## Scene Village
 
-- placed environment assets: 126 (88 different), 19 without a collider (small decoration)
+- placed environment assets: 162 (106 different), 31 without a collider (small decoration)
 - floating: 0
 - intersecting: 0
 - shop routes:

@@ -108,25 +108,24 @@ namespace NightShift.EditorTools.Village
         /// <summary>Pump island + modelled pump + PumpDisplay faces. x = island centre (local to the station).</summary>
         private static void BuildPump(Transform t, int p, float x)
         {
-            var island = ModelKit.Make("PumpIsland", t, new Vector3(x, 0, 3f), IslandMesh, false);
-            ModelKit.Box(island, new Vector3(0, 0.1f, 0), new Vector3(1.2f, 0.2f, 5.5f));
-            foreach (float e in new[] { -1f, 1f }) ModelKit.Box(island, new Vector3(0, 0.7f, e * 2.3f), new Vector3(0.22f, 1.0f, 0.22f));
-            // Blender model (BlenderSource/props/FuelPump.blend); code-built mesh only if it has not been exported
-            var pump = PropAssets.Place("FuelPump", t, new Vector3(x, 0.2f, 3f)) ?? ModelKit.Make("FuelPump", t, new Vector3(x, 0.2f, 3f), PumpMesh, false);
-            ModelKit.Box(pump, new Vector3(0, 0.82f, 0), new Vector3(0.6f, 1.64f, 1.12f));
+            // Blender library: island kerb (long axis along the lanes) with steel bollards at the ends, pump on top.
+            // The pump's long axis is prefab X: turned 90 degrees, its two faces look at the lanes (+X / -X).
+            var lane = Quaternion.Euler(0, 90f, 0);
+            EnvAssets.Place("pump_island", t, new Vector3(x, 0, 3f), lane);
+            foreach (float e in new[] { -1f, 1f }) EnvAssets.Place("bollard_steel", t, new Vector3(x, 0.2f, 3f + e * 2.3f), Quaternion.identity);
+            var pump = EnvAssets.Place(p == 0 ? "fuel_pump" : "fuel_pump_2", t, new Vector3(x, 0.2f, 3f), lane, false);
+            if (pump == null) return;
+            pump.name = "FuelPump";
             var pt = pump.transform;
+            // the amount field of each display shows the PumpDisplay text (printed display: assets_exterior._pump_side)
             var faces = new List<TextMesh>();
-            foreach (float s in new[] { -1f, 1f })
+            var lcd = Mat("PumpLCD", new Color(0.60f, 0.67f, 0.55f), 0.1f, 0.3f, 0f, new Color(0.12f, 0.14f, 0.1f));
+            foreach (float s in new[] { 1f, -1f })
             {
-                float yaw = s > 0 ? -90f : 90f;   // +X face needs yaw -90, -X face yaw 90
-                faces.Add(LocalText($"PUMP {p + 1}", new Vector3(s * 0.322f, 1.16f, 0), yaw, 0.055f, new Color(0.55f, 1f, 0.6f), pt));
-                LocalText("RIGIBLICK", new Vector3(s * 0.323f, 1.49f, 0), yaw, 0.1f, Color.white, pt);
-                for (int k = 0; k < 3; k++)
-                    LocalText(GradeName[k], new Vector3(s * 0.287f, 0.87f, -0.3f + k * 0.3f), yaw, 0.032f, Color.white, pt);
-                LocalText("Bleifrei 95   1.84\nBleifrei 98   1.97\nDiesel           1.92\nCHF / Liter", new Vector3(s * 0.2805f, 0.5f, 0.02f), yaw, 0.022f, new Color(0.15f, 0.15f, 0.15f), pt);
+                var field = new Vector3(s * 0.274f, 1.768f, s * 0.3115f);
+                C("PumpLCD", field, new Vector3(0.40f, 0.095f, 0.002f), lcd, false, pt);
+                faces.Add(LocalText($"PUMP {p + 1}", field + new Vector3(0, 0, s * 0.002f), s > 0 ? 180f : 0f, 0.03f, new Color(0.06f, 0.08f, 0.05f), pt));
             }
-            foreach (float e in new[] { -1f, 1f })
-                LocalText((p + 1).ToString(), new Vector3(0, 1.49f, e * 0.575f), e > 0 ? 180f : 0f, 0.16f, Color.white, pt);
             var pd = new GameObject($"PumpDisplay_{p + 1}").AddComponent<NightShift.Shift.PumpDisplay>();
             pd.transform.SetParent(t, false); pd.transform.localPosition = new Vector3(x, 1.36f, 3f);
             Set(pd, "faces", faces.ToArray()); Set(pd, "pumpNumber", p + 1);

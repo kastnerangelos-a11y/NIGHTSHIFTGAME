@@ -55,6 +55,11 @@ namespace NightShift.EditorTools
                     var e = t.TransformPoint(from);
                     Shot(cam, e, Quaternion.LookRotation(t.TransformPoint(to) - e), outDir, name);
                 }
+                In("ext_shopfront", new Vector3(0.5f, 1.7f, 1.5f), new Vector3(-3f, 0.8f, -6.6f));
+                In("ext_shopfront_right", new Vector3(2.5f, 1.7f, -1.0f), new Vector3(6f, 0.8f, -6.6f));
+                In("ext_container", new Vector3(6.2f, 1.7f, -8.2f), new Vector3(9.6f, 0.7f, -11f));
+                In("ext_pylon_air", new Vector3(8.5f, 1.7f, 1.5f), new Vector3(14f, 1.5f, 3f));
+                In("ext_pump_side", new Vector3(0.6f, 1.6f, 3.2f), new Vector3(-3.2f, 1.3f, 3f));
                 In("shop_entrance", new Vector3(0.3f, 1.65f, -7.6f), new Vector3(-2f, 1.0f, -13f));
                 In("shop_counter_customer", new Vector3(2.5f, 1.65f, -8.0f), new Vector3(6f, 1.1f, -12f));
                 In("shop_behind_counter", new Vector3(6.2f, 1.65f, -12.8f), new Vector3(0f, 1.0f, -7.5f));

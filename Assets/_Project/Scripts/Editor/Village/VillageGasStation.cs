@@ -202,16 +202,22 @@ namespace NightShift.EditorTools.Village
                 Child(t, PrimitiveType.Cube, new Vector3(-12f + i * 2.6f, 0.005f, -5.5f), new Vector3(0.1f, 0.01f, 4.5f), Mat("LineWhite", new Color(0.8f, 0.8f, 0.78f), 0.4f, 0.3f), false);
 
             // canopy on four pillars
+            int col = 0;
             foreach (var x in new[] { -6.5f, 6.5f })
             foreach (var z in new[] { -0.5f, 6.5f })
-                Child(t, PrimitiveType.Cube, new Vector3(x, 2.6f, z), new Vector3(0.45f, 5.2f, 0.45f), white);
+            {
+                // cladding is 5.20 m, the canopy underside is at 5.15 m: fit it between slab and roof
+                var c = EnvAssets.Place(col++ % 2 == 0 ? "canopy_column_cladding" : "canopy_column_cladding_2", t, new Vector3(x, 0, z), Quaternion.Euler(0, x < 0 ? 90f : -90f, 0));
+                if (c != null) c.transform.localScale = new Vector3(1f, 5.15f / 5.20f, 1f);
+            }
             Child(t, PrimitiveType.Cube, new Vector3(0, 5.5f, 3f), new Vector3(17f, 0.7f, 11f), white);
             Child(t, PrimitiveType.Cube, new Vector3(0, 5.5f, 8.52f), new Vector3(17f, 0.5f, 0.05f), brandGreen, false);
             Child(t, PrimitiveType.Cube, new Vector3(0, 5.5f, -2.52f), new Vector3(17f, 0.5f, 0.05f), brandGreen, false);
             for (int i = 0; i < 3; i++)
             for (int j = 0; j < 2; j++)
             {
-                Child(t, PrimitiveType.Cube, new Vector3(-5f + i * 5f, 5.14f, 0.5f + j * 5f), new Vector3(1.6f, 0.03f, 1.6f), canopyGlow, false);
+                foreach (var dx in new[] { -0.45f, 0.45f })
+                    EnvAssets.Place("canopy_downlight", t, new Vector3(-5f + i * 5f + dx, 5.15f - 0.10f, 0.5f + j * 5f), Quaternion.identity);
                 var l = PointLight("CanopyLight", Vector3.zero, new Color(0.92f, 0.96f, 1f), 1.6f, 12f, t, i == 1 && j == 0 ? LightShadows.Soft : LightShadows.None);
                 l.transform.localPosition = new Vector3(-5f + i * 5f, 4.9f, 0.5f + j * 5f);
                 if (i == 2 && j == 1) l.gameObject.AddComponent<FlickerLight>();
@@ -235,26 +241,26 @@ namespace NightShift.EditorTools.Village
             Child(t, PrimitiveType.Cube, new Vector3(-8.36f, 3.95f, -12.5f), new Vector3(0.06f, 0.55f, 11.6f), brandGreen, false);
             Child(t, PrimitiveType.Cube, new Vector3(8.36f, 3.95f, -12.5f), new Vector3(0.06f, 0.55f, 11.6f), brandGreen, false);
             AddText(t, "Tankstelle & Shop  -  24h", t.TransformPoint(new Vector3(0, 3.95f, -6.62f)), t.rotation * Quaternion.Euler(0, 180, 0), 0.32f, Color.white);
-            Child(t, PrimitiveType.Cube, new Vector3(-6.5f, 0.6f, -6.3f), new Vector3(1.2f, 1.2f, 0.7f), Mat("IceChest", new Color(0.8f, 0.85f, 0.9f), 0.2f, 0.4f, 0f, new Color(0.2f, 0.25f, 0.3f)));
-            AddText(t, "EIS  ·  ICE", t.TransformPoint(new Vector3(-6.5f, 0.9f, -5.94f)), t.rotation * Quaternion.Euler(0, 180, 0), 0.12f, new Color(0.2f, 0.4f, 0.7f));
-            Child(t, PrimitiveType.Cube, new Vector3(-9.0f, 0.75f, -9f), new Vector3(0.8f, 1.5f, 1.4f), Mat("GasBottleCage", new Color(0.3f, 0.32f, 0.33f), 0.35f, 0.4f));
-            for (int i = 0; i < 6; i++) // firewood bundles under the window
-                Child(t, PrimitiveType.Cube, new Vector3(-4.2f + (i % 3) * 0.55f, 0.18f + (i / 3) * 0.3f, -6.45f), new Vector3(0.5f, 0.28f, 0.35f), Mat("Firewood", new Color(0.45f, 0.32f, 0.2f), 0.5f, 0.1f, 0.5f));
-            AddText(t, "Brennholz 9.90", t.TransformPoint(new Vector3(-3.65f, 0.95f, -6.25f)), t.rotation * Quaternion.Euler(0, 180, 0), 0.08f, Color.white);
-            Child(t, PrimitiveType.Cylinder, new Vector3(1.6f, 0.5f, -6.3f), new Vector3(0.3f, 0.5f, 0.3f), Mat("AshPillar", new Color(0.4f, 0.4f, 0.42f), 0.3f, 0.5f));
-            Child(t, PrimitiveType.Cube, new Vector3(12f, 1f, -4f), new Vector3(1.2f, 2f, 0.8f), Mat("AirWaterStation", new Color(0.12f, 0.25f, 0.45f), 0.35f, 0.4f));
-            AddText(t, "LUFT / WASSER", t.TransformPoint(new Vector3(12f, 1.6f, -3.58f)), t.rotation * Quaternion.Euler(0, 180, 0), 0.1f, Color.white);
+            // shop front: ice chest, firewood rack, ashtray bin; gas bottles on the west side; air/water + vacuum by the road
+            EnvAssets.Place("ice_chest", t, new Vector3(-6.5f, 0, -6.66f + 0.40f), Quaternion.identity);
+            EnvAssets.Place("display_rack_outdoor", t, new Vector3(-3.65f, 0, -6.66f + 0.27f), Quaternion.identity);
+            EnvAssets.Place("ashtray_bin", t, new Vector3(1.6f, 0, -6.3f), Quaternion.identity);
+            EnvAssets.Place("screenwash_pallet", t, new Vector3(4.6f, 0, -6.66f + 0.42f), Quaternion.identity);
+            EnvAssets.Place("gas_bottle_cage", t, new Vector3(-8.39f - 0.39f, 0, -9f), Quaternion.Euler(0, -90f, 0));
+            EnvAssets.Place("air_water_post", t, new Vector3(12f, 0, -4f), Quaternion.identity);
+            EnvAssets.Place("vacuum_post", t, new Vector3(13.4f, 0, -4f), Quaternion.identity);
+            EnvAssets.Place("newspaper_box", t, new Vector3(6.2f, 0, -6.66f + 0.21f), Quaternion.identity);
 
-            // trash container behind the shop (right side) with a hinged lid
-            var cont = new GameObject("TrashContainer").transform; cont.SetParent(t, false); cont.localPosition = new Vector3(9.6f, 0, -11f);
-            var contMat = Mat("BinContainerGreen", new Color(0.15f, 0.28f, 0.18f), 0.4f, 0.3f, 0.5f);
-            Child(cont, PrimitiveType.Cube, new Vector3(0, 0.65f, 0), new Vector3(1.2f, 1.3f, 1.8f), contMat);
-            var lid = new GameObject("LidHinge").transform; lid.SetParent(cont, false); lid.localPosition = new Vector3(-0.6f, 1.32f, 0);
-            Child(lid, PrimitiveType.Cube, new Vector3(0.6f, 0.03f, 0), new Vector3(1.25f, 0.06f, 1.85f), Mat("BinLidBlack", new Color(0.08f, 0.08f, 0.08f), 0.3f, 0.3f), false);
-            foreach (var z in new[] { -0.7f, 0.7f }) foreach (var x in new[] { -0.45f, 0.45f })
-                Child(cont, PrimitiveType.Cylinder, new Vector3(x, 0.06f, z), new Vector3(0.12f, 0.03f, 0.12f), PropKit.Black, false).transform.localEulerAngles = new Vector3(0, 0, 90);
-            var tcon = cont.gameObject.AddComponent<NightShift.Shift.TrashContainer>();
-            Set(tcon, "displayName", "container"); Set(tcon, "lid", lid); Set(tcon, "interactDistance", 2.5f);
+            // trash container behind the shop (right side); its lid is the model's hinged part
+            var cont = EnvAssets.Place("wheelie_bin", t, new Vector3(9.6f, 0, -11f), Quaternion.Euler(0, -90f, 0), false);
+            if (cont != null)
+            {
+                cont.name = "TrashContainer";
+                var lidPart = cont.GetComponent<NightShift.World.EnvProp>().Part("lid");
+                var tcon = cont.AddComponent<NightShift.Shift.TrashContainer>();
+                Set(tcon, "displayName", "container"); Set(tcon, "interactDistance", 2.5f);
+                if (lidPart != null) Set(tcon, "lid", lidPart.transform);
+            }
 
             // full bins on the pump islands; each yields a trash bag
             var bagMat = Mat("TrashBagBlack", new Color(0.05f, 0.05f, 0.06f), 0.1f, 0.6f);
@@ -268,26 +274,22 @@ namespace NightShift.EditorTools.Village
             bag.SetActive(false);
             foreach (var x in new[] { -3.2f, 3.2f })
             {
-                var bin = new GameObject("PumpBin").transform; bin.SetParent(t, false); bin.localPosition = new Vector3(x, 0.2f, 4.6f);
-                Child(bin, PrimitiveType.Cylinder, new Vector3(0, 0.42f, 0), new Vector3(0.45f, 0.42f, 0.45f), Mat("PumpBinGrey", new Color(0.3f, 0.32f, 0.33f), 0.35f, 0.4f));
-                var full = new GameObject("Rubbish").transform; full.SetParent(bin, false);
-                Child(full, PrimitiveType.Sphere, new Vector3(0, 0.86f, 0), new Vector3(0.4f, 0.16f, 0.4f), bagMat, false);
-                Child(full, PrimitiveType.Cube, new Vector3(0.08f, 0.93f, 0.05f), new Vector3(0.14f, 0.1f, 0.06f), PropKit.Cardboard, false).transform.localEulerAngles = new Vector3(20, 30, 10);
-                Child(full, PrimitiveType.Cylinder, new Vector3(-0.08f, 0.94f, -0.03f), new Vector3(0.06f, 0.06f, 0.06f), Mat("CanRed", new Color(0.7f, 0.1f, 0.1f), 0.2f, 0.6f), false).transform.localEulerAngles = new Vector3(70, 0, 0);
+                // forecourt service unit (bin + towels + squeegee) on the island, front towards the lane (+X)
+                var unit = EnvAssets.Place("forecourt_bin_unit", t, new Vector3(x, 0.2f, 4.6f), Quaternion.Euler(0, 90f, 0), false);
+                if (unit == null) continue;
+                var bin = unit.transform; unit.name = "PumpBin";
+                // overflowing rubbish on the hood (bin part of the unit: prefab x 0.27, hood top 1.11)
+                var full = new GameObject("Rubbish").transform; full.SetParent(bin, false); full.localPosition = new Vector3(0.27f, 1.11f, 0);
+                Child(full, PrimitiveType.Sphere, new Vector3(0, 0.06f, 0), new Vector3(0.36f, 0.14f, 0.34f), bagMat, false);
+                Child(full, PrimitiveType.Cube, new Vector3(0.08f, 0.12f, 0.05f), new Vector3(0.14f, 0.1f, 0.06f), PropKit.Cardboard, false).transform.localEulerAngles = new Vector3(20, 30, 10);
+                Child(full, PrimitiveType.Cylinder, new Vector3(-0.08f, 0.13f, -0.03f), new Vector3(0.06f, 0.06f, 0.06f), Mat("CanRed", new Color(0.7f, 0.1f, 0.1f), 0.2f, 0.6f), false).transform.localEulerAngles = new Vector3(70, 0, 0);
                 var tb = bin.gameObject.AddComponent<NightShift.Shift.TrashBin>();
                 Set(tb, "displayName", "bin"); Set(tb, "bagTemplate", bag); Set(tb, "fullContents", full.gameObject);
             }            ApartmentBuilder.AddAmbient(t.gameObject, AmbientKind.Hum, 0.18f, 1f, 22f);
 
             // price pylon by the road
             var pylonPos = new Vector3(16.4f, 0, 9.6f);      // beside the driveway, behind the sidewalk line
-            Child(t, PrimitiveType.Cube, pylonPos + new Vector3(0, 3.3f, 0), new Vector3(1.6f, 7.4f, 0.4f), brandGreen);
-            Child(t, PrimitiveType.Cube, pylonPos + new Vector3(0, 3.0f, 0.21f), new Vector3(1.4f, 2.6f, 0.02f), Mat("PriceBoard", new Color(0.05f, 0.05f, 0.05f), 0.1f, 0.5f), false);
-            var rot = t.rotation * Quaternion.Euler(0, 180, 0);   // TextMesh reads correctly when its forward points away from the viewer
-            AddText(t, "RIGIBLICK", t.TransformPoint(pylonPos + new Vector3(0, 6.2f, 0.23f)), rot, 0.3f, Color.white);
-            var amber = new Color(1f, 0.7f, 0.2f);
-            AddText(t, "Bleifrei 95   1.87", t.TransformPoint(pylonPos + new Vector3(0, 3.9f, 0.23f)), rot, 0.17f, amber);
-            AddText(t, "Bleifrei 98   1.98", t.TransformPoint(pylonPos + new Vector3(0, 3.0f, 0.23f)), rot, 0.17f, amber);
-            AddText(t, "Diesel        1.9-", t.TransformPoint(pylonPos + new Vector3(0, 2.1f, 0.23f)), rot, 0.17f, amber); // a dead digit
+            EnvAssets.Place("price_totem", t, pylonPos, Quaternion.identity);   // printed prices; the Diesel panel has a dead digit
             var pl = PointLight("PylonGlow", Vector3.zero, new Color(0.4f, 1f, 0.6f), 0.8f, 6f, t, LightShadows.None);
             pl.transform.localPosition = pylonPos + new Vector3(0, 4f, 1.2f);
 

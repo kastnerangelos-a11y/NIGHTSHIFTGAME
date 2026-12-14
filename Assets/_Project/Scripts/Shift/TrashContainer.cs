@@ -34,6 +34,8 @@ namespace NightShift.Shift
 
         private System.Collections.IEnumerator Flap()
         {
+            var part = lid.GetComponent<NightShift.World.EnvPart>();
+            if (part != null) { part.SetOpen(true); yield return new WaitForSeconds(0.65f); part.SetOpen(false); yield break; }
             var closed = lid.localRotation;
             var open = closed * Quaternion.Euler(-70f, 0, 0);
             for (float t = 0; t < 0.25f; t += Time.deltaTime) { lid.localRotation = Quaternion.Slerp(closed, open, t / 0.25f); yield return null; }
