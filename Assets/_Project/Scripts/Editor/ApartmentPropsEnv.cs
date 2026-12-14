@@ -133,8 +133,7 @@ namespace NightShift.EditorTools
             Env("coffee_maker_filter", new Vector3(2.55f, 0.74f, 2.05f), 160f);
             Env("fruit_bowl", new Vector3(2.22f, 0.74f, 2.32f));
             Env("paper_towel_holder", new Vector3(2.14f, 0.74f, 1.97f));
-            var mug = Env("mug_rigi", new Vector3(2.68f, 0.74f, 2.30f), 30f);
-            if (mug != null) mug.name = "MyMug_Kitchen";
+            // (your own mug on the table: ApartmentRoutineProps, it moves to the station on some nights)
             FoodEnv("noodle_cup", new Vector3(2.52f, 0.74f, 2.44f), 0f, "instant noodles", 25f, "You eat them dry, straight from the cup. It's not food so much as salt.");
             PropKit.Stain(k, new Vector3(2.6f, 0.002f, 1.0f), new Vector3(90, 0, 0), 0.5f, new Color(0.3f, 0.25f, 0.15f));
 

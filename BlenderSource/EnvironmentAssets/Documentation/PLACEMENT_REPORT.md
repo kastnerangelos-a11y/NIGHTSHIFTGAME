@@ -4,7 +4,7 @@ Written by `EnvChecks.Run` (automated; no manual play test). Tolerances: gap und
 
 ## Scene Apartment
 
-- placed environment assets: 48 (47 different), 4 without a collider (small decoration)
+- placed environment assets: 95 (89 different), 18 without a collider (small decoration)
 - floating: 0
 - intersecting: 0
 
