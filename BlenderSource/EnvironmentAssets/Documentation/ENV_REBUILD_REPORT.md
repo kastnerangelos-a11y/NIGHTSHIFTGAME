@@ -69,16 +69,23 @@ Alle Szenen entstehen weiterhin aus den Builder-Skripten. Ein Neuaufbau holt als
 
 ## 4. Leistung (Smoke-Test, 1920×1080, gleiche Maschine)
 
-| Ort | vorher | nachher |
-|---|---|---|
-| Wohnung | 165 fps | 165 fps |
-| Dorf | 142 fps | 153 fps |
-| Shop | 165 fps | **131 fps** |
+| Ort | vorher (Build 07.12.) | nach dem Umbau | nach der Optimierung |
+|---|---|---|---|
+| Wohnung | 165 fps | 165 fps | 165 fps |
+| Dorf | 142 fps | 153 fps | 146 fps |
+| Shop | 165 fps | 131 fps | **163 fps** |
 
-Der Shop ist langsamer geworden. Hauptursache sind die zusammengeführten Regalwaren: etwa 0,64 Mio. Dreiecke in den Kühlschränken und 0,66 Mio. in den Gondeln, schon auf 2 Reihen Tiefe begrenzt. Möglicher nächster Schritt wäre ein gröberes LOD für die Ware oder Culling pro Regal.
+**Optimierung der Regalware (`VillageShopEnv.cs`):**
+- Die Ware ist nicht mehr in 2 grossen Meshes zusammengefasst, sondern in 8 Abschnitte geteilt: je zwei Kühlschränke bzw. eine Gondelseite. Abschnitte ausserhalb des Blickfelds werden nicht mehr gezeichnet.
+- Die Ware wirft keine Schatten mehr. Die Regale und Schränke selbst werfen sie weiterhin. Vorher hat die Shop-Lampe mit weichen Schatten die rund 1,3 Mio. Dreiecke zusätzlich sechsmal gerendert.
+- Die Gesamtzahl der Dreiecke ist gleich geblieben.
 
-Der „Vorher“-Build stammt vom 07.12. und enthält auch andere Änderungen. Die Messung ist deshalb nur ein grober Vergleich.
+**Wie belastbar die Zahlen sind:**
+- 165 fps ist wahrscheinlich die Bildwiederholrate des Monitors, also eine Obergrenze.
+- Die Dorf-Werte schwanken je nach Lauf um etwa ±10 fps.
+- Eine Messung pro Ort, kein Profiler. Grober Vergleich.
 
+**Navigation (bestand schon vor dem Umbau):** Ein Kunde bleibt gelegentlich 2,3 m vor seinem Ziel stehen und wird dann vom System aufgefangen. Das kam auch im alten Build vom 07.12. vor.
 ## 5. Screenshots
 
 - Vorher: `Screenshots\EnvBefore`

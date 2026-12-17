@@ -59,6 +59,9 @@ namespace NightShift.EditorTools.Village
             go.AddComponent<MeshFilter>().sharedMesh = mesh;
             var r = go.AddComponent<MeshRenderer>();
             r.sharedMaterials = mats;
+            // the goods sit inside cabinets and shelves whose own meshes cast the shadows; packed products casting too
+            // cost a full extra pass of ~1M triangles per shadowed light (six for a point light) for no visible change
+            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             go.isStatic = true;
             return go;
         }
@@ -88,9 +91,11 @@ namespace NightShift.EditorTools.Village
             };
             const float unitW = 0.70f, wallX = -7.99f;
             float z0 = -10.6f - unitW * plans.Length / 2f;
-            var st = new EnvStock();
+            var chunks = new List<EnvStock>();
             for (int i = 0; i < plans.Length; i++)
             {
+                if (i % 2 == 0) chunks.Add(new EnvStock());
+                var st = chunks[chunks.Count - 1];
                 float zc = z0 + unitW * (i + 0.5f);
                 var unit = Env("fridge_upright", new Vector3(wallX + 0.36f, 0.04f, zc), 90f);
                 if (unit == null) return;
@@ -106,7 +111,8 @@ namespace NightShift.EditorTools.Village
             foreach (var r in shop.GetComponentsInChildren<EnvProp>(true))
                 if (r.id == "fridge_upright")
                     foreach (var mr in r.GetComponentsInChildren<MeshRenderer>(true)) if (mr.GetComponent<EnvPart>() == null) mr.gameObject.name = "FridgeLED";
-            StockObject("Products_Fridges", st, shop);
+            // one object per chunk: frustum culling drops the parts out of view (one merged mesh was always drawn whole)
+            for (int c = 0; c < chunks.Count; c++) StockObject($"Products_Fridges_{c}", chunks[c], shop);
             // end panels close the bank against the wall niches
             foreach (var z in new[] { -12.4f, -8.8f })
             {
@@ -164,7 +170,7 @@ namespace NightShift.EditorTools.Village
             const float bayW = 1.25f;
             const int bays = 3;
             float zMid = -10.7f;
-            var st = new EnvStock();
+            var chunks = new Dictionary<(float, int), EnvStock>();
             foreach (var xc in new[] { -5.2f, -2.2f })
             {
                 var g = new GameObject("Gondola").transform; g.SetParent(shop, false);
@@ -186,6 +192,7 @@ namespace NightShift.EditorTools.Village
                             {
                                 // neighbouring bays continue the same category with a shifted mix
                                 var ids = levels[lv].Skip(b % Mathf.Max(1, levels[lv].Length)).Concat(levels[lv]).ToArray();
+                                if (!chunks.TryGetValue((xc, side), out var st)) chunks[(xc, side)] = st = new EnvStock();
                                 StockRun(st, unit, assetSide, 0.575f, GondolaY[lv], zFront, GondolaDepth[lv] - 0.03f, ids, 3, 0.07f, GondolaClear[lv]);
                                 continue;
                             }
@@ -206,7 +213,7 @@ namespace NightShift.EditorTools.Village
                     }
                 }
             }
-            StockObject("Products_Gondolas", st, shop);
+            foreach (var kv in chunks) StockObject($"Products_Gondola_{(kv.Key.Item1 < -3f ? "A" : "B")}{(kv.Key.Item2 < 0 ? "west" : "east")}", kv.Value, shop);
         }
     }
 }
