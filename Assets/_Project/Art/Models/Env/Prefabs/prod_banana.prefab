@@ -133,7 +133,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   id: prod_banana
-  size: {x: 0.19968727, y: 0.0361, z: 0.05643425}
+  size: {x: 0.20415731, y: 0.03527583, z: 0.061622716}
   wallMounted: 0
   ceilingMounted: 0
 --- !u!65 &2842629228413411779
@@ -155,5 +155,5 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.19968727, y: 0.0361, z: 0.05643425}
-  m_Center: {x: 0.0023598894, y: 0.01805, z: -0.014371333}
+  m_Size: {x: 0.20415731, y: 0.03527583, z: 0.061622716}
+  m_Center: {x: 0.003700897, y: 0.021362085, z: -0.014734245}

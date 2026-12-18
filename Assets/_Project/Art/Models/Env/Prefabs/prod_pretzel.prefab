@@ -133,7 +133,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   id: prod_pretzel
-  size: {x: 0.1369259, y: 0.025946006, z: 0.09339738}
+  size: {x: 0.15096393, y: 0.030619934, z: 0.09919297}
   wallMounted: 0
   ceilingMounted: 0
 --- !u!65 &6768117627926033674
@@ -155,5 +155,5 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.1369259, y: 0.025946006, z: 0.09339738}
-  m_Center: {x: -0.000002656132, y: 0.013026996, z: 0.0043252204}
+  m_Size: {x: 0.15096393, y: 0.030619934, z: 0.09919297}
+  m_Center: {x: 0.00036240742, y: 0.014841238, z: 0.006327387}

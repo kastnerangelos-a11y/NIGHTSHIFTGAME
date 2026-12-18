@@ -172,7 +172,7 @@
   "fbx": "Assets/_Project/Art/Models/Env/products/prod_chips_paprika.fbx",
   "prefab": "Assets/_Project/Art/Models/Env/Prefabs/prod_chips_paprika.prefab",
   "preview": "BlenderSource/EnvironmentAssets/Exports/previews/prod_chips_paprika.png",
-  "seconds": 0.1,
+  "seconds": 0.4,
   "interact": "pick up / scan / restock",
   "notes": "",
   "collider_type": "box",
@@ -442,7 +442,7 @@
   "fbx": "Assets/_Project/Art/Models/Env/beverages/prod_water_still_pet.fbx",
   "prefab": "Assets/_Project/Art/Models/Env/Prefabs/prod_water_still_pet.prefab",
   "preview": "BlenderSource/EnvironmentAssets/Exports/previews/prod_water_still_pet.png",
-  "seconds": 0.1,
+  "seconds": 0.5,
   "interact": "pick up / scan / restock",
   "notes": "",
   "collider_type": "box",
@@ -1554,7 +1554,7 @@
   "fbx": "Assets/_Project/Art/Models/Env/products/prod_chips_nature.fbx",
   "prefab": "Assets/_Project/Art/Models/Env/Prefabs/prod_chips_nature.prefab",
   "preview": "BlenderSource/EnvironmentAssets/Exports/previews/prod_chips_nature.png",
-  "seconds": 0.1,
+  "seconds": 0.5,
   "interact": "pick up / scan / restock",
   "notes": "variant",
   "collider_type": "box",
@@ -13613,8 +13613,8 @@
   "tris": 296,
   "lod1": 0,
   "dims": [
-   0.1597340852022171,
-   0.07668662443757057,
+   0.16069422662258148,
+   0.08358168229460716,
    0.04800000041723251
   ],
   "materials": [
@@ -13626,7 +13626,7 @@
   "fbx": "Assets/_Project/Art/Models/Env/products/prod_gipfeli.fbx",
   "prefab": "Assets/_Project/Art/Models/Env/Prefabs/prod_gipfeli.prefab",
   "preview": "BlenderSource/EnvironmentAssets/Exports/previews/prod_gipfeli.png",
-  "seconds": 0.0,
+  "seconds": 0.4,
   "interact": "pick up / scan / restock",
   "notes": "",
   "collider_type": "box",
@@ -13670,12 +13670,12 @@
   "status": "ok",
   "problems": [],
   "checks": 12,
-  "tris": 1264,
+  "tris": 2308,
   "lod1": 0,
   "dims": [
-   0.13692589849233627,
-   0.09339738264679909,
-   0.025946006295271218
+   0.1509639397263527,
+   0.09919296950101852,
+   0.03061993420124054
   ],
   "materials": [
    "Atlas_Food2"
@@ -13686,7 +13686,7 @@
   "fbx": "Assets/_Project/Art/Models/Env/products/prod_pretzel.fbx",
   "prefab": "Assets/_Project/Art/Models/Env/Prefabs/prod_pretzel.prefab",
   "preview": "BlenderSource/EnvironmentAssets/Exports/previews/prod_pretzel.png",
-  "seconds": 0.1,
+  "seconds": 1.5,
   "interact": "pick up / scan / restock",
   "notes": "",
   "collider_type": "box",
@@ -13730,12 +13730,12 @@
   "status": "ok",
   "problems": [],
   "checks": 12,
-  "tris": 252,
+  "tris": 770,
   "lod1": 0,
   "dims": [
-   0.19968727231025696,
-   0.05643424950540066,
-   0.03610000014305115
+   0.20415730774402618,
+   0.06162271834909916,
+   0.03527583181858063
   ],
   "materials": [
    "Atlas_Food2"
@@ -13746,7 +13746,7 @@
   "fbx": "Assets/_Project/Art/Models/Env/products/prod_banana.fbx",
   "prefab": "Assets/_Project/Art/Models/Env/Prefabs/prod_banana.prefab",
   "preview": "BlenderSource/EnvironmentAssets/Exports/previews/prod_banana.png",
-  "seconds": 0.1,
+  "seconds": 1.1,
   "interact": "pick up / scan / restock",
   "notes": "",
   "collider_type": "box",

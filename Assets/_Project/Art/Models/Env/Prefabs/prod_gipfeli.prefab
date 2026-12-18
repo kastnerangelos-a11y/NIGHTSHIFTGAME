@@ -133,7 +133,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   id: prod_gipfeli
-  size: {x: 0.15973409, y: 0.048, z: 0.07668662}
+  size: {x: 0.16069423, y: 0.048, z: 0.083581686}
   wallMounted: 0
   ceilingMounted: 0
 --- !u!65 &6540862865233145447
@@ -155,5 +155,5 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.15973409, y: 0.048, z: 0.07668662}
-  m_Center: {x: 0, y: 0.024, z: -0.0054883827}
+  m_Size: {x: 0.16069423, y: 0.048, z: 0.083581686}
+  m_Center: {x: 0, y: 0.024, z: -0.0011408497}

@@ -1312,7 +1312,7 @@ SHAPES["flowwrap"] = (_wrapfn(lambda c, side=0.3, **kw: _flowwrap(c, 0.15, 0.045
 
 # ------------------------------------------------------------------------------------------------ food shapes
 PAL.update({
-    "banana": ((0.94, 0.80, 0.22), 0.35), "lye": ((0.46, 0.22, 0.07), 0.55), "salt": ((0.97, 0.97, 0.95), 0.2),
+    "banana": ((0.96, 0.76, 0.10), 0.35), "lye": ((0.46, 0.22, 0.07), 0.55), "salt": ((0.97, 0.97, 0.95), 0.2),
     "crate_in": ((0.16, 0.16, 0.17), 0.3), "straw": ((0.20, 0.62, 0.30), 0.6), "butterfoil": ((0.86, 0.80, 0.52), 0.85),
 })
 
@@ -1379,7 +1379,7 @@ def _croissant(c, **kw):
     steps = [0.006, 0.011, 0.013, 0.018, 0.0195, 0.0245, 0.0255, 0.030, 0.0255, 0.0245, 0.0195, 0.018, 0.013, 0.011, 0.006]
     if not c.hero:
         steps = steps[::2]
-    ob = _crescent(c, 0.085, -62, 62, steps, "bread", seg=10 if c.hero else 6)
+    ob = _crescent(c, 0.080, -70, 70, steps, "bread", seg=10 if c.hero else 6)        # tips curl in like a real Gipfeli
     c.proj(ob, c.r, None, "bread", axis="z", thr=-0.2)
 
 
@@ -1395,24 +1395,27 @@ def _roll(c, **kw):
         c.box((0.010, 0.066, 0.016), (0, 0, 0.040), "crumb", bevel=0.004, rot=(0, 0, 10))      # torn seam between the halves
 
 
-@shape("pretzel", (0.136, 0.102, 0.027))
+@shape("pretzel", (0.150, 0.098, 0.030))
 def _pretzel(c, **kw):
-    """Laugenbrezel: thick belly with a slash, thin crossed arms, coarse salt."""
-    P = [(0.030, -0.034, 0.012), (0.012, -0.008, 0.016), (-0.008, 0.010, 0.010), (-0.034, 0.034, 0.008), (-0.056, 0.022, 0.009), (-0.058, -0.010, 0.011),
-         (-0.038, -0.036, 0.012), (0.0, -0.040, 0.012), (0.038, -0.036, 0.012), (0.058, -0.010, 0.011), (0.056, 0.022, 0.009), (0.034, 0.034, 0.008),
-         (0.008, 0.010, 0.018), (-0.012, -0.008, 0.012), (-0.030, -0.034, 0.012)]
-    rad = [0.0055, 0.0055, 0.006, 0.0065, 0.0075, 0.009, 0.0115, 0.013, 0.0115, 0.009, 0.0075, 0.0065, 0.006, 0.0055, 0.0055]
-    sm = 4 if c.hero else 1
-    rr = [rad[min(len(rad) - 1, int(round(i / sm)))] for i in range((len(P) - 1) * sm + 1)]
-    c.tube(P, 0.008, "lye", seg=8 if c.hero else 5, smooth=sm, radii=rr, at=(0, 0.002, 0.001))
+    """Laugenbrezel, the classic knot: a thick belly at the front with the split crust, two thin arms that twist over each
+    other in the middle and whose ends rest on the belly; dark glossy lye crust, coarse salt."""
+    P = [(-0.024, -0.030, 0.024, 0.0055), (-0.012, -0.012, 0.016, 0.006), (0.0, 0.004, 0.010, 0.006), (0.016, 0.020, 0.008, 0.0065),
+         (0.034, 0.034, 0.008, 0.007), (0.054, 0.034, 0.009, 0.008), (0.066, 0.014, 0.010, 0.009), (0.062, -0.012, 0.011, 0.0105),
+         (0.044, -0.032, 0.012, 0.012), (0.018, -0.042, 0.013, 0.013), (-0.018, -0.042, 0.013, 0.013), (-0.044, -0.032, 0.012, 0.012),
+         (-0.062, -0.012, 0.011, 0.0105), (-0.066, 0.014, 0.010, 0.009), (-0.054, 0.034, 0.009, 0.008), (-0.034, 0.034, 0.008, 0.007),
+         (-0.016, 0.020, 0.011, 0.0065), (0.0, 0.004, 0.020, 0.006), (0.012, -0.012, 0.018, 0.006), (0.024, -0.030, 0.025, 0.0055)]
+    pts = [(x, y, z) for x, y, z, _ in P]
+    c.tube(pts, 0.008, "lye", seg=10 if c.hero else 6, smooth=4 if c.hero else 1, radii=[r for *_, r in P])
     if c.hero:
-        c.box((0.040, 0.004, 0.003), (0, -0.040, 0.0245), "crumb", bevel=0.001)
+        # the split ("Ausbund") along the top of the belly shows the pale crumb
+        for k in range(5):
+            x = -0.028 + k * 0.014
+            c.box((0.015, 0.006, 0.003), (x, -0.042 + 0.002 * math.sin(k), 0.0245), "crumb", bevel=0.001, rot=(0, 0, 4 * math.sin(k * 1.7)))
         rng = np.random.default_rng(5)
-        for k in range(26):
-            a = rng.uniform(0.35, 5.9)
-            c.box((0.002, 0.002, 0.0016), (0.058 * math.sin(a) * rng.uniform(0.92, 1.05), -0.004 - 0.036 * math.cos(a) + rng.uniform(-0.004, 0.004),
-                                           0.021 + 0.003 * math.cos(a)), "salt", bevel=0, rot=(rng.uniform(0, 40), 0, rng.uniform(0, 90)))
-
+        for k in range(46):
+            x, y, z, r = P[rng.integers(1, len(P) - 1)]
+            jx, jy = rng.uniform(-0.006, 0.006), rng.uniform(-0.004, 0.004)
+            c.box((0.0022, 0.0022, 0.0018), (x + jx, y + jy, z + r * 0.92), "salt", bevel=0, rot=(rng.uniform(0, 40), 0, rng.uniform(0, 90)))
 
 @shape("apple", (0.076, 0.076, 0.074))
 def _apple(c, **kw):
@@ -1423,17 +1426,26 @@ def _apple(c, **kw):
     c.tube([(0, 0, 0.058), (0.001, 0, 0.066), (0.004, 0.001, 0.074)], 0.0012, "stem", seg=5, smooth=2)
 
 
-@shape("banana", (0.19, 0.062, 0.036))
+@shape("banana", (0.19, 0.066, 0.040))
 def _banana(c, **kw):
-    radii = [0.004, 0.0055, 0.011, 0.0155, 0.0175, 0.018, 0.0175, 0.0155, 0.011, 0.006, 0.0035]
+    """Banana: five-sided (the ridges show), thick in the middle, green-brown stalk, black tip, a few sugar spots."""
+    radii = [0.0045, 0.0075, 0.012, 0.016, 0.0185, 0.0195, 0.0185, 0.016, 0.012, 0.0075, 0.004]
     if not c.hero:
         radii = radii[::2]
-    ob = _crescent(c, 0.15, -39, 39, radii, "banana", seg=6 if c.hero else 5, flat=1.0)
+    ob = _crescent(c, 0.15, -39, 39, radii, "banana", seg=5, flat=1.0)
     c.paint(ob, "banana")
     k = math.sin(math.radians(39)) * 0.15
     yy = 0.15 * math.cos(math.radians(39)) - 0.15 * 0.82
-    c.box((0.012, 0.0075, 0.0075), (-k - 0.002, yy - 0.002, 0.018), "stem", bevel=0.002, rot=(0, 0, 38))
-    c.box((0.005, 0.005, 0.005), (k + 0.0005, yy - 0.0005, 0.018), "black", bevel=0.0015, rot=(0, 0, -38))
+    c.box((0.016, 0.0075, 0.0075), (-k - 0.004, yy - 0.003, 0.019), "stem", bevel=0.002, rot=(0, 0, 38))
+    c.box((0.006, 0.006, 0.006), (k + 0.001, yy - 0.001, 0.019), "black", bevel=0.002, rot=(0, 0, -38))
+    if c.hero:
+        rng = np.random.default_rng(9)
+        for i in range(9):
+            a = math.radians(rng.uniform(-30, 30))
+            x, y = 0.15 * math.sin(a), 0.15 * math.cos(a) - 0.15 * 0.82
+            u = (math.degrees(a) + 39) / 78
+            rr = float(np.interp(u, np.linspace(0, 1, len(radii)), radii))
+            c.cyl(rng.uniform(0.0022, 0.0036), 0.0008, (x, y, 0.0195 + rr * 0.84), "lye", seg=8)     # on the top ridge (pentagon: flat at 0.81 r)
     st = T.cyl(0.008, 0.0006, (0, 0.15 * 0.18, 0.0358), c.m, seg=10, bevel=0, part=c.part, name="sticker")
     c.proj(st, c.r, None, "blue", axis="z")
 
