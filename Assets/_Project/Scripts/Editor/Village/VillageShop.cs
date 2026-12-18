@@ -4,6 +4,7 @@ using NightShift.Audio;
 using NightShift.Interaction;
 using NightShift.Shift;
 using UnityEditor;
+using NightShift.World;
 using UnityEngine;
 using static NightShift.EditorTools.BuildKit;
 
@@ -229,7 +230,7 @@ namespace NightShift.EditorTools.Village
                 for (int i = 0; i <= panes; i++) C("Mullion", new Vector3(x0 + w * i / panes, 1.5f, -6.95f), new Vector3(0.07f, 2.2f, 0.09f), alu, false);
                 C("Transom", new Vector3(cx, 2.6f, -6.95f), new Vector3(w, 0.07f, 0.09f), alu, false);
             }
-            C("FrontHeader", new Vector3(0, 3.1f, -6.95f), new Vector3(16.4f, 1.0f, 0.2f), wallExt);
+            C("FrontHeader", new Vector3(0, 3.12f, -6.95f), new Vector3(16.4f, 0.96f, 0.2f), wallExt);   // underside 2.64: the sliding door set stands on the 4 cm floor
             C("DoorFrame_L", new Vector3(-1.13f, 1.3f, -6.95f), new Vector3(0.08f, 2.6f, 0.14f), alu, true);
             C("DoorFrame_R", new Vector3(1.13f, 1.3f, -6.95f), new Vector3(0.08f, 2.6f, 0.14f), alu, true);
             C("DoorMat", new Vector3(0, 0.045f, -7.8f), new Vector3(1.8f, 0.01f, 1.0f), Mat("DoorMatDark", new Color(0.12f, 0.12f, 0.13f), 0.5f, 0.05f, 0.4f), false);
@@ -279,47 +280,38 @@ namespace NightShift.EditorTools.Village
         {
             var root = new GameObject("AutoDoor").transform;
             root.SetParent(shop, false);
-            root.localPosition = new Vector3(0, 0, -6.78f);
-            var glass = MakeTransparent(Mat("SlidingDoorGlass", new Color(0.5f, 0.55f, 0.55f), 0.05f, 0.95f), 0.25f);
-            Transform Panel(string n, float x)
+            root.localPosition = new Vector3(0, 0.04f, -6.95f);
+            // Blender sliding_door_set: frame, operator box, sensors and two glass leaves (AutoDoor moves the leaves itself)
+            var set = EnvAssets.Place("sliding_door_set", root, Vector3.zero, 0f, false);
+            Transform l = null, r = null;
+            foreach (var part in set.GetComponentsInChildren<EnvPart>(true))
             {
-                var p = new GameObject(n).transform; p.SetParent(root, false); p.localPosition = new Vector3(x, 0, 0);
-                C("Glass", new Vector3(0, 1.3f, 0), new Vector3(1.08f, 2.56f, 0.03f), glass, true, p);
-                ApartmentBuilder.RainOnGlass(p, new Vector3(0, 1.3f, 0.021f), new Vector2(1.08f, 2.5f));
-                C("FrameTop", new Vector3(0, 2.56f, 0), new Vector3(1.1f, 0.06f, 0.05f), alu, false, p);
-                C("FrameBottom", new Vector3(0, 0.06f, 0), new Vector3(1.1f, 0.1f, 0.05f), alu, false, p);
-                C("FrameEdge", new Vector3(x < 0 ? 0.52f : -0.52f, 1.3f, 0), new Vector3(0.05f, 2.5f, 0.05f), alu, false, p);
-                C("Sticker", new Vector3(0, 1.1f, 0.02f), new Vector3(0.5f, 0.06f, 0.002f), Mat("StickerRed", new Color(0.7f, 0.1f, 0.1f), 0.1f, 0.3f), false, p);
-                return p;
+                var leaf = part.transform;
+                if (set.transform.InverseTransformPoint(leaf.position).x < 0) l = leaf; else r = leaf;
+                Object.DestroyImmediate(part);
+                EnsureLeafCollider(leaf);
+                ApartmentBuilder.RainOnGlass(leaf, new Vector3(0, 1.3f, 0.02f), new Vector2(1.0f, 2.4f));   // the weather side
             }
-            var l = Panel("Left", -0.55f); var r = Panel("Right", 0.55f);
-            C("DoorMotorBox", new Vector3(0, 2.72f, 0.02f), new Vector3(2.4f, 0.22f, 0.16f), alu, false, root);
-            C("Sensor", new Vector3(0, 2.6f, 0.11f), new Vector3(0.2f, 0.05f, 0.06f), PropKit.Black, false, root);
             var ad = root.gameObject.AddComponent<AutoDoor>();
-            Set(ad, "leftPanel", l); Set(ad, "rightPanel", r); Set(ad, "slide", 1.05f);
+            Set(ad, "leftPanel", l); Set(ad, "rightPanel", r); Set(ad, "slide", 0.95f);
         }
 
         // ------------------------------------------------------------------ lighting
 
         private static void BuildShopLighting()
         {
-            var panel = Mat("CeilingPanelLED", new Color(0.95f, 0.97f, 1f), 0.02f, 0.2f, 0f, new Color(1.9f, 2f, 2.1f));
-            var frame = PropKit.WhitePlastic;
             int i = 0;
             foreach (var x in new[] { -5f, 0f, 5f })
             foreach (var z in new[] { -8.8f, -12.2f })
             {
-                C("CeilingPanelFrame", new Vector3(x, CeilY - 0.01f, z), new Vector3(1.26f, 0.03f, 0.66f), frame, false);
-                C("CeilingPanel", new Vector3(x, CeilY - 0.03f, z), new Vector3(1.2f, 0.01f, 0.6f), panel, false);
+                CeilingFixture("ceiling_led_panel_120", new Vector3(x, CeilY, z), "CeilingPanel");
                 var l = PointLight("ShopLight", Vector3.zero, new Color(0.93f, 0.97f, 1f), 1.15f, 7.5f, shop, i == 1 ? LightShadows.Soft : LightShadows.None);
                 l.transform.localPosition = new Vector3(x, CeilY - 0.25f, z);
                 if (x == -5f && z == -12.2f) { var f = l.gameObject.AddComponent<FlickerLight>(); f.Instability = 0.6f; }
                 i++;
             }
             // storage: bare bulb; office: tube
-            var bulb = Mat("BareBulb", new Color(1f, 0.9f, 0.7f), 0.02f, 0.3f, 0f, new Color(1.6f, 1.3f, 0.8f));
-            Cyl("BulbCord", new Vector3(-2.7f, CeilY - 0.2f, -16f), new Vector3(0.01f, 0.2f, 0.01f), PropKit.Black);
-            Child(shop, PrimitiveType.Sphere, new Vector3(-2.7f, CeilY - 0.45f, -16f), Vector3.one * 0.08f, bulb, false).name = "BareBulb";
+            CeilingFixture("ceiling_bulb_bare", new Vector3(-2.7f, CeilY, -16f), "BareBulb");
             var sl = PointLight("StorageBulb", Vector3.zero, new Color(1f, 0.82f, 0.6f), 0.8f, 6.5f, shop, LightShadows.Soft);
             sl.transform.localPosition = new Vector3(-2.7f, CeilY - 0.55f, -16f);
             // light spill onto the forecourt (the glass front)
@@ -337,9 +329,7 @@ namespace NightShift.EditorTools.Village
             var puddleMat = Mat("SpillCola", new Color(0.25f, 0.06f, 0.04f), 0.05f, 0.95f);
             var puddle = Cyl("Puddle", Vector3.zero, new Vector3(1.0f, 0.002f, 0.7f), puddleMat, false, null, root);
             Cyl("Puddle2", new Vector3(0.35f, 0, 0.25f), new Vector3(0.45f, 0.0025f, 0.35f), puddleMat, false, null, puddle.transform.parent);
-            C("BottleShard", new Vector3(0.1f, 0.01f, -0.1f), new Vector3(0.06f, 0.01f, 0.04f), PropKit.Glass, false, root).transform.localEulerAngles = new Vector3(0, 33f, 0);
-            C("BottleShard2", new Vector3(-0.2f, 0.01f, 0.05f), new Vector3(0.04f, 0.01f, 0.03f), PropKit.Glass, false, root).transform.localEulerAngles = new Vector3(0, -12f, 0);
-            C("CapLid", new Vector3(0.3f, 0.01f, -0.25f), new Vector3(0.03f, 0.012f, 0.03f), Mat("CapRed", new Color(0.75f, 0.1f, 0.1f), 0.1f, 0.4f), false, root);
+            EnvAssets.Place("glass_shards_cap", root, new Vector3(0.05f, 0.002f, -0.05f), 20f);   // broken KOLA bottle (Blender)
             var bc = root.gameObject.AddComponent<BoxCollider>(); bc.isTrigger = true; bc.size = new Vector3(1.3f, 0.12f, 1.0f); bc.center = new Vector3(0.1f, 0.05f, 0.05f);
             var sp = root.gameObject.AddComponent<Spill>();
             Set(sp, "displayName", "spill"); Set(sp, "puddle", puddle.GetComponent<Renderer>()); Set(sp, "interactDistance", 2.6f);
@@ -434,17 +424,11 @@ namespace NightShift.EditorTools.Village
             Debug.Log($"[Night Shift] Horror rig: {lights.Count} lights, {glows.Count} glowing surfaces.");
 
             // radio on the office desk, tuned to Radio Rigi
-            var radio = new GameObject("Radio").transform; radio.SetParent(shop, false); radio.localPosition = new Vector3(4.98f, 0.79f, -17.78f);
-            radio.localEulerAngles = new Vector3(0, 180f + 6f, 0); // speaker grille faces into the office (+Z)
-            var radioMat = Mat("RadioBody", new Color(0.55f, 0.18f, 0.12f), 0.3f, 0.35f);
-            C("Body", new Vector3(0, 0.08f, 0), new Vector3(0.26f, 0.16f, 0.1f), radioMat, true, radio);
-            C("Grille", new Vector3(-0.05f, 0.08f, -0.051f), new Vector3(0.12f, 0.11f, 0.004f), Mat("RadioGrille", new Color(0.12f, 0.12f, 0.12f), 0.3f, 0.4f), false, radio);
-            var dialMat = Mat("RadioDial", new Color(0.9f, 0.75f, 0.4f), 0.05f, 0.4f, 0f, new Color(0.8f, 0.55f, 0.2f));
-            C("Dial", new Vector3(0.07f, 0.11f, -0.051f), new Vector3(0.09f, 0.035f, 0.004f), dialMat, false, radio);
-            Cyl("Knob", new Vector3(0.07f, 0.05f, -0.055f), new Vector3(0.03f, 0.008f, 0.03f), PropKit.Black, false, new Vector3(90, 0, 0), radio);
-            Cyl("Antenna", new Vector3(0.1f, 0.3f, 0.03f), new Vector3(0.006f, 0.15f, 0.006f), PropKit.Chrome, false, new Vector3(0, 0, -20f), radio);
+            var radio = new GameObject("Radio").transform; radio.SetParent(shop, false); radio.localPosition = new Vector3(5.05f, 0.79f, -17.79f);
+            radio.localEulerAngles = new Vector3(0, -84f, 0); // stands sideways between the mini fridge and the CCTV recorder
+            EnvAssets.Place("radio_portable", radio, Vector3.zero, 0f, false);   // Blender: cabinet, grille, lit tuning scale, knobs, aerial
             var dial = PointLight("RadioDialGlow", Vector3.zero, new Color(1f, 0.7f, 0.35f), 0.15f, 0.8f, radio, LightShadows.None);
-            dial.transform.localPosition = new Vector3(0.07f, 0.11f, -0.15f);
+            dial.transform.localPosition = new Vector3(-0.07f, 0.115f, 0.15f);
             var rad = radio.gameObject.AddComponent<Radio>();
             Set(rad, "displayName", "radio"); Set(rad, "dial", dial);
 

@@ -1,0 +1,51 @@
+{
+ "id": "staff_gate_leaf",
+ "name": "Waist-high swing leaf of the till-area saloon gate: steel hinge post, green panel, laminate top rail, STAFF ONLY plate",
+ "category": "checkout",
+ "dims": [
+  0.7004734929651022,
+  0.07000000029802322,
+  1.00600004196167
+ ],
+ "lo": [
+  -0.6800000071525574,
+  -0.03500000014901161,
+  0.0
+ ],
+ "hi": [
+  0.020473485812544823,
+  0.03500000014901161,
+  1.00600004196167
+ ],
+ "tris": 1468,
+ "lod1": 0,
+ "materials": [
+  "Atlas_StationFinish0",
+  "Chrome",
+  "CounterGreen",
+  "LaminateBeech",
+  "PaintWhite",
+  "Rubber",
+  "SteelBrushed"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    -0.3297632606700063,
+    0.0,
+    0.503000020980835
+   ],
+   "size": [
+    0.7004734929651022,
+    0.07000000029802322,
+    1.00600004196167
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

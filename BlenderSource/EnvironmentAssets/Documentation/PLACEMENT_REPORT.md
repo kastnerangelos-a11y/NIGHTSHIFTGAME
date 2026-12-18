@@ -4,13 +4,13 @@ Written by `EnvChecks.Run` (automated; no manual play test). Tolerances: gap und
 
 ## Scene Apartment
 
-- placed environment assets: 95 (89 different), 18 without a collider (small decoration)
+- placed environment assets: 96 (90 different), 18 without a collider (small decoration)
 - floating: 0
 - intersecting: 0
 
 ## Scene Village
 
-- placed environment assets: 162 (106 different), 31 without a collider (small decoration)
+- placed environment assets: 189 (125 different), 44 without a collider (small decoration)
 - floating: 0
 - intersecting: 0
 - shop routes:

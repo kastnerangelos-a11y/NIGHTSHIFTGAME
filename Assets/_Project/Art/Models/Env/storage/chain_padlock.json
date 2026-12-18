@@ -1,0 +1,33 @@
+{
+ "id": "chain_padlock",
+ "name": "Steel chain looped through the panic bar of the emergency exit, closed with a brass padlock",
+ "category": "storage",
+ "dims": [
+  0.9662625193595886,
+  0.025988491252064705,
+  0.13168937619775534
+ ],
+ "lo": [
+  -0.4830242395401001,
+  -0.012994245626032352,
+  -0.1317545473575592
+ ],
+ "hi": [
+  0.4832382798194885,
+  0.012994245626032352,
+  -6.517115980386734e-05
+ ],
+ "tris": 5256,
+ "lod1": 1892,
+ "materials": [
+  "Brass",
+  "SteelBrushed",
+  "SteelDark"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": true,
+ "interact": "",
+ "collider": "none"
+}

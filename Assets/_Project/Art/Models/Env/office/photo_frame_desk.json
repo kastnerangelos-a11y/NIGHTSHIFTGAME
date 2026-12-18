@@ -1,0 +1,47 @@
+{
+ "id": "photo_frame_desk",
+ "name": "Desk photo frame with easel back: you and Dome on the Rigi Kulm, slightly faded",
+ "category": "office",
+ "dims": [
+  0.12999999523162842,
+  0.09938971977680922,
+  0.1642297754297033
+ ],
+ "lo": [
+  -0.06499999761581421,
+  -0.006546358577907085,
+  -0.0008682409534230828
+ ],
+ "hi": [
+  0.06499999761581421,
+  0.09284336119890213,
+  0.1633615344762802
+ ],
+ "tris": 650,
+ "lod1": 0,
+ "materials": [
+  "Atlas_StationFinish0",
+  "FrameBack",
+  "FrameWalnut"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.04314850131049752,
+    0.08124664676142856
+   ],
+   "size": [
+    0.12999999523162842,
+    0.09938971977680922,
+    0.1642297754297033
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

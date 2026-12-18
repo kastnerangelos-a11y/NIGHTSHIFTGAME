@@ -172,14 +172,14 @@ namespace NightShift.EditorTools.Village
             }
 
             // emergency exit (chained) on the back wall - kept as before: the horror rig uses ExitDoorExamine
-            C("ExitDoor", new Vector3(-6.6f, 1.05f, -17.95f), new Vector3(1.0f, 2.1f, 0.06f), Mat("ExitDoorGrey", new Color(0.4f, 0.42f, 0.42f), 0.35f, 0.3f, 0.4f), false);
-            C("PanicBar", new Vector3(-6.6f, 1.0f, -17.89f), new Vector3(0.85f, 0.05f, 0.06f), PropKit.Chrome, false);
-            C("Chain", new Vector3(-6.6f, 1.0f, -17.86f), new Vector3(0.95f, 0.03f, 0.02f), PropKit.Metal, false);
-            C("Padlock", new Vector3(-6.3f, 0.95f, -17.85f), new Vector3(0.06f, 0.08f, 0.03f), Mat("Brass", new Color(0.7f, 0.55f, 0.2f), 0.2f, 0.6f), false);
+            // emergency exit (Blender back_door_steel with its panic bar), surface-mounted on the back wall, chained shut
+            var exitDoor = EnvAssets.Place("back_door_steel", shop, new Vector3(-6.6f, FloorY, -17.98f + 0.097f), 0f);
+            foreach (var part in exitDoor.GetComponentsInChildren<NightShift.World.EnvPart>(true)) Object.DestroyImmediate(part);
+            EnvAssets.Place("chain_padlock", shop, new Vector3(-6.6f, FloorY + 1.05f, -17.98f + 0.097f + 0.16f), 0f);
             var exitSign = EnvAssets.Place("exit_sign_lit", shop, new Vector3(-6.6f, CeilY, -17.85f), Quaternion.identity);
             if (exitSign != null) exitSign.name = "ExitSign";
-            var exitEx = new GameObject("ExitDoorExamine").transform; exitEx.SetParent(shop, false); exitEx.localPosition = new Vector3(-6.6f, 1.05f, -17.85f);
-            var ebc = exitEx.gameObject.AddComponent<BoxCollider>(); ebc.size = new Vector3(1.0f, 2.1f, 0.15f);
+            var exitEx = new GameObject("ExitDoorExamine").transform; exitEx.SetParent(shop, false); exitEx.localPosition = new Vector3(-6.6f, 1.05f, -17.70f);     // in front of the door leaf (front face z -17.763)
+            var ebc = exitEx.gameObject.AddComponent<BoxCollider>(); ebc.size = new Vector3(1.0f, 2.1f, 0.12f);
             exitEx.gameObject.AddComponent<ExamineInteractable>().Configure("emergency exit", "Check",
                 "Emergency exit. The panic bar is chained shut with a padlock, which is definitely not allowed. Someone wrote on the door in marker: DO NOT OPEN. NO MATTER WHO KNOCKS.");
             var exitLight = PointLight("ExitGlow", Vector3.zero, new Color(0.2f, 1f, 0.4f), 0.4f, 2.5f, shop, LightShadows.None);

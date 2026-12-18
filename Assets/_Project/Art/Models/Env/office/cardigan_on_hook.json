@@ -1,0 +1,49 @@
+{
+ "id": "cardigan_on_hook",
+ "name": "Beige knitted cardigan with buttons and pockets hanging by its collar on a single wall hook",
+ "category": "office",
+ "dims": [
+  0.6812815070152283,
+  0.14803358912467957,
+  0.6949999928474426
+ ],
+ "lo": [
+  -0.34064075350761414,
+  -0.14803358912467957,
+  0.050000011920928955
+ ],
+ "hi": [
+  0.34064075350761414,
+  0.0,
+  0.7450000047683716
+ ],
+ "tris": 4892,
+ "lod1": 2446,
+ "materials": [
+  "ButtonBrown",
+  "CardiganKnit",
+  "CardiganRib",
+  "ReceiptPaper",
+  "SteelBrushed"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    -0.07401679456233978,
+    0.39750000834465027
+   ],
+   "size": [
+    0.6812815070152283,
+    0.14803358912467957,
+    0.6949999928474426
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": true,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

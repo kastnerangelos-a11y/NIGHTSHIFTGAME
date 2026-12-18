@@ -1,6 +1,6 @@
 # Environment asset registry
 
-518 assets built by `BlenderSource/EnvironmentAssets/Python` (generated file, do not edit).
+525 assets built by `BlenderSource/EnvironmentAssets/Python` (generated file, do not edit).
 
 ## GasStation/Refrigerators  (10)
 
@@ -48,7 +48,7 @@
 | `cleaning_spray_cloth` | Trigger spray bottle of cleaner with a folded microfibre cloth | 0.25 x 0.13 x 0.24 | 1784 (0) | 6 | - - wipe the coffee counter (cleaning task) | box x1 | ok |
 | `coffee_bean_bags` | Wooden crate with 1 kg bags of whole coffee beans (refill for the machine hopper) | 0.42 x 0.20 x 0.23 | 6422 (2310) | 7 | - - take a bag of beans (refill the coffee machine) | box x1 | ok |
 
-## GasStation/Checkout  (33)
+## GasStation/Checkout  (34)
 
 | id | asset | size W x D x H (m) | tris (LOD1) | materials | parts / interaction | collider | status |
 |---|---|---|---|---|---|---|---|
@@ -85,6 +85,7 @@
 | `first_aid_box` | Wall-mounted first-aid cabinet | 0.31 x 0.13 x 0.40 | 2086 (1042) | 10 | door - door opens (part door, hinge on the left, 110 deg) | box x2 | ok |
 | `pedal_bin_staff` | Steel pedal bin 20 l for behind the counter | 0.31 x 0.38 x 0.45 | 3116 (1558) | 8 | lid, liner - lid opens (part lid, hinge at the back, 80 deg); liner bucket lifts out to empty (part liner, 0.42 m up) | box x3 | ok |
 | `tobacco_wall_cabinet` | Wall-mounted tobacco cabinet with sliding glass doors and lock | 1.00 x 0.24 x 0.82 | 7662 (2756) | 11 | door_l, door_r - sliding glass doors (parts door_l slides +X 0.46 m, door_r slides -X 0.46 m); lock on the right door | box x3 | ok |
+| `staff_gate_leaf` | Waist-high swing leaf of the till-area saloon gate: steel hinge post, green panel, laminate top rail, STAFF ONLY plate | 0.70 x 0.07 x 1.01 | 1468 (0) | 7 | - | box x1 | ok |
 
 ## Apartment/LivingRoom  (28)
 
@@ -119,7 +120,7 @@
 | `waste_paper_basket` | Waste-paper basket with crumpled paper, one ball missed | 0.40 x 0.28 x 0.37 | 2396 (1198) | 3 | - | compound x1 | ok |
 | `wall_clock` | Round quartz wall clock, black plastic case, domed glass, cream dial; hands are separate parts | 0.30 x 0.05 x 0.30 | 2504 (1184) | 8 | hand_hour, hand_minute, hand_second - Clock component: parts hand_hour, hand_minute, hand_second rotate about the dial axis (Blender +Y = into the wall); pivot = dial centre. Built showing 04:37:05 - zero the hands in Unity by subtracting those angles (138.5 / 222 / 30 deg) | none x0 | ok |
 
-## GasStation/Office  (38)
+## GasStation/Office  (41)
 
 | id | asset | size W x D x H (m) | tris (LOD1) | materials | parts / interaction | collider | status |
 |---|---|---|---|---|---|---|---|
@@ -161,6 +162,9 @@
 | `kettle_mug_set` | Break-corner tray: electric kettle, mugs, instant coffee and sugar | 0.42 x 0.30 x 0.24 | 3494 (1746) | 15 | - | box x1 | ok |
 | `microwave_staff` | Staff microwave oven | 0.47 x 0.39 x 0.26 | 3014 (1506) | 9 | door - door opens on the left hinge (part door, 100 deg) | box x2 | ok |
 | `ceiling_light_office` | Surface-mounted twin-tube office luminaire with louvre | 1.26 x 0.30 x 0.08 | 1504 (0) | 4 | - - light source: two emissive tubes (flicker / power cut) | none x0 | ok |
+| `radio_portable` | Old portable radio: red-brown cabinet, speaker grille, tuning scale, knobs, carry handle, telescopic aerial | 0.30 x 0.12 x 0.26 | 2648 (1324) | 7 | - | box x1 | ok |
+| `cardigan_on_hook` | Beige knitted cardigan with buttons and pockets hanging by its collar on a single wall hook | 0.68 x 0.15 x 0.69 | 4892 (2446) | 5 | - | box x1 | ok |
+| `photo_frame_desk` | Desk photo frame with easel back: you and Dome on the Rigi Kulm, slightly faded | 0.13 x 0.10 x 0.16 | 650 (0) | 3 | - | box x1 | ok |
 
 ## GasStation/Shelves  (11)
 
@@ -329,7 +333,7 @@
 | `roof_drip_flashing` | Eaves drip flashing, 1 m: flange under the membrane, fascia face, kicked drip | 1.00 x 0.14 x 0.11 | 664 (0) | 4 | - | none x0 | ok |
 | `parapet_coping` | Flat-roof parapet coping, 1 m: sloped cap with drip edges on both sides | 1.00 x 0.37 x 0.07 | 460 (0) | 3 | - | none x0 | ok |
 
-## GasStation/Exterior  (43)
+## GasStation/Exterior  (44)
 
 | id | asset | size W x D x H (m) | tris (LOD1) | materials | parts / interaction | collider | status |
 |---|---|---|---|---|---|---|---|
@@ -376,6 +380,7 @@
 | `lamp_post_forecourt` | Car-park LED street light, 6 m tapered mast with arm | 0.32 x 1.56 x 6.10 | 4302 (2150) | 7 | - | box x1 | ok |
 | `oil_spill_kit` | Oil spill kit: yellow absorbent bin with hinged lid, shovel and hand brush | 0.73 x 0.53 x 0.80 | 2854 (1426) | 6 | lid, shovel - lid opens 100 deg about its back hinge (part lid); shovel can be taken (part shovel) | box x3 | ok |
 | `gully_grate` | Square street gully with cast-iron grate, leaves and grit | 0.50 x 0.50 x 0.03 | 1216 (0) | 5 | - | none x0 | ok |
+| `canopy_roof` | Forecourt canopy roof 17 x 11 m: composite fascia with brand band, coping, drip edge, panelled soffit | 17.41 x 11.04 x 0.73 | 3072 (1536) | 8 | - | box x1 | ok |
 
 ## GasStation/Beverages  (41)
 
@@ -522,7 +527,7 @@
 | `prod_protein_bar` | Kraftwerk chocolate protein bar, 55 g | 0.15 x 0.04 x 0.02 | 196 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
 | `prod_cat_food_tin` | Miauz cat food pâté, 200 g ring-pull tin | 0.08 x 0.08 x 0.05 | 900 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
 
-## GasStation/Shop  (25)
+## GasStation/Shop  (26)
 
 | id | asset | size W x D x H (m) | tris (LOD1) | materials | parts / interaction | collider | status |
 |---|---|---|---|---|---|---|---|
@@ -551,11 +556,13 @@
 | `security_mirror_convex` | Convex security mirror on a ceiling arm | 0.46 x 0.17 x 0.48 | 1400 (0) | 4 | - | none x0 | ok |
 | `height_strip_door` | Height strip at the door (150 - 200 cm scale on an aluminium plate) | 0.10 x 0.00 x 0.66 | 294 (0) | 3 | - | none x0 | ok |
 | `promo_floor_stand` | Cardboard promo floor display (Chnusperli crisps), three stepped trays and header board | 0.60 x 0.41 x 1.46 | 5758 (2041) | 5 | - | box x1 | ok |
+| `glass_shards_cap` | Broken cola bottle on the floor: base, neck, scattered shards, red cap and a torn label scrap | 0.49 x 0.37 x 0.05 | 642 (0) | 4 | - | none x0 | ok |
 
-## GasStation/Storage  (23)
+## GasStation/Storage  (24)
 
 | id | asset | size W x D x H (m) | tris (LOD1) | materials | parts / interaction | collider | status |
 |---|---|---|---|---|---|---|---|
+| `chain_padlock` | Steel chain looped through the panic bar of the emergency exit, closed with a brass padlock | 0.97 x 0.03 x 0.13 | 5256 (1892) | 3 | - | none x0 | ok |
 | `shelving_boltless` | Heavy-duty boltless shelving bay 1.40 m (empty) | 1.41 x 0.61 x 2.00 | 9992 (3596) | 6 | - - restock source: decks at z = 0.14, 0.74, 1.34, 1.94 (clear height 0.54 m) | compound x5 | ok |
 | `shelving_boltless_stocked` | Boltless shelving bay stocked with cartons, drinks trays and canisters | 1.42 x 0.61 x 2.30 | 22036 (5508) | 14 | - | box x1 | ok |
 | `box_closed` | Cardboard box, closed and taped, with supplier label (restock box) | 0.50 x 0.40 x 0.36 | 392 (0) | 4 | - - carryable restock box (Carryable 'stockbox') | box x1 | ok |

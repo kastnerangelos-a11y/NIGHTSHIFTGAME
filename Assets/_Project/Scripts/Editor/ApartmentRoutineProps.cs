@@ -44,9 +44,8 @@ namespace NightShift.EditorTools
             Box("Logo", new Vector3(-0.08f, 0.124f, -0.06f), new Vector3(0.08f, 0.002f, 0.035f), Mat("LogoWhite", new Color(0.9f, 0.9f, 0.86f), 0.1f, 0.2f), wc, false, false);
 
             // --- photo frame on the desk (one night it turns up on the office desk at the Rigiblick instead)
-            var frame = new GameObject("PhotoFrame").transform; frame.SetParent(g, false); frame.localPosition = new Vector3(5.86f, 0.75f, 5.05f);
-            Box("Frame", new Vector3(0, 0.08f, 0), new Vector3(0.015f, 0.16f, 0.12f), PropKit.DarkWood, frame, false, false).transform.localEulerAngles = new Vector3(0, 0, 10);
-            Box("Photo", new Vector3(-0.009f, 0.08f, 0), new Vector3(0.002f, 0.13f, 0.095f), Mat("PhotoFaded", new Color(0.55f, 0.6f, 0.62f), 0.1f, 0.2f), frame, false, false).transform.localEulerAngles = new Vector3(0, 0, 10);
+            var frame = new GameObject("PhotoFrame").transform; frame.SetParent(g, false); frame.localPosition = new Vector3(5.86f, 0.75f, 4.97f);
+            EnvAssets.Place("photo_frame_desk", frame, Vector3.zero, -90f, false);   // Blender frame: you and Dome on the Rigi Kulm
             var hide = frame.gameObject.AddComponent<FamiliarityProp>();
             hide.changeKey = "photo_at_station"; hide.kind = FamiliarityProp.Kind.HideWhenActive;
 

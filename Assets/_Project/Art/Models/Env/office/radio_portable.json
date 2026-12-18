@@ -1,0 +1,51 @@
+{
+ "id": "radio_portable",
+ "name": "Old portable radio: red-brown cabinet, speaker grille, tuning scale, knobs, carry handle, telescopic aerial",
+ "category": "office",
+ "dims": [
+  0.2983027994632721,
+  0.11600000038743019,
+  0.25684651732444763
+ ],
+ "lo": [
+  -0.14000000059604645,
+  -0.06599999964237213,
+  0.0
+ ],
+ "hi": [
+  0.15830279886722565,
+  0.05000000074505806,
+  0.25684651732444763
+ ],
+ "tris": 2648,
+ "lod1": 1324,
+ "materials": [
+  "Atlas_StationFinish0",
+  "Chrome",
+  "PlasticBlack",
+  "RadioCabinet",
+  "RadioCloth",
+  "RadioDialGlow",
+  "Rubber"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0091513991355896,
+    -0.007999999448657036,
+    0.12842325866222382
+   ],
+   "size": [
+    0.2983027994632721,
+    0.11600000038743019,
+    0.25684651732444763
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}

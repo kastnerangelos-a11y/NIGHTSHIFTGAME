@@ -94,10 +94,9 @@ namespace NightShift.EditorTools.Village
 
             // --- Sandra's cardigan on a hook by the lockers
             var cardigan = new GameObject("SandrasCardigan").transform; cardigan.SetParent(shop, false); cardigan.localPosition = new Vector3(2.92f, 1.4f, -14.24f);
-            var knit = Mat("CardiganBeigeKnit", new Color(0.72f, 0.64f, 0.52f), 0.3f, 0.05f, 0.4f);
-            C("Body", Vector3.zero, new Vector3(0.42f, 0.62f, 0.06f), knit, false, cardigan);
-            C("SleeveL", new Vector3(-0.17f, -0.08f, 0.02f), new Vector3(0.1f, 0.55f, 0.07f), knit, false, cardigan).transform.localEulerAngles = new Vector3(0, 0, 4);
-            C("SleeveR", new Vector3(0.17f, -0.08f, 0.02f), new Vector3(0.1f, 0.55f, 0.07f), knit, false, cardigan).transform.localEulerAngles = new Vector3(0, 0, -4);
+            // Blender cardigan on its own hook; wall asset faces the corridor (-z), back on the partition face z -14.15
+            var cardiganModel = EnvAssets.Place("cardigan_on_hook", cardigan, new Vector3(0, -0.36f, 0.09f), 180f);
+            foreach (var col in cardiganModel.GetComponentsInChildren<Collider>(true)) Object.DestroyImmediate(col);
             var cc = cardigan.gameObject.AddComponent<BoxCollider>(); cc.size = new Vector3(0.45f, 0.65f, 0.12f);
             cardigan.gameObject.AddComponent<ExamineInteractable>().Configure("Sandra's cardigan", "Look at",
                 "Sandra's cardigan. It smells of her perfume and of the forecourt. In the pocket: a folded receipt from this till - 2 coffees, 03:14. Sandra never works nights.", "d_receipt");
@@ -109,9 +108,8 @@ namespace NightShift.EditorTools.Village
             pi.AddComponent<ExamineInteractable>().Configure("post-it", "Read", "\"Who ate my yoghurt?? -S.\" Not you. You haven't eaten anything here in weeks.");
 
             // --- newspaper on top of the filing cabinet
-            C("Newspaper", new Vector3(4.05f, 1.066f, -17.62f), new Vector3(0.3f, 0.006f, 0.42f), Mat("Newsprint", new Color(0.78f, 0.77f, 0.72f), 0.2f, 0.05f, 0.3f), false).transform.localEulerAngles = new Vector3(0, 8, 0);
             var paper = new GameObject("NewspaperRead"); paper.transform.SetParent(shop, false); paper.transform.localPosition = new Vector3(4.05f, 1.07f, -17.62f);
-            paper.AddComponent<BoxCollider>().size = new Vector3(0.32f, 0.05f, 0.44f);
+            EnvAssets.Place("prod_newspaper_rigibote", paper.transform, new Vector3(0, -0.007f, 0), 98f, false);   // the Rigi-Bote, folded (its collider is the one you read)
             var npr = paper.AddComponent<Readable>();
             Set(npr, "displayName", "newspaper"); Set(npr, "title", "Rigi-Bote - Küssnacht, 4 December (page 7)");
             Set(npr, "body", "KÜSSNACHT / MERLISCHACHEN\n\nMissing since 2019: police renew appeal for information\n\n" +
@@ -123,17 +121,15 @@ namespace NightShift.EditorTools.Village
 
             // --- things from your flat that are here on bad nights (FamiliarityProp: only on those nights)
             var mug = new GameObject("YourMug_AtWork").transform; mug.SetParent(shop, false); mug.localPosition = new Vector3(5.62f, 0.81f, -17.36f);
-            Cyl("Body", new Vector3(0, 0.05f, 0), new Vector3(0.085f, 0.05f, 0.085f), Mat("MugYellowRigi", new Color(0.85f, 0.7f, 0.2f), 0.2f, 0.6f), false, null, mug);
-            C("Handle", new Vector3(0.052f, 0.05f, 0), new Vector3(0.015f, 0.05f, 0.012f), Mat("MugYellowRigi", Color.white), false, mug);
-            var mc = mug.gameObject.AddComponent<BoxCollider>(); mc.center = new Vector3(0, 0.05f, 0); mc.size = new Vector3(0.12f, 0.11f, 0.12f);
+            EnvAssets.Place("mug_rigi", mug, Vector3.zero, 200f, false);   // the same yellow Rigi mug as on your table at home
+            
             mug.gameObject.AddComponent<ExamineInteractable>().Configure("mug", "Look at",
                 "\"Rigi - Königin der Berge\". Your mug. From your dish rack, at home. It's still warm. There is coffee in it, the way you take it.");
             var mf = mug.gameObject.AddComponent<FamiliarityProp>(); mf.changeKey = "mug_at_station"; mf.kind = FamiliarityProp.Kind.ShowOnlyWhenActive;
 
             var frame = new GameObject("YourPhoto_AtWork").transform; frame.SetParent(shop, false); frame.localPosition = new Vector3(6.74f, 0.81f, -17.3f); frame.localEulerAngles = new Vector3(0, 90, 0);
-            C("Frame", new Vector3(0, 0.08f, 0), new Vector3(0.015f, 0.16f, 0.12f), PropKit.DarkWood, false, frame).transform.localEulerAngles = new Vector3(0, 0, 10);
-            C("Photo", new Vector3(-0.009f, 0.08f, 0), new Vector3(0.002f, 0.13f, 0.095f), Mat("PhotoFaded", new Color(0.55f, 0.6f, 0.62f), 0.1f, 0.2f), false, frame).transform.localEulerAngles = new Vector3(0, 0, 10);
-            var fc = frame.gameObject.AddComponent<BoxCollider>(); fc.center = new Vector3(0, 0.08f, 0); fc.size = new Vector3(0.1f, 0.2f, 0.16f);
+            EnvAssets.Place("photo_frame_desk", frame, Vector3.zero, -90f, false);   // same frame as at home; faces the office chair
+            
             frame.gameObject.AddComponent<ExamineInteractable>().Configure("photo", "Look at",
                 "The photo from your desk at home. You and Dome on the Rigi Kulm. Here, on the office desk, turned to face the chair. Your keys were in your pocket all night.");
             var ff = frame.gameObject.AddComponent<FamiliarityProp>(); ff.changeKey = "photo_at_station"; ff.kind = FamiliarityProp.Kind.ShowOnlyWhenActive;

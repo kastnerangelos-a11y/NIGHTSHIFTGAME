@@ -3,6 +3,7 @@ using NightShift.Apartment;
 using NightShift.Interaction;
 using NightShift.Shift;
 using UnityEditor;
+using NightShift.World;
 using UnityEngine;
 using static NightShift.EditorTools.BuildKit;
 
@@ -29,26 +30,29 @@ namespace NightShift.EditorTools.Village
         private static void WallZ(string name, float x, float z0, float z1, Material m)
             => C(name, new Vector3(x, CeilY / 2, (z0 + z1) / 2), new Vector3(WallT, CeilY, Mathf.Abs(z1 - z0)), m);
         private static void LintelX(string name, float x0, float x1, float z, float t, Material m)
-            => C(name, new Vector3((x0 + x1) / 2, (2.1f + CeilY) / 2, z), new Vector3(x1 - x0, CeilY - 2.1f, t), m);
+            => C(name, new Vector3((x0 + x1) / 2, (FloorY + 2.15f + CeilY) / 2, z), new Vector3(x1 - x0, CeilY - FloorY - 2.15f, t), m);
+
+        // rough openings: the steel door frames (door_steel_fire*) sit 4.5 cm into the wall around the 2.10 m leaf opening; the head reaches 2.15 m above the floor
+        private const float J = 0.045f;
 
         // ------------------------------------------------------------------ shell, doors, floors, lights
 
         private static void BuildBackOfHouse()
         {
             var wall = WallIntMat;
-            WallX("Partition_A", -8f, -6.3f, PZ, 0.15f, wall);
-            WallX("Partition_B", -5.3f, 6.4f, PZ, 0.15f, wall);
-            WallX("Partition_C", 7.4f, 8f, PZ, 0.15f, wall);
-            LintelX("Lintel_Storage", -6.3f, -5.3f, PZ, 0.15f, wall);
-            LintelX("Lintel_Staff", 6.4f, 7.4f, PZ, 0.15f, wall);
+            WallX("Partition_A", -8f, -6.3f - J, PZ, 0.15f, wall);
+            WallX("Partition_B", -5.3f + J, 6.4f - J, PZ, 0.15f, wall);
+            WallX("Partition_C", 7.4f + J, 8f, PZ, 0.15f, wall);
+            LintelX("Lintel_Storage", -6.3f - J, -5.3f + J, PZ, 0.15f, wall);
+            LintelX("Lintel_Staff", 6.4f - J, 7.4f + J, PZ, 0.15f, wall);
 
-            WallX("CorridorWall_1", -0.5f, 0.1f, CZ, WallT, wall);
-            WallX("CorridorWall_2", 1.0f, 2.0f, CZ, WallT, wall);
-            WallX("CorridorWall_3", 2.8f, 4.0f, CZ, WallT, wall);
-            WallX("CorridorWall_4", 5.0f, 7.99f, CZ, WallT, wall);
-            LintelX("Lintel_StoreBack", 0.1f, 1.0f, CZ, WallT, wall);
-            LintelX("Lintel_WC", 2.0f, 2.8f, CZ, WallT, wall);
-            LintelX("Lintel_Office", 4.0f, 5.0f, CZ, WallT, wall);
+            WallX("CorridorWall_1", -0.5f, 0.1f - J, CZ, WallT, wall);
+            WallX("CorridorWall_2", 1.0f + J, 2.0f - J, CZ, WallT, wall);
+            WallX("CorridorWall_3", 2.8f + J, 4.0f - J, CZ, WallT, wall);
+            WallX("CorridorWall_4", 5.0f + J, 7.99f, CZ, WallT, wall);
+            LintelX("Lintel_StoreBack", 0.1f - J, 1.0f + J, CZ, WallT, wall);
+            LintelX("Lintel_WC", 2.0f - J, 2.8f + J, CZ, WallT, wall);
+            LintelX("Lintel_Office", 4.0f - J, 5.0f + J, CZ, WallT, wall);
             WallZ("CorridorEnd_W", -0.44f, PZ - 0.075f, CZ + 0.06f, wall);
             WallZ("Wall_StorageWC", 1.675f, CZ - 0.06f, -17.99f, wall);
             WallZ("Wall_WCOffice", 3.675f, CZ - 0.06f, -17.99f, wall);
@@ -84,20 +88,14 @@ namespace NightShift.EditorTools.Village
             Set(office, "alsoUnlockedIfFlag", "night{d}_clockin");
 
             // lights: corridor tube, office twin-tube, WC dome
-            var tube = Mat("OfficeTube", new Color(0.95f, 1f, 0.95f), 0.02f, 0.3f, 0f, new Color(1.7f, 1.8f, 1.7f));
-            var housing = ModelKit.Plastic("LuminaireWhite", new Color(0.88f, 0.88f, 0.86f), 0.35f);
-            ModelKit.Make("CorridorTube", shop, new Vector3(3.6f, CeilY - 0.005f, -14.85f), Q0, mb => LuminaireMesh(mb, housing, tube, 1.25f, 1), false);
+            // Blender fixtures; the glowing renderers keep the names the horror rig dims in a power cut
+            CeilingFixture("ceiling_light_tube", new Vector3(3.6f, CeilY, -14.85f), "CorridorTube");
             var cl = PointLight("CorridorLight", Vector3.zero, new Color(0.93f, 1f, 0.95f), 0.75f, 6.5f, shop, LightShadows.None);
             cl.transform.localPosition = new Vector3(3.6f, CeilY - 0.3f, -14.85f);
-            ModelKit.Make("OfficeTube", shop, new Vector3(5.85f, CeilY - 0.005f, -16.85f), Q0, mb => LuminaireMesh(mb, housing, tube, 1.25f, 2), false);
+            CeilingFixture("ceiling_light_office", new Vector3(5.85f, CeilY, -16.85f), "OfficeTube");
             var ol = PointLight("OfficeLight", Vector3.zero, new Color(0.95f, 1f, 0.96f), 1.0f, 6f, shop, LightShadows.Soft);
             ol.transform.localPosition = new Vector3(5.85f, CeilY - 0.35f, -16.85f);
-            var opal = Mat("WCLampOpal", new Color(0.95f, 0.93f, 0.88f), 0.02f, 0.3f, 0f, new Color(1.4f, 1.3f, 1.1f));
-            ModelKit.Make("WCLamp", shop, new Vector3(2.675f, CeilY, -16.85f), Q0, mb =>
-            {
-                mb.Lathe(housing, Vector3.zero, Quaternion.Euler(180, 0, 0), ModelKit.P(0.16f, 0, 0.16f, 0.02f, 0, 0.02f), 24);
-                mb.Lathe(opal, new Vector3(0, -0.02f, 0), Quaternion.Euler(180, 0, 0), ModelKit.P(0.15f, 0, 0.14f, 0.04f, 0.1f, 0.075f, 0, 0.09f), 24);
-            }, false);
+            CeilingFixture("wc_ceiling_lamp", new Vector3(2.675f, CeilY, -16.85f), "WCLamp");
             var wl = PointLight("WCLight", Vector3.zero, new Color(1f, 0.92f, 0.8f), 0.6f, 3.5f, shop, LightShadows.None);
             wl.transform.localPosition = new Vector3(2.675f, CeilY - 0.3f, -16.85f);
 
@@ -107,22 +105,38 @@ namespace NightShift.EditorTools.Village
             BuildCleaningCorner();
         }
 
-        /// <summary>Door in a wall running along x. hingeRight: hinge on the +x jamb (leaf built toward -x), sign still faces +z.</summary>
+        /// <summary>
+        /// Door in a wall running along x, from the Blender steel door set (frame + leaf). hinge = hinge-side jamb, the leaf
+        /// covers w towards +x (towards -x when hingeRight); openAngle as for a pivot at the hinge (negative swings to +z).
+        /// The asset leaf swings to its front, so the asset faces the side the door opens to and is mirrored for the other hand.
+        /// The sign plate goes on the +z face of the closed leaf.
+        /// </summary>
         private static Door DetailedDoor(string name, Vector3 hinge, float w, float openAngle, Material leaf, Material frame, string label, string sign, float wallT, bool hingeRight = false)
         {
-            PropKit.DoorFrame(shop, new Vector3(hinge.x + (hingeRight ? -w / 2 : w / 2), FloorY, hinge.z), 0f, w, 2.06f, frame, wallT);
+            string id = w > 0.95f ? "door_steel_fire" : w > 0.85f ? "door_steel_fire_090" : "door_steel_fire_080";
+            bool opensToPlusZ = hingeRight ? openAngle > 0 : openAngle < 0;
+            bool yaw0 = opensToPlusZ;                       // asset front (+Z) faces where the leaf swings
+            bool mirror = yaw0 != hingeRight;               // yaw 0 has the hinge on +x, yaw 180 on -x
+            var set = EnvAssets.Place(id, shop, new Vector3(hinge.x + (hingeRight ? -w / 2 : w / 2), FloorY, hinge.z), yaw0 ? 0f : 180f);
+            if (mirror) set.transform.localScale = new Vector3(-1f, 1f, 1f);
+            Transform leafT = null;
+            foreach (var part in set.GetComponentsInChildren<EnvPart>(true))
+                if (part.partName == "leaf") { leafT = part.transform; Object.DestroyImmediate(part); break; }
             var pivot = new GameObject(name).transform;
             pivot.SetParent(shop, false);
-            pivot.localPosition = new Vector3(hinge.x, FloorY, hinge.z);
-            if (hingeRight) pivot.localEulerAngles = new Vector3(0, 180f, 0);
-            ModelKit.Make($"DoorLeaf_{w:F2}_{leaf.name}", pivot, Vector3.zero, Q0, mb => DoorLeafMesh(mb, w, 2.04f, leaf), false, false);
-            var col = new GameObject("LeafCollider"); col.transform.SetParent(pivot, false);
-            var bc = col.AddComponent<BoxCollider>(); bc.center = new Vector3(w / 2, 1.02f, 0); bc.size = new Vector3(w - 0.02f, 2.04f, 0.045f);
-            if (!string.IsNullOrEmpty(sign))
+            pivot.position = leafT != null ? leafT.position : shop.TransformPoint(new Vector3(hinge.x, FloorY, hinge.z));
+            if (leafT != null)
             {
-                float sz = hingeRight ? -1f : 1f;   // the +z world face is local -z on a flipped leaf
-                C("SignPlate", new Vector3(w / 2, 1.58f, sz * 0.0245f), new Vector3(0.36f, sign.Contains("\n") ? 0.13f : 0.09f, 0.003f), PropKit.WhitePlastic, false, pivot);
-                LocalText(sign, new Vector3(w / 2, 1.58f, sz * 0.0265f), hingeRight ? 0f : 180f, 0.03f, new Color(0.12f, 0.12f, 0.12f), pivot);
+                leafT.SetParent(pivot, true);
+                EnsureLeafCollider(leafT);
+                foreach (var r in leafT.GetComponentsInChildren<Renderer>(true)) GameObjectUtility.SetStaticEditorFlags(r.gameObject, 0);
+                if (!string.IsNullOrEmpty(sign))
+                {
+                    var bb = LocalMeshBounds(leafT, pivot);
+                    float h = sign.Contains("\n") ? 0.13f : 0.09f;
+                    C("SignPlate", new Vector3(bb.center.x, 1.40f, bb.max.z + 0.0015f), new Vector3(0.36f, h, 0.003f), PropKit.WhitePlastic, false, pivot);
+                    LocalText(sign, new Vector3(bb.center.x, 1.40f, bb.max.z + 0.0035f), 180f, 0.03f, new Color(0.12f, 0.12f, 0.12f), pivot);
+                }
             }
             foreach (var r in pivot.GetComponentsInChildren<Renderer>()) GameObjectUtility.SetStaticEditorFlags(r.gameObject, 0);
             var d = pivot.gameObject.AddComponent<Door>();
@@ -131,42 +145,41 @@ namespace NightShift.EditorTools.Village
             return d;
         }
 
-        private static void DoorLeafMesh(MeshBuilder mb, float w, float h, Material leaf)
+        /// <summary>Bounds of the LOD0 meshes under root, in the space of `space`.</summary>
+        internal static Bounds LocalMeshBounds(Transform root, Transform space)
         {
-            var steel = MSteel;
-            mb.RoundedBox(leaf, new Vector3(w / 2, h / 2, 0), new Vector3(w - 0.012f, h, 0.044f), 0.006f, Q0, 2);
-            // three butt hinges on the hinge edge
-            foreach (var y in new[] { 0.22f, h * 0.55f, h - 0.22f })
+            bool any = false; var b = new Bounds();
+            foreach (var mf in root.GetComponentsInChildren<MeshFilter>(true))
             {
-                mb.Lathe(steel, new Vector3(-0.004f, y - 0.055f, 0f), Q0, ModelKit.P(0.007f, 0, 0.0095f, 0.004f, 0.0095f, 0.106f, 0.007f, 0.11f), 10);
-                mb.Lathe(steel, new Vector3(-0.004f, y + 0.055f, 0f), Q0, ModelKit.P(0.004f, 0, 0.004f, 0.01f, 0f, 0.014f), 8);
-                foreach (float s in new[] { 1f, -1f }) mb.Box(steel, new Vector3(0.012f, y, s * 0.0225f), new Vector3(0.026f, 0.1f, 0.0015f), 0f);
+                if (mf.sharedMesh == null || mf.name.EndsWith("_LOD1")) continue;
+                var mb = mf.sharedMesh.bounds;
+                for (int i = 0; i < 8; i++)
+                {
+                    var c = mb.center + Vector3.Scale(mb.extents, new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1));
+                    var p = space.InverseTransformPoint(mf.transform.TransformPoint(c));
+                    if (!any) { b = new Bounds(p, Vector3.zero); any = true; } else b.Encapsulate(p);
+                }
             }
-            // lever handles on roses, euro cylinder below, kick plates - both faces
-            float hx = w - 0.075f, hy = 1.02f;
-            foreach (float s in new[] { 1f, -1f })
-            {
-                var rot = Quaternion.Euler(s * 90f, 0, 0);
-                float z0 = s * 0.022f;
-                mb.Lathe(steel, new Vector3(hx, hy, z0), rot, ModelKit.P(0.026f, 0, 0.026f, 0.004f, 0.022f, 0.009f, 0.011f, 0.011f, 0f, 0.011f), 18);
-                mb.Lathe(steel, new Vector3(hx, hy - 0.13f, z0), rot, ModelKit.P(0.02f, 0, 0.02f, 0.005f, 0.016f, 0.008f, 0f, 0.008f), 16);
-                mb.Box(MBlack, new Vector3(hx, hy - 0.13f, z0 + s * 0.0085f), new Vector3(0.0025f, 0.012f, 0.002f), 0f);
-                mb.Tube(steel, MeshBuilder.Curve(new[] { new Vector3(hx, hy, z0 + s * 0.008f), new Vector3(hx, hy, z0 + s * 0.05f), new Vector3(hx - 0.025f, hy, z0 + s * 0.063f), new Vector3(hx - 0.135f, hy - 0.006f, z0 + s * 0.063f) }, 5), 0.0085f, 10);
-                mb.Box(steel, new Vector3(w / 2, 0.11f, s * 0.0232f), new Vector3(w - 0.08f, 0.18f, 0.0015f), 0f);
-            }
+            return b;
         }
 
-        private static void LuminaireMesh(MeshBuilder mb, Material housing, Material tube, float len, int tubes)
+        /// <summary>A moving leaf needs its own collider (the asset's colliders belong to the fixed frame).</summary>
+        internal static void EnsureLeafCollider(Transform leaf)
         {
-            mb.RoundedBox(housing, new Vector3(0, -0.035f, 0), new Vector3(len, 0.06f, tubes == 1 ? 0.12f : 0.24f), 0.01f, Q0, 2);
-            for (int i = 0; i < tubes; i++)
-            {
-                float z = tubes == 1 ? 0 : (i == 0 ? -0.06f : 0.06f);
-                mb.Tube(tube, new List<Vector3> { new Vector3(-len / 2 + 0.06f, -0.08f, z), new Vector3(len / 2 - 0.06f, -0.08f, z) }, 0.0135f, 12);
-                foreach (float s in new[] { -1f, 1f }) mb.Box(housing, new Vector3(s * (len / 2 - 0.04f), -0.075f, z), new Vector3(0.04f, 0.04f, 0.04f), 0f);
-            }
+            if (leaf.GetComponentInChildren<Collider>(true) != null) return;
+            var b = LocalMeshBounds(leaf, leaf);
+            var bc = leaf.gameObject.AddComponent<BoxCollider>(); bc.center = b.center; bc.size = b.size;
         }
 
+        /// <summary>Ceiling light from the library, top at y; its renderers get glowName (the horror rig finds them by name).</summary>
+        internal static GameObject CeilingFixture(string id, Vector3 pos, string glowName)
+        {
+            var go = EnvAssets.Place(id, shop, pos, 0f);
+            if (go == null) return null;
+            foreach (var r in go.GetComponentsInChildren<Renderer>(true)) r.gameObject.name = glowName;
+            if (go.GetComponent<Renderer>() == null) go.name = glowName + "_Fixture";
+            return go;
+        }
         // ------------------------------------------------------------------ till-area gate
 
         private static void BuildCounterGate()
@@ -174,22 +187,11 @@ namespace NightShift.EditorTools.Village
             var root = new GameObject("StaffGate").transform;
             root.SetParent(shop, false);
             root.localPosition = new Vector3(3.35f, FloorY, -13.3f);
-            var green = Mat("CounterFrontGreen", new Color(0.1f, 0.3f, 0.2f), 0.25f, 0.4f, 0.2f);
-            var top = Mat("CounterTopLaminate", new Color(0.62f, 0.55f, 0.45f), 0.25f, 0.45f, 0.3f);
-            const float L = 0.68f;
             Transform Leaf(string n, Vector3 hingeLocal, float yaw, float textYaw, float textZ)
             {
                 var p = new GameObject(n).transform; p.SetParent(root, false);
                 p.localPosition = hingeLocal; p.localEulerAngles = new Vector3(0, yaw, 0);
-                ModelKit.Make("GateLeaf", p, Vector3.zero, Q0, mb =>
-                {
-                    mb.Lathe(MSteel, new Vector3(0, 0, 0), Q0, ModelKit.P(0.018f, 0, 0.018f, 1.0f, 0.012f, 1.01f), 12);       // hinge post
-                    mb.RoundedBox(green, new Vector3(L / 2 + 0.01f, 0.56f, 0), new Vector3(L - 0.02f, 0.72f, 0.028f), 0.006f, Q0, 2);
-                    mb.RoundedBox(top, new Vector3(L / 2 + 0.005f, 0.955f, 0), new Vector3(L - 0.01f, 0.035f, 0.07f), 0.008f, Q0, 2);
-                    mb.Box(MSteel, new Vector3(L / 2, 0.19f, 0), new Vector3(L - 0.04f, 0.03f, 0.032f), 0f);
-                }, false, false);
-                C("StaffOnlyPlate", new Vector3(L / 2, 0.72f, textZ * 0.9f), new Vector3(0.42f, 0.09f, 0.003f), PropKit.WhitePlastic, false, p);
-                LocalText("STAFF ONLY", new Vector3(L / 2, 0.72f, textZ), textYaw, 0.032f, new Color(0.7f, 0.1f, 0.1f), p);
+                EnvAssets.Place("staff_gate_leaf", p, Vector3.zero, 0f, false);   // Blender leaf: post, panel, top rail, STAFF ONLY both sides
                 return p;
             }
             // leaf A hangs on the end of the counter return and points -z; leaf B hangs on the partition and points +z.

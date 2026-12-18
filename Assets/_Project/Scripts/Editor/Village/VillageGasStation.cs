@@ -210,9 +210,10 @@ namespace NightShift.EditorTools.Village
                 var c = EnvAssets.Place(col++ % 2 == 0 ? "canopy_column_cladding" : "canopy_column_cladding_2", t, new Vector3(x, 0, z), Quaternion.Euler(0, x < 0 ? 90f : -90f, 0));
                 if (c != null) c.transform.localScale = new Vector3(1f, 5.15f / 5.20f, 1f);
             }
-            Child(t, PrimitiveType.Cube, new Vector3(0, 5.5f, 3f), new Vector3(17f, 0.7f, 11f), white);
-            Child(t, PrimitiveType.Cube, new Vector3(0, 5.5f, 8.52f), new Vector3(17f, 0.5f, 0.05f), brandGreen, false);
-            Child(t, PrimitiveType.Cube, new Vector3(0, 5.5f, -2.52f), new Vector3(17f, 0.5f, 0.05f), brandGreen, false);
+            // roof: fascia with the painted RIGIBLICK band on both long sides, coping, drip edge, panelled soffit (Blender)
+            var roof = EnvAssets.Place("canopy_roof", t, new Vector3(0, 5.15f, 3f), 0f);
+            // it rests on the four column claddings (placement test: carried, not floating)
+            if (roof != null) roof.AddComponent<NightShift.World.EnvInside>().container = t.Find("canopy_column_cladding");
             for (int i = 0; i < 3; i++)
             for (int j = 0; j < 2; j++)
             {
@@ -227,7 +228,6 @@ namespace NightShift.EditorTools.Village
             ApartmentBuilder.RoofRunoff(t, new Vector3(8.56f, 5.12f, -2.5f), new Vector3(8.56f, 5.12f, 8.5f));
             ApartmentBuilder.RoofRunoff(t, new Vector3(-8.5f, 5.12f, 8.6f), new Vector3(8.5f, 5.12f, 8.6f), 3f);
             ApartmentBuilder.RoofRunoff(t, new Vector3(-8.5f, 5.12f, -2.6f), new Vector3(8.5f, 5.12f, -2.6f), 3f);
-            AddText(t, "RIGIBLICK", t.TransformPoint(new Vector3(0, 5.5f, 8.56f)), t.rotation * Quaternion.Euler(0, 180, 0), 0.38f, Color.white);
 
             // pump islands
             for (int p = 0; p < 2; p++)

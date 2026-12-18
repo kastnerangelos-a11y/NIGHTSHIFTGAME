@@ -1,0 +1,34 @@
+{
+ "id": "glass_shards_cap",
+ "name": "Broken cola bottle on the floor: base, neck, scattered shards, red cap and a torn label scrap",
+ "category": "shop",
+ "dims": [
+  0.4866189509630203,
+  0.36989425122737885,
+  0.047786717768758535
+ ],
+ "lo": [
+  -0.19099999964237213,
+  -0.16449999809265137,
+  -0.002786715980619192
+ ],
+ "hi": [
+  0.2956189513206482,
+  0.20539425313472748,
+  0.04500000178813934
+ ],
+ "tris": 642,
+ "lod1": 0,
+ "materials": [
+  "Atlas_StationFinish0",
+  "CapRed",
+  "GlassClear",
+  "GlassFrosted"
+ ],
+ "colliders": [],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "none"
+}

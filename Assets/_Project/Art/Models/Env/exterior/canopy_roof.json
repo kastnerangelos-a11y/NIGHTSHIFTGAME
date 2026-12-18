@@ -1,0 +1,52 @@
+{
+ "id": "canopy_roof",
+ "name": "Forecourt canopy roof 17 x 11 m: composite fascia with brand band, coping, drip edge, panelled soffit",
+ "category": "exterior",
+ "dims": [
+  17.407604217529297,
+  11.039999961853027,
+  0.7299999594688416
+ ],
+ "lo": [
+  -8.703802108764648,
+  -5.519999980926514,
+  0.0
+ ],
+ "hi": [
+  8.703802108764648,
+  5.519999980926514,
+  0.7299999594688416
+ ],
+ "tris": 3072,
+ "lod1": 1536,
+ "materials": [
+  "Aluminium",
+  "Atlas_StationFinish0",
+  "CanopyCore",
+  "CanopyFasciaWhite",
+  "CanopyGreen",
+  "CanopyHatch",
+  "CanopySoffit",
+  "SteelDark"
+ ],
+ "colliders": [
+  {
+   "part": "main",
+   "center": [
+    0.0,
+    0.0,
+    0.3649999797344208
+   ],
+   "size": [
+    17.407604217529297,
+    11.039999961853027,
+    0.7299999594688416
+   ]
+  }
+ ],
+ "parts": {},
+ "wall": false,
+ "hang": false,
+ "interact": "",
+ "collider": "box"
+}
