@@ -192,6 +192,8 @@ namespace NightShift.EditorTools.Village
                 var p = new GameObject(n).transform; p.SetParent(root, false);
                 p.localPosition = hingeLocal; p.localEulerAngles = new Vector3(0, yaw, 0);
                 EnvAssets.Place("staff_gate_leaf", p, Vector3.zero, 0f, false);   // Blender leaf: post, panel, top rail, STAFF ONLY both sides
+                // the saloon leaves swing as you pass and must not shove the player: no colliders (as before)
+                foreach (var col in p.GetComponentsInChildren<Collider>(true)) Object.DestroyImmediate(col);
                 return p;
             }
             // leaf A hangs on the end of the counter return and points -z; leaf B hangs on the partition and points +z.

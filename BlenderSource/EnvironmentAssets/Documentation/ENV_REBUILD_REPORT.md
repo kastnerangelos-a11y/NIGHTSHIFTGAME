@@ -109,3 +109,32 @@ Alle Szenen entstehen weiterhin aus den Builder-Skripten. Ein Neuaufbau holt als
 ## 7. Build
 
 `C:\Users\angel\Nigthshift\Builds\Windows\NightShift.exe` (Build erfolgreich, 0 Fehler, 1347 MB). Alle Schritte sind auf GitHub committet und gepusht.
+
+## 8. Tankstelle fertig gemacht (18.12.2026)
+
+Neue Blender-Assets aus `Python/assets_station_finish.py` (7, alle Prüfungen ok):
+- `canopy_roof` (Vordach mit aufgemaltem RIGIBLICK-Band)
+- `staff_gate_leaf` (Durchgangstür an der Kasse)
+- `radio_portable`
+- `glass_shards_cap` (Scherben der Flasche)
+- `chain_padlock`
+- `cardigan_on_hook`
+- `photo_frame_desk` (auch in der Wohnung)
+
+Neu eingebaut aus der vorhandenen Bibliothek:
+- Stahltüren mit Zargen (alle 5 Türen in den Hinterräumen); die Wandöffnungen sind dafür im Generator verbreitert.
+- Automatische Schiebetür am Eingang.
+- Deckenleuchten in Shop, Lager, Korridor, Büro und WC. Die Namen für den Stromausfall-Effekt bleiben erhalten.
+- Notausgang (`back_door_steel`).
+- Rigi-Tasse, Zeitung Rigi-Bote.
+
+**Bewusst als Code geblieben:**
+- Rohbau der Tanke: Wände, Böden, Decke, Glasfront, Dach des Shops.
+- Schilder und Story-Zettel (flache Platten mit Text).
+- WC-Fliesenflächen, Asphalt.
+
+**Tests:**
+- EnvChecks: 0 Probleme. Alle Kundenwege begehbar.
+- Smoke-Test: PASS. Der erste Lauf fiel bei den Laufwegen hinter der Kasse durch, weil die neuen Flügel der Durchgangstür Kollider hatten und den Spieler beim Aufschwingen weggeschoben haben. Die Kollider sind entfernt, wie bei den alten Flügeln; danach PASS.
+
+**FPS:** Shop 131–134, Dorf 111–130. Bei diesen Messungen liefen nebenher Fortnite, Discord, Opera und Spotify. Auch das Dorf, in dem sich nichts geändert hat, ist langsamer geworden. Die Werte sind deshalb nicht mit den 163 fps von gestern vergleichbar.
