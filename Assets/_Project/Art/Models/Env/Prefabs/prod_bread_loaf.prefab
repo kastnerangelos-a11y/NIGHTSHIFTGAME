@@ -133,7 +133,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   id: prod_bread_loaf
-  size: {x: 0.296, y: 0.10963959, z: 0.12919302}
+  size: {x: 0.296, y: 0.112, z: 0.13075306}
   wallMounted: 0
   ceilingMounted: 0
 --- !u!65 &8669443185096913492
@@ -155,5 +155,5 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.296, y: 0.10963959, z: 0.12919302}
-  m_Center: {x: 0.002000004, y: 0.055989366, z: 0}
+  m_Size: {x: 0.296, y: 0.112, z: 0.13075306}
+  m_Center: {x: 0.002000004, y: 0.056, z: 0}

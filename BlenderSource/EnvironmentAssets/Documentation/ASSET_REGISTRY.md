@@ -505,7 +505,7 @@
 | `prod_frozen_fries` | Ofefrisch frozen oven fries, 750 g bag | 0.22 x 0.07 x 0.30 | 1152 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
 | `prod_bread_loaf` | Rigi-Beck loaf of bread in a paper bag | 0.30 x 0.13 x 0.11 | 388 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
 | `prod_gipfeli` | Gipfeli (butter croissant), unwrapped | 0.16 x 0.08 x 0.05 | 296 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
-| `prod_buerli` | Bürli (rustic bread roll), unwrapped | 0.10 x 0.10 x 0.06 | 476 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
+| `prod_buerli` | Bürli (rustic bread roll), unwrapped | 0.10 x 0.10 x 0.06 | 672 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
 | `prod_pretzel` | Laugenbrezel (lye pretzel) with coarse salt, unwrapped | 0.15 x 0.10 x 0.03 | 2308 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
 | `prod_apple` | Apple (single fruit) | 0.08 x 0.08 x 0.07 | 446 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
 | `prod_apple_green` | apple_green | 0.08 x 0.08 x 0.07 | 446 (0) | 1 | - - pick up / scan / restock | box x1 | ok |

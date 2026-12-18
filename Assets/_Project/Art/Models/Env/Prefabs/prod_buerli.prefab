@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   id: prod_buerli
-  size: {x: 0.09872647, y: 0.058, z: 0.09689524}
+  size: {x: 0.09912382, y: 0.058, z: 0.097965725}
   wallMounted: 0
   ceilingMounted: 0
 --- !u!65 &2155767474681098454
@@ -69,7 +69,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.09872647, y: 0.058, z: 0.09689524}
+  m_Size: {x: 0.09912382, y: 0.058, z: 0.097965725}
   m_Center: {x: 0, y: 0.029, z: 0}
 --- !u!1 &1717125901393103748
 GameObject:

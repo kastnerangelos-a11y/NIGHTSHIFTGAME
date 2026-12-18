@@ -65,7 +65,7 @@ var("wine_white", "wine075", L, glass=(0.30, 0.36, 0.12), cap=GOLD)
 L = wrap("l_alpengeist", "ALPENGEIST", "Kräuterbrand 38%", (0.10, 0.16, 0.10), GOLD, CREAM, "leaf", "dark", "serif", px=(480, 340), weight="70 cl", smooth=0.3)
 product("spirit_herb", "spirit07", L, "Alpengeist herbal spirit, 70 cl", glass=(0.36, 0.20, 0.05), cap=CHAR)
 L = wrap("l_chriesi", "CHRIESIWASSER", "Kirsch 40%", CREAM, RED, dark(RED, 0.6), "cherry", "window", "serif", px=(480, 340), weight="70 cl", smooth=0.3)
-var("spirit_kirsch", "spirit07", L, glass=(0.80, 0.84, 0.84), cap=RED)
+var("spirit_kirsch", "spirit07", L, glass=(0.40, 0.50, 0.46), cap=RED)
 L = wrap("l_fruchtwerk", "Fruchtwerk", "Beeren Smoothie", PURPLE, PINK, WHITE, "cherry", "badge", "round", px=(420, 260), weight="25 cl")
 product("smoothie_berry", "smoothie", L, "Fruchtwerk berry smoothie", liquid=(0.45, 0.10, 0.30), cap=WHITE)
 L = wrap("l_fruchtwerk_m", "Fruchtwerk", "Mango Smoothie", ORANGE, YELLOW, WHITE, "sun", "badge", "round", px=(420, 260), weight="25 cl")
@@ -98,9 +98,9 @@ L = pack("l_gipfel", "GIPFELGLÜCK", "Milchschoggi", (0.35, 0.16, 0.42), GOLD, C
 product("chocolate_bar", "bar", L, "Gipfelglück milk chocolate, 100 g", side=0.15)
 L = pack("l_gipfel_d", "GIPFELGLÜCK", "Noir 72%", (0.10, 0.07, 0.06), GOLD, CREAM, "mountain", "dark", "serif", px=(320, 170), weight="100 g", smooth=0.55, side=0.15)
 var("chocolate_bar_dark", "bar", L, side=0.15)
-L = pack("l_riegu", "RIEGU", "Caramel", ORANGE, BROWN, WHITE, "bolt", "diag", "impact", px=(300, 110), weight="50 g", smooth=0.7, side=0.45)
+L = pack("l_riegu", "RIEGU", "Caramel", ORANGE, BROWN, WHITE, "bolt", "bar", "impact", px=(300, 110), weight="50 g", smooth=0.7, side=0.45)
 product("candy_bar", "bar_small", L, "Riegu caramel bar, 50 g", side=0.45)
-L = pack("l_riegu_n", "RIEGU", "Haselnuss", GREEN, BROWN, WHITE, "bolt", "diag", "impact", px=(300, 110), weight="50 g", smooth=0.7, side=0.45)
+L = pack("l_riegu_n", "RIEGU", "Haselnuss", GREEN, BROWN, WHITE, "bolt", "bar", "impact", px=(300, 110), weight="50 g", smooth=0.7, side=0.45)
 var("candy_bar_nut", "bar_small", L, side=0.45)
 L = pack("l_frischluft", "FRISCHLUFT", "Kaugummi Minze", MINT, TEAL, dark(TEAL, 0.5), "snow", "band", "cond", px=(200, 290), weight="24 Stk", side=0.4)
 product("gum_pack", "box_small", L, "Frischluft mint chewing gum", side=0.4)
@@ -302,9 +302,9 @@ L = art("l_scratch", [("grad", (0.75, 0.10, 0.12), (0.95, 0.60, 0.10)), ("text",
         [("fill", WHITE), ("text", "Spielregeln", 0.5, 0.88, 0.04, BLACK, "bold", "c", 0.8), ("text", "Feld freirubbeln. Gewinne bis CHF 50.–", 0.5, 0.78, 0.022, BLACK, "regular", "c", 0.86),
          ("text", "zahlt die Verkaufsstelle sofort aus.", 0.5, 0.73, 0.022, BLACK, "regular", "c", 0.86), ("barcode", 0.2, 0.1, 0.6, 0.14)], px=(230, 345), smooth=0.75, side=0.06)
 product("scratch_cards", "scratch_pad", L, "Glücksrappen scratch cards, counter pad", side=0.06)
-L = art("l_mints", [("fill", (0.90, 0.92, 0.94)), ("rect", 0.08, 0.06, 0.84, 0.88, NAVY, 0.08), ("rect", 0.12, 0.085, 0.76, 0.83, (0.90, 0.92, 0.94), 0.065),
-                    ("text", "BISE", 0.5, 0.66, 0.13, NAVY, "serif", "c", 0.62), ("icon", "snow", 0.5, 0.44, 0.08, SKY), ("text", "Pfefferminz", 0.5, 0.26, 0.05, NAVY, "script", "c", 0.6),
-                    ("text", "extra stark  ·  ohne Zucker", 0.5, 0.15, 0.026, NAVY, "regular", "c", 0.62)],
+L = art("l_mints", [("fill", NAVY), ("rect", 0.08, 0.06, 0.84, 0.88, SKY, 0.08), ("rect", 0.12, 0.085, 0.76, 0.83, NAVY, 0.065),
+                    ("text", "BISE", 0.5, 0.68, 0.17, WHITE, "serif", "c", 0.66), ("icon", "snow", 0.5, 0.45, 0.10, SKY), ("text", "Pfefferminz", 0.5, 0.27, 0.07, ICE, "script", "c", 0.66),
+                    ("text", "extra stark  ·  ohne Zucker", 0.5, 0.15, 0.03, SKY, "regular", "c", 0.66)],
         [("fill", (0.74, 0.75, 0.76)), ("nutri", 0.12, 0.42, 0.76, 0.44, BLACK, (0.86, 0.87, 0.88)), ("barcode", 0.2, 0.10, 0.6, 0.2)], px=(170, 270), smooth=0.85, side=0.06)
 product("mints_tin", "tin_flat", L, "Bise peppermints, pocket tin", side=0.06)
 L = art("l_gum_disp", [("grad", dark(TEAL, 0.7), MINT), ("text", "FRISCHLUFT", 0.5, 0.80, 0.13, WHITE, "cond", "c", 0.86), ("icon", "snow", 0.10, 0.80, 0.07, WHITE),
@@ -343,7 +343,7 @@ L = wrap("l_glace_e", "Schlecki", "Erdbeer Rahmglace", PINK, WHITE, WHITE, "cher
 var("icecream_tub_strawberry", "tub500", L, lidc=(0.80, 0.20, 0.36))
 L = wrap("l_cornet", "Schlecki", "Cornet Vanille-Schoggi", BLUE, YELLOW, WHITE, "star", "diag", "script", px=(420, 300), weight="120 ml", atlas="Food", smooth=0.5)
 product("icecream_cone", "cone_wrap", L, "Schlecki Cornet ice-cream cone in wrapper", lidc=(0.96, 0.82, 0.20))
-L = pack("l_lolly", "RAKETE", "Wasserglace Orange", ORANGE, BLUE, WHITE, "bolt", "diag", "impact", px=(340, 112), weight="70 ml", smooth=0.75, side=0.3)
+L = pack("l_lolly", "RAKETE", "Wasserglace Orange", ORANGE, BLUE, WHITE, "bolt", "bar", "impact", px=(340, 112), weight="70 ml", smooth=0.75, side=0.3)
 product("ice_lolly", "lolly", L, "Rakete orange ice lolly in flow wrap", side=0.3)
 L = pack("l_frites", "OFEFRISCH", "Pommes Frites", YELLOW, RED, dark(RED, 0.75), "snow", "band", "black", px=(300, 410), weight="750 g", smooth=0.7,
          text="Tiefgekühlt. Bei -18 °C lagern. Im Ofen 20 Min. bei 220 °C.")
@@ -356,7 +356,7 @@ LP.label("l_gipfeli", 96, 48, [("fill", (0.84, 0.58, 0.24)), ("stripes", -0.05, 
                                ("rect", 0, 0, 1, 0.22, (0.90, 0.70, 0.36)), ("rect", 0, 0.82, 1, 0.18, (0.90, 0.70, 0.36))], 0.45, "Food")
 product("gipfeli", "croissant", "l_gipfeli", "Gipfeli (butter croissant), unwrapped")
 LP.label("l_buerli", 64, 64, [("fill", (0.50, 0.29, 0.12)), ("ellipse", 0.30, 0.55, 0.20, 0.30, (0.74, 0.62, 0.46)), ("ellipse", 0.70, 0.45, 0.20, 0.30, (0.74, 0.62, 0.46)),
-                              ("ellipse", 0.30, 0.55, 0.12, 0.20, (0.88, 0.82, 0.70)), ("ellipse", 0.70, 0.45, 0.12, 0.20, (0.88, 0.82, 0.70)),
+                              ("ellipse", 0.30, 0.55, 0.12, 0.20, (0.82, 0.74, 0.60)), ("ellipse", 0.70, 0.45, 0.12, 0.20, (0.82, 0.74, 0.60)),
                               ("ellipse", 0.5, 0.5, 0.05, 0.42, (0.36, 0.19, 0.07))], 0.15, "Food")
 product("buerli", "bread_roll", "l_buerli", "Bürli (rustic bread roll), unwrapped")
 product("pretzel", "pretzel", "l_buerli", "Laugenbrezel (lye pretzel) with coarse salt, unwrapped")
@@ -398,7 +398,7 @@ L = pack("l_suppe_beutel", "SUPPEHANS", "Buchstabensuppe", (0.95, 0.60, 0.15), R
 product("soup_sachet", "sachet", L, "Suppehans alphabet soup, instant sachet")
 L = pack("l_husten", "Alpkraft", "Kräuterbonbons", (0.20, 0.46, 0.28), YELLOW, CREAM, "leaf", "badge", "serif", px=(240, 380), weight="125 g", smooth=0.7)
 product("cough_drops", "bag_sweets", L, "Alpkraft herbal cough drops, 125 g bag")
-L = pack("l_protein", "KRAFTWERK", "Protein Schoko", CHAR, NEON, WHITE, "bolt", "diag", "impact", px=(330, 100), weight="55 g", smooth=0.75, side=0.3)
+L = pack("l_protein", "KRAFTWERK", "Protein Schoko", CHAR, NEON, WHITE, "bolt", "bar", "impact", px=(330, 100), weight="55 g", smooth=0.75, side=0.3)
 product("protein_bar", "flowwrap", L, "Kraftwerk chocolate protein bar, 55 g", side=0.3)
 # drinks that are more than a bottle
 L = wrap("l_kafi_becher", "Kafi Chalt", "Cappuccino", (0.90, 0.82, 0.70), BROWN, BROWN, "bean", "window", "serif", px=(420, 220), weight="230 ml", smooth=0.5)

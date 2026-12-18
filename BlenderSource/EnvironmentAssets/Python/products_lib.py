@@ -55,6 +55,12 @@ def _front(brand, sub, base, accent, ink, icon, style, font, tag=None):
         if icon:
             el.append(("icon", icon, 0.5, 0.88, 0.075, ink, accent))
         el.append(("text", sub, 0.5, 0.2, 0.08, ink, "bold", "c", 0.86))
+    elif style == "bar":         # long thin bars and lollies: the brand fills the full height, flavour wedge on the right
+        el += [("grad", dark(base, 0.72), base), ("poly", [(0.70, -0.02), (1.02, -0.02), (1.02, 1.02), (0.78, 1.02)], accent),
+               ("poly", [(0.68, -0.02), (0.70, -0.02), (0.78, 1.02), (0.76, 1.02)], ink),
+               ("text", brand, 0.36, 0.55, 0.34, ink, font, "c", 0.62), ("text", sub, 0.36, 0.25, 0.14, ink, "bold", "c", 0.60)]
+        if icon:
+            el.append(("icon", icon, 0.88, 0.50, 0.26, ink, accent))
     elif style == "diag":
         el += [("fill", base), ("poly", [(-0.02, -0.02), (1.02, -0.02), (1.02, 0.30), (-0.02, 0.62)], accent),
                ("poly", [(-0.02, 0.62), (1.02, 0.30), (1.02, 0.34), (-0.02, 0.66)], ink),
@@ -190,7 +196,7 @@ PAL = {
     "foil": ((0.82, 0.83, 0.85), 0.9), "foilgold": ((0.83, 0.68, 0.30), 0.9), "gold": ((0.78, 0.60, 0.22), 0.8),
     "copper": ((0.72, 0.42, 0.22), 0.8), "clear": ((0.84, 0.89, 0.91), 0.96), "film": ((0.88, 0.90, 0.92), 0.93),
     "kraft": ((0.70, 0.54, 0.36), 0.12), "paper": ((0.92, 0.90, 0.85), 0.15), "newsprint": ((0.80, 0.79, 0.74), 0.08),
-    "card": ((0.62, 0.55, 0.45), 0.1), "pulp": ((0.60, 0.61, 0.56), 0.04), "tissue": ((0.96, 0.96, 0.95), 0.03),
+    "card": ((0.62, 0.55, 0.45), 0.1), "pulp": ((0.70, 0.66, 0.56), 0.04), "score": ((0.86, 0.68, 0.42), 0.15), "tissue": ((0.96, 0.96, 0.95), 0.03),
     "crumb": ((0.93, 0.86, 0.68), 0.08), "bread": ((0.78, 0.56, 0.28), 0.2), "crust": ((0.52, 0.30, 0.12), 0.3),
     "ham": ((0.88, 0.52, 0.50), 0.35), "salad": ((0.42, 0.66, 0.20), 0.3), "cheese": ((0.96, 0.78, 0.28), 0.35),
     "egg": ((0.97, 0.95, 0.86), 0.3), "yolk": ((0.96, 0.72, 0.14), 0.3), "cucumber": ((0.66, 0.82, 0.48), 0.4),
@@ -364,7 +370,7 @@ def _flowwrap(c, w, d, h, front, back, fin=0.009, col="foil", puff=1.0, zig=True
             if abs(abs(v.co.x) - w / 2) < 1e-5:
                 k = int(round((v.co.y + d / 2) / (d / 6)))
                 v.co.x -= math.copysign(0.0016 if k % 2 else 0.0, v.co.x)
-    c.proj(ob, front, back, col, axis="z", thr=0.0)
+    c.proj(ob, front, back, col, axis="z", thr=-0.55)      # artwork wraps over the puffed sides too
     return ob
 
 
@@ -1352,16 +1358,13 @@ def _cone(c, lidc="white", **kw):
 def _bread(c, side=0.25, **kw):
     """Loaf of bread in a printed paper bag, the scored end of the loaf showing."""
     f, b, s = parts_of(c.lid, side)
-    n = 12 if c.hero else 6
+    n = 18 if c.hero else 6
     loaf = _loft(c, [(-0.135, 0.02, 0.018, 0.045), (-0.125, 0.045, 0.040, 0.047), (-0.09, 0.058, 0.050, 0.05), (0.08, 0.058, 0.050, 0.05),
                      (0.125, 0.048, 0.042, 0.047), (0.146, 0.022, 0.02, 0.043)], n=n, e=0.8, name="loaf")
     c.paint(loaf, "bread")
     bag = _loft(c, [(-0.15, 0.064, 0.0008, 0.05), (-0.138, 0.064, 0.012, 0.052), (-0.11, 0.064, 0.053, 0.055), (0.03, 0.065, 0.055, 0.055),
                     (0.055, 0.066, 0.056, 0.056)], n=n, e=0.62, name="bag")
     c.proj(bag, f, None, "kraft", axis="z", thr=0.25, ext=((-0.15, -0.065, 0), (0.055, 0.065, 0.11)))
-    if c.hero:
-        for k in range(3):       # scoring
-            c.box((0.008, 0.07, 0.004), (0.072 + k * 0.022, 0, 0.0985 - k * 0.0035 - (0.006 if k == 2 else 0)), "crumb", bevel=0.0015, rot=(0, 8 + k * 8, 22))
 
 
 def _crescent(c, R, a0, a1, radii, col, n=5, seg=8, z=None, flat=0.8):
@@ -1389,10 +1392,8 @@ def _roll(c, **kw):
     mk = T.mark()
     for sx in (-1, 1):
         ob = c.lathe([(0, 0), (0.022, 0), (0.030, 0.005), (0.033, 0.018), (0.030, 0.036), (0.020, 0.050), (0.008, 0.057), (0, 0.058)], "crust",
-                     at=(sx * 0.016, sx * 0.006, 0), seg=18 if c.hero else 7, scale=(1.0, 1.32, 1.0), rot=(0, 0, sx * 14))
+                     at=(sx * 0.016, sx * 0.006, 0), seg=28 if c.hero else 7, scale=(1.0, 1.32, 1.0), rot=(0, 0, sx * 14))
         c.proj(ob, c.r, None, "crust", axis="z", thr=-0.3, ext=((-0.05, -0.048, 0), (0.05, 0.048, 0.058)))
-    if c.hero:
-        c.box((0.010, 0.066, 0.016), (0, 0, 0.040), "crumb", bevel=0.004, rot=(0, 0, 10))      # torn seam between the halves
 
 
 @shape("pretzel", (0.150, 0.098, 0.030))
