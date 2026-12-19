@@ -58,7 +58,7 @@ def _front(brand, sub, base, accent, ink, icon, style, font, tag=None):
     elif style == "bar":         # long thin bars and lollies: the brand fills the full height, flavour wedge on the right
         el += [("grad", dark(base, 0.72), base), ("poly", [(0.70, -0.02), (1.02, -0.02), (1.02, 1.02), (0.78, 1.02)], accent),
                ("poly", [(0.68, -0.02), (0.70, -0.02), (0.78, 1.02), (0.76, 1.02)], ink),
-               ("text", brand, 0.36, 0.55, 0.34, ink, font, "c", 0.62), ("text", sub, 0.36, 0.25, 0.14, ink, "bold", "c", 0.60)]
+               ("text", brand, 0.36, 0.53, 0.32, ink, font, "c", 0.64), ("text", sub, 0.36, 0.21, 0.15, ink, "bold", "c", 0.62)]
         if icon:
             el.append(("icon", icon, 0.88, 0.50, 0.26, ink, accent))
     elif style == "diag":
@@ -1360,8 +1360,12 @@ def _bread(c, side=0.25, **kw):
     f, b, s = parts_of(c.lid, side)
     n = 18 if c.hero else 6
     loaf = _loft(c, [(-0.135, 0.02, 0.018, 0.045), (-0.125, 0.045, 0.040, 0.047), (-0.09, 0.058, 0.050, 0.05), (0.08, 0.058, 0.050, 0.05),
-                     (0.125, 0.048, 0.042, 0.047), (0.146, 0.022, 0.02, 0.043)], n=n, e=0.8, name="loaf")
-    c.paint(loaf, "bread")
+                     (0.112, 0.054, 0.047, 0.049), (0.132, 0.045, 0.039, 0.047), (0.144, 0.030, 0.027, 0.045), (0.149, 0.012, 0.011, 0.044)],
+                 n=n, e=0.72, name="loaf")
+    c.paint(loaf, "crust")
+    if c.hero:       # three flush cuts across the exposed end, pale where the crust burst open
+        for x, z, a in ((0.068, 0.0978, 4), (0.090, 0.0961, 9), (0.110, 0.0927, 16)):
+            c.box((0.007, 0.056, 0.0024), (x, 0, z), "score", bevel=0.0006, rot=(0, a, 24))
     bag = _loft(c, [(-0.15, 0.064, 0.0008, 0.05), (-0.138, 0.064, 0.012, 0.052), (-0.11, 0.064, 0.053, 0.055), (0.03, 0.065, 0.055, 0.055),
                     (0.055, 0.066, 0.056, 0.056)], n=n, e=0.62, name="bag")
     c.proj(bag, f, None, "kraft", axis="z", thr=0.25, ext=((-0.15, -0.065, 0), (0.055, 0.065, 0.11)))

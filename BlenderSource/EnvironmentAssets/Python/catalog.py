@@ -64,7 +64,7 @@ L = wrap("l_rebhang_w", "Rebhang", "Chasselas  La Côte", CREAM, GOLD, dark(GREE
 var("wine_white", "wine075", L, glass=(0.30, 0.36, 0.12), cap=GOLD)
 L = wrap("l_alpengeist", "ALPENGEIST", "Kräuterbrand 38%", (0.10, 0.16, 0.10), GOLD, CREAM, "leaf", "dark", "serif", px=(480, 340), weight="70 cl", smooth=0.3)
 product("spirit_herb", "spirit07", L, "Alpengeist herbal spirit, 70 cl", glass=(0.36, 0.20, 0.05), cap=CHAR)
-L = wrap("l_chriesi", "CHRIESIWASSER", "Kirsch 40%", CREAM, RED, dark(RED, 0.6), "cherry", "window", "serif", px=(480, 340), weight="70 cl", smooth=0.3)
+L = wrap("l_chriesi", "CHRIESIWASSER", "Kirsch 40%", dark(RED, 0.75), CREAM, CREAM, "cherry", "dark", "serif", px=(480, 340), weight="70 cl", smooth=0.3)
 var("spirit_kirsch", "spirit07", L, glass=(0.40, 0.50, 0.46), cap=RED)
 L = wrap("l_fruchtwerk", "Fruchtwerk", "Beeren Smoothie", PURPLE, PINK, WHITE, "cherry", "badge", "round", px=(420, 260), weight="25 cl")
 product("smoothie_berry", "smoothie", L, "Fruchtwerk berry smoothie", liquid=(0.45, 0.10, 0.30), cap=WHITE)
@@ -94,9 +94,9 @@ L = pack("l_brumm", "Brummbären", "Fruchtgummi", (0.98, 0.84, 0.20), RED, dark(
 product("gummy_bears", "bag_sweets", L, "Brummbären fruit gums, 200 g")
 L = pack("l_suuri", "Suuri Zunge", "saure Schnüre", LIME, PINK, PURPLE, "bolt", "diag", "round", px=(240, 380), weight="150 g", smooth=0.7)
 var("sour_sweets", "bag_sweets", L)
-L = pack("l_gipfel", "GIPFELGLÜCK", "Milchschoggi", (0.35, 0.16, 0.42), GOLD, CREAM, "mountain", "dark", "serif", px=(320, 170), weight="100 g", smooth=0.55, side=0.15)
+L = pack("l_gipfel", "GIPFELGLÜCK", "Milchschoggi", (0.35, 0.16, 0.42), GOLD, CREAM, "mountain", "bar", "serif", px=(320, 170), weight="100 g", smooth=0.55, side=0.15)
 product("chocolate_bar", "bar", L, "Gipfelglück milk chocolate, 100 g", side=0.15)
-L = pack("l_gipfel_d", "GIPFELGLÜCK", "Noir 72%", (0.10, 0.07, 0.06), GOLD, CREAM, "mountain", "dark", "serif", px=(320, 170), weight="100 g", smooth=0.55, side=0.15)
+L = pack("l_gipfel_d", "GIPFELGLÜCK", "Noir 72%", (0.16, 0.10, 0.08), GOLD, CREAM, "mountain", "bar", "serif", px=(320, 170), weight="100 g", smooth=0.55, side=0.15)
 var("chocolate_bar_dark", "bar", L, side=0.15)
 L = pack("l_riegu", "RIEGU", "Caramel", ORANGE, BROWN, WHITE, "bolt", "bar", "impact", px=(300, 110), weight="50 g", smooth=0.7, side=0.45)
 product("candy_bar", "bar_small", L, "Riegu caramel bar, 50 g", side=0.45)
@@ -378,7 +378,7 @@ product("salami_sliced", "sliced_pack", L, "Bergmetzg sliced salami, 100 g pack"
 L = pack("l_schinken", "Bergmetzg", "Hinterschinken", (0.86, 0.50, 0.52), WHITE, WHITE, "mountain", "band", "serif", px=(240, 340), weight="120 g", smooth=0.6, side=0.06,
          text="Gekochter Schinken. Bei max. 5 °C lagern.")
 var("ham_sliced", "sliced_pack", L, side=0.06, meat="ham")
-L = pack("l_butter", "Alpgold", "Butter", (0.96, 0.86, 0.46), BLUE, NAVY, "cow", "window", "serif", px=(270, 200), weight="250 g", smooth=0.8, text="Schweizer Butter aus pasteurisiertem Rahm.")
+L = pack("l_butter", "Alpgold", "Butter", (0.96, 0.80, 0.30), BLUE, WHITE, "cow", "band", "serif", px=(270, 200), weight="250 g", smooth=0.8, text="Schweizer Butter aus pasteurisiertem Rahm.")
 product("butter_block", "butter", L, "Alpgold butter, 250 g block")
 for _pid, _b, _s, _c, _a, _i, _nm, _v in (
         ("sugar_bag", "Chrischtall", "Feinzucker", (0.95, 0.95, 0.93), BLUE, "snow", "Chrischtall sugar, 1 kg paper bag", False),
