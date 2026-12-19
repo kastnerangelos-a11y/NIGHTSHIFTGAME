@@ -507,13 +507,13 @@
 | `prod_gipfeli` | Gipfeli (butter croissant), unwrapped | 0.16 x 0.08 x 0.05 | 296 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
 | `prod_buerli` | Bürli (rustic bread roll), unwrapped | 0.10 x 0.10 x 0.06 | 672 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
 | `prod_pretzel` | Laugenbrezel (lye pretzel) with coarse salt, unwrapped | 0.15 x 0.10 x 0.03 | 2308 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
-| `prod_apple` | Apple (single fruit) | 0.08 x 0.08 x 0.07 | 446 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
-| `prod_apple_green` | apple_green | 0.08 x 0.08 x 0.07 | 446 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
+| `prod_apple` | Apple (single fruit) | 0.08 x 0.08 x 0.07 | 846 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
+| `prod_apple_green` | apple_green | 0.08 x 0.08 x 0.07 | 846 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
 | `prod_banana` | Banana (single fruit) with a sticker | 0.20 x 0.06 x 0.04 | 770 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
 | `prod_eggs_6` | Hofglück free-range eggs, carton of six | 0.16 x 0.11 x 0.07 | 1584 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
 | `prod_cheese_wedge` | Rigi Bergkäse cheese wedge, 200 g | 0.13 x 0.07 x 0.04 | 508 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
-| `prod_salami_sliced` | Bergmetzg sliced salami, 100 g pack | 0.13 x 0.02 x 0.19 | 992 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
-| `prod_ham_sliced` | ham_sliced | 0.13 x 0.02 x 0.19 | 992 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
+| `prod_salami_sliced` | Bergmetzg sliced salami, 100 g pack | 0.13 x 0.02 x 0.19 | 2672 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
+| `prod_ham_sliced` | ham_sliced | 0.13 x 0.02 x 0.19 | 732 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
 | `prod_butter_block` | Alpgold butter, 250 g block | 0.10 x 0.08 x 0.04 | 140 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
 | `prod_sugar_bag` | Chrischtall sugar, 1 kg paper bag | 0.09 x 0.07 x 0.17 | 164 (0) | 1 | - - pick up / scan / restock | box x1 | ok |
 | `prod_flour_bag` | Müllerli white flour, 1 kg paper bag | 0.09 x 0.07 x 0.17 | 164 (0) | 1 | - - pick up / scan / restock | box x1 | ok |

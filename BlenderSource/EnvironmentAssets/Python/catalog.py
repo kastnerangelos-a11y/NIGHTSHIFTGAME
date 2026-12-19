@@ -33,7 +33,7 @@ L = wrap("l_zischti_o", "Zischti", "Orange", ORANGE, YELLOW, WHITE, "citrus", "s
 product("soda_orange_pet", "pet05", L, "Zischti orange soda, 50 cl", liquid=(0.95, 0.50, 0.05), cap=ORANGE)
 var("soda_orange_can", "can330", L)
 L = wrap("l_zischti_z", "Zischti", "Zitrone", YELLOW, LIME, dark(GREEN, 0.7), "citrus", "stripe", "script", weight="50 cl")
-var("soda_lemon_pet", "pet05", L, liquid=(0.93, 0.93, 0.62), cap=LIME)
+var("soda_lemon_pet", "pet05", L, liquid=(0.88, 0.86, 0.32), cap=LIME)
 var("soda_lemon_can", "can330", L)
 L = wrap("l_wasser_still", "GLETSCHERLI", "stilles Bergwasser", SKY, WHITE, NAVY, "mountain", "window", "cond", weight="50 cl")
 product("water_still_pet", "pet05", L, "Gletscherli still water, 50 cl", liquid=(0.78, 0.89, 0.94), cap=SKY)
@@ -134,7 +134,7 @@ L = pack("l_ofefrisch", "OFEFRISCH", "Pizza Margherita", (0.12, 0.30, 0.16), RED
 product("frozen_pizza", "box_pizza", L, "Ofefrisch frozen pizza", side=0.13)
 L = pack("l_hoernli", "Hörnli", "Teigwaren", YELLOW, BLUE, NAVY, "wheat", "band", "round", px=(260, 360), weight="500 g", smooth=0.6)
 product("pasta_bag", "bag_small", L, "Hörnli pasta, 500 g")
-L = wrap("l_joghurt", "MUUH!", "Jogurt Erdbeer", PINK, WHITE, WHITE, "cherry", "band", "black", px=(420, 130), weight="180 g", atlas="Food", smooth=0.4)
+L = wrap("l_joghurt", "MUUH!", "Jogurt Erdbeer", PINK, dark(RED, 0.85), WHITE, "cherry", "band", "black", px=(420, 130), weight="180 g", atlas="Food", smooth=0.4)
 product("yoghurt_cup", "yoghurt", L, "Muuh! strawberry yoghurt")
 # tobacco behind the counter (plain fictional packs with a large warning panel)
 for pid, nm, c, a in (("smokes_red", "NORDWAND", RED, WHITE), ("smokes_blue", "NORDWAND", NAVY, SILVER), ("smokes_gold", "SENTIS", (0.92, 0.90, 0.84), GOLD)):

@@ -133,7 +133,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   id: prod_salami_sliced
-  size: {x: 0.13, y: 0.185, z: 0.016203659}
+  size: {x: 0.13, y: 0.185, z: 0.016417917}
   wallMounted: 0
   ceilingMounted: 0
 --- !u!65 &3204376272470360793
@@ -155,5 +155,5 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.13, y: 0.185, z: 0.016203659}
-  m_Center: {x: 0, y: 0.0925, z: -0.0025018293}
+  m_Size: {x: 0.13, y: 0.185, z: 0.016417917}
+  m_Center: {x: 0, y: 0.0925, z: -0.0026089584}

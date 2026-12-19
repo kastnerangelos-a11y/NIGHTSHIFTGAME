@@ -200,7 +200,7 @@ PAL = {
     "crumb": ((0.93, 0.86, 0.68), 0.08), "bread": ((0.78, 0.56, 0.28), 0.2), "crust": ((0.52, 0.30, 0.12), 0.3),
     "ham": ((0.88, 0.52, 0.50), 0.35), "salad": ((0.42, 0.66, 0.20), 0.3), "cheese": ((0.96, 0.78, 0.28), 0.35),
     "egg": ((0.97, 0.95, 0.86), 0.3), "yolk": ((0.96, 0.72, 0.14), 0.3), "cucumber": ((0.66, 0.82, 0.48), 0.4),
-    "salami": ((0.56, 0.13, 0.11), 0.4), "fat": ((0.93, 0.86, 0.82), 0.35), "choc": ((0.26, 0.14, 0.08), 0.45),
+    "salami": ((0.56, 0.13, 0.11), 0.4), "fat": ((0.93, 0.86, 0.82), 0.35), "casing": ((0.30, 0.10, 0.07), 0.5), "choc": ((0.26, 0.14, 0.08), 0.45),
     "wafer": ((0.86, 0.66, 0.36), 0.15), "wood": ((0.82, 0.68, 0.46), 0.15), "stem": ((0.30, 0.20, 0.10), 0.2),
     "red": ((0.78, 0.09, 0.09), 0.6), "blue": ((0.10, 0.30, 0.68), 0.6), "green": ((0.12, 0.50, 0.22), 0.6),
     "yellow": ((0.95, 0.78, 0.10), 0.6), "orange": ((0.93, 0.47, 0.06), 0.6), "pink": ((0.90, 0.36, 0.54), 0.6),
@@ -1427,7 +1427,7 @@ def _apple(c, **kw):
     r = 0.038
     prof = [(0, 0.007), (r * 0.25, 0.003), (r * 0.5, 0.0), (r * 0.78, 0.006), (r * 0.95, 0.022), (r, 0.038), (r * 0.95, 0.052), (r * 0.78, 0.063),
             (r * 0.5, 0.068), (r * 0.25, 0.066), (r * 0.08, 0.060), (0, 0.059)]
-    c.lathe(prof if c.hero else prof[::2] + [prof[-1]], "red", [(0.0, 0.07, c.r)])
+    c.lathe(prof if c.hero else prof[::2] + [prof[-1]], "red", [(0.0, 0.07, c.r)], seg=40 if c.hero else None)
     c.tube([(0, 0, 0.058), (0.001, 0, 0.066), (0.004, 0.001, 0.074)], 0.0012, "stem", seg=5, smooth=2)
 
 
@@ -1512,12 +1512,14 @@ def _sliced(c, side=0.06, meat="salami", **kw):
     c.proj(cd, f, b, "card")
     for k in range(5 if c.hero else 3):
         z = 0.038 + k * (0.019 if c.hero else 0.036)
-        c.cyl(0.031, 0.0022, ((-1) ** k * 0.012, 0.0052 - k * 0.0013, z + 0.012), meat, seg=16 if c.hero else 8, axis='y', bevel=0, rot=(8, 0, 0))
-        if c.hero:
-            for j in range(5):
-                a = j * 2.2 + k
-                c.cyl(0.0028, 0.0024, ((-1) ** k * 0.012 + 0.02 * math.cos(a), 0.0051 - k * 0.0013, z + 0.012 + 0.02 * math.sin(a)), "fat", seg=6,
-                      axis='y', bevel=0, rot=(8, 0, 0))
+        cx, cy, cz = (-1) ** k * 0.012, 0.0052 - k * 0.0013, z + 0.012
+        c.cyl(0.031, 0.0022, (cx, cy, cz), meat, seg=28 if c.hero else 8, axis='y', bevel=0, rot=(8, 0, 0))
+        if c.hero and meat == "salami":
+            c.cyl(0.0318, 0.0016, (cx, cy + 0.0004, cz), "casing", seg=28, axis='y', bevel=0, rot=(8, 0, 0))     # dark skin rim
+            rng = np.random.default_rng(31 + k)
+            for j in range(14):           # small white fat specks spread over the face
+                a, rr = rng.uniform(0, 6.283), 0.026 * math.sqrt(rng.uniform(0.02, 1))
+                c.cyl(rng.uniform(0.0011, 0.0022), 0.0023, (cx + rr * math.cos(a), cy - 0.0001, cz + rr * math.sin(a)), "fat", seg=6, axis='y', bevel=0, rot=(8, 0, 0))
     _bubble(c, 0.108, 0.125, 0.012, (0, 0.0064, 0.074), col="film")
 
 
